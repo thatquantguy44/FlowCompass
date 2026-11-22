@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+root=$(git rev-parse --show-toplevel)
+prior=$(git config --local --get handoff.originalHooksPath 2>/dev/null || true)
+if [ -n "$prior" ] && [ -x "$prior/pre-commit" ]; then
+  "$prior/pre-commit" "$@"
+fi
+exec node "$root/scripts/handoff.mjs" pre-commit

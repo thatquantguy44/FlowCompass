@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+root=$(git rev-parse --show-toplevel)
+prior=$(git config --local --get handoff.originalHooksPath 2>/dev/null || true)
+payload=$(mktemp "${TMPDIR:-/tmp}/flowcompass-pre-push.XXXXXXXX")
+trap 'rm -f "$payload"' EXIT HUP INT TERM
+cat > "$payload"
+if [ -n "$prior" ] && [ -x "$prior/pre-push" ]; then
+  "$prior/pre-push" "$@" < "$payload"
+fi
+node "$root/scripts/handoff.mjs" pre-push < "$payload"

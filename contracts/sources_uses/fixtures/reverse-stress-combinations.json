@@ -1,0 +1,320 @@
+{
+  "combinations": [
+    {
+      "severity": 0.5,
+      "request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "S1",
+              "label": "S1",
+              "category": "Funding",
+              "amount": 90.0,
+              "currency": "USD",
+              "legal_entity": "A",
+              "asset_class": "Cash",
+              "tenor_days": 1.0,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [],
+              "provenance": "user_input",
+              "cost_bps": 100.0,
+              "haircut_pct": 12.5,
+              "internality": "internal"
+            }
+          ],
+          "uses": [
+            {
+              "id": "U1",
+              "label": "U1",
+              "category": "Obligation",
+              "amount": 99.0,
+              "currency": "USD",
+              "legal_entity": "A",
+              "asset_class": "Cash",
+              "tenor_days": 1.0,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [],
+              "provenance": "user_input",
+              "bid_bps": 0.0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 1000.0
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "S1",
+              "use_id": "U1",
+              "status": "allowed",
+              "note": "",
+              "provenance": "user_input"
+            }
+          ]
+        },
+        "configuration_hash": "595d45b35e17de0fee3d559bbae61cefe38df1f68b39cbf51a012d6df942cb8b"
+      },
+      "result": {
+        "api_schema_version": "1.0.0",
+        "model_version": "sxu-continuous-lp/1",
+        "request_hash": "9d2d1906d15cad7d2929ccf3c140ac0f3be9466bd62d65ca1da8062202cef739",
+        "configuration_hash": "595d45b35e17de0fee3d559bbae61cefe38df1f68b39cbf51a012d6df942cb8b",
+        "currency": "USD",
+        "source_mode": "USER_INPUT",
+        "status": "infeasible",
+        "verified": false,
+        "flows": [],
+        "sources": [],
+        "uses": [],
+        "totals": null,
+        "stages": [],
+        "diagnostic": {
+          "minimum_hard_gap": 20.250000000000004,
+          "uses": [
+            {
+              "use_id": "U1",
+              "gap": 20.250000000000004
+            }
+          ]
+        },
+        "verification": {
+          "business_passed": false,
+          "lp_primal_passed": false,
+          "lp_dual_passed": false
+        },
+        "solver": {
+          "backend": "scipy-highs",
+          "formulation": "LP",
+          "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+          "runtime_seconds": 0.03960445799748413
+        }
+      }
+    },
+    {
+      "severity": 1.0,
+      "request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "S1",
+              "label": "S1",
+              "category": "Funding",
+              "amount": 80.0,
+              "currency": "USD",
+              "legal_entity": "A",
+              "asset_class": "Cash",
+              "tenor_days": 1.0,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [],
+              "provenance": "user_input",
+              "cost_bps": 100.0,
+              "haircut_pct": 15.0,
+              "internality": "internal"
+            }
+          ],
+          "uses": [
+            {
+              "id": "U1",
+              "label": "U1",
+              "category": "Obligation",
+              "amount": 108.0,
+              "currency": "USD",
+              "legal_entity": "A",
+              "asset_class": "Cash",
+              "tenor_days": 1.0,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [],
+              "provenance": "user_input",
+              "bid_bps": 0.0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 1000.0
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "S1",
+              "use_id": "U1",
+              "status": "allowed",
+              "note": "",
+              "provenance": "user_input"
+            }
+          ]
+        },
+        "configuration_hash": "1ab1b04c2ef903108ddc11b6f13bcaa701c60bcfd4611e1bf41cec58d8055a5e"
+      },
+      "result": {
+        "api_schema_version": "1.0.0",
+        "model_version": "sxu-continuous-lp/1",
+        "request_hash": "a086c9c38d70cd8544de2dbaa74a4068f85c9a0f9401bf955bc3a5c16af572b2",
+        "configuration_hash": "1ab1b04c2ef903108ddc11b6f13bcaa701c60bcfd4611e1bf41cec58d8055a5e",
+        "currency": "USD",
+        "source_mode": "USER_INPUT",
+        "status": "infeasible",
+        "verified": false,
+        "flows": [],
+        "sources": [],
+        "uses": [],
+        "totals": null,
+        "stages": [],
+        "diagnostic": {
+          "minimum_hard_gap": 40.00000000000001,
+          "uses": [
+            {
+              "use_id": "U1",
+              "gap": 40.00000000000001
+            }
+          ]
+        },
+        "verification": {
+          "business_passed": false,
+          "lp_primal_passed": false,
+          "lp_dual_passed": false
+        },
+        "solver": {
+          "backend": "scipy-highs",
+          "formulation": "LP",
+          "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+          "runtime_seconds": 0.0036772500025108457
+        }
+      }
+    }
+  ],
+  "nonfailure": {
+    "request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "S1",
+            "category": "Funding",
+            "amount": 112.5,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 100.0,
+            "haircut_pct": 10.0,
+            "internality": "internal"
+          }
+        ],
+        "uses": [
+          {
+            "id": "U1",
+            "label": "U1",
+            "category": "Obligation",
+            "amount": 90.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "bid_bps": 0.0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 1000.0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "S1",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          }
+        ]
+      },
+      "configuration_hash": "4fc63417f3d67abcf53d18bd81ad34c59016f68369cf1ac86f770f199a8caa40"
+    },
+    "result": {
+      "api_schema_version": "1.0.0",
+      "model_version": "sxu-continuous-lp/1",
+      "request_hash": "f7ebc62bbbcfcba3d8fc0ee4a814755d4839f0a725618ed85c9e9a88433b7b04",
+      "configuration_hash": "4fc63417f3d67abcf53d18bd81ad34c59016f68369cf1ac86f770f199a8caa40",
+      "currency": "USD",
+      "source_mode": "USER_INPUT",
+      "status": "optimal",
+      "verified": true,
+      "flows": [
+        {
+          "source_id": "S1",
+          "use_id": "U1",
+          "nominal": 100.0,
+          "coverage": 90.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "S1",
+          "used": 100.0,
+          "idle": 12.5,
+          "capacity": 112.5,
+          "shadow_price": 0.0
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "U1",
+          "coverage": 90.0,
+          "shortfall": 0.0,
+          "demand": 90.0,
+          "marginal_cost": 0.011111111111111112
+        }
+      ],
+      "totals": {
+        "nominal": 100.0,
+        "coverage": 90.0,
+        "demand": 90.0,
+        "shortfall": 0.0,
+        "funding_cost_annual": 1.0,
+        "shortfall_penalty_annual": 0,
+        "objective_annual": 1.0,
+        "internalization_rate": 1.0,
+        "unclassified_coverage": 0.0
+      },
+      "stages": [],
+      "diagnostic": null,
+      "verification": {
+        "business_passed": true,
+        "lp_primal_passed": true,
+        "lp_dual_passed": true
+      },
+      "solver": {
+        "backend": "scipy-highs",
+        "formulation": "LP",
+        "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+        "runtime_seconds": 0.0023200419964268804,
+        "version": "1.18.1"
+      }
+    }
+  }
+}

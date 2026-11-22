@@ -1,0 +1,896 @@
+{
+  "$defs": {
+    "AnalysisContext": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "As Of",
+          "type": "string"
+        },
+        "baseline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CurrentPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compatibility": {
+          "items": {
+            "$ref": "#/$defs/RuleEvidence"
+          },
+          "maxItems": 2500,
+          "title": "Compatibility",
+          "type": "array"
+        },
+        "configuration_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Configuration Hash",
+          "type": "string"
+        },
+        "horizon_days": {
+          "maximum": 3650,
+          "minimum": 1,
+          "title": "Horizon Days",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "sxu-context/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceEvidence"
+          },
+          "maxItems": 50,
+          "title": "Sources",
+          "type": "array"
+        },
+        "uses": {
+          "items": {
+            "$ref": "#/$defs/UseEvidence"
+          },
+          "maxItems": 50,
+          "title": "Uses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "configuration_hash",
+        "as_of",
+        "horizon_days",
+        "sources",
+        "uses",
+        "compatibility",
+        "baseline"
+      ],
+      "title": "AnalysisContext",
+      "type": "object"
+    },
+    "BaselineFlow": {
+      "additionalProperties": false,
+      "properties": {
+        "nominal": {
+          "minimum": 0,
+          "title": "Nominal",
+          "type": "number"
+        },
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "nominal"
+      ],
+      "title": "BaselineFlow",
+      "type": "object"
+    },
+    "CompatibilityRule": {
+      "additionalProperties": false,
+      "properties": {
+        "note": {
+          "maxLength": 2000,
+          "title": "Note",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unspecified",
+            "allowed",
+            "denied"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "status",
+        "note",
+        "provenance"
+      ],
+      "title": "CompatibilityRule",
+      "type": "object"
+    },
+    "ConfigurationContent": {
+      "additionalProperties": false,
+      "description": "Everything a run depends on. A configuration's name, ID and timestamps are not part of it.",
+      "properties": {
+        "compatibility": {
+          "items": {
+            "$ref": "#/$defs/CompatibilityRule"
+          },
+          "title": "Compatibility",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRecord"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "uses": {
+          "items": {
+            "$ref": "#/$defs/UseRecord"
+          },
+          "title": "Uses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "sources",
+        "uses",
+        "compatibility"
+      ],
+      "title": "ConfigurationContent",
+      "type": "object"
+    },
+    "CurrentPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "As Of",
+          "type": "string"
+        },
+        "configuration_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Configuration Hash",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "flows": {
+          "items": {
+            "$ref": "#/$defs/BaselineFlow"
+          },
+          "title": "Flows",
+          "type": "array"
+        },
+        "movement_cost_bps": {
+          "anyOf": [
+            {
+              "maximum": 10000000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Movement Cost Bps"
+        }
+      },
+      "required": [
+        "configuration_hash",
+        "as_of",
+        "currency",
+        "flows",
+        "movement_cost_bps"
+      ],
+      "title": "CurrentPlan",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Captured At"
+        },
+        "effective_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective At"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expires At"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Origin"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "warehouse",
+            "provider",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "reconciliation": {
+          "enum": [
+            "RECONCILED",
+            "UNRECONCILED",
+            "CONFLICT",
+            "MISSING"
+          ],
+          "title": "Reconciliation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "effective_at",
+        "captured_at",
+        "expires_at",
+        "reconciliation",
+        "provenance"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "LaneAnalysisRequest": {
+      "additionalProperties": false,
+      "description": "Explicit v2 analysis: the baseline identity includes every declared lane cost.",
+      "properties": {
+        "api_schema_version": {
+          "const": "sxu-analysis/2",
+          "title": "Api Schema Version",
+          "type": "string"
+        },
+        "context": {
+          "$ref": "#/$defs/AnalysisContext"
+        },
+        "solve_request": {
+          "$ref": "#/$defs/LaneSolveRequest"
+        }
+      },
+      "required": [
+        "api_schema_version",
+        "solve_request",
+        "context"
+      ],
+      "title": "LaneAnalysisRequest",
+      "type": "object"
+    },
+    "LaneCost": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_bps": {
+          "maximum": 10000000.0,
+          "minimum": 0,
+          "title": "Cost Bps",
+          "type": "number"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "cost_bps",
+        "provenance"
+      ],
+      "title": "LaneCost",
+      "type": "object"
+    },
+    "LaneSolveRequest": {
+      "additionalProperties": false,
+      "description": "Opt-in v2: the configuration identity includes all declared lane costs.",
+      "properties": {
+        "api_schema_version": {
+          "const": "2.0.0",
+          "title": "Api Schema Version",
+          "type": "string"
+        },
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationContent"
+        },
+        "configuration_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Configuration Hash",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "lane_costs": {
+          "items": {
+            "$ref": "#/$defs/LaneCost"
+          },
+          "maxItems": 2500,
+          "title": "Lane Costs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "api_schema_version",
+        "currency",
+        "configuration",
+        "configuration_hash",
+        "lane_costs"
+      ],
+      "title": "LaneSolveRequest",
+      "type": "object"
+    },
+    "RuleEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "evidence"
+      ],
+      "title": "RuleEvidence",
+      "type": "object"
+    },
+    "SourceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "counterparty": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Counterparty"
+        },
+        "maturity_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maturity Date"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "capacity",
+        "rate",
+        "maturity_date",
+        "counterparty"
+      ],
+      "title": "SourceEvidence",
+      "type": "object"
+    },
+    "SourceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "asset_class": {
+          "maxLength": 256,
+          "title": "Asset Class",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Category",
+          "type": "string"
+        },
+        "cost_bps": {
+          "minimum": 0,
+          "title": "Cost Bps",
+          "type": "number"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "haircut_pct": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Haircut Pct",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "internality": {
+          "enum": [
+            "internal",
+            "external",
+            "unclassified"
+          ],
+          "title": "Internality",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "legal_entity": {
+          "maxLength": 256,
+          "title": "Legal Entity",
+          "type": "string"
+        },
+        "lot_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lot Size"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "priority_tier": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Priority Tier",
+          "type": "integer"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "tenor_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tenor Days"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "category",
+        "amount",
+        "currency",
+        "legal_entity",
+        "asset_class",
+        "tenor_days",
+        "priority_tier",
+        "minimum",
+        "maximum",
+        "lot_size",
+        "tags",
+        "provenance",
+        "cost_bps",
+        "haircut_pct",
+        "internality"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    },
+    "UseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "obligation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "use_id",
+        "obligation"
+      ],
+      "title": "UseEvidence",
+      "type": "object"
+    },
+    "UseRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "asset_class": {
+          "maxLength": 256,
+          "title": "Asset Class",
+          "type": "string"
+        },
+        "bid_bps": {
+          "minimum": 0,
+          "title": "Bid Bps",
+          "type": "number"
+        },
+        "category": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Category",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "legal_entity": {
+          "maxLength": 256,
+          "title": "Legal Entity",
+          "type": "string"
+        },
+        "lot_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lot Size"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "policy": {
+          "enum": [
+            "hard",
+            "soft"
+          ],
+          "title": "Policy",
+          "type": "string"
+        },
+        "priority_tier": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Priority Tier",
+          "type": "integer"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "shortfall_penalty_bps": {
+          "minimum": 0,
+          "title": "Shortfall Penalty Bps",
+          "type": "number"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "tenor_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tenor Days"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "category",
+        "amount",
+        "currency",
+        "legal_entity",
+        "asset_class",
+        "tenor_days",
+        "priority_tier",
+        "minimum",
+        "maximum",
+        "lot_size",
+        "tags",
+        "provenance",
+        "bid_bps",
+        "policy",
+        "shortfall_penalty_bps"
+      ],
+      "title": "UseRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Separate rollover envelope bound to a lane-cost-aware analysis.",
+  "properties": {
+    "analysis_request": {
+      "$ref": "#/$defs/LaneAnalysisRequest"
+    },
+    "api_schema_version": {
+      "const": "sxu-resilience/2",
+      "title": "Api Schema Version",
+      "type": "string"
+    },
+    "horizon_days": {
+      "enum": [
+        1,
+        7,
+        30
+      ],
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "retained_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Retained Fraction",
+      "type": "number"
+    },
+    "source_ids": {
+      "items": {
+        "pattern": "^[\\x21-\\x7e]{1,128}$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Source Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "api_schema_version",
+    "analysis_request",
+    "horizon_days",
+    "retained_fraction",
+    "source_ids"
+  ],
+  "title": "LaneResilienceRequest",
+  "type": "object"
+}

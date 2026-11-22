@@ -1,0 +1,96 @@
+{
+  "request": {
+    "api_schema_version": "1.0.0",
+    "currency": "USD",
+    "configuration": {
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "id": "S1",
+          "label": "S1",
+          "category": "Funding",
+          "amount": 50.0,
+          "currency": "USD",
+          "legal_entity": "A",
+          "asset_class": "Cash",
+          "tenor_days": 1.0,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [],
+          "provenance": "user_input",
+          "cost_bps": 100.0,
+          "haircut_pct": 10.0,
+          "internality": "internal"
+        }
+      ],
+      "uses": [
+        {
+          "id": "U1",
+          "label": "U1",
+          "category": "Obligation",
+          "amount": 90.0,
+          "currency": "USD",
+          "legal_entity": "A",
+          "asset_class": "Cash",
+          "tenor_days": 1.0,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [],
+          "provenance": "user_input",
+          "bid_bps": 0.0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 1000.0
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "S1",
+          "use_id": "U1",
+          "status": "allowed",
+          "note": "",
+          "provenance": "user_input"
+        }
+      ]
+    },
+    "configuration_hash": "7ed02fe00d8aef00f1e9dcca7212564cd82251b07a49f397a31107a311b94905"
+  },
+  "result": {
+    "api_schema_version": "1.0.0",
+    "model_version": "sxu-continuous-lp/1",
+    "request_hash": "4d77d5f7241ebe36cf55e27d4ba62c2f82720ed2de3b3681b09961599ec81d74",
+    "configuration_hash": "7ed02fe00d8aef00f1e9dcca7212564cd82251b07a49f397a31107a311b94905",
+    "currency": "USD",
+    "source_mode": "USER_INPUT",
+    "status": "infeasible",
+    "verified": false,
+    "flows": [],
+    "sources": [],
+    "uses": [],
+    "totals": null,
+    "stages": [],
+    "diagnostic": {
+      "minimum_hard_gap": 44.99999999999999,
+      "uses": [
+        {
+          "use_id": "U1",
+          "gap": 44.99999999999999
+        }
+      ]
+    },
+    "verification": {
+      "business_passed": false,
+      "lp_primal_passed": false,
+      "lp_dual_passed": false
+    },
+    "solver": {
+      "backend": "scipy-highs",
+      "formulation": "LP",
+      "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+      "runtime_seconds": 0.011085167003329843
+    }
+  }
+}
