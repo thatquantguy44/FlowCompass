@@ -159,14 +159,17 @@ export function TransportNetwork({ problem, result }: { problem: SimProblem; res
   const centreLine = (a: number, b: number) => `M${x1},${a} C${mx},${a} ${mx},${b} ${x2},${b}`;
 
   const nodeEvents = (kind: "source" | "use", id: string, lines: string[]) => ({
-    tabIndex: 0, role: "button" as const, "aria-label": lines.join(". "), className: "cursor-pointer outline-none",
+    tabIndex: 0, role: "group" as const, "aria-label": lines.join(". "), className: "outline-none",
     onMouseEnter: (e: React.MouseEvent) => { setHover({ kind, id }); showTip(e, lines); },
     onFocus: (e: React.FocusEvent) => { setHover({ kind, id }); showTip(e, lines); },
     onBlur: clear,
   });
 
   return (
-    <div className="relative" data-network-host onMouseLeave={clear}>
+    <div>
+      <p className="mb-1 text-[10px] text-term-text-mute lg:hidden">Scroll horizontally to inspect the network labels.</p>
+      <div role="region" aria-label="Scrollable transport network" tabIndex={0} className="max-w-full overflow-x-auto">
+      <div className="relative min-w-[850px]" data-network-host onMouseLeave={clear}>
       <style>{`
         @keyframes sxu-flow { to { stroke-dashoffset: -28; } }
         .sxu-pulse { animation: sxu-flow 1.4s linear infinite; }
@@ -298,6 +301,8 @@ export function TransportNetwork({ problem, result }: { problem: SimProblem; res
           {tip.lines.slice(1).map((line) => <div key={line} className="font-mono text-[10px]">{line}</div>)}
         </div>
       )}
+      </div>
+      </div>
     </div>
   );
 }
