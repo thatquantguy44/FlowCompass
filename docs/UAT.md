@@ -79,6 +79,8 @@ workspace. All cases use fictional inputs.
 | UAT-M02 | Resolved | The point-in-time import JSON example was clipped inside its panel. | Wrap the long code example. |
 | UAT-M03 | Resolved | The synthetic transport network shrank 1000px coordinates into a phone width, making labels unreadable. | Keep the SVG at least 850px wide in a named, keyboard-scrollable region with a mobile scroll hint. |
 
-The [master handoff](handoff.md) records current verification and next pickup.
+The [revision-pinned owner review record](UAT_DECISION.md) contains the tested
+candidate revision and decision status. The [master handoff](handoff.md)
+records current verification and next pickup.
 Browser viewport and emulated touch checks do not replace a physical-device or
 screen-reader review.
