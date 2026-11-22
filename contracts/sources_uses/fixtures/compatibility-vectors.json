@@ -1,0 +1,158 @@
+[
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "USD",
+      "source_entity": "A",
+      "use_entity": "A",
+      "status": "unspecified"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "UNSPECIFIED"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "USD",
+      "source_entity": "A",
+      "use_entity": "B",
+      "status": "unspecified"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "UNSPECIFIED"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "EUR",
+      "source_entity": "A",
+      "use_entity": "A",
+      "status": "unspecified"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "CURRENCY_MISMATCH"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "EUR",
+      "source_entity": "A",
+      "use_entity": "B",
+      "status": "unspecified"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "CURRENCY_MISMATCH"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "USD",
+      "source_entity": "A",
+      "use_entity": "A",
+      "status": "denied"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "EXPLICIT_DENY"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "USD",
+      "source_entity": "A",
+      "use_entity": "B",
+      "status": "denied"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "EXPLICIT_DENY"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "EUR",
+      "source_entity": "A",
+      "use_entity": "A",
+      "status": "denied"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "CURRENCY_MISMATCH"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "EUR",
+      "source_entity": "A",
+      "use_entity": "B",
+      "status": "denied"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "CURRENCY_MISMATCH"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "USD",
+      "source_entity": "A",
+      "use_entity": "A",
+      "status": "allowed"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": "EXPLICIT_ALLOW"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "USD",
+      "source_entity": "A",
+      "use_entity": "B",
+      "status": "allowed"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": "EXPLICIT_ALLOW_CROSS_ENTITY"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "EUR",
+      "source_entity": "A",
+      "use_entity": "A",
+      "status": "allowed"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "CURRENCY_MISMATCH"
+    }
+  },
+  {
+    "input": {
+      "source_currency": "USD",
+      "use_currency": "EUR",
+      "source_entity": "A",
+      "use_entity": "B",
+      "status": "allowed"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "CURRENCY_MISMATCH"
+    }
+  }
+]

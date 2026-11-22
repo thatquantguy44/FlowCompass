@@ -1,0 +1,205 @@
+{
+  "partial": {
+    "source_amounts": [
+      50.0,
+      50.0
+    ],
+    "configuration_hash": "a740fb6ba9173ff40d2207e7baf6ac15625915c43d946c8f485ffc96a6beed88",
+    "request_hash": "d94bdecaceeb0c4f2aa43d6bad47b25d052ac2a2ae7d9c65d5fbc474c6eb0dba",
+    "result": {
+      "api_schema_version": "2.0.0",
+      "model_version": "sxu-continuous-lp/2",
+      "request_hash": "d94bdecaceeb0c4f2aa43d6bad47b25d052ac2a2ae7d9c65d5fbc474c6eb0dba",
+      "configuration_hash": "a740fb6ba9173ff40d2207e7baf6ac15625915c43d946c8f485ffc96a6beed88",
+      "currency": "USD",
+      "source_mode": "SIM",
+      "status": "optimal",
+      "verified": true,
+      "flows": [
+        {
+          "source_id": "S1",
+          "use_id": "U1",
+          "nominal": 50.0,
+          "coverage": 50.0
+        },
+        {
+          "source_id": "S2",
+          "use_id": "U1",
+          "nominal": 40.0,
+          "coverage": 40.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "S1",
+          "used": 50.0,
+          "idle": 0.0,
+          "capacity": 50.0,
+          "shadow_price": -0.015
+        },
+        {
+          "source_id": "S2",
+          "used": 40.0,
+          "idle": 10.0,
+          "capacity": 50.0,
+          "shadow_price": 0.0
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "U1",
+          "coverage": 90.0,
+          "shortfall": 0.0,
+          "demand": 90.0,
+          "marginal_cost": 0.03
+        }
+      ],
+      "totals": {
+        "nominal": 90.0,
+        "coverage": 90.0,
+        "demand": 90.0,
+        "shortfall": 0.0,
+        "funding_cost_annual": 1.7,
+        "shortfall_penalty_annual": 0,
+        "objective_annual": 1.95,
+        "internalization_rate": 1.0,
+        "unclassified_coverage": 0.0,
+        "lane_cost_annual": 0.25
+      },
+      "stages": [],
+      "diagnostic": null,
+      "verification": {
+        "business_passed": true,
+        "lp_primal_passed": true,
+        "lp_dual_passed": true
+      },
+      "solver": {
+        "backend": "scipy-highs",
+        "formulation": "LP",
+        "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+        "runtime_seconds": 0.018949166988022625,
+        "version": "1.18.1"
+      }
+    }
+  },
+  "failed": {
+    "source_amounts": [
+      0.0,
+      0.0
+    ],
+    "configuration_hash": "c79fc359b6f41cda2598592e2863d9f2d7729214d5606249c39840d6a56808d2",
+    "request_hash": "c18efbfbfbb1efca30c8c756c5e7f15164ef61d91e94ad6bc9bd54df2893228b",
+    "result": {
+      "api_schema_version": "2.0.0",
+      "model_version": "sxu-continuous-lp/2",
+      "request_hash": "c18efbfbfbb1efca30c8c756c5e7f15164ef61d91e94ad6bc9bd54df2893228b",
+      "configuration_hash": "c79fc359b6f41cda2598592e2863d9f2d7729214d5606249c39840d6a56808d2",
+      "currency": "USD",
+      "source_mode": "SIM",
+      "status": "infeasible",
+      "verified": false,
+      "flows": [],
+      "sources": [],
+      "uses": [],
+      "totals": null,
+      "stages": [],
+      "diagnostic": {
+        "minimum_hard_gap": 90.0,
+        "uses": [
+          {
+            "use_id": "U1",
+            "gap": 90.0
+          }
+        ]
+      },
+      "verification": {
+        "business_passed": false,
+        "lp_primal_passed": false,
+        "lp_dual_passed": false
+      },
+      "solver": {
+        "backend": "scipy-highs",
+        "formulation": "LP",
+        "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+        "runtime_seconds": 0.003143874986562878
+      }
+    }
+  },
+  "recovery": {
+    "source_amounts": [
+      0.0,
+      100.0
+    ],
+    "configuration_hash": "f5d9d537406aaa4cdacf1a39902044d74a19c0610b2d41fcca65e884c97837a1",
+    "request_hash": "a7b2d6e2383f7ae6ef31ef5fd61216cb4df8d6e0490b7aba24593ec45412d872",
+    "result": {
+      "api_schema_version": "2.0.0",
+      "model_version": "sxu-continuous-lp/2",
+      "request_hash": "a7b2d6e2383f7ae6ef31ef5fd61216cb4df8d6e0490b7aba24593ec45412d872",
+      "configuration_hash": "f5d9d537406aaa4cdacf1a39902044d74a19c0610b2d41fcca65e884c97837a1",
+      "currency": "USD",
+      "source_mode": "SIM",
+      "status": "optimal",
+      "verified": true,
+      "flows": [
+        {
+          "source_id": "S2",
+          "use_id": "U1",
+          "nominal": 90.0,
+          "coverage": 90.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "S1",
+          "used": 0.0,
+          "idle": 0.0,
+          "capacity": 0.0,
+          "shadow_price": -0.015
+        },
+        {
+          "source_id": "S2",
+          "used": 90.0,
+          "idle": 10.0,
+          "capacity": 100.0,
+          "shadow_price": 0.0
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "U1",
+          "coverage": 90.0,
+          "shortfall": 0.0,
+          "demand": 90.0,
+          "marginal_cost": 0.03
+        }
+      ],
+      "totals": {
+        "nominal": 90.0,
+        "coverage": 90.0,
+        "demand": 90.0,
+        "shortfall": 0.0,
+        "funding_cost_annual": 2.7,
+        "shortfall_penalty_annual": 0,
+        "objective_annual": 2.7,
+        "internalization_rate": 1.0,
+        "unclassified_coverage": 0.0,
+        "lane_cost_annual": 0.0
+      },
+      "stages": [],
+      "diagnostic": null,
+      "verification": {
+        "business_passed": true,
+        "lp_primal_passed": true,
+        "lp_dual_passed": true
+      },
+      "solver": {
+        "backend": "scipy-highs",
+        "formulation": "LP",
+        "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+        "runtime_seconds": 0.0024448750191368163,
+        "version": "1.18.1"
+      }
+    }
+  }
+}

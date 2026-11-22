@@ -1,12 +1,15 @@
 # FlowCompass: initial migration plan
 
-**Status:** Proposed (2026-11-22). This plan sequences FC-001; it does not claim that the SXU port has started. See [SPEC.md](SPEC.md) for requirements and [ROADMAP.md](ROADMAP.md) for release gates.
+**Status:** Initial migration plan recorded 2026-11-22. For the current project
+state, stopping point, and ordered priorities, read the newest entry of
+[handoff.md](handoff.md). See [SPEC.md](SPEC.md) for requirements and
+[ROADMAP.md](ROADMAP.md) for release gates.
 
 ## Repository responsibilities
 
-| Repository | Before extraction | Intended state after accepted parity |
+| Repository | Stage at initial port (2026-11-22) | Intended state after accepted parity |
 |---|---|---|
-| [FlowCompass](https://github.com/thatquantguy44/FlowCompass) | Planning home; no SXU code yet | Development and UAT source for the portable SXU front end and engine |
+| [FlowCompass](https://github.com/thatquantguy44/FlowCompass) | Initial standalone code candidate prepared for UAT | Development and UAT source for the portable SXU front end and engine |
 | [QuantMeridian](https://github.com/thatquantguy44/QuantMeridian) | Current SXU implementation and terminal integration | Terminal integration and consumer of a reviewed, identifiable FlowCompass revision |
 
 The ownership switch occurs only after the first port passes parity and the owner accepts it. Later changes flow from FlowCompass into QuantMeridian through reviewed integration. The exact artifact and pinning method are an open decision.
@@ -16,10 +19,10 @@ The ownership switch occurs only after the first port passes parity and the owne
 ### 1. Record the baseline and extraction boundary
 
 - Identify the QuantMeridian revision to port, the SXU files and dependencies, and the contracts at the boundary.
-- Classify each candidate file and fixture for publication from a private repository to this public one. Exclude credentials, private data, and unrelated terminal code.
+- Classify each candidate file and fixture for the private FlowCompass repository. Exclude credentials, private data, and unrelated terminal code.
 - Select representative synthetic cases and record expected behavior, failure states, and numerical comparison rules.
 
-**Gate:** Owner accepts the extraction inventory and baseline; no code is copied before publication review. Covers FC-REQ-002 and FC-REQ-007.
+**Gate:** Owner accepts the extraction inventory and baseline; confirm FlowCompass is private before uploading the port. Covers FC-REQ-002 and FC-REQ-007.
 
 ### 2. Make FlowCompass runnable
 

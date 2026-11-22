@@ -1,0 +1,31 @@
+name: ${SXU_REVIEW_COMPOSE_PROJECT:-sxu-review}
+services:
+  database:
+    image: ${SXU_REVIEW_POSTGRES_IMAGE:-postgres:16-alpine}
+    container_name: ${SXU_REVIEW_CONTAINER_NAME:-sxu-review-postgres}
+    restart: ${SXU_REVIEW_RESTART_POLICY:-no}
+    ports:
+      - "127.0.0.1:${SXU_REVIEW_DB_PORT:-55432}:5432"
+    environment:
+      POSTGRES_DB: ${SXU_REVIEW_DB_NAME:-sxu_review_local}
+      POSTGRES_USER: ${SXU_REVIEW_ADMIN_USER:-sxu_review_admin}
+      POSTGRES_PASSWORD: ${SXU_REVIEW_ADMIN_PASSWORD:?Set SXU_REVIEW_ADMIN_PASSWORD in .env}
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      SXU_REVIEW_WRITER_USER: ${SXU_REVIEW_WRITER_USER:-sxu_review_writer}
+      SXU_REVIEW_WRITER_PASSWORD: ${SXU_REVIEW_WRITER_PASSWORD:?Set SXU_REVIEW_WRITER_PASSWORD in .env}
+      SXU_REVIEW_BOOTSTRAP_REVIEWER_USER: ${SXU_REVIEW_BOOTSTRAP_REVIEWER_USER:-sxu_reviewer}
+      SXU_REVIEW_BOOTSTRAP_REVIEWER_PASSWORD: ${SXU_REVIEW_BOOTSTRAP_REVIEWER_PASSWORD:?Set SXU_REVIEW_BOOTSTRAP_REVIEWER_PASSWORD in .env}
+    command: ["postgres", "-c", "password_encryption=scram-sha-256", "-c", "log_statement=none", "-c", "log_min_error_statement=panic"]
+    volumes:
+      - sxu-review-data:/var/lib/postgresql/data
+      - ./scripts/sxu-review/bootstrap.sql:/docker-entrypoint-initdb.d/010-sxu-review.sql:ro
+      - ./scripts/sql/sxu_local_review_history.sql:/opt/sxu-review/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" && test \"$$(psql -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -tAc \"SELECT to_regclass('sxu_review.reviews') IS NOT NULL\")\" = t"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  sxu-review-data:
+    name: ${SXU_REVIEW_VOLUME_NAME:-sxu-review-pgdata}

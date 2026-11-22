@@ -10,7 +10,7 @@ FlowCompass will provide an independent home for the Sources & Uses (SXU) front 
 
 The research question for later model work is whether a proposed funding decision is better under its stated assumptions. The engineering requirement here is narrower: move the existing SXU workflow into a reproducible standalone project while preserving the behavior and evidence needed to compare it with QuantMeridian.
 
-**Current baseline:** QuantMeridian contains the SXU implementation. FlowCompass currently has planning documentation only. The port, UAT process, and sync-back mechanism are planned, not implemented. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
+**Current baseline:** QuantMeridian remains the accepted SXU implementation. An initial FlowCompass port from commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` has been prepared for UAT; independent parity, the ownership switch, and sync-back remain open. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ The research question for later model work is whether a proposed funding decisio
 | FC-REQ-004 | Must have | The engine and front end expose versioned contracts and identifiable revisions suitable for a QuantMeridian integration. | Contract compatibility checks and a release record identify the exact FlowCompass revision used. |
 | FC-REQ-005 | Must have | UAT can reproduce a scenario and record expected behavior, observed behavior, and defects without production data. | A tester can rerun a documented synthetic case and link its result to a revision. |
 | FC-REQ-006 | Must have | A documented, reviewed path promotes validated FlowCompass changes into QuantMeridian. | An integration change references its FlowCompass revision, passes compatibility checks, and has a rollback path. |
-| FC-REQ-007 | Must have | Public FlowCompass content contains no secrets, private datasets, or unpublished QuantMeridian material. | Review the extraction inventory and publication diff before any code or fixtures are moved. |
+| FC-REQ-007 | Must have | The FlowCompass extraction contains no secrets, private datasets, or unrelated QuantMeridian material. | Review the selected files and scan the exact port before it enters the private FlowCompass repository. |
 | FC-REQ-008 | Should have | The standalone UI remains usable with a keyboard and at desktop and mobile widths supported by its UAT plan. | Run documented interaction and layout checks on the agreed viewport set. |
 
 ## Non-functional requirements
@@ -30,7 +30,7 @@ The research question for later model work is whether a proposed funding decisio
 - **Reproducibility:** Dependencies, fixture versions, and engine revisions must be recorded so a UAT result can be repeated.
 - **Reliability:** Invalid input, service failure, and failed verification must have visible states and must not reuse a prior plan as a fresh result.
 - **Performance:** Measure representative solve and page interaction times before setting release thresholds; no unmeasured capacity or latency claim is implied.
-- **Security and data:** UAT uses synthetic or explicitly approved data. Credentials stay outside the repository. Public releases require a publication review.
+- **Security and data:** UAT uses synthetic or explicitly approved data. Credentials stay outside the repository. Any future public release requires a separate publication review.
 - **Compatibility:** QuantMeridian integration must reject unsupported contract or engine revisions rather than silently interpreting them.
 
 ## Scope boundaries
@@ -45,7 +45,7 @@ The initial behavior baseline is the SXU implementation in QuantMeridian. FlowCo
 
 ## Constraints & Risks
 
-- Publishing code from a private repository into this public repository requires an explicit extraction review.
+- FlowCompass must be private before the copied QuantMeridian source is uploaded; a later visibility change requires a separate publication review.
 - Divergent contracts or duplicated model logic could make results disagree across repositories.
 - A successful synthetic UAT run does not establish real-book accuracy or operational readiness.
 - Until the ownership switch is recorded, the current QuantMeridian implementation remains the baseline.
@@ -63,4 +63,4 @@ The initial behavior baseline is the SXU implementation in QuantMeridian. FlowCo
 - **FC-AC-002:** The port has a recorded QuantMeridian source revision and passing, reviewable parity evidence for agreed fixtures.
 - **FC-AC-003:** Failure, unverified-result, and synthetic-provenance cases behave as specified.
 - **FC-AC-004:** The first QuantMeridian integration references an exact FlowCompass revision and demonstrates compatibility and rollback.
-- **FC-AC-005:** The owner signs off on the public extraction review and UAT evidence before FlowCompass is named the model source of truth.
+- **FC-AC-005:** The owner accepts the extraction boundary and UAT evidence before FlowCompass is named the model source of truth.

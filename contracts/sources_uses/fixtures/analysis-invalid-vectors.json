@@ -1,0 +1,762 @@
+[
+  {
+    "api_schema_version": "sxu-analysis/1",
+    "solve_request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "S1",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 100.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          },
+          {
+            "id": "S2",
+            "label": "S2",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 300.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          }
+        ],
+        "uses": [
+          {
+            "id": "U1",
+            "label": "U1",
+            "category": "Obligation",
+            "amount": 90.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "bid_bps": 0.0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 1000.0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "S1",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          },
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          }
+        ]
+      },
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3"
+    },
+    "context": {
+      "schema_version": "sxu-context/1",
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+      "as_of": "2026-02-30T13:00:00Z",
+      "horizon_days": 30,
+      "sources": [
+        {
+          "source_id": "S1",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "S2",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "U1",
+          "obligation": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "S1",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        },
+        {
+          "source_id": "S2",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "baseline": {
+        "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+        "as_of": "2026-11-13T13:00:00Z",
+        "currency": "USD",
+        "flows": [
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "nominal": 90.0
+          }
+        ],
+        "movement_cost_bps": 1.0
+      }
+    }
+  },
+  {
+    "api_schema_version": "sxu-analysis/1",
+    "solve_request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "S1",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 100.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          },
+          {
+            "id": "S2",
+            "label": "S2",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 300.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          }
+        ],
+        "uses": [
+          {
+            "id": "U1",
+            "label": "U1",
+            "category": "Obligation",
+            "amount": 90.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "bid_bps": 0.0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 1000.0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "S1",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          },
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          }
+        ]
+      },
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3"
+    },
+    "context": {
+      "schema_version": "sxu-context/1",
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+      "as_of": "2026-11-13T13:00:00+01:60",
+      "horizon_days": 30,
+      "sources": [
+        {
+          "source_id": "S1",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "S2",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "U1",
+          "obligation": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "S1",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        },
+        {
+          "source_id": "S2",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "baseline": {
+        "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+        "as_of": "2026-11-13T13:00:00Z",
+        "currency": "USD",
+        "flows": [
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "nominal": 90.0
+          }
+        ],
+        "movement_cost_bps": 1.0
+      }
+    }
+  },
+  {
+    "api_schema_version": "sxu-analysis/1",
+    "solve_request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "S1",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 100.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          },
+          {
+            "id": "S2",
+            "label": "S2",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 300.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          }
+        ],
+        "uses": [
+          {
+            "id": "U1",
+            "label": "U1",
+            "category": "Obligation",
+            "amount": 90.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "bid_bps": 0.0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 1000.0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "S1",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          },
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          }
+        ]
+      },
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3"
+    },
+    "context": {
+      "schema_version": "sxu-context/1",
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+      "as_of": "2026-11-13T13:00:00+24:00",
+      "horizon_days": 30,
+      "sources": [
+        {
+          "source_id": "S1",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "S2",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "U1",
+          "obligation": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "S1",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        },
+        {
+          "source_id": "S2",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "baseline": {
+        "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+        "as_of": "2026-11-13T13:00:00Z",
+        "currency": "USD",
+        "flows": [
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "nominal": 90.0
+          }
+        ],
+        "movement_cost_bps": 1.0
+      }
+    }
+  },
+  {
+    "api_schema_version": "sxu-analysis/1",
+    "solve_request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "S1",
+            "label": "S1",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 100.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          },
+          {
+            "id": "S2",
+            "label": "S2",
+            "category": "Funding",
+            "amount": 100.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "cost_bps": 300.0,
+            "haircut_pct": 0.0,
+            "internality": "internal"
+          }
+        ],
+        "uses": [
+          {
+            "id": "U1",
+            "label": "U1",
+            "category": "Obligation",
+            "amount": 90.0,
+            "currency": "USD",
+            "legal_entity": "A",
+            "asset_class": "Cash",
+            "tenor_days": 1.0,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [],
+            "provenance": "user_input",
+            "bid_bps": 0.0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 1000.0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "S1",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          },
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "status": "allowed",
+            "note": "",
+            "provenance": "user_input"
+          }
+        ]
+      },
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3"
+    },
+    "context": {
+      "schema_version": "sxu-context/1",
+      "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+      "as_of": "2026-11-13T24:00:00Z",
+      "horizon_days": 30,
+      "sources": [
+        {
+          "source_id": "S1",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "S2",
+          "capacity": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "rate": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "U1",
+          "obligation": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "S1",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        },
+        {
+          "source_id": "S2",
+          "use_id": "U1",
+          "evidence": {
+            "origin": "Fictional test ledger",
+            "effective_at": "2026-11-13T11:00:00Z",
+            "captured_at": "2026-11-13T12:00:00Z",
+            "expires_at": "2026-11-14T13:00:00Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "user_input"
+          }
+        }
+      ],
+      "baseline": {
+        "configuration_hash": "da1db2dfa55e98f7a099ac1d14644237d70591785a2afe01cb938de14bce64c3",
+        "as_of": "2026-11-13T13:00:00Z",
+        "currency": "USD",
+        "flows": [
+          {
+            "source_id": "S2",
+            "use_id": "U1",
+            "nominal": 90.0
+          }
+        ],
+        "movement_cost_bps": 1.0
+      }
+    }
+  }
+]
