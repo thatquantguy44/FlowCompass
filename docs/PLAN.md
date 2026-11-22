@@ -1,0 +1,58 @@
+# FlowCompass: initial migration plan
+
+**Status:** Proposed (2026-11-22). This plan sequences FC-001; it does not claim that the SXU port has started. See [SPEC.md](SPEC.md) for requirements and [ROADMAP.md](ROADMAP.md) for release gates.
+
+## Repository responsibilities
+
+| Repository | Before extraction | Intended state after accepted parity |
+|---|---|---|
+| [FlowCompass](https://github.com/thatquantguy44/FlowCompass) | Planning home; no SXU code yet | Development and UAT source for the portable SXU front end and engine |
+| [QuantMeridian](https://github.com/thatquantguy44/QuantMeridian) | Current SXU implementation and terminal integration | Terminal integration and consumer of a reviewed, identifiable FlowCompass revision |
+
+The ownership switch occurs only after the first port passes parity and the owner accepts it. Later changes flow from FlowCompass into QuantMeridian through reviewed integration. The exact artifact and pinning method are an open decision.
+
+## Sequence
+
+### 1. Record the baseline and extraction boundary
+
+- Identify the QuantMeridian revision to port, the SXU files and dependencies, and the contracts at the boundary.
+- Classify each candidate file and fixture for publication from a private repository to this public one. Exclude credentials, private data, and unrelated terminal code.
+- Select representative synthetic cases and record expected behavior, failure states, and numerical comparison rules.
+
+**Gate:** Owner accepts the extraction inventory and baseline; no code is copied before publication review. Covers FC-REQ-002 and FC-REQ-007.
+
+### 2. Make FlowCompass runnable
+
+- Move the minimum front-end and engine components needed for a standalone SXU development loop.
+- Provide clean-checkout setup, a local launch path, synthetic fixtures, and a versioned interface between UI and engine.
+- Keep any QuantMeridian-specific navigation, authentication, and deployment behavior at the terminal boundary.
+
+**Gate:** A clean checkout completes a synthetic solve through the standalone UI; invalid and unavailable-service paths show no valid allocation. Covers FC-REQ-001, FC-REQ-003, and FC-REQ-004.
+
+### 3. Establish parity and UAT
+
+- Compare agreed fixtures against the recorded QuantMeridian baseline, including valid, infeasible, invalid, and verification-failure cases.
+- Record the exact revisions, fixture inputs, observed outputs, and any explained differences.
+- Run a UAT checklist covering the main workflow, repeatability, keyboard access, and the agreed viewport set. Track defects in FlowCompass.
+
+**Gate:** Parity and UAT evidence is reviewed; deviations are resolved or explicitly accepted. Covers FC-REQ-002, FC-REQ-005, and FC-REQ-008.
+
+### 4. Integrate back into QuantMeridian
+
+- Choose a versioned package, immutable source pin, or equivalent reviewable artifact for the engine and front end.
+- Update the QuantMeridian adapter only after contract compatibility checks and a tested fallback or rollback route exist.
+- Record the FlowCompass revision in the integration change and check the terminal workflow against the same synthetic cases.
+
+**Gate:** A reviewed QuantMeridian change uses the identified FlowCompass revision and passes integration checks. Covers FC-REQ-004 and FC-REQ-006.
+
+### 5. Transfer ongoing development ownership
+
+- Record which repository owns model behavior, UI behavior, contracts, fixtures, and terminal-specific integration.
+- Document how a FlowCompass release is proposed, tested, accepted, and promoted back to QuantMeridian.
+- Keep future model features in separate scoped specs so the migration baseline remains auditable.
+
+**Gate:** Owner accepts the ownership map and first integration release. FlowCompass may then be identified as the source of truth for the extracted components.
+
+## Verification record for each gate
+
+Capture the source and target revisions, fixture versions, commands run, results, known gaps, reviewer, and decision. A roadmap item is not evidence that a gate passed.
