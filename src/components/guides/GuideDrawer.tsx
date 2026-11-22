@@ -7,6 +7,8 @@ import { GUIDE_DOCS, guideHref, hasGuide, type GuideDoc } from "@/lib/moduleGuid
 import { MarkdownView } from "./MarkdownView";
 import { useGuide } from "./useGuide";
 
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
 /** "Guide" button for a module page header. Renders nothing for modules without a guide. */
 export function GuideButton({ code }: { code: string }) {
   const [open, setOpen] = useState(false);
@@ -26,21 +28,68 @@ export function GuideDrawer({ code, onClose, initialDoc = "help" }: { code: stri
   const [query, setQuery] = useState("");
   const guide = useGuide(code, doc, query);
   const body = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const guideTabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
     closeButton.current?.focus();
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || !panel.current) return;
+      const items = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+        .filter(element => element.getClientRects().length > 0);
+      if (!items.length) {
+        event.preventDefault();
+        panel.current.focus();
+        return;
+      }
+      const first = items[0], last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!panel.current.contains(active) || (event.shiftKey && active === first)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      previousFocus?.focus();
+    };
+  }, []);
 
   const jump = (id: string) => body.current?.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView({ block: "start" });
+  const onGuideTabKey = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = GUIDE_DOCS.length;
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown": next = (index + 1) % count; break;
+      case "ArrowLeft":
+      case "ArrowUp": next = (index - 1 + count) % count; break;
+      case "Home": next = 0; break;
+      case "End": next = count - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    setDoc(GUIDE_DOCS[next].id);
+    guideTabs.current[next]?.focus();
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="presentation">
       <button type="button" aria-label="Close guide" className="absolute inset-0 bg-black/50" onClick={onClose} tabIndex={-1} />
-      <section role="dialog" aria-modal="true" aria-label={`${code} guide`} data-testid="guide-drawer"
+      <section ref={panel} role="dialog" aria-modal="true" aria-label={`${code} guide`} tabIndex={-1} data-testid="guide-drawer"
         className="relative flex h-full w-full max-w-3xl flex-col border-l border-term-border bg-term-panel shadow-2xl">
         <header className="flex flex-wrap items-center gap-2 border-b border-term-border px-3 py-2">
           <span className="font-mono text-sm font-bold text-term-amber">{code}</span>
@@ -52,8 +101,10 @@ export function GuideDrawer({ code, onClose, initialDoc = "help" }: { code: stri
         </header>
         <div className="flex flex-wrap items-center gap-2 border-b border-term-border px-3 py-2">
           <div role="tablist" aria-label="Guide document" className="flex overflow-hidden rounded-sm border border-term-border">
-            {GUIDE_DOCS.map((item) => (
-              <button key={item.id} type="button" role="tab" aria-selected={doc === item.id} onClick={() => setDoc(item.id)}
+            {GUIDE_DOCS.map((item, index) => (
+              <button key={item.id} ref={element => { guideTabs.current[index] = element; }} type="button" role="tab" id={`guide-tab-${item.id}`}
+                aria-selected={doc === item.id} aria-controls="guide-content" tabIndex={doc === item.id ? 0 : -1}
+                onClick={() => setDoc(item.id)} onKeyDown={event => onGuideTabKey(event, index)}
                 className={`px-2.5 py-1 text-2xs ${doc === item.id ? "bg-term-amber/15 text-term-amber" : "text-term-text-dim"}`}>
                 {item.label}
               </button>
@@ -71,7 +122,8 @@ export function GuideDrawer({ code, onClose, initialDoc = "help" }: { code: stri
             ))}
           </nav>
         )}
-        <div ref={body} className="min-h-0 flex-1 overflow-y-auto px-4 py-3" data-testid="guide-body">
+        <div ref={body} id="guide-content" role="tabpanel" aria-labelledby={`guide-tab-${doc}`}
+          className="min-h-0 flex-1 overflow-y-auto px-4 py-3" data-testid="guide-body">
           {guide.loading && <p className="text-xs text-term-text-dim">Loading…</p>}
           {guide.error && <p role="alert" className="text-xs text-term-down">{guide.error}</p>}
           {!guide.loading && query && guide.sections.length === 0 && <p className="text-xs text-term-text-dim">No section mentions “{query}”.</p>}

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import {
   ArrowDownToLine, Check, ChevronDown, CircleAlert, FileJson2, FileSpreadsheet,
   Layers3, Plus, Search, SlidersHorizontal, Sparkles, Trash2, Upload, X,
@@ -46,6 +46,18 @@ type EditTarget = { kind: "source"; value: ConfigurableSource } | { kind: "use";
 const tabs: { id: WorkspaceTab; label: string }[] = [
   { id: "sources", label: "Sources" }, { id: "uses", label: "Uses" }, { id: "compatibility", label: "Compatibility" },
 ];
+
+function moveTabWithKeyboard(event: KeyboardEvent<HTMLButtonElement>) {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  const available = Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[role="tab"]:not(:disabled)') ?? []);
+  if (!available.length) return;
+  const current = available.indexOf(event.currentTarget);
+  const next = event.key === "Home" ? 0 : event.key === "End" ? available.length - 1
+    : (current + (event.key === "ArrowRight" ? 1 : -1) + available.length) % available.length;
+  event.preventDefault();
+  available[next].focus();
+  available[next].click();
+}
 
 export default function SourcesUses() {
   const [configurations, setConfigurations] = useState<SourcesUsesConfiguration[]>([]);
@@ -262,12 +274,12 @@ export default function SourcesUses() {
   return (
     <div className="flex min-h-full flex-col bg-term-bg">
       <PageHeader code="SXU" title="Sources & Uses" desc={mode === "synthetic" ? "Synthetic optimizer proof of concept" : "Configuration workspace"} showStreaming={false}
-        right={<div className="flex items-center gap-2">
+        right={<div className="flex flex-wrap items-center gap-2">
           <div className="flex overflow-hidden rounded-md border border-term-border" role="tablist" aria-label="Sources & Uses mode">
             {([["workspace", "Workspace"], ["synthetic", "Synthetic PoC"]] as const).map(([id, label]) => {
               const disabled = id === "synthetic" && !simOn;
               return (
-                <button key={id} type="button" role="tab" aria-selected={mode === id} disabled={disabled} onClick={() => switchMode(id)}
+                <button key={id} type="button" role="tab" aria-selected={mode === id} tabIndex={mode === id ? 0 : -1} disabled={disabled} onClick={() => switchMode(id)} onKeyDown={moveTabWithKeyboard}
                   title={disabled ? "Turn SIM on to open the synthetic proof of concept" : undefined}
                   className={`px-2.5 py-1 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-40 ${mode === id ? "bg-term-amber text-black" : "bg-term-panel-2 text-term-text-dim hover:text-term-text"}`}>{label}</button>
               );
@@ -362,7 +374,7 @@ export default function SourcesUses() {
             <Panel accent className="min-h-[540px] overflow-hidden rounded-lg" bodyClassName="flex flex-1 flex-col">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-term-border bg-term-panel px-3 pt-3">
                 <div className="flex items-center gap-1" role="tablist" aria-label="Configuration sections">
-                  {tabs.map((item) => <button key={item.id} role="tab" aria-selected={tab === item.id} onClick={() => setTab(item.id)} className={`relative rounded-t-md px-3 py-2 text-xs font-medium transition ${tab === item.id ? "bg-term-panel-3 text-term-amber" : "text-term-text-dim hover:text-term-text"}`}>{item.label}<span className="ml-1.5 rounded-full bg-black/20 px-1.5 py-0.5 text-[9px] text-term-text-mute">{item.id === "sources" ? configuration.sources.length : item.id === "uses" ? configuration.uses.length : `${configuredPairs}/${configuration.sources.length * configuration.uses.length}`}</span>{tab === item.id && <span className="absolute inset-x-0 bottom-0 h-px bg-term-amber" />}</button>)}
+                  {tabs.map((item) => <button key={item.id} role="tab" aria-selected={tab === item.id} tabIndex={tab === item.id ? 0 : -1} onClick={() => setTab(item.id)} onKeyDown={moveTabWithKeyboard} className={`relative rounded-t-md px-3 py-2 text-xs font-medium transition ${tab === item.id ? "bg-term-panel-3 text-term-amber" : "text-term-text-dim hover:text-term-text"}`}>{item.label}<span className="ml-1.5 rounded-full bg-black/20 px-1.5 py-0.5 text-[9px] text-term-text-mute">{item.id === "sources" ? configuration.sources.length : item.id === "uses" ? configuration.uses.length : `${configuredPairs}/${configuration.sources.length * configuration.uses.length}`}</span>{tab === item.id && <span className="absolute inset-x-0 bottom-0 h-px bg-term-amber" />}</button>)}
                 </div>
                 {tab !== "compatibility" && <div className="flex w-full items-center gap-2 pb-2 sm:w-auto"><div className="relative min-w-0 flex-1 sm:w-56"><Search size={14} className="absolute left-2.5 top-2.5 text-term-text-mute" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Filter ${tab}…`} aria-label={`Filter ${tab}`} className="w-full rounded-md border border-term-border bg-term-panel-2 py-2 pl-8 pr-2 text-[11px] text-term-text outline-none placeholder:text-term-text-mute focus:border-term-amber" /></div><button onClick={() => setEditTarget(tab === "sources" ? { kind: "source", value: createSource() } : { kind: "use", value: createUse() })} className="flex shrink-0 items-center gap-1.5 rounded-md bg-term-amber px-3 py-2 text-[11px] font-semibold text-black transition hover:bg-[#ffa329]"><Plus size={13} /> Add {tab === "sources" ? "source" : "use"}</button></div>}
               </div>
