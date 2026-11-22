@@ -13,7 +13,9 @@ Describe the behavior or documentation changed and the reason.
 
 List the commands run, results, skips, and limitations. Link parity or UAT
 evidence when model or UI behavior changes. State if a required check could
-not be run.
+not be run. If billing blocks GitHub Actions, mark those jobs **unrun**, cite
+local history and project checks, and record the owner's review decision; do
+not present local results as a remote CI pass.
 
 ## Integration
 

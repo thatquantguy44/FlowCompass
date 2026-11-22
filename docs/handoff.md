@@ -7,20 +7,29 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** PRs 2 and 3 merged into `main`, ending at `47d773a8c5ab5c0ffd9a68fdfd21140cd11e5dd4`. The owner accepted the FC-001 extraction boundary, fictional-case parity, and keyboard/mobile browser UAT for FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`, with documented limits. Remote CI, QuantMeridian sync-back, and ownership transfer remain open.
-- **Work performed:** Recorded the owner's explicit revision-pinned acceptance in the UAT decision record, reconciled the merged PR status, and clarified the review gate in the specification, plan, and README.
-- **Stopping point:** The FC-001 parity and browser UAT review gate is accepted for the pinned code revision. GitHub Actions still has not run its jobs; no QuantMeridian integration, production approval, or ownership transfer has occurred.
-- **Highest priority:** Restore GitHub Actions execution
-- **Next pickup:** Resolve the GitHub account payment or Actions spending-limit block, rerun `handoff-history` and `project-checks` for the merged `main` and this acceptance change, and inspect both results before preparing a reviewed QuantMeridian sync-back.
-- **Verification:** This documentation checkpoint passed local Markdown link/anchor and staged handoff checks. Carried forward from earlier checkpoints: direct dual-runtime and fixture parity, 255 Python tests, 432 TypeScript tests, 14 Chromium browser UAT tests, typecheck, build, and 24 handoff-policy tests passed. Runtime tests were not rerun for this decision record. `main` push run `45068433388` failed both jobs before steps because of the account payment or spending-limit block; remote CI has not run. Physical phones, screen readers, and PostgreSQL integration tests were not exercised.
+- **Project status:** FlowCompass PR #4 merged into `main` at `933cd1598cc3ae7ac89ae3a88d9ff299cbbbf36b`; QuantMeridian PRs #238 and #239 merged at `ff82b103a29390cf0afa91e04c098d579b499c3b` and `0afb4c12b15fa2d9a7016185d84eb27c658bec10`. The owner accepted FlowCompass as source for the portable SXU model, service, UI, contracts, fictional fixtures and manifest, and QuantMeridian as terminal integrator. Production use remains unapproved.
+- **Work performed:** Reconciled the merged first sync-back and promotion gate, recorded the owner's recurring repository responsibility split and no-paid-Actions decision, and updated current specification, plan, roadmap, contributor and review guidance.
+- **Stopping point:** The ownership map and reviewed local promotion path are documented. No later model candidate or production release is approved. GitHub Actions jobs did not start under the billing block, and the owner does not want to pay for them; QuantMeridian's Vercel preview failures remain separate.
+- **Highest priority:** Scope next portable SXU model candidate
+- **Next pickup:** Choose one bounded portable SXU change from the open model backlog, define its versioned contract, fictional cases and UAT plan in FlowCompass, and keep the current accepted code revision as the baseline until that new candidate is reviewed.
+- **Verification:** This documentation change passed `npm run docs:check` for 18 Markdown files, `git diff --check`, and `npm run handoff:check` on the staged snapshot; the pre-change reachable history passed `npm run handoff:history` (17 commits). Outgoing history including this checkpoint is checked on push and reported in the PR. No runtime tests were rerun. Carried forward: the accepted FlowCompass revision `40abc1ebc290bc3c87ba1985c696d746918466b5` had 255 Python, 432 TypeScript and 14 browser UAT tests pass; QuantMeridian promotion gate passed locally at `e40ef5146ad903a4315092db09152d3fadec0349`. Billing-blocked Actions jobs never ran and are not CI passes. Physical phones, screen readers, PostgreSQL integration and production deployment were not verified here.
 
 ## Next up
 
-1. **Restore GitHub Actions execution** — Resolve the account payment or spending-limit block and rerun both required workflow jobs on the merged `main` and this acceptance change.
-2. **Promote an accepted FlowCompass revision into QuantMeridian** — Review files outside the local port manifest, pin an exact revision, run terminal contract and rollback checks, and record the integration result.
-3. **Decide ongoing SXU ownership and release procedure** — Record which repository owns model, UI, contracts, fixtures, and terminal integration after the first accepted sync-back.
+1. **Scope next portable SXU model candidate** — Select a bounded model change, document its economic rule and versioned contract, and prepare independent fictional oracles and UAT before changing the accepted baseline.
+2. **Measure integrated SXU performance baseline** — In QuantMeridian, extend spec032 PERF-01a to the verified-result workflows and review fixed recipes, two profiles and traces before optimization.
+3. **Review deployment and release evidence** — Diagnose the separate QuantMeridian Vercel failures if deployment is needed; keep production approval separate from local parity, promotion and the no-paid-Actions decision.
 
 ## Checkpoints
+
+### 2026-11-22T23:55:49Z — Accept recurring SXU source ownership and local review path
+
+- **Project status:** FlowCompass PR #4 merged into `main` at `933cd1598cc3ae7ac89ae3a88d9ff299cbbbf36b`; QuantMeridian PRs #238 and #239 merged at `ff82b103a29390cf0afa91e04c098d579b499c3b` and `0afb4c12b15fa2d9a7016185d84eb27c658bec10`. The owner accepted FlowCompass as source for the portable SXU model, service, UI, contracts, fictional fixtures and manifest, and QuantMeridian as terminal integrator. Production use remains unapproved.
+- **Work performed:** Reconciled the merged first sync-back and promotion gate, recorded the owner's recurring repository responsibility split and no-paid-Actions decision, and updated current specification, plan, roadmap, contributor and review guidance.
+- **Stopping point:** The ownership map and reviewed local promotion path are documented. No later model candidate or production release is approved. GitHub Actions jobs did not start under the billing block, and the owner does not want to pay for them; QuantMeridian's Vercel preview failures remain separate.
+- **Highest priority:** Scope next portable SXU model candidate
+- **Next pickup:** Choose one bounded portable SXU change from the open model backlog, define its versioned contract, fictional cases and UAT plan in FlowCompass, and keep the current accepted code revision as the baseline until that new candidate is reviewed.
+- **Verification:** This documentation change passed `npm run docs:check` for 18 Markdown files, `git diff --check`, and `npm run handoff:check` on the staged snapshot; the pre-change reachable history passed `npm run handoff:history` (17 commits). Outgoing history including this checkpoint is checked on push and reported in the PR. No runtime tests were rerun. Carried forward: the accepted FlowCompass revision `40abc1ebc290bc3c87ba1985c696d746918466b5` had 255 Python, 432 TypeScript and 14 browser UAT tests pass; QuantMeridian promotion gate passed locally at `e40ef5146ad903a4315092db09152d3fadec0349`. Billing-blocked Actions jobs never ran and are not CI passes. Physical phones, screen readers, PostgreSQL integration and production deployment were not verified here.
 
 ### 2026-11-22T21:18:11Z — Record owner FC-001 parity and UAT acceptance
 
@@ -80,8 +89,16 @@ checkpoint context and does not replace human review.
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "0da994cdb87e036c28e9f09e844e63c00cc1c3bf",
+  "prior_head": "1f83c0d0bdf46f0835316c05aacb7fc73a26e578",
   "recent_commits": [
+    {
+      "sha": "1f83c0d0bdf46f0835316c05aacb7fc73a26e578",
+      "subject": "Merge pull request #4 from thatquantguy44/docs/fc001-owner-acceptance"
+    },
+    {
+      "sha": "9c9a0b177fecdd4469ab070e66080d68ce3aa07e",
+      "subject": "docs: record owner FC-001 parity and UAT acceptance"
+    },
     {
       "sha": "0da994cdb87e036c28e9f09e844e63c00cc1c3bf",
       "subject": "Merge pull request #3 from thatquantguy44/feat/sxu-keyboard-mobile-uat"
@@ -93,23 +110,18 @@ checkpoint context and does not replace human review.
     {
       "sha": "5d8461a714eba1782bbf50d73dce882b888fa7e9",
       "subject": "docs: pin SXU UAT candidate for owner review"
-    },
-    {
-      "sha": "1bd569cfaa77d2996c91c4b958ccf1ec85100ff4",
-      "subject": "fix: complete SXU keyboard and mobile UAT"
-    },
-    {
-      "sha": "a763a86ae506e479077528bed63ba93dde6b0e2f",
-      "subject": "feat: compare pinned SXU runtimes"
     }
   ],
   "changed_paths": [
+    ".github/pull_request_template.md",
+    "CONTRIBUTING.md",
     "README.md",
+    "docs/HANDOFF_WORKFLOW.md",
     "docs/PLAN.md",
-    "docs/SPEC.md",
-    "docs/UAT_DECISION.md"
+    "docs/ROADMAP.md",
+    "docs/SPEC.md"
   ],
-  "project_digest": "sha256:e2d2e3a9ee68b33adefec28b5b79596b64cb39680929bdf811cfc0208f6d70d4",
-  "reviewed_digest": "dfa12c469f6ab3562bff456e91be183cf5823a1f90f1bdda9d8593f31386cda5"
+  "project_digest": "sha256:84c8a38ee55e69fbec60c26ccac7295ce3ea574cbad778b1f995b21a3f5fca3b",
+  "reviewed_digest": "119512433aa6ec217e989621c73f386ce6d5466cef831d65ca41c43d918c7f45"
 }
 <!-- handoff:generated:end -->

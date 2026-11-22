@@ -21,3 +21,10 @@ parity, and documentation checks described in the master entry and the
 must remain fictional unless the repository owner explicitly approves a
 different dataset. Changes intended for QuantMeridian use the reviewed local
 port helper and separate integration checks; copying files is not acceptance.
+
+The owner does not plan to pay for GitHub Actions. If billing prevents the
+configured jobs from starting, record them as **unrun**, list the exact local
+checks performed and their limits, and keep the Git checkpoint hooks active.
+The [handoff workflow](docs/HANDOFF_WORKFLOW.md#ci-and-recovery) describes this
+review path. Neither a local pass nor this no-pay decision grants production
+approval.

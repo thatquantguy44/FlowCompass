@@ -6,6 +6,16 @@ status and ordered priorities, defer to the newest entry of
 [PLAN.md](PLAN.md) for the migration plan. This roadmap has no promised dates.
 A listed capability is not implemented until its exit gate is evidenced.
 
+**Current reconciliation (2026-11-22):** FlowCompass PR #4 merged the owner
+acceptance of the initial extraction, parity and browser UAT. QuantMeridian PR
+#238 merged the first exact-revision SXU sync-back, and PR #239 merged the
+local promotion gate. The owner then accepted FlowCompass as source for the
+portable SXU model, UI, contracts and fictional fixtures, and QuantMeridian as
+terminal integrator. The table below preserves the status *at the initial
+plan*; the [master handoff](handoff.md) records current priorities. Production
+use, future model revisions and paid GitHub Actions execution are not approved
+by these milestones.
+
 | Phase | Status at initial plan (2026-11-22) | Deliverable | Exit gate |
 |---|---|---|---|
 | R0 — Project definition | Complete | Reciprocal repository links and initial spec, plan, and roadmap | Planning documents are committed and linked from the README. |

@@ -173,9 +173,17 @@ available in CI. The explicit `test:parity:dual` command executes the pinned
 QuantMeridian source from a local checkout; CI does not provide that private
 checkout, so a fixture parity pass is not dual-runtime evidence. There is no
 separate documentation site build in this repository.
-Local Git hooks can be bypassed, so administrators should require both
-`handoff-history` and `project-checks` for merges. This repository does not
-change branch protection automatically.
+Local Git hooks can be bypassed. When Actions execution is available,
+administrators can require both `handoff-history` and `project-checks` for
+remote merge enforcement. On 2026-11-22 the owner decided not to pay for
+GitHub Actions. The observed account billing/spending-limit block has prevented
+these jobs from starting; this is **unavailable CI**, not a successful check.
+Until another runner is explicitly configured, perform the documented local
+history, staged checkpoint, documentation and relevant project checks; list
+their exact commands and limits in each PR. The owner must make any merge
+decision with the missing remote execution visible. Do not disable the local
+hooks, claim that local tests satisfy remote CI, or change branch protection
+silently. This repository does not change branch protection automatically.
 
 For a failed staged check, fix the reviewed fields or staging, refresh context,
 restage the master, and rerun `npm run handoff:check`. For a failed history or
