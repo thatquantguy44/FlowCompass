@@ -7,21 +7,29 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** Draft PR 2 contains direct parity, and FlowCompass candidate `40abc1ebc290bc3c87ba1985c696d746918466b5` has completed local keyboard and mobile UAT. Its revision-pinned review record awaits an owner decision; remote CI and QuantMeridian sync-back remain open.
-- **Work performed:** Reran direct and fixture parity, Python and TypeScript tests against the committed UAT candidate, pinned the exact FlowCompass and QuantMeridian revisions in the evidence, and prepared an owner decision record with limits stated.
-- **Stopping point:** All listed local checks pass and eight UAT findings are resolved on the candidate revision. No owner acceptance or change request has been received; GitHub Actions remains blocked and QuantMeridian sync-back has not occurred.
-- **Highest priority:** Record owner parity and UAT decision
-- **Next pickup:** Have the repository owner review `docs/UAT_DECISION.md` for candidate `40abc1ebc290bc3c87ba1985c696d746918466b5`, then record the explicit acceptance or change request in a new checkpoint.
-- **Verification:** On the committed candidate, direct dual-runtime parity, pinned fixture parity, 255 Python tests, and 432 TypeScript tests passed; 18 Markdown link/anchor checks and full reachable handoff history (12 commits) passed. Carried forward from the candidate checkpoint: 14 Chromium browser tests, typecheck, build, and 24 checkpoint-policy tests passed. Physical phones, screen readers, and PostgreSQL integration tests were not exercised. Remote CI remains blocked by the previously observed account payment or spending-limit issue.
+- **Project status:** PRs 2 and 3 merged into `main`, ending at `47d773a8c5ab5c0ffd9a68fdfd21140cd11e5dd4`. The owner accepted the FC-001 extraction boundary, fictional-case parity, and keyboard/mobile browser UAT for FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`, with documented limits. Remote CI, QuantMeridian sync-back, and ownership transfer remain open.
+- **Work performed:** Recorded the owner's explicit revision-pinned acceptance in the UAT decision record, reconciled the merged PR status, and clarified the review gate in the specification, plan, and README.
+- **Stopping point:** The FC-001 parity and browser UAT review gate is accepted for the pinned code revision. GitHub Actions still has not run its jobs; no QuantMeridian integration, production approval, or ownership transfer has occurred.
+- **Highest priority:** Restore GitHub Actions execution
+- **Next pickup:** Resolve the GitHub account payment or Actions spending-limit block, rerun `handoff-history` and `project-checks` for the merged `main` and this acceptance change, and inspect both results before preparing a reviewed QuantMeridian sync-back.
+- **Verification:** This documentation checkpoint passed local Markdown link/anchor and staged handoff checks. Carried forward from earlier checkpoints: direct dual-runtime and fixture parity, 255 Python tests, 432 TypeScript tests, 14 Chromium browser UAT tests, typecheck, build, and 24 handoff-policy tests passed. Runtime tests were not rerun for this decision record. `main` push run `45068433388` failed both jobs before steps because of the account payment or spending-limit block; remote CI has not run. Physical phones, screen readers, and PostgreSQL integration tests were not exercised.
 
 ## Next up
 
-1. **Record owner parity and UAT decision** — Review the exact candidate `40abc1ebc290bc3c87ba1985c696d746918466b5` and its documented limitations, then record owner acceptance or required changes.
-2. **Restore GitHub Actions execution** — Resolve the account payment or spending-limit block and rerun both required workflow jobs.
-3. **Promote an accepted FlowCompass revision into QuantMeridian** — Review files outside the local port manifest, pin an exact revision, run terminal contract and rollback checks, and record the integration result.
-4. **Decide ongoing SXU ownership and release procedure** — Record which repository owns model, UI, contracts, fixtures, and terminal integration after the first accepted sync-back.
+1. **Restore GitHub Actions execution** — Resolve the account payment or spending-limit block and rerun both required workflow jobs on the merged `main` and this acceptance change.
+2. **Promote an accepted FlowCompass revision into QuantMeridian** — Review files outside the local port manifest, pin an exact revision, run terminal contract and rollback checks, and record the integration result.
+3. **Decide ongoing SXU ownership and release procedure** — Record which repository owns model, UI, contracts, fixtures, and terminal integration after the first accepted sync-back.
 
 ## Checkpoints
+
+### 2026-11-22T21:18:11Z — Record owner FC-001 parity and UAT acceptance
+
+- **Project status:** PRs 2 and 3 merged into `main`, ending at `47d773a8c5ab5c0ffd9a68fdfd21140cd11e5dd4`. The owner accepted the FC-001 extraction boundary, fictional-case parity, and keyboard/mobile browser UAT for FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`, with documented limits. Remote CI, QuantMeridian sync-back, and ownership transfer remain open.
+- **Work performed:** Recorded the owner's explicit revision-pinned acceptance in the UAT decision record, reconciled the merged PR status, and clarified the review gate in the specification, plan, and README.
+- **Stopping point:** The FC-001 parity and browser UAT review gate is accepted for the pinned code revision. GitHub Actions still has not run its jobs; no QuantMeridian integration, production approval, or ownership transfer has occurred.
+- **Highest priority:** Restore GitHub Actions execution
+- **Next pickup:** Resolve the GitHub account payment or Actions spending-limit block, rerun `handoff-history` and `project-checks` for the merged `main` and this acceptance change, and inspect both results before preparing a reviewed QuantMeridian sync-back.
+- **Verification:** This documentation checkpoint passed local Markdown link/anchor and staged handoff checks. Carried forward from earlier checkpoints: direct dual-runtime and fixture parity, 255 Python tests, 432 TypeScript tests, 14 Chromium browser UAT tests, typecheck, build, and 24 handoff-policy tests passed. Runtime tests were not rerun for this decision record. `main` push run `45068433388` failed both jobs before steps because of the account payment or spending-limit block; remote CI has not run. Physical phones, screen readers, and PostgreSQL integration tests were not exercised.
 
 ### 2026-11-22T20:18:53Z — Pin UAT evidence for owner review
 
@@ -72,8 +80,20 @@ checkpoint context and does not replace human review.
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "40abc1ebc290bc3c87ba1985c696d746918466b5",
+  "prior_head": "47d773a8c5ab5c0ffd9a68fdfd21140cd11e5dd4",
   "recent_commits": [
+    {
+      "sha": "47d773a8c5ab5c0ffd9a68fdfd21140cd11e5dd4",
+      "subject": "Merge pull request #3 from thatquantguy44/feat/sxu-keyboard-mobile-uat"
+    },
+    {
+      "sha": "914cb52458172396d946897dfff4828dfee526eb",
+      "subject": "Merge pull request #2 from thatquantguy44/feat/sxu-dual-runtime-parity"
+    },
+    {
+      "sha": "311850e24f603c0279edf95be37126325cf2a217",
+      "subject": "docs: pin SXU UAT candidate for owner review"
+    },
     {
       "sha": "40abc1ebc290bc3c87ba1985c696d746918466b5",
       "subject": "fix: complete SXU keyboard and mobile UAT"
@@ -81,26 +101,15 @@ checkpoint context and does not replace human review.
     {
       "sha": "cf7ae0c3a2c97cc4ea5ba2835a3bff68fd67fde5",
       "subject": "feat: compare pinned SXU runtimes"
-    },
-    {
-      "sha": "ec96b84bafc13819d9617374b89dcec041df33f3",
-      "subject": "Merge pull request #1 from thatquantguy44/feat/sxu-standalone-port"
-    },
-    {
-      "sha": "7f364a589c0c00a6b47a4c08e0b9684519fbfac6",
-      "subject": "docs: record GitHub Actions scheduling blocker"
-    },
-    {
-      "sha": "0e855c6b80fd3b26d34530e78c0c14d33c31499e",
-      "subject": "feat: enforce canonical handoff and pinned SXU parity"
     }
   ],
   "changed_paths": [
-    "docs/PARITY_EVIDENCE.md",
-    "docs/UAT.md",
+    "README.md",
+    "docs/PLAN.md",
+    "docs/SPEC.md",
     "docs/UAT_DECISION.md"
   ],
-  "project_digest": "sha256:a56dd7093b0c0f3ba29ced028bfb6341f07666715d8f899e691d4738a7621b91",
-  "reviewed_digest": "f7a182ce9bc67223923039ef6f901e2f036b67d938dd35df7fdae583b13a53a5"
+  "project_digest": "sha256:e2d2e3a9ee68b33adefec28b5b79596b64cb39680929bdf811cfc0208f6d70d4",
+  "reviewed_digest": "dfa12c469f6ab3562bff456e91be183cf5823a1f90f1bdda9d8593f31386cda5"
 }
 <!-- handoff:generated:end -->

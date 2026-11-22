@@ -12,7 +12,10 @@ state, stopping point, and ordered priorities, read the newest entry of
 | [FlowCompass](https://github.com/thatquantguy44/FlowCompass) | Initial standalone code candidate prepared for UAT | Development and UAT source for the portable SXU front end and engine |
 | [QuantMeridian](https://github.com/thatquantguy44/QuantMeridian) | Current SXU implementation and terminal integration | Terminal integration and consumer of a reviewed, identifiable FlowCompass revision |
 
-The ownership switch occurs only after the first port passes parity and the owner accepts it. Later changes flow from FlowCompass into QuantMeridian through reviewed integration. The exact artifact and pinning method are an open decision.
+The [owner's revision-pinned acceptance](UAT_DECISION.md) completes the FC-001
+parity and browser UAT review gate. Ongoing development ownership remains a
+separate decision after the first reviewed integration back into QuantMeridian.
+The exact integration artifact and pinning method are still open.
 
 ## Sequence
 
