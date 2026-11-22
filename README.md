@@ -25,14 +25,18 @@ newest entry before beginning work. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Relationship to QuantMeridian
 
-- **FlowCompass** houses the standalone SXU front end and solving engine for independent model development and UAT.
-- **QuantMeridian** hosts the integrated SXU module and is the destination for validated FlowCompass changes.
-- Changes will be brought back to QuantMeridian through reviewed integration. Repository synchronization has not been automated.
+- **FlowCompass** owns the portable SXU model and Python service, portable front end, versioned contracts, fictional fixtures, and port manifest for independent development and UAT.
+- **QuantMeridian** owns its integrated terminal shell, navigation, authentication, storage, provider adapters, deployment, and terminal-only SXU adaptations.
+- Future changes move through an exact-revision, manifest-scoped, reviewed integration. Repository synchronization has not been automated.
 
 The QuantMeridian link requires access to that private repository. The owner
-accepted FlowCompass's pinned parity and browser UAT review; QuantMeridian's
-current SXU implementation remains the accepted integrated baseline until the
-separate sync-back and ownership gates are reviewed.
+accepted FlowCompass's pinned parity and browser UAT review. FlowCompass PR #4
+merged that record; QuantMeridian PR #238 merged the first sync-back, and PR
+#239 merged the [local promotion gate](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/PROMOTION_GATE.md).
+The owner subsequently accepted the [recurring ownership split](docs/SPEC.md#dependencies-and-ownership).
+Passing local tests or the promotion gate does not grant production approval.
+The owner does not plan to pay for GitHub Actions; billing-blocked jobs have not
+run and must not be reported as passing checks.
 
 ## Local development
 
@@ -127,5 +131,9 @@ baseline and refuses to overwrite a
 missing or diverged target or copy uncommitted source files. It copies only the
 portable files listed in `scripts/sxu-port-manifest.json`; terminal integration,
 FlowCompass-specific shell files, and release review remain separate.
+For a promotion candidate, pin the exact FlowCompass revision and run the
+QuantMeridian promotion gate in a full local checkout. Review the terminal
+changes, result receipt and rollback in the QuantMeridian PR; the port helper's
+copy operation alone does not accept a release.
 
 Qualified benchmark loading and authenticated review history still require separate integrations. An unavailable source is reported as unavailable; it does not create a substitute result. This local setup does not confer production or execution authority.

@@ -1,7 +1,7 @@
 # FlowCompass: initial specification
 
 **ID:** FC-001  
-**Status:** Draft for owner review (2026-11-22)  
+**Status:** FC-001 extraction, parity, UAT and recurring ownership accepted (2026-11-22); production use not approved
 **Scope:** Standalone SXU development, UAT, and integration back into QuantMeridian.
 
 ## Purpose
@@ -10,7 +10,7 @@ FlowCompass will provide an independent home for the Sources & Uses (SXU) front 
 
 The research question for later model work is whether a proposed funding decision is better under its stated assumptions. The engineering requirement here is narrower: move the existing SXU workflow into a reproducible standalone project while preserving the behavior and evidence needed to compare it with QuantMeridian.
 
-**Current baseline:** QuantMeridian remains the accepted integrated SXU implementation. The FlowCompass port from commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` has an [owner-accepted parity and browser UAT review](UAT_DECISION.md) pinned to FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`. Sync-back and the ownership switch remain open; see the [master handoff](handoff.md) for current status. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
+**Current baseline:** QuantMeridian remains the integrated SXU terminal. The FlowCompass port from QuantMeridian commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` has an [owner-accepted parity and browser UAT review](UAT_DECISION.md) pinned to FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`. FlowCompass PR #4 merged that decision; QuantMeridian PR #238 merged the first pinned sync-back, and PR #239 merged the local promotion gate. The owner subsequently accepted the recurring ownership split below. See the [master handoff](handoff.md) for current status. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
 
 ## Requirements
 
@@ -41,21 +41,30 @@ The research question for later model work is whether a proposed funding decisio
 
 ## Dependencies and ownership
 
-The initial behavior baseline is the SXU implementation in QuantMeridian. FlowCompass is intended to become the development source for the extracted model and front end after parity and ownership are explicitly accepted. QuantMeridian remains the owner of its terminal integration and deployment decisions. The repository owner approves the extraction boundary, UAT criteria, and the first integration release.
+The initial behavior baseline was the SXU implementation in QuantMeridian. The owner accepted this recurring division on 2026-11-22, after the first pinned sync-back and promotion-gate merges:
+
+| Owner | Source responsibility |
+|---|---|
+| FlowCompass | Portable SXU model and Python service, portable SXU front-end behavior, versioned solve contracts, fictional fixtures, and the port manifest. New model behavior starts here with a scoped specification and independent verification. |
+| QuantMeridian | Integrated terminal shell and navigation, authentication, terminal storage, provider adapters and feeds, deployment and operational decisions, and terminal-only adaptations and tests. |
+
+Promotion from FlowCompass is a reviewed, local-path-first transfer of an exact source revision and manifest scope into a QuantMeridian change. The [QuantMeridian promotion gate](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/PROMOTION_GATE.md) checks the pinned portable files, contracts and local runtime evidence; reviewers inspect terminal-only changes and rollback separately. There is no automatic or bidirectional synchronization. A passing local gate does not approve a future model change, production use, or release. This repository remains private unless a separate publication review authorizes a visibility change.
 
 ## Constraints & Risks
 
 - FlowCompass must be private before the copied QuantMeridian source is uploaded; a later visibility change requires a separate publication review.
 - Divergent contracts or duplicated model logic could make results disagree across repositories.
 - A successful synthetic UAT run does not establish real-book accuracy or operational readiness.
-- Until the ownership switch is recorded, the current QuantMeridian implementation remains the baseline.
+- The accepted ownership split does not make local parity or UAT a production-accuracy claim; QuantMeridian retains its independent deployment and release decisions.
 
-## Open Questions
+## Initial questions and current resolution
 
 1. Which front-end components and dependencies are portable, and which stay in QuantMeridian?
 2. Should QuantMeridian consume a versioned FlowCompass package, a pinned source checkout, or another reviewed integration artifact?
 3. What representative synthetic cases and viewport set will the owner accept for the first UAT gate?
 4. What measured latency and book-size limits should gate the first release?
+
+The 171-file port manifest and the first pinned sync-back answer questions 1–2 for the current scope. The [UAT decision](UAT_DECISION.md) records the accepted fictional cases and viewport set for question 3. Measured latency and book-size release limits remain open; no production release threshold is inferred from the ownership decision.
 
 ## Acceptance Criteria
 
