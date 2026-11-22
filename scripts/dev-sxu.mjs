@@ -1,12 +1,17 @@
 // Run the standalone SXU service and workbench with one ephemeral local credential.
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
+import { existsSync } from "node:fs";
 import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const localPython = [
+  path.join(root, ".data", "venv", "bin", "python"),
+  path.join(root, ".data", "venv", "Scripts", "python.exe"),
+].find(existsSync);
 const loaded = loadEnv("development", root, "");
 const configured = { ...loaded, ...process.env };
 const servicePort = Number(configured.SXU_PORT ?? 8015);
@@ -48,12 +53,17 @@ function stop(code = 0) {
 function start(command, args) {
   const child = spawn(command, args, { cwd: root, env, stdio: "inherit" });
   children.push(child);
-  child.on("error", () => stop(1));
+  child.on("error", error => {
+    console.error(`Unable to start ${command}: ${error.message}`);
+    stop(1);
+  });
   child.on("exit", code => { if (!stopping) stop(code || 0); });
 }
 process.on("SIGINT", () => stop());
 process.on("SIGTERM", () => stop());
-start(configured.SXU_PYTHON || "python3", [
+const python = configured.SXU_PYTHON || localPython || (process.platform === "win32" ? "py" : "python3");
+start(python, [
+  ...(python === "py" ? ["-3"] : []),
   "-m", "uvicorn", "sources_uses_api.app:app",
   "--host", "127.0.0.1", "--port", String(servicePort),
 ]);

@@ -7,9 +7,14 @@
   "scripts": {
     "dev": "vite",
     "dev:sxu": "node scripts/dev-sxu.mjs",
+    "setup:sxu": "node scripts/setup-sxu.mjs",
+    "setup:browser": "playwright install chromium",
+    "port:sxu": "node scripts/port-sxu.mjs",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run src",
+    "test:python": "node scripts/test-python.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "ajv": "8.20.0",
@@ -22,6 +27,7 @@
     "react-router-dom": "6.28.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.56.1",
     "@types/katex": "0.16.7",
     "@types/node": "20.16.5",
     "@types/react": "18.3.12",

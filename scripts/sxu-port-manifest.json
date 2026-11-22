@@ -1,0 +1,692 @@
+{
+  "schema_version": "flowcompass-sxu-port/1",
+  "baseline_repository": "thatquantguy44/QuantMeridian",
+  "baseline_commit": "1c3edab6ffb16d476b7e3d5945aa9d20ec30b145",
+  "scope": "Portable SXU contracts, engine, workbench modules, and their fixtures/tests; shell, generic components, adapted browser storage, local deployment, and review integration are excluded.",
+  "files": [
+    {
+      "path": "contracts/sources_uses/analysis-context.schema.json",
+      "baseline_blob": "aca94c9844aa1d38fe011d2410e46d54a1e17a56"
+    },
+    {
+      "path": "contracts/sources_uses/analysis-request.schema.json",
+      "baseline_blob": "407a916ec7b1bd951cddf3d2a13f2c73f73d9a97"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/analysis-invalid-vectors.json",
+      "baseline_blob": "a041c5475ab1e790d8f359a4d1d93ad9e0d79c4a"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/analysis-vectors.json",
+      "baseline_blob": "b9b4afe52f2f5d9dff5427835b5c64bf6f46616e"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/canonical-vectors.json",
+      "baseline_blob": "95e66b87e245724bb9a9c92d5093e3c3013de693"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/compatibility-vectors.json",
+      "baseline_blob": "922827e5e5e4856a646ab71ae5b52cd355a60e2c"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/intraday-equivalent-plans.json",
+      "baseline_blob": "af43ce43195592fcb8c2442fde0f8f9c1aeebf7c"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/intraday-lane-equivalence.json",
+      "baseline_blob": "3b76f58b1fd387e7c6f34b3aa7323d2e8bc9e9b3"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/intraday-lane-two-uses.json",
+      "baseline_blob": "145b5fff8c4f328c8940e0d5a626f86495f92568"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/intraday-mixed-scale.json",
+      "baseline_blob": "94ccbebc2379c8d0e2dccb3899e8f42f242fb699"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/intraday-zero-obligation.json",
+      "baseline_blob": "8d21424bacaa0b1fb6c3430ce656e23b3e0dffdb"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-analysis-v2-small.json",
+      "baseline_blob": "4cab6614b52232a49fce282662f6eabccf44b160"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-analysis-v2-vector.json",
+      "baseline_blob": "e037030b008235e9753d6b32f47c23349afd8b5b"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-cost-v2-small.json",
+      "baseline_blob": "e20f8a84f07445615605f50ab117f1781cf4caea"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-cost-v2-unreported.json",
+      "baseline_blob": "d064f22ac998bda7e3faac9ed2e9ad36bf5df8f4"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-cost-v2-vectors.json",
+      "baseline_blob": "1ef25d04477562cb8d495a6edc8e8a4b8550f5eb"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-explanation-v2-infeasible.json",
+      "baseline_blob": "c327cb03bf3c52b00a92467fe15cc11015d9de3d"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-explanation-v2-variant.json",
+      "baseline_blob": "65365d1a3fec579479c2de3198251f097de55af8"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-resilience-v2-small.json",
+      "baseline_blob": "7691998cb6395f52e69acd411881953e2c855d82"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/lane-resilience-v2-vectors.json",
+      "baseline_blob": "9c72b6fbd804a845469f14d4d1b998b761b8b252"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/resilience-vectors.json",
+      "baseline_blob": "499f0ddd197ec0f6f1d900219b64cc7d9e315d56"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/reverse-stress-combinations.json",
+      "baseline_blob": "8d534366ae24c87e36e1c377e7d3907975711a15"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/reverse-stress-infeasible.json",
+      "baseline_blob": "e9d38d5f56b7af74cf000d80f282d167c09fb3a6"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/reverse-stress-recovery-150.json",
+      "baseline_blob": "bb434b4417b025dd602af82e91b358e740cb28f6"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/reverse-stress-v2-vectors.json",
+      "baseline_blob": "9e7b7f40623824bc64f4bea157e12777ce9e4064"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/sankey-vectors.json",
+      "baseline_blob": "346633cf3b43cb0675958742e517fcdc3c9e3346"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/solver-vectors.json",
+      "baseline_blob": "3a00f663821f3373c307eee0f23c02c4ea76eb13"
+    },
+    {
+      "path": "contracts/sources_uses/resilience-request-v2.schema.json",
+      "baseline_blob": "b7f9c862d1c4897b654dc1e5d90c8ad6d70d7210"
+    },
+    {
+      "path": "contracts/sources_uses/resilience-request.schema.json",
+      "baseline_blob": "0b608482c10447506d26b0918ee90ec8306fc71d"
+    },
+    {
+      "path": "contracts/sources_uses/solve-request-v2.schema.json",
+      "baseline_blob": "f99187ec2437899cfe4f4fe36efc67ac9379cfb8"
+    },
+    {
+      "path": "contracts/sources_uses/solve-request.schema.json",
+      "baseline_blob": "751215bbb189213cabf277a512b6a509b4021329"
+    },
+    {
+      "path": "services/optimization_core/pyproject.toml",
+      "baseline_blob": "2b19acbb921a498aaea38e3b51e79b52f2415285"
+    },
+    {
+      "path": "services/optimization_core/src/optimization_core/__init__.py",
+      "baseline_blob": "1158143c4252c9b69d99fdce975f1afcf9e345c5"
+    },
+    {
+      "path": "services/optimization_core/src/optimization_core/builder.py",
+      "baseline_blob": "14e366d54d6a26129ef114c2d08a6c838172a9e6"
+    },
+    {
+      "path": "services/optimization_core/src/optimization_core/elastic.py",
+      "baseline_blob": "971541ec47d6f2cb066eb9e4cf6ad66b447c0117"
+    },
+    {
+      "path": "services/optimization_core/src/optimization_core/model.py",
+      "baseline_blob": "40bf01d8267d4cba6f33a9a533f1d68f6ad1bd1c"
+    },
+    {
+      "path": "services/optimization_core/src/optimization_core/solver.py",
+      "baseline_blob": "a0b721c901d8037995657476eb1cb600d0cb2a08"
+    },
+    {
+      "path": "services/optimization_core/src/optimization_core/verify.py",
+      "baseline_blob": "93cebf775e7d1a220d3a04db9661de0e78e6c14d"
+    },
+    {
+      "path": "services/sources_uses_api/pyproject.toml",
+      "baseline_blob": "7daaa98497977c324a7c398cf1ca85ac7c229d68"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/__init__.py",
+      "baseline_blob": "c35a930912f0f2e3d4dfee838529ab991586acd0"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/analysis.py",
+      "baseline_blob": "db21fbfba6b86b757d530af69f7dd88219c9c188"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/analysis_contracts.py",
+      "baseline_blob": "b76a8a662b16fef543db5aadfc177b56f6942621"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/app.py",
+      "baseline_blob": "9f7d3e5f5f9f1529e5446008837f9dd630417811"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/canonical.py",
+      "baseline_blob": "60bdab42badf831fae1823b7af485abf64a97594"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/compatibility.py",
+      "baseline_blob": "ca88ebb69456a5a23b9246e7fc804b14ee3b2841"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/contracts.py",
+      "baseline_blob": "94029992f031fbc897cfddde59cc34e2c1c6cb76"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/isolation.py",
+      "baseline_blob": "fac532da1aefc4697685c4531e9ab0f3e89d31b5"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/lane_cost_experiment.py",
+      "baseline_blob": "2329630e7a68dd7809c86104c7d3bd74d5c8b578"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/lane_formulation.py",
+      "baseline_blob": "cb6c595944ed5ea7207266853bfa46e6eef1743e"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/optimizer.py",
+      "baseline_blob": "e64347d4bd23f40ca97aa76025ea46f764fbea9c"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/problem.py",
+      "baseline_blob": "01e33ff10d9c4bfa20eedad29f79d23b1f538d48"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/resilience.py",
+      "baseline_blob": "dcd9133ab1d1f2f89c3c69c4463b693d3cc11b7a"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/verification.py",
+      "baseline_blob": "39009e0b7d8e2aadcd76f0e3382882a306b41eec"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/worker.py",
+      "baseline_blob": "51f2e51e5c2936571d3dca80e159cb6ceff7d6f8"
+    },
+    {
+      "path": "services/sources_uses_api/tests/books.py",
+      "baseline_blob": "a4b2a03025121bfd344d22bd64308a4b16805b15"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_analysis.py",
+      "baseline_blob": "7809183891d735621158f1c0bfb8c047b229002d"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_canonical.py",
+      "baseline_blob": "62af10eeda7bb38d2206c6e5d7091703a13381d8"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_compatibility.py",
+      "baseline_blob": "dafe65e64da5a4a56ca07952300165b9570402d4"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_contracts.py",
+      "baseline_blob": "c33caad4f6ae81bf870bd8c97535770880827a3d"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_isolation.py",
+      "baseline_blob": "ff71db2a9af2a49e85afefc3888ec5fa519a2048"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_lane_analysis.py",
+      "baseline_blob": "511a24b7a7795337fa4568f377bceade1cb9b464"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_lane_cost_api.py",
+      "baseline_blob": "32256654efd80bf3372752d3f88ffbef13d907c6"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_lane_cost_experiment.py",
+      "baseline_blob": "96a8d8474d9a24341607549474a8be0fe1f7dc4b"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_lane_cost_v2.py",
+      "baseline_blob": "ffa1b123fb3c3712c841cb3c88af897b4c70cb35"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_lane_resilience.py",
+      "baseline_blob": "4319c35427c9268385b61f9ce252b7f503b5f306"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_optimizer.py",
+      "baseline_blob": "c79057ab926b96b6c70f634d381f246aab9bd8dd"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_resilience.py",
+      "baseline_blob": "229d666c7f2d902ef36cb017ae78b9b8aeeff277"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_reverse_stress_vectors.py",
+      "baseline_blob": "1c41d070aef1d1f47538a58e1db8658f096ff2e1"
+    },
+    {
+      "path": "services/sources_uses_api/tests/test_service.py",
+      "baseline_blob": "c3d269fa1a6f4d2d14c1e05148c2afddd0068b7b"
+    },
+    {
+      "path": "src/app/api/sources-uses/analyze-v2/route.test.ts",
+      "baseline_blob": "b49ff0ccc09d627540d0433d8944c938360e6bbd"
+    },
+    {
+      "path": "src/app/api/sources-uses/analyze-v2/route.ts",
+      "baseline_blob": "9d0fda32059aaf752eed3f3d7c4d9299e61c5447"
+    },
+    {
+      "path": "src/app/api/sources-uses/analyze/route.test.ts",
+      "baseline_blob": "f9023cf68fdde56339f83bd9bb47591336ad905c"
+    },
+    {
+      "path": "src/app/api/sources-uses/analyze/route.ts",
+      "baseline_blob": "6037137848bf398795824909cac7143e14fc6a42"
+    },
+    {
+      "path": "src/app/api/sources-uses/resilience-v2/route.test.ts",
+      "baseline_blob": "dcfa9d17053a67296179d4c59893aa54df00150d"
+    },
+    {
+      "path": "src/app/api/sources-uses/resilience-v2/route.ts",
+      "baseline_blob": "85a4c318564d263b4f7b5b4c3b7dbdc6479c5a0f"
+    },
+    {
+      "path": "src/app/api/sources-uses/resilience/route.test.ts",
+      "baseline_blob": "213bcddcc6a863852abe73d7d890831b2dd49999"
+    },
+    {
+      "path": "src/app/api/sources-uses/resilience/route.ts",
+      "baseline_blob": "c9c4e3ffc84898d4a383626ce202606b0e93423e"
+    },
+    {
+      "path": "src/app/api/sources-uses/solve-v2/route.test.ts",
+      "baseline_blob": "232895d30fc82af52b501e2653e6f03841f0da30"
+    },
+    {
+      "path": "src/app/api/sources-uses/solve-v2/route.ts",
+      "baseline_blob": "4936d38675fe96509ddad82ea69973a8f7198560"
+    },
+    {
+      "path": "src/app/api/sources-uses/solve/route.test.ts",
+      "baseline_blob": "70086e42b68bb73d6e93c33e87d36573199851a5"
+    },
+    {
+      "path": "src/app/api/sources-uses/solve/route.ts",
+      "baseline_blob": "77969a9023c2d385536a99fb4d33615a6df3ede3"
+    },
+    {
+      "path": "src/app/sources-uses/OptionalToolsBoundary.tsx",
+      "baseline_blob": "5322e4d4efdbe815f0a4fa95f074ca431147d517"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceAnalysis.tsx",
+      "baseline_blob": "35fddc03c35024cd0bef3bbee3913890fba9471a"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceCollateral.tsx",
+      "baseline_blob": "f52cb6c30b454da5d4a5f40b93dd935c5bad967f"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceCostAttribution.tsx",
+      "baseline_blob": "ddb44428c07f263e76bb3ba571c10fc3c5c058f0"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceFundingLaneDetails.tsx",
+      "baseline_blob": "718d71fc58b96438e961b4ca55fd6ab9d18ff89e"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceFundingSankey.tsx",
+      "baseline_blob": "0629e85097800d1ed47a94531945dbeb8a2d1387"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceIntraday.tsx",
+      "baseline_blob": "010350418494eb3d87283322a10ea5375e90a122"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceLaneAnalysis.tsx",
+      "baseline_blob": "479245cc29bc8610177c0fe3d902d195398b0765"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceLaneCosts.tsx",
+      "baseline_blob": "4844b8befad82de4f3e0b69a3d517f9dc247f1d7"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceLaneExplanation.tsx",
+      "baseline_blob": "2853289daa2242c3297444cd6f5088785359d436"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceLaneSolver.tsx",
+      "baseline_blob": "5614e1ebdc72769e2f642a2f6cc235fdb39795dd"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspacePointInTime.tsx",
+      "baseline_blob": "2eb7f365277359029133f89f10059231538bd65e"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceResilience.tsx",
+      "baseline_blob": "5d3ac15fac624b91288d92818b1d8ecfd1c87dd3"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceResultVisuals.tsx",
+      "baseline_blob": "984b11799acaf996969b940bb9fcd915e406a580"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceReverseStress.tsx",
+      "baseline_blob": "610d259e0edd2fe01e764e242e8d948972a2857a"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceSolver.tsx",
+      "baseline_blob": "16fd96bc3d772cc84b05807768b5e96608721fd8"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceStress.tsx",
+      "baseline_blob": "a1d87bffdc3d2520d91909994eacd03e7ab3db11"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceTemplates.tsx",
+      "baseline_blob": "0622d759b22a3ce93c98b80213aab113adaaf4f2"
+    },
+    {
+      "path": "src/app/sources-uses/synthetic/PenaltyControls.tsx",
+      "baseline_blob": "6f1edcbdc6fa66c84a7c1e743fcbe2be91dbc25e"
+    },
+    {
+      "path": "src/app/sources-uses/synthetic/ShowcaseCharts.tsx",
+      "baseline_blob": "128213701708773db619d225fd4da3fa30d25859"
+    },
+    {
+      "path": "src/app/sources-uses/synthetic/SyntheticShowcase.tsx",
+      "baseline_blob": "c0aa285e9a3d81928af06297f81aff90cf81345a"
+    },
+    {
+      "path": "src/app/sources-uses/synthetic/TransportNetwork.tsx",
+      "baseline_blob": "eaee599b61d214ec89d71d06660626b2c6fe42cf"
+    },
+    {
+      "path": "src/app/sources-uses/synthetic/TransportTableau.tsx",
+      "baseline_blob": "551a0556b83ccc759da1e8a608f480f9a14c97b9"
+    },
+    {
+      "path": "src/app/sources-uses/synthetic/format.ts",
+      "baseline_blob": "75999273db100cca3ebd8724cd20c05dc9fff8bd"
+    },
+    {
+      "path": "src/data/sourcesUses.test.ts",
+      "baseline_blob": "d9ef14329d90afd09e47be2ef78e145964d60663"
+    },
+    {
+      "path": "src/data/sourcesUsesSynthetic.test.ts",
+      "baseline_blob": "bebbc84df7778be0d03542d0a59ae9fb6eba1963"
+    },
+    {
+      "path": "src/data/sourcesUsesSynthetic.ts",
+      "baseline_blob": "6acd5ed4b197676f9dc21367a04d1a5b23c55089"
+    },
+    {
+      "path": "src/lib/optimization/simplex.ts",
+      "baseline_blob": "f1d0ba054d4dd837db8f8c42f925c4e2fee833fe"
+    },
+    {
+      "path": "src/lib/server/sourcesUsesProxy.ts",
+      "baseline_blob": "dca1f292bc605b77992349fbba683d7ccf786d00"
+    },
+    {
+      "path": "src/lib/sourcesUsesAnalysis.test.ts",
+      "baseline_blob": "b9210d1bdae246c2a57669e39235cb211fb78e15"
+    },
+    {
+      "path": "src/lib/sourcesUsesAnalysis.ts",
+      "baseline_blob": "9f59704ee4587ff2aca485302bb202ee0f443b9e"
+    },
+    {
+      "path": "src/lib/sourcesUsesAnalysisClient.test.ts",
+      "baseline_blob": "80bb3d3ff66dacd1ec6e5353ae7b27c2c0591f2f"
+    },
+    {
+      "path": "src/lib/sourcesUsesAnalysisClient.ts",
+      "baseline_blob": "36b7d86bba98cfb90ff6dbdb8e9f837dadd35a0e"
+    },
+    {
+      "path": "src/lib/sourcesUsesClient.test.ts",
+      "baseline_blob": "0c1c1f7928a806afe894c6c0c199a590b631b22b"
+    },
+    {
+      "path": "src/lib/sourcesUsesClient.ts",
+      "baseline_blob": "f842435e883868166b0f4b176aac8f8177b09ecb"
+    },
+    {
+      "path": "src/lib/sourcesUsesCollateral.test.ts",
+      "baseline_blob": "e0f058a7f9a82c29734e9001fdcf0dabc904fe3c"
+    },
+    {
+      "path": "src/lib/sourcesUsesCollateral.ts",
+      "baseline_blob": "f704589e60f1cc7f8beb69ebc1533a87f6a7dfb4"
+    },
+    {
+      "path": "src/lib/sourcesUsesCollateralLane.test.ts",
+      "baseline_blob": "65e3d8e70cadcc1965596c24ba88b2e6241e3036"
+    },
+    {
+      "path": "src/lib/sourcesUsesCompatibility.test.ts",
+      "baseline_blob": "6cd7a29b3b594006078e120f527648b80fc1505f"
+    },
+    {
+      "path": "src/lib/sourcesUsesCompatibility.ts",
+      "baseline_blob": "4e2c687efa557050845c203f3d93d2973167ec52"
+    },
+    {
+      "path": "src/lib/sourcesUsesContract.test.ts",
+      "baseline_blob": "3a8048332892d0883a30251962319b72438c6961"
+    },
+    {
+      "path": "src/lib/sourcesUsesContract.ts",
+      "baseline_blob": "4e2eb833429f56274293fcbedd9be9fbe3a23ff5"
+    },
+    {
+      "path": "src/lib/sourcesUsesCostAttribution.test.ts",
+      "baseline_blob": "9468ef6bc6db0f2a4659d5886af7afdd83aec4e8"
+    },
+    {
+      "path": "src/lib/sourcesUsesCostAttribution.ts",
+      "baseline_blob": "f40b3421040e73ac06d0490c69c15470e5f084ca"
+    },
+    {
+      "path": "src/lib/sourcesUsesDates.ts",
+      "baseline_blob": "ffa76cd340a5fd810c1ac1025cbc98fc668b6446"
+    },
+    {
+      "path": "src/lib/sourcesUsesDecimal.ts",
+      "baseline_blob": "7cc30cf67b7f2299cd5f40edfd5094dc6aac1fcb"
+    },
+    {
+      "path": "src/lib/sourcesUsesExplanation.test.ts",
+      "baseline_blob": "b1b766eac5e2656feda335f8551910c83e7bbb57"
+    },
+    {
+      "path": "src/lib/sourcesUsesExplanation.ts",
+      "baseline_blob": "0cec48e71508d9b769bb2cb8f01c32b1a58630cb"
+    },
+    {
+      "path": "src/lib/sourcesUsesIntraday.test.ts",
+      "baseline_blob": "4af1c01ee9ba25fd1aade347c19f1f4feb8aed63"
+    },
+    {
+      "path": "src/lib/sourcesUsesIntraday.ts",
+      "baseline_blob": "c295d9be80ffea7025e72615ce0f616023044e30"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneAnalysis.test.ts",
+      "baseline_blob": "35af4cc1f8220814889fa24b6f359a183e00b78f"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneClient.test.ts",
+      "baseline_blob": "ef1f66349db9d11cb160c825bb46992a01a8e72f"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneClient.ts",
+      "baseline_blob": "11b39fb1d0a8cdc343e7ab14de6ed5ddeef0d097"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneCost.test.ts",
+      "baseline_blob": "78209757c89603c9ecd7697dfa2ca181699ee237"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneCost.ts",
+      "baseline_blob": "57176f72b400e14afb607e6d6f5224ba0b52575b"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneExplanation.test.ts",
+      "baseline_blob": "3404c1cc6af836850eb661a184247f6e2966ed0f"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneExplanation.ts",
+      "baseline_blob": "f61bf1ac3f94327ae6130db4ea2048ac35be8eb7"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneIntraday.test.ts",
+      "baseline_blob": "bba3b412ce17adbbad7344c412718794ed0ab9b8"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneResilience.test.ts",
+      "baseline_blob": "a6c302182b3a51df4f947727c615198a081c0de3"
+    },
+    {
+      "path": "src/lib/sourcesUsesLaneResilience.ts",
+      "baseline_blob": "0f1c8305f66876a62bad014f3372f4c90dd1778b"
+    },
+    {
+      "path": "src/lib/sourcesUsesPlanHash.ts",
+      "baseline_blob": "4c17014434bc16e72937bd1ea0514652385a966a"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTime.test.ts",
+      "baseline_blob": "5cfe0f870095cbf5bf5b74ab3f2fe6a8442ef042"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTime.ts",
+      "baseline_blob": "d40e1d04199ae3200839258cfeb355518a4777e0"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTimeCompare.test.ts",
+      "baseline_blob": "0fb9f13d15e946584b0c75840557100fdb9c517f"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTimeCompare.ts",
+      "baseline_blob": "52f563151a4d21a9945d74346bd8f863c83ceedc"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTimeEvidence.test.ts",
+      "baseline_blob": "0842ba060d7cc93b4f9b6b6e555cae13c4334eff"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTimeEvidence.ts",
+      "baseline_blob": "9d3e8b6a5001daf2ad812b0e4bfc845213fcd29e"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTimeInputChanges.test.ts",
+      "baseline_blob": "38c76d6bd7c71feaa5cce828804ef1e66abc597f"
+    },
+    {
+      "path": "src/lib/sourcesUsesPointInTimeInputChanges.ts",
+      "baseline_blob": "e529f85700a607e3c74d1d7eb4d9cf20caa491b6"
+    },
+    {
+      "path": "src/lib/sourcesUsesPresentation.test.ts",
+      "baseline_blob": "c7d3a69a7600f5ab7ffc3c8efdb300d95b979415"
+    },
+    {
+      "path": "src/lib/sourcesUsesPresentation.ts",
+      "baseline_blob": "6e74c396ed9923f042180b4c2e4e37b0ba9363af"
+    },
+    {
+      "path": "src/lib/sourcesUsesResilience.test.ts",
+      "baseline_blob": "c621d38bfafb0516ba920beec2fc0f147b18b56a"
+    },
+    {
+      "path": "src/lib/sourcesUsesResilience.ts",
+      "baseline_blob": "fb263b73247957089976d482224310bc53783103"
+    },
+    {
+      "path": "src/lib/sourcesUsesResilienceClient.ts",
+      "baseline_blob": "8ded69ff63be0de63938caf2f11859321fa53e89"
+    },
+    {
+      "path": "src/lib/sourcesUsesResilienceComparison.test.ts",
+      "baseline_blob": "ea3d0ba3f999d3d58ed050c7f4647616dec7b3be"
+    },
+    {
+      "path": "src/lib/sourcesUsesResilienceComparison.ts",
+      "baseline_blob": "7a4c523e3fa7ade0acbfb93560daa95afaf55faf"
+    },
+    {
+      "path": "src/lib/sourcesUsesReverseStress.test.ts",
+      "baseline_blob": "2955a905c04aa52a1413b304a7d2c6071d37d025"
+    },
+    {
+      "path": "src/lib/sourcesUsesReverseStress.ts",
+      "baseline_blob": "a817e1d80cba71d6abc5a9302823bf4fb3ddcb51"
+    },
+    {
+      "path": "src/lib/sourcesUsesReverseStressLane.test.ts",
+      "baseline_blob": "c0e1886a1051e9ca65f12ea9cc1498e3aa314ac0"
+    },
+    {
+      "path": "src/lib/sourcesUsesReview.test.ts",
+      "baseline_blob": "7f744cfad9b75bd5c44e90149deade7a85e896bd"
+    },
+    {
+      "path": "src/lib/sourcesUsesReviewClient.test.ts",
+      "baseline_blob": "d9bcf99caf545e2d56c96a82e9db1c76350f1746"
+    },
+    {
+      "path": "src/lib/sourcesUsesReviewClient.ts",
+      "baseline_blob": "07f353db632413246faa3bbb9c477e5533765a35"
+    },
+    {
+      "path": "src/lib/sourcesUsesSankey.test.ts",
+      "baseline_blob": "0218ac96dd91d9f7049670816f34a29910dc51f0"
+    },
+    {
+      "path": "src/lib/sourcesUsesSankey.ts",
+      "baseline_blob": "9a0a6dbef82cf6e9f5e2a6781879a4e7dcf89ea9"
+    },
+    {
+      "path": "src/lib/sourcesUsesSolver.test.ts",
+      "baseline_blob": "3b43e8aaccbf6bf76a291204d1f07f7a54cfec7e"
+    },
+    {
+      "path": "src/lib/sourcesUsesSolver.ts",
+      "baseline_blob": "d046068747d0c5b94cd02722ebca01c760d1e950"
+    },
+    {
+      "path": "src/lib/sourcesUsesStress.test.ts",
+      "baseline_blob": "25640ba639b99c00185714646f2660e93237ef2e"
+    },
+    {
+      "path": "src/lib/sourcesUsesStress.ts",
+      "baseline_blob": "c41ab79107d2b661ddfd668ec13f428406f57f28"
+    },
+    {
+      "path": "src/lib/sourcesUsesWorkspaceExample.test.ts",
+      "baseline_blob": "3c9af22285699dfbe1ca5035568c2d39374f2d07"
+    },
+    {
+      "path": "src/lib/sourcesUsesWorkspaceExample.ts",
+      "baseline_blob": "1d5d7dd49589c1c225c8acb7f205c0341c9ad625"
+    }
+  ]
+}

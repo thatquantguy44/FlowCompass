@@ -9,13 +9,13 @@ terminal adapter reconcile results; infeasible/unverified runs display no plan.
 ## Local workspace
 
 ```bash
-python3 -m venv .data/sxu-venv
-.data/sxu-venv/bin/pip install ./services/optimization_core -e ./services/sources_uses_api
-SXU_PYTHON=.data/sxu-venv/bin/python npm run dev:sxu
+npm ci
+npm run setup:sxu
+npm run dev:sxu
 ```
 
 The launcher starts the private service on 8015 and terminal on 5173 (override
-`SXU_PORT` / `SXU_TERMINAL_PORT`), supplying matching ephemeral local credentials
+`SXU_PORT` / `SXU_WEB_PORT`), supplying matching ephemeral local credentials
 when no token is configured. Existing listeners are left alone. Open the printed
 workspace URL, import/create a book, explicitly allow pairs and select **Solve
 funding book**. It never selects another book or inserts synthetic data on failure.
@@ -159,6 +159,6 @@ SXU_UPDATE_CONTRACT_SCHEMA=1 pytest tests/test_contracts.py
 ## Tests
 
 ```bash
-pip install ./services/optimization_core -e ./services/sources_uses_api pytest ruff httpx
-cd services/sources_uses_api && ruff check . && pytest -q
+npm run setup:sxu
+npm run test:python
 ```
