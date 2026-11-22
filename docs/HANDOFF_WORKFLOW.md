@@ -131,7 +131,8 @@ local test/build integrations run; filesystem mode cannot intercept every
 arbitrary file edit.
 
 `npm run typecheck`, `npm run build`, `npm test`, `npm run test:python`,
-`npm run test:parity`, `npm run test:handoff`, and `npm run test:e2e` run a mode-aware precheck:
+`npm run test:parity`, `npm run test:parity:dual`, `npm run test:handoff`, and
+`npm run test:e2e` run a mode-aware precheck:
 filesystem mode requires a complete current checkpoint, while Git mode
 leaves iterative work to commit, push, and CI checks.
 
@@ -168,8 +169,10 @@ deletions are skipped; tag-only updates do not run this branch workflow.
 typecheck, TypeScript, Python, and checkpoint tests, build, parity against the pinned
 fictional fixture, and browser UAT smoke checks. The optional adjacent
 QuantMeridian object check is reported as skipped when that checkout is not
-available in CI. There is no separate documentation site build in this
-repository.
+available in CI. The explicit `test:parity:dual` command executes the pinned
+QuantMeridian source from a local checkout; CI does not provide that private
+checkout, so a fixture parity pass is not dual-runtime evidence. There is no
+separate documentation site build in this repository.
 Local Git hooks can be bypassed, so administrators should require both
 `handoff-history` and `project-checks` for merges. This repository does not
 change branch protection automatically.
