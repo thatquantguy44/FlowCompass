@@ -1,0 +1,357 @@
+{
+  "$defs": {
+    "BaselineFlow": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        },
+        "nominal": {
+          "minimum": 0,
+          "title": "Nominal",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "nominal"
+      ],
+      "title": "BaselineFlow",
+      "type": "object"
+    },
+    "CurrentPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "configuration_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Configuration Hash",
+          "type": "string"
+        },
+        "as_of": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "As Of",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "flows": {
+          "items": {
+            "$ref": "#/$defs/BaselineFlow"
+          },
+          "title": "Flows",
+          "type": "array"
+        },
+        "movement_cost_bps": {
+          "anyOf": [
+            {
+              "maximum": 10000000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Movement Cost Bps"
+        }
+      },
+      "required": [
+        "configuration_hash",
+        "as_of",
+        "currency",
+        "flows",
+        "movement_cost_bps"
+      ],
+      "title": "CurrentPlan",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Origin"
+        },
+        "effective_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective At"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Captured At"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expires At"
+        },
+        "reconciliation": {
+          "enum": [
+            "RECONCILED",
+            "UNRECONCILED",
+            "CONFLICT",
+            "MISSING"
+          ],
+          "title": "Reconciliation",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "warehouse",
+            "provider",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "effective_at",
+        "captured_at",
+        "expires_at",
+        "reconciliation",
+        "provenance"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "RuleEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "evidence"
+      ],
+      "title": "RuleEvidence",
+      "type": "object"
+    },
+    "SourceEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "capacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maturity_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maturity Date"
+        },
+        "counterparty": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Counterparty"
+        }
+      },
+      "required": [
+        "source_id",
+        "capacity",
+        "rate",
+        "maturity_date",
+        "counterparty"
+      ],
+      "title": "SourceEvidence",
+      "type": "object"
+    },
+    "UseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        },
+        "obligation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "use_id",
+        "obligation"
+      ],
+      "title": "UseEvidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "sxu-context/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "configuration_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Configuration Hash",
+      "type": "string"
+    },
+    "as_of": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "horizon_days": {
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceEvidence"
+      },
+      "maxItems": 50,
+      "title": "Sources",
+      "type": "array"
+    },
+    "uses": {
+      "items": {
+        "$ref": "#/$defs/UseEvidence"
+      },
+      "maxItems": 50,
+      "title": "Uses",
+      "type": "array"
+    },
+    "compatibility": {
+      "items": {
+        "$ref": "#/$defs/RuleEvidence"
+      },
+      "maxItems": 2500,
+      "title": "Compatibility",
+      "type": "array"
+    },
+    "baseline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CurrentPlan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "configuration_hash",
+    "as_of",
+    "horizon_days",
+    "sources",
+    "uses",
+    "compatibility",
+    "baseline"
+  ],
+  "title": "AnalysisContext",
+  "type": "object"
+}
