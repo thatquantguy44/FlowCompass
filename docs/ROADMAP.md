@@ -1,8 +1,12 @@
 # FlowCompass roadmap
 
-**Status:** Initial sequencing proposal (2026-11-22). See [SPEC.md](SPEC.md) and [PLAN.md](PLAN.md). This roadmap has no promised dates. A listed capability is not implemented until its exit gate is evidenced.
+**Status:** Initial sequencing proposal (2026-11-22). For current project
+status and ordered priorities, defer to the newest entry of
+[handoff.md](handoff.md). See [SPEC.md](SPEC.md) for requirements and
+[PLAN.md](PLAN.md) for the migration plan. This roadmap has no promised dates.
+A listed capability is not implemented until its exit gate is evidenced.
 
-| Phase | Status | Deliverable | Exit gate |
+| Phase | Status at initial plan (2026-11-22) | Deliverable | Exit gate |
 |---|---|---|---|
 | R0 — Project definition | Complete | Reciprocal repository links and initial spec, plan, and roadmap | Planning documents are committed and linked from the README. |
 | R1 — Extraction inventory | In review | Selected QuantMeridian baseline, dependency map, synthetic parity cases, and private-repository check | Owner accepts the boundary and confirms the target is private. |

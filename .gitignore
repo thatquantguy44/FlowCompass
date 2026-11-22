@@ -3,6 +3,7 @@ node_modules/
 dist/
 dist-server/
 .data/
+.handoff-state/
 .env
 .env.*
 !.env.example

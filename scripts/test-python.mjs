@@ -7,7 +7,10 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const python = path.join(root, ".data", "venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
 if (!existsSync(python)) throw new Error("Run `npm run setup:sxu` first.");
-const result = spawnSync(python, ["-m", "pytest", "services/sources_uses_api/tests", "-q"], {
+const argumentsForPython = process.argv[2] === "--parity"
+  ? ["scripts/verify-sxu-parity.py", ...process.argv.slice(3)]
+  : ["-m", "pytest", "services/sources_uses_api/tests", "-q"];
+const result = spawnSync(python, argumentsForPython, {
   cwd: root,
   stdio: "inherit",
   shell: false,

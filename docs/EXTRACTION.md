@@ -2,7 +2,10 @@
 
 **Source:** QuantMeridian commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145`  
 **Target:** FlowCompass standalone development workbench  
-**State:** Initial port candidate with a browser smoke check; independent parity, broader UAT, and ownership transfer remain open.
+**State at this record (2026-11-22):** Initial port candidate with a browser
+smoke check; independent parity, broader UAT, and ownership transfer remained
+open. For current status and ordered priorities, read
+[handoff.md](handoff.md).
 
 The initial extraction copied 218 source files byte for byte, including the SXU Python service, its shared optimization primitives, versioned contracts and synthetic fixtures, the Sources & Uses workbench, TypeScript calculation and verification modules, and their unit tests. Nine were later adapted for FlowCompass-specific behavior or documentation. Git blob hashes were compared with the source revision.
 

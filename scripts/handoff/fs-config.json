@@ -1,0 +1,28 @@
+{
+  "schema_version": "flowcompass-fs-snapshot/1",
+  "include_roots": ["."],
+  "exclude_paths": [
+    ".git",
+    ".handoff-state",
+    ".data",
+    ".npm-cache",
+    "node_modules",
+    "dist",
+    "dist-server",
+    "coverage",
+    "playwright-report",
+    "test-results"
+  ],
+  "exclude_names": [
+    "__pycache__",
+    ".pytest_cache",
+    ".DS_Store"
+  ],
+  "exclude_globs": [
+    ".env",
+    ".env.*",
+    "*.pyc",
+    "*.tsbuildinfo",
+    "*.log"
+  ]
+}
