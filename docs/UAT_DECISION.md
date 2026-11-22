@@ -11,7 +11,8 @@ evidence and the owner's decision separately.
 | QuantMeridian source revision | `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` |
 | Fictional solver fixture | `contracts/sources_uses/fixtures/solver-vectors.json`, Git blob `3a00f663821f3373c307eee0f23c02c4ea76eb13` |
 | Local reviewer and platform | Codex, Linux, Chromium 156.0.8078.79, Python 3.12.14, SciPy 1.18.1 |
-| Owner reviewer | No owner decision received as of 2026-11-22. |
+| Owner reviewer | Repository owner; explicit in-session reply on 2026-11-22 to the review prompt naming the candidate revision and limits below. |
+| Owner decision | Accepted the FC-001 extraction boundary, fictional-case parity, and keyboard/mobile browser UAT for the exact FlowCompass code revision above, with the stated limits. |
 
 ## Evidence on the candidate revision
 
@@ -36,13 +37,22 @@ describes the compared outputs and shared Python dependencies.
   was unavailable.
 - These cases do not establish real-book accuracy, production readiness, or
   separate dependency-build parity. QuantMeridian sync-back has not occurred.
+- PRs [#2](https://github.com/thatquantguy44/FlowCompass/pull/2) and
+  [#3](https://github.com/thatquantguy44/FlowCompass/pull/3) were merged into
+  `main` on 2026-11-22. The subsequent `main` push run `45068433388` still
+  failed to start both required jobs because of the account payment or
+  spending-limit state; those merges are not remote CI evidence.
 
 **Engineering finding:** The listed fictional-case parity and browser UAT checks
 pass on `40abc1ebc290bc3c87ba1985c696d746918466b5`; the findings in the
 UAT defect record are resolved in that revision.
 
-**Owner decision:** No acceptance or change request has been recorded. The
-repository owner must decide whether this exact revision's extraction boundary,
-parity evidence, and UAT evidence satisfy the FC-001 review gate, with the
-limits above. Until then, QuantMeridian remains the accepted SXU implementation;
-this record does not authorize ownership transfer or production use.
+**Owner decision (2026-11-22 UTC):** The repository owner replied “I accept” to
+the review prompt for `40abc1ebc290bc3c87ba1985c696d746918466b5`. That
+prompt explicitly included the extraction boundary, fictional-case parity,
+keyboard/mobile browser UAT, blocked GitHub Actions, and the absence of physical
+phone and screen-reader testing. This accepts the FC-001 parity and UAT review
+gate for that exact code revision with the documented limits. It does not
+approve production use, automatic QuantMeridian sync-back, or transfer of SXU
+ownership. QuantMeridian remains the accepted integrated implementation until
+its separate integration and ownership gates are reviewed.
