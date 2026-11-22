@@ -4,12 +4,22 @@
 
 ## Planning documents
 
+- [Canonical handoff](docs/handoff.md): current status, newest checkpoint,
+  stopping point, ordered priorities, verification, and next pickup. Read it
+  first.
 - [Initial specification](docs/SPEC.md): scope, requirements, and acceptance criteria.
-- [Migration plan](docs/PLAN.md): extraction, parity, UAT, and integration gates.
-- [Roadmap](docs/ROADMAP.md): sequenced milestones and decision points.
+- [Migration plan](docs/PLAN.md): extraction, parity, UAT, and integration gates;
+  the handoff owns current project order.
+- [Roadmap](docs/ROADMAP.md): milestone background and decision points; the
+  handoff owns current project order.
 - [Extraction record](docs/EXTRACTION.md): pinned source revision, included scope, and local validation.
+- [Handoff workflow](docs/HANDOFF_WORKFLOW.md): Git and filesystem checkpoint
+  commands, hooks, CI, and recovery.
 
-The first port is under UAT. The planning gates and ownership switch are still open.
+The master handoff records the current gate status and next pickup.
+
+Contributors and agents should read the master handoff's current state and
+newest entry before beginning work. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Relationship to QuantMeridian
 
@@ -37,13 +47,20 @@ ephemeral credential. Override `SXU_PORT`, `SXU_WEB_PORT`, or `SXU_PYTHON` if
 needed. The browser Synthetic PoC is visibly labeled SIM; the workspace uses
 the Python service for verified user-book solves.
 
-For the copied unit and contract tests:
+For local documentation, unit, contract, parity, and build checks:
 
 ```bash
+npm run docs:check
 npm run typecheck
 npm test
 npm run test:python
+npm run test:handoff
+npm run test:parity
+npm run build
 ```
+
+The parity check uses the recorded QuantMeridian source revision and fictional
+fixtures; it reports separately when a local QuantMeridian checkout is absent.
 
 ## Browser UAT check
 

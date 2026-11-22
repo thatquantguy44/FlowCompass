@@ -1,10 +1,13 @@
 # FlowCompass: initial migration plan
 
-**Status:** Initial local port prepared (2026-11-22); parity, UAT, and sync-back gates remain open. See [SPEC.md](SPEC.md) for requirements and [ROADMAP.md](ROADMAP.md) for release gates.
+**Status:** Initial migration plan recorded 2026-11-22. For the current project
+state, stopping point, and ordered priorities, read the newest entry of
+[handoff.md](handoff.md). See [SPEC.md](SPEC.md) for requirements and
+[ROADMAP.md](ROADMAP.md) for release gates.
 
 ## Repository responsibilities
 
-| Repository | Current port stage | Intended state after accepted parity |
+| Repository | Stage at initial port (2026-11-22) | Intended state after accepted parity |
 |---|---|---|
 | [FlowCompass](https://github.com/thatquantguy44/FlowCompass) | Initial standalone code candidate prepared for UAT | Development and UAT source for the portable SXU front end and engine |
 | [QuantMeridian](https://github.com/thatquantguy44/QuantMeridian) | Current SXU implementation and terminal integration | Terminal integration and consumer of a reviewed, identifiable FlowCompass revision |
