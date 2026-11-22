@@ -50,3 +50,37 @@ these cases only; keyboard and mobile usability and owner acceptance require
 their own evidence.
 
 The first local run is recorded in [dual-runtime comparison evidence](PARITY_EVIDENCE.md).
+
+## Keyboard and mobile review
+
+Run the browser suite with `npm run test:e2e`. When using an installed system
+Chromium on Linux, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium`.
+The review matrix is 320×568 and 390×844 phones, 768×1024 tablet, and
+1440×900 desktop. The phone checks also exercise emulated touch input.
+
+The keyboard path covers loading the fictional sample, solving, changing an
+obligation, clearing a stale result, guide opening and closing, focus trapping
+and restoration, tab and scenario selection, and horizontal scrolling of a
+funding table and the synthetic transport network. The viewport path covers
+page overflow, visible provenance, source editing, local table scrolling,
+verified and infeasible results, and copying a synthetic scenario to the
+workspace. All cases use fictional inputs.
+
+### Defect record
+
+| ID | Status | Finding | Resolution |
+| --- | --- | --- | --- |
+| UAT-K01 | Resolved | The guide declared itself modal but Tab could leave it and focus did not return to Guide on close. | Trap focus, restore the opener, and test Escape and Tab cycling. |
+| UAT-K02 | Resolved | Workspace and guide tabs and synthetic scenario radios lacked arrow-key navigation and a single tab stop. | Add roving tab stops with Arrow/Home/End behavior and browser checks. |
+| UAT-K03 | Resolved | Browser-default focus outlines were nearly black against the dark workbench, and selected tabs clipped an outside outline. | Add a visible amber keyboard focus outline and a white inset outline for tabs. |
+| UAT-K04 | Resolved | The verified funding table could scroll on a phone but had no keyboard-focusable scroll region. | Name and focus the local horizontal scroll region. |
+| UAT-K05 | Resolved | Informational SVG network nodes were announced as buttons without an activation action. | Label them as focusable groups; the transportation tableau remains the table equivalent. |
+| UAT-M01 | Resolved | At phone widths, header overflow hid SIM provenance and the workspace status badge. | Wrap controls so both badges remain visible. |
+| UAT-M02 | Resolved | The point-in-time import JSON example was clipped inside its panel. | Wrap the long code example. |
+| UAT-M03 | Resolved | The synthetic transport network shrank 1000px coordinates into a phone width, making labels unreadable. | Keep the SVG at least 850px wide in a named, keyboard-scrollable region with a mobile scroll hint. |
+
+The [revision-pinned owner review record](UAT_DECISION.md) contains the tested
+candidate revision and decision status. The [master handoff](handoff.md)
+records current verification and next pickup.
+Browser viewport and emulated touch checks do not replace a physical-device or
+screen-reader review.

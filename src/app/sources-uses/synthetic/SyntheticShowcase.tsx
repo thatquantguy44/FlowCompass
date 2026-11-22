@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { CircleAlert, Copy, MousePointerClick, RotateCcw, ShieldCheck, Sigma } from "lucide-react";
 import { Panel } from "@/components/ui/Panel";
 import {
@@ -34,6 +34,18 @@ export function SyntheticShowcase({ onCopyToWorkspace }: { onCopyToWorkspace: (p
   const knobsActive = JSON.stringify(knobs) !== JSON.stringify(NEUTRAL_KNOBS);
 
   const selectScenario = (id: string) => { setScenarioId(id); setKnobs(NEUTRAL_KNOBS); setSelectedLane(null); };
+  const moveScenario = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+    const options = Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[role="radio"]') ?? []);
+    if (!options.length) return;
+    const current = options.indexOf(event.currentTarget);
+    const forward = event.key === "ArrowRight" || event.key === "ArrowDown";
+    const next = event.key === "Home" ? 0 : event.key === "End" ? options.length - 1
+      : (current + (forward ? 1 : -1) + options.length) % options.length;
+    event.preventDefault();
+    options[next].focus();
+    options[next].click();
+  };
   const toggleLane = (key: string) => setKnobs((k) => ({
     ...k, deniedLanes: k.deniedLanes.includes(key) ? k.deniedLanes.filter((x) => x !== key) : [...k.deniedLanes, key],
   }));
@@ -59,7 +71,7 @@ export function SyntheticShowcase({ onCopyToWorkspace }: { onCopyToWorkspace: (p
           const r = scenarioResults[s.id];
           const active = s.id === scenarioId;
           return (
-            <button key={s.id} type="button" role="radio" aria-checked={active} onClick={() => selectScenario(s.id)}
+            <button key={s.id} type="button" role="radio" aria-checked={active} tabIndex={active ? 0 : -1} onClick={() => selectScenario(s.id)} onKeyDown={moveScenario}
               className={`group rounded-lg border p-3 text-left transition ${active ? "border-term-amber/60 bg-term-amber/[0.07] shadow-glow" : "border-term-border bg-term-panel hover:border-term-text-mute"}`}>
               <div className="flex items-center justify-between">
                 <span className={`text-[9px] font-semibold uppercase tracking-[0.18em] ${active ? "text-term-amber" : "text-term-text-mute"}`}>{s.kicker}</span>
