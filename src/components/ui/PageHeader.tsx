@@ -28,7 +28,7 @@ export function PageHeader({
         <h1 className="truncate text-sm font-semibold text-term-text">{title}</h1>
         {desc && <span className="hidden text-2xs text-term-text-mute md:inline">{desc}</span>}
       </div>
-      <div className="flex min-w-0 items-center gap-2 overflow-x-auto">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         {asOf && (
           <span
             className="tnum rounded-sm border border-term-border bg-term-panel-2 px-1.5 py-px text-3xs font-semibold uppercase tracking-wide text-term-text-dim"
