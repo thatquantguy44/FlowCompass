@@ -9,7 +9,9 @@ const python = path.join(root, ".data", "venv", process.platform === "win32" ? "
 if (!existsSync(python)) throw new Error("Run `npm run setup:sxu` first.");
 const argumentsForPython = process.argv[2] === "--parity"
   ? ["scripts/verify-sxu-parity.py", ...process.argv.slice(3)]
-  : ["-m", "pytest", "services/sources_uses_api/tests", "-q"];
+  : process.argv[2] === "--dual-parity"
+    ? ["scripts/verify-sxu-dual-runtime.py", ...process.argv.slice(3)]
+    : ["-m", "pytest", "services/sources_uses_api/tests", "-q"];
 const result = spawnSync(python, argumentsForPython, {
   cwd: root,
   stdio: "inherit",

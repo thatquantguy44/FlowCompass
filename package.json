@@ -20,6 +20,8 @@
     "pretest:python": "node scripts/handoff.mjs check-local",
     "test:parity": "node scripts/test-python.mjs --parity",
     "pretest:parity": "node scripts/handoff.mjs check-local",
+    "test:parity:dual": "node scripts/test-python.mjs --dual-parity",
+    "pretest:parity:dual": "node scripts/handoff.mjs check-local",
     "test:e2e": "playwright test",
     "pretest:e2e": "node scripts/handoff.mjs check-local",
     "test:handoff": "node --test tests/handoff-git.test.mjs tests/handoff-fs.test.mjs",

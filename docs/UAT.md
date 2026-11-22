@@ -35,3 +35,18 @@ commands run, the two test outcomes, browser/OS, and any defect links. This
 smoke check supports the standalone workflow gate; it does not establish
 independent parity with the pinned QuantMeridian baseline or complete wider
 keyboard and viewport UAT.
+
+## Dual-runtime baseline comparison
+
+With the pinned QuantMeridian Git commit available in a sibling checkout, run
+`npm run test:parity:dual` from FlowCompass, or pass its location with
+`npm run test:parity:dual -- --qm /path/to/QuantMeridian`. The command executes
+both services against the same fictional haircut, priority, and infeasible
+requests. It also compares the invalid-contract response and verifies that a
+fault-injected unverified solve exposes no allocation. Record the FlowCompass
+commit, QuantMeridian pinned commit, command, passing cases or exact discrepancy,
+and Python/solver versions with the UAT result. A passing comparison covers
+these cases only; keyboard and mobile usability and owner acceptance require
+their own evidence.
+
+The first local run is recorded in [dual-runtime comparison evidence](PARITY_EVIDENCE.md).
