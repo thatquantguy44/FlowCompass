@@ -7,21 +7,30 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** PR 1 is merged; draft PR 2 contains direct parity against pinned QuantMeridian source. This branch has keyboard and mobile UAT fixes with a passing local browser suite; owner acceptance, remote CI, and QuantMeridian sync-back remain open.
-- **Work performed:** Ran keyboard, viewport, and emulated-touch UAT; repaired guide focus handling, keyboard selection and focus cues, mobile header and import guidance, and horizontal chart/table access; added browser checks and a resolved defect record.
-- **Stopping point:** The UAT code and tests are ready for a checkpoint. The exact committed candidate revision still needs to be added to the review record before the owner makes a parity and UAT decision.
+- **Project status:** Draft PR 2 contains direct parity, and FlowCompass candidate `40abc1ebc290bc3c87ba1985c696d746918466b5` has completed local keyboard and mobile UAT. Its revision-pinned review record awaits an owner decision; remote CI and QuantMeridian sync-back remain open.
+- **Work performed:** Reran direct and fixture parity, Python and TypeScript tests against the committed UAT candidate, pinned the exact FlowCompass and QuantMeridian revisions in the evidence, and prepared an owner decision record with limits stated.
+- **Stopping point:** All listed local checks pass and eight UAT findings are resolved on the candidate revision. No owner acceptance or change request has been received; GitHub Actions remains blocked and QuantMeridian sync-back has not occurred.
 - **Highest priority:** Record owner parity and UAT decision
-- **Next pickup:** Commit the UAT candidate, rerun direct parity against its exact revision, record that revision and UAT evidence, then request the owner's acceptance or change decision.
-- **Verification:** This checkpoint: 14 Chromium browser tests passed across keyboard, 320×568 and 390×844 phones, 768×1024 tablet, 1440×900 desktop, and phone touch emulation; typecheck, build, 432 TypeScript tests, 24 checkpoint-policy tests, and 17 Markdown link/anchor checks passed. Python 255 and dual parity were carried forward from the prior checkpoint and will be rerun against the committed candidate. Physical phones and screen readers were not tested. Remote CI remains blocked by the previously observed account payment or spending-limit issue.
+- **Next pickup:** Have the repository owner review `docs/UAT_DECISION.md` for candidate `40abc1ebc290bc3c87ba1985c696d746918466b5`, then record the explicit acceptance or change request in a new checkpoint.
+- **Verification:** On the committed candidate, direct dual-runtime parity, pinned fixture parity, 255 Python tests, and 432 TypeScript tests passed; 18 Markdown link/anchor checks and full reachable handoff history (12 commits) passed. Carried forward from the candidate checkpoint: 14 Chromium browser tests, typecheck, build, and 24 checkpoint-policy tests passed. Physical phones, screen readers, and PostgreSQL integration tests were not exercised. Remote CI remains blocked by the previously observed account payment or spending-limit issue.
 
 ## Next up
 
-1. **Record owner parity and UAT decision** — Pin the completed UAT candidate revision, review parity and UAT evidence and limitations, and record owner acceptance or required changes.
+1. **Record owner parity and UAT decision** — Review the exact candidate `40abc1ebc290bc3c87ba1985c696d746918466b5` and its documented limitations, then record owner acceptance or required changes.
 2. **Restore GitHub Actions execution** — Resolve the account payment or spending-limit block and rerun both required workflow jobs.
 3. **Promote an accepted FlowCompass revision into QuantMeridian** — Review files outside the local port manifest, pin an exact revision, run terminal contract and rollback checks, and record the integration result.
 4. **Decide ongoing SXU ownership and release procedure** — Record which repository owns model, UI, contracts, fixtures, and terminal integration after the first accepted sync-back.
 
 ## Checkpoints
+
+### 2026-11-22T20:18:53Z — Pin UAT evidence for owner review
+
+- **Project status:** Draft PR 2 contains direct parity, and FlowCompass candidate `40abc1ebc290bc3c87ba1985c696d746918466b5` has completed local keyboard and mobile UAT. Its revision-pinned review record awaits an owner decision; remote CI and QuantMeridian sync-back remain open.
+- **Work performed:** Reran direct and fixture parity, Python and TypeScript tests against the committed UAT candidate, pinned the exact FlowCompass and QuantMeridian revisions in the evidence, and prepared an owner decision record with limits stated.
+- **Stopping point:** All listed local checks pass and eight UAT findings are resolved on the candidate revision. No owner acceptance or change request has been received; GitHub Actions remains blocked and QuantMeridian sync-back has not occurred.
+- **Highest priority:** Record owner parity and UAT decision
+- **Next pickup:** Have the repository owner review `docs/UAT_DECISION.md` for candidate `40abc1ebc290bc3c87ba1985c696d746918466b5`, then record the explicit acceptance or change request in a new checkpoint.
+- **Verification:** On the committed candidate, direct dual-runtime parity, pinned fixture parity, 255 Python tests, and 432 TypeScript tests passed; 18 Markdown link/anchor checks and full reachable handoff history (12 commits) passed. Carried forward from the candidate checkpoint: 14 Chromium browser tests, typecheck, build, and 24 checkpoint-policy tests passed. Physical phones, screen readers, and PostgreSQL integration tests were not exercised. Remote CI remains blocked by the previously observed account payment or spending-limit issue.
 
 ### 2026-11-22T20:14:53Z — Complete keyboard and mobile UAT candidate
 
@@ -63,8 +72,12 @@ checkpoint context and does not replace human review.
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "a763a86ae506e479077528bed63ba93dde6b0e2f",
+  "prior_head": "1bd569cfaa77d2996c91c4b958ccf1ec85100ff4",
   "recent_commits": [
+    {
+      "sha": "1bd569cfaa77d2996c91c4b958ccf1ec85100ff4",
+      "subject": "fix: complete SXU keyboard and mobile UAT"
+    },
     {
       "sha": "a763a86ae506e479077528bed63ba93dde6b0e2f",
       "subject": "feat: compare pinned SXU runtimes"
@@ -80,27 +93,14 @@ checkpoint context and does not replace human review.
     {
       "sha": "4a8a3221849fc0cfd7996059efeac453cd981a2d",
       "subject": "feat: enforce canonical handoff and pinned SXU parity"
-    },
-    {
-      "sha": "72ee5585f5bdbfba58c21b899f6b8255d188be16",
-      "subject": "test: add portable SXU browser UAT and local port checks"
     }
   ],
   "changed_paths": [
+    "docs/PARITY_EVIDENCE.md",
     "docs/UAT.md",
-    "src/app/globals.css",
-    "src/app/sources-uses/WorkspacePointInTime.tsx",
-    "src/app/sources-uses/WorkspaceSolver.tsx",
-    "src/app/sources-uses/page.tsx",
-    "src/app/sources-uses/synthetic/SyntheticShowcase.tsx",
-    "src/app/sources-uses/synthetic/TransportNetwork.tsx",
-    "src/components/guides/GuideDrawer.tsx",
-    "src/components/ui/PageHeader.tsx",
-    "tests/e2e/sxu-keyboard.spec.ts",
-    "tests/e2e/sxu-mobile.spec.ts",
-    "tests/e2e/sxu-synthetic-mobile.spec.ts"
+    "docs/UAT_DECISION.md"
   ],
-  "project_digest": "sha256:e179f792a7cee311064a4633d41f7ae48df15b5e12eedcea52b93abdc41039d7",
-  "reviewed_digest": "053eabd511acd23a004f5f76181497cfb51f59a57b6275407547294b3c930195"
+  "project_digest": "sha256:a56dd7093b0c0f3ba29ced028bfb6341f07666715d8f899e691d4738a7621b91",
+  "reviewed_digest": "f7a182ce9bc67223923039ef6f901e2f036b67d938dd35df7fdae583b13a53a5"
 }
 <!-- handoff:generated:end -->
