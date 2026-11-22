@@ -59,8 +59,29 @@ npm run test:parity
 npm run build
 ```
 
-The parity check uses the recorded QuantMeridian source revision and fictional
-fixtures; it reports separately when a local QuantMeridian checkout is absent.
+`test:parity` checks the FlowCompass service against fictional fixture results
+from the recorded QuantMeridian revision. It checks the fixture's pinned Git
+blob and reports when a local QuantMeridian checkout is absent. To compare both
+running implementations directly, use a local QuantMeridian checkout that
+contains commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145`:
+
+```bash
+npm run test:parity:dual
+# If the checkout is not at ../QuantMeridian:
+npm run test:parity:dual -- --qm /path/to/QuantMeridian
+```
+
+The dual-runtime command extracts the service and optimization core from that
+exact Git commit into a temporary directory and runs them in a separate Python
+process from FlowCompass. It compares three fictional solves, invalid-request
+behavior, and a fault-injected unverified result. Stable numerical outputs use
+absolute tolerance `1e-7` and relative tolerance `1e-9`; solver timing and
+installed SciPy version are excluded. A missing checkout or pinned Git object
+fails this command with recovery instructions. The GitHub workflow runs the
+fixture check and does not check out the private QuantMeridian source.
+Both source trees use the local Python environment, so this tests source
+behavior under shared dependencies rather than separate dependency builds.
+Record a dual-runtime result separately in [UAT evidence](docs/UAT.md).
 
 ## Browser UAT check
 
