@@ -10,7 +10,7 @@ FlowCompass will provide an independent home for the Sources & Uses (SXU) front 
 
 The research question for later model work is whether a proposed funding decision is better under its stated assumptions. The engineering requirement here is narrower: move the existing SXU workflow into a reproducible standalone project while preserving the behavior and evidence needed to compare it with QuantMeridian.
 
-**Current baseline:** QuantMeridian remains the accepted SXU implementation. An initial FlowCompass port from commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` has been prepared for UAT; independent parity, the ownership switch, and sync-back remain open. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
+**Current baseline:** QuantMeridian remains the accepted integrated SXU implementation. The FlowCompass port from commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` has an [owner-accepted parity and browser UAT review](UAT_DECISION.md) pinned to FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`. Sync-back and the ownership switch remain open; see the [master handoff](handoff.md) for current status. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
 
 ## Requirements
 

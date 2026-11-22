@@ -13,6 +13,8 @@
 - [Roadmap](docs/ROADMAP.md): milestone background and decision points; the
   handoff owns current project order.
 - [Extraction record](docs/EXTRACTION.md): pinned source revision, included scope, and local validation.
+- [Owner parity and UAT decision](docs/UAT_DECISION.md): accepted code revision,
+  evidence, and limits of the FC-001 review gate.
 - [Handoff workflow](docs/HANDOFF_WORKFLOW.md): Git and filesystem checkpoint
   commands, hooks, CI, and recovery.
 
@@ -27,7 +29,10 @@ newest entry before beginning work. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **QuantMeridian** hosts the integrated SXU module and is the destination for validated FlowCompass changes.
 - Changes will be brought back to QuantMeridian through reviewed integration. Repository synchronization has not been automated.
 
-The QuantMeridian link requires access to that private repository. Its current SXU implementation remains the accepted baseline until parity and the ownership switch are reviewed.
+The QuantMeridian link requires access to that private repository. The owner
+accepted FlowCompass's pinned parity and browser UAT review; QuantMeridian's
+current SXU implementation remains the accepted integrated baseline until the
+separate sync-back and ownership gates are reviewed.
 
 ## Local development
 
