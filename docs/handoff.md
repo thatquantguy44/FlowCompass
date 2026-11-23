@@ -7,19 +7,27 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** Slice 2 and its Guide-test follow-up are locally verified on `codex/sxu-current-state-port`. The SXU-only frame remains intact, and the pinned Chromium 141 suite now passes all 26 cases. Full current-state owner UAT remains pending; completed writable-history identity cleanup and the owner's manual hosted-copy follow-up are unchanged.
-- **Work performed:** Preserved every existing Guide focus assertion and waited for loaded section navigation before checking tab order. Added a controlled-loading case that holds and releases the local help request, verifies focus containment and retention as content arrives, and checks Escape/opener restoration. Recorded the prior EGM review, baseline diagnosis and current passing checks in `docs/SXU_SLICE2_VERIFICATION.md`.
-- **Stopping point:** The Guide test timing gap is resolved with a test-only change. Both Guide cases passed five repetitions and the complete 26-case suite passed on Chromium 141. Application, service, contracts, portable files and visual captures are unchanged. Slice 3 commands, Guide destinations/disclosure focus and local status adapters remain next.
-- **Highest priority:** Complete shell commands and interaction/status adapters
-- **Next pickup:** Implement slice 3 from `docs/SXU_PORT_AUDIT.md`: SXU-only command search/hotkeys, Guide disclosure focus and standalone Full page/Browse guides destinations, and truthful local ticker/status adapters. Preserve SIM scopes, hash links and drawer/modal focus, including the controlled-loading regression check. The owner separately handles the prepared GitHub Support request.
-- **Verification:** On pinned Chromium 141.0.7390.37, both Guide cases passed five repetitions each (10/10) and the complete real-service browser suite passed 26/26. The earlier 24/25 failure was isolated to the existing Guide test's async-content assumption and reproduced with a controlled pre-slice probe. A fresh EGM-Lite Goldfish review of the follow-up returned LGTM after reading the full diff and runtime evidence. All 30 reachable pre-change commits passed handoff validation. The earlier 432-unit-test/typecheck/build and visual results are carried forward on unchanged application source; those suites were not rerun for this test-only fix. Default browser setup, physical-device, screen-reader, production and hosted-CI passes are not claimed.
+- **Project status:** Slice 3 is implemented and locally verified on `codex/sxu-current-state-port`: SXU-only command search/shortcuts, full-page Guides, disclosure focus and explicit local status presentation are complete. Full current-state owner UAT is the next gate. Writable-history identity cleanup and the owner's separate hosted-copy follow-up are unchanged.
+- **Work performed:** Added four local commands with keyboard/mouse/touch selection and modal/typing guards, searchable SXU-only Guide library/readers with deep links and print layout, pinned disclosure-focus parity and static capability labels without provider probes or extra SIM switches. Added 17 browser cases, inspected 13 local/reference captures and documented source comparisons and limitations in `docs/SXU_SLICE3_VERIFICATION.md`. Corrected the earlier Browse guides description: that existing button opens workspace templates, whose workflow is preserved and tested.
+- **Stopping point:** Slice 3 implementation and automated checks are complete; the candidate and evidence are prepared for owner UAT. All 171 portable files still match the pinned QuantMeridian source. No model, service, contract, preference key, manifest, QuantMeridian source or promotion pin changed. The earlier Guide-route gap is resolved; complete current-state acceptance remains unclaimed.
+- **Highest priority:** Review current-state UAT and promote increments
+- **Next pickup:** Review the exact FlowCompass candidate and `docs/SXU_SLICE3_VERIFICATION.md`, including desktop/mobile captures, command and Guide workflows, truthful local-service differences and remaining test limits. Record the owner's current-state UAT decision before claiming FC-AC-006. Promote only reviewed increments through the existing manifest and QuantMeridian gate; terminal-only changes require their own integration review. The owner separately handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 432 unit tests passed with 11 optional database tests skipped. All 43 real-service browser cases passed on pinned Chromium 141, including the 26 prior workflows, controlled Guide failures/disclosures, command/modal/typing guards, modified-number key events, print media and phone touch checks. All 171 portable Git blobs match the pin; 13 captures were inspected with reference identities masked. Local visual inspection had zero console errors or uncaught exceptions and retained two React Router future-flag warnings; existing Vite import/chunk warnings remain. A fresh EGM-Lite Goldfish diff review returned LGTM after the complete 29-file scope, images and runtime evidence were reviewed. Documentation checks passed for 112 Markdown files and all 31 reachable pre-change commits passed handoff validation. Python-only/dual parity, actual OS print/PDF, physical-device, screen-reader, production and hosted-CI passes are not claimed.
 
 ## Next up
 
-1. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and standalone guide destinations, and truthful local ticker/status presentation, with keyboard and mobile checks.
-2. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate. Track the owner's separate hosted-copy cleanup without presenting it as completed.
+1. **Review current-state UAT and promote increments** — Review the exact slice 3 candidate, visual/functional evidence and standalone differences, record the owner's acceptance decision, then promote reviewed increments through the manifest and QuantMeridian gate. Keep the owner's hosted-copy cleanup separate.
 
 ## Checkpoints
+
+### 2026-11-23T14:00:47Z — Complete SXU commands, Guides and local status adapters
+
+- **Project status:** Slice 3 is implemented and locally verified on `codex/sxu-current-state-port`: SXU-only command search/shortcuts, full-page Guides, disclosure focus and explicit local status presentation are complete. Full current-state owner UAT is the next gate. Writable-history identity cleanup and the owner's separate hosted-copy follow-up are unchanged.
+- **Work performed:** Added four local commands with keyboard/mouse/touch selection and modal/typing guards, searchable SXU-only Guide library/readers with deep links and print layout, pinned disclosure-focus parity and static capability labels without provider probes or extra SIM switches. Added 17 browser cases, inspected 13 local/reference captures and documented source comparisons and limitations in `docs/SXU_SLICE3_VERIFICATION.md`. Corrected the earlier Browse guides description: that existing button opens workspace templates, whose workflow is preserved and tested.
+- **Stopping point:** Slice 3 implementation and automated checks are complete; the candidate and evidence are prepared for owner UAT. All 171 portable files still match the pinned QuantMeridian source. No model, service, contract, preference key, manifest, QuantMeridian source or promotion pin changed. The earlier Guide-route gap is resolved; complete current-state acceptance remains unclaimed.
+- **Highest priority:** Review current-state UAT and promote increments
+- **Next pickup:** Review the exact FlowCompass candidate and `docs/SXU_SLICE3_VERIFICATION.md`, including desktop/mobile captures, command and Guide workflows, truthful local-service differences and remaining test limits. Record the owner's current-state UAT decision before claiming FC-AC-006. Promote only reviewed increments through the existing manifest and QuantMeridian gate; terminal-only changes require their own integration review. The owner separately handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 432 unit tests passed with 11 optional database tests skipped. All 43 real-service browser cases passed on pinned Chromium 141, including the 26 prior workflows, controlled Guide failures/disclosures, command/modal/typing guards, modified-number key events, print media and phone touch checks. All 171 portable Git blobs match the pin; 13 captures were inspected with reference identities masked. Local visual inspection had zero console errors or uncaught exceptions and retained two React Router future-flag warnings; existing Vite import/chunk warnings remain. A fresh EGM-Lite Goldfish diff review returned LGTM after the complete 29-file scope, images and runtime evidence were reviewed. Documentation checks passed for 112 Markdown files and all 31 reachable pre-change commits passed handoff validation. Python-only/dual parity, actual OS print/PDF, physical-device, screen-reader, production and hosted-CI passes are not claimed.
 
 ### 2026-11-23T13:23:09Z — Stabilize Guide focus verification after asynchronous loading
 
@@ -200,8 +208,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "42a077720976435fa7d6e1a60e3e489bc91eeb7d",
+  "prior_head": "4021b7cd34a41914edbbf93ce2e7dc2c9697123a",
   "recent_commits": [
+    {
+      "sha": "4021b7cd34a41914edbbf93ce2e7dc2c9697123a",
+      "subject": "test: wait for guide content before checking focus"
+    },
     {
       "sha": "42a077720976435fa7d6e1a60e3e489bc91eeb7d",
       "subject": "feat: add SXU-only terminal frame and routing"
@@ -217,17 +229,39 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "45c0146bded94944fbd0f9d09ea4f141f95aa7ba",
       "subject": "docs: record authorized identity cutover and passing promotion checks"
-    },
-    {
-      "sha": "6d7c303ed75e4cc8ed4a425806544da38307a600",
-      "subject": "docs: normalize proposed identity repin patch"
     }
   ],
   "changed_paths": [
+    "README.md",
+    "docs/SXU_PORT_AUDIT.md",
     "docs/SXU_SLICE2_VERIFICATION.md",
-    "tests/e2e/sxu-keyboard.spec.ts"
+    "docs/SXU_SLICE3_VERIFICATION.md",
+    "docs/evidence/sxu-slice3/commands-1440.png",
+    "docs/evidence/sxu-slice3/commands-320.png",
+    "docs/evidence/sxu-slice3/commands-390.png",
+    "docs/evidence/sxu-slice3/guide-1440.png",
+    "docs/evidence/sxu-slice3/guide-320.png",
+    "docs/evidence/sxu-slice3/guide-390.png",
+    "docs/evidence/sxu-slice3/guide-768.png",
+    "docs/evidence/sxu-slice3/library-1440.png",
+    "docs/evidence/sxu-slice3/library-390.png",
+    "docs/evidence/sxu-slice3/reference-commands-1440.png",
+    "docs/evidence/sxu-slice3/reference-guide-1440.png",
+    "docs/evidence/sxu-slice3/reference-guide-390.png",
+    "docs/evidence/sxu-slice3/workbench-1440.png",
+    "src/App.tsx",
+    "src/components/guides/GuideDrawer.tsx",
+    "src/components/guides/GuidePages.tsx",
+    "src/components/guides/MarkdownView.tsx",
+    "src/components/shell/AppShell.tsx",
+    "src/components/shell/CommandPalette.tsx",
+    "src/components/shell/LocalStatus.tsx",
+    "src/components/shell/Sidebar.tsx",
+    "tests/e2e/sxu-commands.spec.ts",
+    "tests/e2e/sxu-guides.spec.ts",
+    "tests/e2e/sxu-local-status.spec.ts"
   ],
-  "project_digest": "sha256:81b2755387a9e558a3cb22c588f2941921d0e14695e7899baabd07702ab426bb",
-  "reviewed_digest": "430b3177dea38bffb8ebe8c4f23131f8a8094f697b270cff00e9e9279e7d42f2"
+  "project_digest": "sha256:a320a9c0ed9d19bbf20598b1cacce93f00f7541bf7a753e990d876ed8bb9ebbc",
+  "reviewed_digest": "fb4af2b2fd0f9ec6ca40cfa943c2d3aa8d7df50fd5a4ca4b9001afaf1105769b"
 }
 <!-- handoff:generated:end -->

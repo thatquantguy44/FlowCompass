@@ -101,12 +101,15 @@ contract baseline need no new economic rule.
 
 ### Slice 3: shell commands, guide focus and status adapters
 
-**Status:** Follows the frame.
+**Status:** Implemented and locally verified on 2026-11-23; see
+[slice 3 evidence and standalone adaptations](SXU_SLICE3_VERIFICATION.md).
+The complete current-state port still awaits owner UAT.
 
 - Add SXU-only command search and keyboard shortcuts; preserve guide/modal
   focus trapping, Escape handling and focus restoration. Align guide
   disclosure focus behavior with the pinned source, and resolve the existing
-  standalone Full page/Browse guides destinations.
+  standalone Full page and Guide library destinations. The existing module's
+  Browse guides button opens workspace templates and retains that workflow.
 - Adapt ticker/status presentation to the available local capabilities. Keep
   SIM and snapshot scopes clear and prevent unsupported navigation or provider
   requests.

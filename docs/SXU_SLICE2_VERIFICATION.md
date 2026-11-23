@@ -142,3 +142,12 @@ working Guide drawer until those destinations are adapted in slice 3.
 Slice 4 still requires exact-candidate owner UAT and a recorded decision on
 remaining standalone differences. No QuantMeridian files, promotion pin or
 production deployment were changed by this slice.
+
+## 2026-11-23 clarification after slice 3
+
+The earlier description of Browse guides as an unsupported documentation
+destination was inaccurate: that existing module button opens workspace
+templates. Slice 3 preserves it and adds a separate SXU documentation library
+through command search and the full-page reader. Full page Guide links are now
+implemented. See [slice 3 verification](SXU_SLICE3_VERIFICATION.md) for current
+behavior and results; the prior sections record their earlier checkpoints.

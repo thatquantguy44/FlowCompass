@@ -51,7 +51,7 @@ export function Sidebar({ collapsed, mobileOpen, onClose }: { collapsed: boolean
   return (
     <>
       <nav id="desktop-module-navigation" aria-label="Module navigation" className={clsx(
-        "hidden shrink-0 flex-col border-r border-term-border bg-term-panel md:flex",
+        "hidden shrink-0 flex-col border-r border-term-border bg-term-panel md:flex print:hidden",
         collapsed ? "w-12" : "w-52",
       )}>
         <ModuleLinks collapsed={collapsed} />
@@ -76,7 +76,7 @@ export function Sidebar({ collapsed, mobileOpen, onClose }: { collapsed: boolean
             first.focus();
           }
         }}
-        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-black/60 p-0 text-term-text backdrop:bg-transparent"
+        className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none border-0 bg-black/60 p-0 text-term-text backdrop:bg-transparent print:hidden"
       >
         <div className="flex h-full w-52 flex-col border-r border-term-border bg-term-panel">
           <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-term-border px-3">

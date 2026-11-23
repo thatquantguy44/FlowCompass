@@ -1,6 +1,7 @@
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SourcesUses from "./app/sources-uses/page";
 import { AppShell } from "./components/shell/AppShell";
+import { GuideLibrary, GuideReader } from "./components/guides/GuidePages";
 import { SimModeProvider } from "./lib/simMode";
 
 function SxuRoute() {
@@ -8,6 +9,11 @@ function SxuRoute() {
   if (pathname === "/sources-uses") return <SourcesUses />;
   // Canonicalize every accepted SXU URL before mounting its hash-initialized page.
   return <Navigate to={{ pathname: "/sources-uses", search, hash }} replace />;
+}
+
+function OpenSxuGuide() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: "/guides/SXU/help", search, hash }} replace />;
 }
 
 function NotFound() {
@@ -28,6 +34,10 @@ export function App() {
         <Routes>
           <Route path="/" element={<SxuRoute />} />
           <Route path="/sources-uses" element={<SxuRoute />} />
+          <Route path="/guides" element={<GuideLibrary />} />
+          <Route path="/guides/SXU" element={<OpenSxuGuide />} />
+          <Route path="/guides/SXU/help" element={<GuideReader key="help" doc="help" />} />
+          <Route path="/guides/SXU/whitepaper" element={<GuideReader key="whitepaper" doc="whitepaper" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AppShell>

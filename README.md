@@ -10,7 +10,9 @@ over time. The [current-state audit](docs/SXU_PORT_AUDIT.md) pins QuantMeridian
 revision `d19e30c10dca28f951b379dd6f3294d24c1cda45` and records all 171 portable
 files matching this port. The SXU-only terminal frame and routing are implemented
 with [slice 2 browser and visual evidence](docs/SXU_SLICE2_VERIFICATION.md).
-Shell commands, guide/status adapters and owner UAT follow. The
+SXU-only commands, full-page Guides and local status adapters are implemented
+with [slice 3 verification](docs/SXU_SLICE3_VERIFICATION.md). Owner UAT review
+is next. The
 earlier accepted revision remains historical evidence, not proof of parity
 with a newer QuantMeridian revision.
 
@@ -74,6 +76,15 @@ The root URL opens `/sources-uses`, retaining mode hashes and query parameters.
 The frame exposes only SXU, with a collapsible desktop sidebar and a phone
 navigation drawer. Market feeds are explicitly unavailable in this standalone
 workbench; the module's SIM switch keeps its existing scope.
+
+Open command search with the header button, Ctrl/⌘+K, or `/` outside text entry.
+Use arrow keys and Enter to select an SXU action; Escape closes the search.
+Alt+1 returns to SXU outside text fields and dialogs. Existing dialogs retain
+their keyboard control.
+
+The documentation library is at `/guides`, with full-page readers at
+`/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
+**Browse guides** button still opens its workspace templates.
 
 For local documentation, unit, contract, parity, and build checks:
 
