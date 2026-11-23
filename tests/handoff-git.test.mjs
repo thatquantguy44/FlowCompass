@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { chmodSync, cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { devNull } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,7 +21,7 @@ const START = "<!-- handoff:generated:start -->";
 const END = "<!-- handoff:generated:end -->";
 
 function run(cwd, command, args = [], input = undefined) {
-  const result = spawnSync(command, args, { cwd, input, encoding: "utf8", env: { ...process.env, GIT_CONFIG_NOSYSTEM: "1" } });
+  const result = spawnSync(command, args, { cwd, input, encoding: "utf8", env: { ...process.env, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: devNull } });
   return { ...result, combined: `${result.stdout ?? ""}${result.stderr ?? ""}` };
 }
 function good(cwd, command, args = [], input) {
@@ -105,6 +106,41 @@ test("bootstrap checkpoint and installed hook accept a real valid commit", t => 
   git(repo, "commit", "-qm", "valid model update");
   good(repo, "node", ["scripts/handoff.mjs", "check-history"]);
 });
+
+for (const outcome of ["accept", "reject", "default"]) {
+  test(`commit identity protection preserves chained checks (${outcome})`, t => {
+    const repo = fresh(t);
+    const prior = path.join(repo, ".git", "identity-hook");
+    mkdirSync(prior);
+    writeFileSync(path.join(prior, "pre-commit"), `#!/bin/sh
+git config --local user.name 'Inherited Identity'
+git config --local user.email 'inherited@example.invalid'
+touch .git/inherited-hook-ran
+${outcome === "reject" ? "echo 'Inherited policy rejected the commit' >&2\nexit 7" : "exit 0"}
+`);
+    chmodSync(path.join(prior, "pre-commit"), 0o755);
+    git(repo, "config", "handoff.originalHooksPath", ".git/identity-hook");
+    git(repo, "config", "user.name", "Private Maintainer");
+    git(repo, "config", "user.email", "private@example.invalid");
+    if (outcome !== "default") git(repo, "config", "handoff.preserveCommitIdentity", "true");
+    stageValid(repo);
+    const baseline = git(repo, "rev-parse", "HEAD");
+    if (outcome === "reject") {
+      bad(repo, "git", ["commit", "-qm", "rejected by inherited policy"], /Inherited policy rejected/);
+      assert.equal(git(repo, "rev-parse", "HEAD"), baseline);
+    } else {
+      git(repo, "commit", "-qm", "identity privacy checkpoint");
+      good(repo, "node", ["scripts/handoff.mjs", "check-history"]);
+      if (outcome === "accept") {
+        assert.equal(git(repo, "log", "-1", "--format=%an <%ae>|%cn <%ce>"),
+          "Private Maintainer <private@example.invalid>|Private Maintainer <private@example.invalid>");
+      }
+    }
+    assert.equal(readFileSync(path.join(repo, ".git", "inherited-hook-ran"), "utf8"), "");
+    assert.equal(git(repo, "config", "--local", "user.name"), outcome === "default" ? "Inherited Identity" : "Private Maintainer");
+    assert.equal(git(repo, "config", "--local", "user.email"), outcome === "default" ? "inherited@example.invalid" : "private@example.invalid");
+  });
+}
 
 test("actual pre-commit hook rejects a missing checkpoint and recovery succeeds", t => {
   const repo = fresh(t);

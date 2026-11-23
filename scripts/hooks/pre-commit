@@ -2,7 +2,23 @@
 set -e
 root=$(git rev-parse --show-toplevel)
 prior=$(git config --local --get handoff.originalHooksPath 2>/dev/null || true)
+preserve_identity=$(git config --local --type=bool --default=false --get handoff.preserveCommitIdentity)
+if [ "$preserve_identity" = true ]; then
+  identity_name=$(git config --local --get user.name)
+  identity_email=$(git config --local --get user.email)
+  [ -n "$identity_name" ] && [ -n "$identity_email" ] || exit 1
+  restore_identity() {
+    git config --local user.name "$identity_name"
+    git config --local user.email "$identity_email"
+  }
+  # Restore on rejection too: a chained hook can write config before failing.
+  trap restore_identity EXIT
+fi
 if [ -n "$prior" ] && [ -x "$prior/pre-commit" ]; then
   "$prior/pre-commit" "$@"
+fi
+if [ "$preserve_identity" = true ]; then
+  restore_identity
+  trap - EXIT
 fi
 exec node "$root/scripts/handoff.mjs" pre-commit

@@ -7,21 +7,32 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The current-source SXU audit and implementation branch remain in place. The identity-privacy audit found no owner-name references in working-tree files or stored file/tree objects, but nine existing Git commits retain personal author/committer metadata on shared history. Current project files and local plaintext Git metadata are clean; a full history scrub is not complete.
-- **Work performed:** Configured this checkout to use the verified GitHub account alias and noreply email for future commits, replaced the saved absolute prior-hook path with an equivalent relative path, and redacted 19 actor identities across seven local reflog files while preserving their recovery data. Added identity-privacy guidance to the specification and contributor instructions. No runtime code, portable files or existing commit IDs changed.
-- **Stopping point:** Safe local cleanup and the repository audit are complete. A decision on coordinated published-history redaction is pending; nine historical commit identities remain. The owner's untracked `.agents/` and `prompts/` content was scanned and left untouched. SXU terminal-frame implementation is still pending.
-- **Highest priority:** Review published Git history identity redaction
-- **Next pickup:** Decide whether to preserve shared history with the anonymous identity used going forward or prepare a coordinated history rewrite. Redaction would change shared commit IDs and require reconciling checkpoint context and QuantMeridian's pinned FlowCompass references; do not rewrite or force-push without the owner's explicit decision. After that scope is resolved, resume slice 2 in `docs/SXU_PORT_AUDIT.md`.
-- **Verification:** Scanned 455 working-tree files, including ignored and untracked files, with no owner-name matches or read errors. Checked all stored Git objects: 521 file blobs and 176 trees were clean; nine of 21 commits contained personal identity metadata. The final local plaintext metadata scan was clean, effective author/committer identities used the account alias and noreply email, and reflog recovery hashes/selectors/messages were unchanged. `npm run docs:check` passed for 108 Markdown files including the untracked skills; `git diff --check` passed and `npm run handoff:history` passed for the 21 pre-change commits. No runtime tests were rerun for this documentation/local-metadata change.
+- **Project status:** The owner requested preparation of a coordinated identity-history rewrite for review, not publication of rewritten history. Project content remains clean. An inherited pre-commit hook was found to reset the local identity; the repository wrapper now has opt-in protection enabled here. Nine old commit objects still contain personal identities.
+- **Work performed:** Reproduced the inherited-hook identity reset in two failing regression cases, added `handoff.preserveCommitIdentity` to restore the explicit local identity on both acceptance and rejection while preserving inherited checks, and documented it. Isolated Git test fixtures from host-wide Git configuration after that configuration exposed an existing fixture failure. No SXU code or portable manifest changed.
+- **Stopping point:** The identity-protection fix passes all 27 handoff tests and is ready for its checkpoint commit. The coordinated shared-history rewrite plan still needs to be recorded for review; no existing commit or published ref has been rewritten.
+- **Highest priority:** Prepare coordinated identity history rewrite
+- **Next pickup:** Record the affected published branches, personal-metadata commit objects, checkpoint revalidation requirements and QuantMeridian source pins in a concrete rewrite plan. Keep publication and force-push execution pending the owner's review of that prepared plan, then resume the SXU-only frontend slices.
+- **Verification:** The focused regression first reproduced two failures, then all three identity cases passed. `npm run test:handoff` passed all 27 Git/filesystem tests after removing host-global Git configuration from fixtures; inherited-hook rejection and the default behavior remain covered. `sh -n scripts/hooks/pre-commit`, `git diff --check` and documentation checks for 108 Markdown files passed. No SXU runtime or browser suites were rerun for this hook-only behavior change.
 
 ## Next up
 
-1. **Review published Git history identity redaction** — Resolve the owner's pending scope decision. Existing personal identity metadata is confined to nine historical commit objects; removing it changes shared revisions and needs coordinated checkpoint and QuantMeridian pin updates.
+1. **Prepare coordinated identity history rewrite** — Record the affected refs, exact source-pin dependencies, checkpoint-validation approach and review gates for the owner's requested rewrite preparation. Do not rewrite or force-push shared history as part of preparation.
 2. **Implement SXU-only terminal frame and routing** — Build slice 2 from the current-source audit: adapted terminal chrome, one-module navigation, explicit SXU/root/unknown routes and hash preservation. Verify desktop/mobile behavior and existing SXU solve/failure workflows.
 3. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and truthful local ticker/status presentation, with keyboard and mobile checks.
 4. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate.
 
 ## Checkpoints
+
+### 2026-11-23T04:03:12Z — Preserve anonymous identity across inherited hooks
+
+- **Project status:** The owner requested preparation of a coordinated identity-history rewrite for review, not publication of rewritten history. Project content remains clean. An inherited pre-commit hook was found to reset the local identity; the repository wrapper now has opt-in protection enabled here. Nine old commit objects still contain personal identities.
+- **Work performed:** Reproduced the inherited-hook identity reset in two failing regression cases, added `handoff.preserveCommitIdentity` to restore the explicit local identity on both acceptance and rejection while preserving inherited checks, and documented it. Isolated Git test fixtures from host-wide Git configuration after that configuration exposed an existing fixture failure. No SXU code or portable manifest changed.
+- **Stopping point:** The identity-protection fix passes all 27 handoff tests and is ready for its checkpoint commit. The coordinated shared-history rewrite plan still needs to be recorded for review; no existing commit or published ref has been rewritten.
+- **Highest priority:** Prepare coordinated identity history rewrite
+- **Next pickup:** Record the affected published branches, personal-metadata commit objects, checkpoint revalidation requirements and QuantMeridian source pins in a concrete rewrite plan. Keep publication and force-push execution pending the owner's review of that prepared plan, then resume the SXU-only frontend slices.
+- **Verification:** The focused regression first reproduced two failures, then all three identity cases passed. `npm run test:handoff` passed all 27 Git/filesystem tests after removing host-global Git configuration from fixtures; inherited-hook rejection and the default behavior remain covered. `sh -n scripts/hooks/pre-commit`, `git diff --check` and documentation checks for 108 Markdown files passed. No SXU runtime or browser suites were rerun for this hook-only behavior change.
+
+Correction to the prior privacy checkpoint: the initial local identity setting was reset by an inherited pre-commit hook after the anonymous audit commit. That commit itself used the account alias. This checkpoint adds and tests explicit opt-in restoration so the hook's checks remain active without persisting its identity override.
 
 ### 2026-11-23T03:56:54Z — Audit identity privacy and anonymize future local commits
 
@@ -119,8 +130,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "eceb7d06616314f2ba254d83407ab5ac0c6b1ff2",
+  "prior_head": "856a039a4ba11e5cf52c825dbcca7a689d8eb259",
   "recent_commits": [
+    {
+      "sha": "856a039a4ba11e5cf52c825dbcca7a689d8eb259",
+      "subject": "docs: record identity privacy audit and anonymous commit policy"
+    },
     {
       "sha": "eceb7d06616314f2ba254d83407ab5ac0c6b1ff2",
       "subject": "docs: audit current SXU source and define frontend slices"
@@ -136,17 +151,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "66d4b3f5daa70fb5b837e3d97c4b20b8352a8b08",
       "subject": "docs: accept recurring SXU repository ownership"
-    },
-    {
-      "sha": "1f83c0d0bdf46f0835316c05aacb7fc73a26e578",
-      "subject": "Merge pull request #4 from thatquantguy44/docs/fc001-owner-acceptance"
     }
   ],
   "changed_paths": [
-    "CONTRIBUTING.md",
-    "docs/SPEC.md"
+    "docs/HANDOFF_WORKFLOW.md",
+    "scripts/hooks/pre-commit",
+    "tests/handoff-git.test.mjs"
   ],
-  "project_digest": "sha256:9ababc17f681fa96034d89f73a17c1b6be7259889860e63a11f6344dd6f826ab",
-  "reviewed_digest": "76b93e4eaf269a43082f33a21f7e91e045bcf09116abd3e4493048e3067d4976"
+  "project_digest": "sha256:26271b59d846144315522b230c16c3ec6777fd7a2385d4740a5da5e06919714f",
+  "reviewed_digest": "b292474bdca2ee1bdb051b99ec13f0d8b563933f6ef2ce7f529d15a285cf4123"
 }
 <!-- handoff:generated:end -->
