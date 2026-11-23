@@ -7,20 +7,31 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** FlowCompass PR #4 merged into `main` at `933cd1598cc3ae7ac89ae3a88d9ff299cbbbf36b`; QuantMeridian PRs #238 and #239 merged at `ff82b103a29390cf0afa91e04c098d579b499c3b` and `0afb4c12b15fa2d9a7016185d84eb27c658bec10`. The owner accepted FlowCompass as source for the portable SXU model, service, UI, contracts, fictional fixtures and manifest, and QuantMeridian as terminal integrator. Production use remains unapproved.
-- **Work performed:** Reconciled the merged first sync-back and promotion gate, recorded the owner's recurring repository responsibility split and no-paid-Actions decision, and updated current specification, plan, roadmap, contributor and review guidance.
-- **Stopping point:** The ownership map and reviewed local promotion path are documented. No later model candidate or production release is approved. GitHub Actions jobs did not start under the billing block, and the owner does not want to pay for them; QuantMeridian's Vercel preview failures remain separate.
-- **Highest priority:** Scope next portable SXU model candidate
-- **Next pickup:** Choose one bounded portable SXU change from the open model backlog, define its versioned contract, fictional cases and UAT plan in FlowCompass, and keep the current accepted code revision as the baseline until that new candidate is reviewed.
-- **Verification:** This documentation change passed `npm run docs:check` for 18 Markdown files, `git diff --check`, and `npm run handoff:check` on the staged snapshot; the pre-change reachable history passed `npm run handoff:history` (17 commits). Outgoing history including this checkpoint is checked on push and reported in the PR. No runtime tests were rerun. Carried forward: the accepted FlowCompass revision `40abc1ebc290bc3c87ba1985c696d746918466b5` had 255 Python, 432 TypeScript and 14 browser UAT tests pass; QuantMeridian promotion gate passed locally at `e40ef5146ad903a4315092db09152d3fadec0349`. Billing-blocked Actions jobs never ran and are not CI passes. Physical phones, screen readers, PostgreSQL integration and production deployment were not verified here.
+- **Project status:** The initial SXU extraction, parity/UAT baseline and recurring source ownership are accepted. The owner clarified that FlowCompass should port SXU's current QuantMeridian frontend and behavior as faithfully as practical, expose only SXU, and serve as the development and UAT repository with reviewed changes promoted back over time. Current-state frontend parity remains a follow-up, not an accepted result.
+- **Work performed:** Updated the specification, README, plan and roadmap to record the clarified goal, explicit frontend fidelity requirement and pending acceptance criterion. Replaced the unspecified model-candidate priority with a current-source comparison and SXU-only frontend/workflow follow-up; no runtime code or promotion manifest changed.
+- **Stopping point:** Planning is aligned with the owner's goal. A current QuantMeridian comparison revision has not yet been selected or audited, and no new frontend implementation or UAT evidence was produced. The earlier accepted baseline and exact-revision promotion path remain intact.
+- **Highest priority:** Audit current QuantMeridian SXU and frontend gaps
+- **Next pickup:** Pin the current QuantMeridian source revision, compare its SXU UI, relevant shell/styling dependencies, workflows and service behavior with FlowCompass, and record gaps and necessary standalone adapters. Use that inventory to complete the SXU-only experience here before choosing new model capabilities, then run UAT and promote reviewed increments through the existing QuantMeridian gate.
+- **Verification:** This documentation update passed `npm run docs:check` for 17 Markdown files, `git diff --check` and the staged `npm run handoff:check`; the pre-change reachable Git history passed `npm run handoff:history` (19 commits). Runtime, parity and browser tests were not rerun because no runtime code changed. Earlier acceptance evidence remains pinned to its recorded revisions and does not verify current QuantMeridian parity. GitHub Actions remains recorded as unrun under the existing billing block.
 
 ## Next up
 
-1. **Scope next portable SXU model candidate** — Select a bounded model change, document its economic rule and versioned contract, and prepare independent fictional oracles and UAT before changing the accepted baseline.
-2. **Measure integrated SXU performance baseline** — In QuantMeridian, extend spec032 PERF-01a to the verified-result workflows and review fixed recipes, two profiles and traces before optimization.
-3. **Review deployment and release evidence** — Diagnose the separate QuantMeridian Vercel failures if deployment is needed; keep production approval separate from local parity, promotion and the no-paid-Actions decision.
+1. **Audit current QuantMeridian SXU and frontend gaps** — Pin the current source revision and inventory UI, shell/styling, workflow, service and integration differences against this port. Preserve the prior accepted baseline; document standalone adaptations and unavailable integrations.
+2. **Complete SXU-only frontend and workflow parity** — Bring over or adapt the relevant current SXU experience, with only SXU exposed, then collect visual, fictional-case, keyboard and desktop/mobile UAT evidence against the pinned comparison revision.
+3. **Develop in FlowCompass and promote reviewed increments** — Make subsequent SXU changes and run UAT here, then transfer exact reviewed revisions through the existing manifest and QuantMeridian promotion gate, including terminal adaptation and rollback review. Scope new model rules separately when prioritized.
 
 ## Checkpoints
+
+### 2026-11-23T03:41:25Z — Clarify current-state SXU port and ongoing development goal
+
+- **Project status:** The initial SXU extraction, parity/UAT baseline and recurring source ownership are accepted. The owner clarified that FlowCompass should port SXU's current QuantMeridian frontend and behavior as faithfully as practical, expose only SXU, and serve as the development and UAT repository with reviewed changes promoted back over time. Current-state frontend parity remains a follow-up, not an accepted result.
+- **Work performed:** Updated the specification, README, plan and roadmap to record the clarified goal, explicit frontend fidelity requirement and pending acceptance criterion. Replaced the unspecified model-candidate priority with a current-source comparison and SXU-only frontend/workflow follow-up; no runtime code or promotion manifest changed.
+- **Stopping point:** Planning is aligned with the owner's goal. A current QuantMeridian comparison revision has not yet been selected or audited, and no new frontend implementation or UAT evidence was produced. The earlier accepted baseline and exact-revision promotion path remain intact.
+- **Highest priority:** Audit current QuantMeridian SXU and frontend gaps
+- **Next pickup:** Pin the current QuantMeridian source revision, compare its SXU UI, relevant shell/styling dependencies, workflows and service behavior with FlowCompass, and record gaps and necessary standalone adapters. Use that inventory to complete the SXU-only experience here before choosing new model capabilities, then run UAT and promote reviewed increments through the existing QuantMeridian gate.
+- **Verification:** This documentation update passed `npm run docs:check` for 17 Markdown files, `git diff --check` and the staged `npm run handoff:check`; the pre-change reachable Git history passed `npm run handoff:history` (19 commits). Runtime, parity and browser tests were not rerun because no runtime code changed. Earlier acceptance evidence remains pinned to its recorded revisions and does not verify current QuantMeridian parity. GitHub Actions remains recorded as unrun under the existing billing block.
+
+The owner's clarification replaces the prior unspecified model-candidate pickup with completion of the current-state SXU experience. The existing portable ownership map still applies; QuantMeridian keeps its integrated terminal shell, authentication, provider, storage and deployment responsibilities. FlowCompass can adapt the relevant shell appearance for its SXU-only UAT workbench without automatically adding those files to the portable manifest. Production approval and the no-paid-Actions decision remain unchanged.
 
 ### 2026-11-22T23:55:49Z — Accept recurring SXU source ownership and local review path
 
@@ -89,8 +100,16 @@ checkpoint context and does not replace human review.
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "1f83c0d0bdf46f0835316c05aacb7fc73a26e578",
+  "prior_head": "73813f305badc02722ff828b015295518833e108",
   "recent_commits": [
+    {
+      "sha": "73813f305badc02722ff828b015295518833e108",
+      "subject": "Merge pull request #5 from thatquantguy44/docs/sxu-recurring-ownership"
+    },
+    {
+      "sha": "66d4b3f5daa70fb5b837e3d97c4b20b8352a8b08",
+      "subject": "docs: accept recurring SXU repository ownership"
+    },
     {
       "sha": "1f83c0d0bdf46f0835316c05aacb7fc73a26e578",
       "subject": "Merge pull request #4 from thatquantguy44/docs/fc001-owner-acceptance"
@@ -102,26 +121,15 @@ checkpoint context and does not replace human review.
     {
       "sha": "0da994cdb87e036c28e9f09e844e63c00cc1c3bf",
       "subject": "Merge pull request #3 from thatquantguy44/feat/sxu-keyboard-mobile-uat"
-    },
-    {
-      "sha": "fe97c68af7c54505b7f4bf3f6441a207079fcbc8",
-      "subject": "Merge pull request #2 from thatquantguy44/feat/sxu-dual-runtime-parity"
-    },
-    {
-      "sha": "5d8461a714eba1782bbf50d73dce882b888fa7e9",
-      "subject": "docs: pin SXU UAT candidate for owner review"
     }
   ],
   "changed_paths": [
-    ".github/pull_request_template.md",
-    "CONTRIBUTING.md",
     "README.md",
-    "docs/HANDOFF_WORKFLOW.md",
     "docs/PLAN.md",
     "docs/ROADMAP.md",
     "docs/SPEC.md"
   ],
-  "project_digest": "sha256:84c8a38ee55e69fbec60c26ccac7295ce3ea574cbad778b1f995b21a3f5fca3b",
-  "reviewed_digest": "119512433aa6ec217e989621c73f386ce6d5466cef831d65ca41c43d918c7f45"
+  "project_digest": "sha256:8b9000bd187adc161950727420cfe66cd2bf6dcf266ffea7f9719b2da85f013b",
+  "reviewed_digest": "957d2073d008785cf6833ff1b45fbd7b36bd178818d2b76e580e944e55eccf34"
 }
 <!-- handoff:generated:end -->

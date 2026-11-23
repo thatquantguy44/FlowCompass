@@ -18,6 +18,34 @@ transfer; PR #239 merged an exact-revision local promotion gate. The owner then
 accepted the recurring source split in [SPEC.md](SPEC.md#dependencies-and-ownership).
 These are source-integration and ownership decisions, not production approval.
 
+## Current-state port and ongoing development
+
+The owner clarified the goal on 2026-11-22: bring over SXU in its current
+QuantMeridian state as faithfully as practical, including the frontend,
+develop and run UAT in FlowCompass, and promote reviewed changes back over
+time. Only SXU is exposed in this workbench. The immediate sequence is:
+
+1. **Audit the current source.** Pin the QuantMeridian revision being compared
+   and inventory SXU code, shell and styling dependencies, workflows, and
+   integrations against FlowCompass. Keep the earlier accepted baseline and
+   evidence intact; identify differences rather than assuming the old port
+   represents current QuantMeridian.
+2. **Complete the SXU-only experience.** Reuse or adapt the relevant frontend
+   components and close existing SXU behavior gaps. Record standalone adapters
+   and unavailable integrations. Keep unrelated terminal modules out and shell
+   adaptations separate from the portable promotion manifest.
+3. **Verify the resulting port.** Run fictional-case parity, solve and failure
+   workflows, visual comparison, keyboard checks, and desktop/mobile UAT.
+   Record exact revisions, defects, and remaining exceptions for review.
+4. **Develop here and promote over time.** Make subsequent SXU changes in
+   FlowCompass, validate them here, then transfer an exact reviewed revision
+   through the existing manifest and QuantMeridian promotion gate. Review
+   terminal adaptations and rollback in each QuantMeridian integration.
+
+No new calculation or optimization feature has been selected by this plan.
+The [master handoff](handoff.md) owns the current ordered pickup; the original
+migration gates below retain their initial context.
+
 ## Sequence
 
 ### 1. Record the baseline and extraction boundary

@@ -6,9 +6,15 @@
 
 ## Purpose
 
-FlowCompass will provide an independent home for the Sources & Uses (SXU) front end and solving engine. The project should let a developer change and test the model without making QuantMeridian the development workspace, then bring validated changes back into the terminal.
+FlowCompass provides an independent home for the Sources & Uses (SXU) front end and solving engine. The owner's clarified goal (2026-11-22) is to port SXU from QuantMeridian in its current state as faithfully as practical, preserve the frontend appearance and workflows with only SXU exposed, and use FlowCompass for ongoing development and UAT. Reviewed changes are promoted back to QuantMeridian over time.
 
 The research question for later model work is whether a proposed funding decision is better under its stated assumptions. The engineering requirement here is narrower: move the existing SXU workflow into a reproducible standalone project while preserving the behavior and evidence needed to compare it with QuantMeridian.
+
+The immediate follow-up is to pin a current QuantMeridian source revision,
+compare it with the accepted port, and close frontend and workflow gaps before
+selecting new model capabilities. Record any necessary standalone adapters or
+unavailable integrations explicitly. The prior extraction and UAT acceptance
+does not establish current frontend fidelity or parity with a newer revision.
 
 **Current baseline:** QuantMeridian remains the integrated SXU terminal. The FlowCompass port from QuantMeridian commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` has an [owner-accepted parity and browser UAT review](UAT_DECISION.md) pinned to FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`. FlowCompass PR #4 merged that decision; QuantMeridian PR #238 merged the first pinned sync-back, and PR #239 merged the local promotion gate. The owner subsequently accepted the recurring ownership split below. See the [master handoff](handoff.md) for current status. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
 
@@ -24,6 +30,7 @@ The research question for later model work is whether a proposed funding decisio
 | FC-REQ-006 | Must have | A documented, reviewed path promotes validated FlowCompass changes into QuantMeridian. | An integration change references its FlowCompass revision, passes compatibility checks, and has a rollback path. |
 | FC-REQ-007 | Must have | The FlowCompass extraction contains no secrets, private datasets, or unrelated QuantMeridian material. | Review the selected files and scan the exact port before it enters the private FlowCompass repository. |
 | FC-REQ-008 | Should have | The standalone UI remains usable with a keyboard and at desktop and mobile widths supported by its UAT plan. | Run documented interaction and layout checks on the agreed viewport set. |
+| FC-REQ-009 | Must have | FlowCompass preserves the current QuantMeridian SXU appearance, workflows, and behavior as faithfully as practical, exposing only SXU and documenting necessary standalone adaptations. | Pin the compared QuantMeridian revision, record frontend and workflow gaps, and review visual and functional UAT evidence and remaining exceptions against that revision. |
 
 ## Non-functional requirements
 
@@ -35,7 +42,7 @@ The research question for later model work is whether a proposed funding decisio
 
 ## Scope boundaries
 
-**In scope:** extracting the existing SXU front end and engine; local development setup; synthetic fixtures; parity and UAT evidence; a reviewed integration path back to QuantMeridian; documentation of ownership and releases.
+**In scope:** extracting the existing SXU front end and engine; matching the QuantMeridian frontend needed for an SXU-only workbench; local development setup; synthetic fixtures; parity and UAT evidence; ongoing SXU development in FlowCompass and reviewed periodic promotion back to QuantMeridian; documentation of ownership and releases.
 
 **Out of scope for FC-001:** new optimization rules, live data ingestion, trade execution, production deployment, automatic bidirectional synchronization, and a claim that UAT approval authorizes production use. New model capabilities require their own scoped specifications.
 
@@ -47,6 +54,12 @@ The initial behavior baseline was the SXU implementation in QuantMeridian. The o
 |---|---|
 | FlowCompass | Portable SXU model and Python service, portable SXU front-end behavior, versioned solve contracts, fictional fixtures, and the port manifest. New model behavior starts here with a scoped specification and independent verification. |
 | QuantMeridian | Integrated terminal shell and navigation, authentication, terminal storage, provider adapters and feeds, deployment and operational decisions, and terminal-only adaptations and tests. |
+
+FlowCompass may reuse and adapt the shell components and styling needed to
+reproduce the SXU experience locally. This SXU-only shell does not transfer
+ownership of QuantMeridian's integrated terminal or add unrelated modules.
+Shell adaptations remain outside the portable manifest unless a separately
+reviewed boundary change includes them.
 
 Promotion from FlowCompass is a reviewed, local-path-first transfer of an exact source revision and manifest scope into a QuantMeridian change. The [QuantMeridian promotion gate](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/PROMOTION_GATE.md) checks the pinned portable files, contracts and local runtime evidence; reviewers inspect terminal-only changes and rollback separately. There is no automatic or bidirectional synchronization. A passing local gate does not approve a future model change, production use, or release. This repository remains private unless a separate publication review authorizes a visibility change.
 
@@ -73,3 +86,4 @@ The 171-file port manifest and the first pinned sync-back answer questions 1–2
 - **FC-AC-003:** Failure, unverified-result, and synthetic-provenance cases behave as specified.
 - **FC-AC-004:** The first QuantMeridian integration references an exact FlowCompass revision and demonstrates compatibility and rollback.
 - **FC-AC-005:** The owner accepts the extraction boundary and UAT evidence before FlowCompass is named the model source of truth.
+- **FC-AC-006:** The current-state port follow-up has a pinned QuantMeridian comparison revision, an SXU-only frontend, reviewed visual and workflow UAT, and an explicit record of standalone adaptations and remaining gaps. This follow-up is pending; the earlier FC-001 acceptance does not satisfy it automatically.

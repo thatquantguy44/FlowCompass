@@ -2,6 +2,15 @@
 
 **FlowCompass** is the standalone development and user acceptance testing (UAT) home for **Sources & Uses (SXU)**, the funding allocation model in [QuantMeridian](https://github.com/thatquantguy44/QuantMeridian). Its front end, Python service, and contracts were extracted from QuantMeridian commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` for parity work.
 
+The current objective is to bring over SXU in its current QuantMeridian state
+as faithfully as practical, including its frontend appearance and workflows,
+with SXU as the only module exposed here. FlowCompass is where ongoing SXU
+development and UAT happen; reviewed changes are promoted back to QuantMeridian
+over time. The next step is to pin and compare a current QuantMeridian revision
+with this port, then close the documented frontend and workflow gaps. The
+earlier accepted revision remains historical evidence, not proof of parity
+with a newer QuantMeridian revision.
+
 ## Planning documents
 
 - [Canonical handoff](docs/handoff.md): current status, newest checkpoint,

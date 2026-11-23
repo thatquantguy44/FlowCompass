@@ -16,6 +16,15 @@ plan*; the [master handoff](handoff.md) records current priorities. Production
 use, future model revisions and paid GitHub Actions execution are not approved
 by these milestones.
 
+**Current follow-up (owner clarification, 2026-11-22):** Port SXU's current
+QuantMeridian frontend and behavior as faithfully as practical, expose only
+SXU, and develop and run UAT in FlowCompass. First pin a current QuantMeridian
+revision and audit gaps, then complete the SXU-only frontend and workflows and
+review visual, functional, keyboard and responsive UAT. This follow-up is
+pending; the accepted extraction does not establish parity with current
+QuantMeridian. Ongoing improvements are developed here and promoted back in
+reviewed increments through the existing exact-revision integration path.
+
 | Phase | Status at initial plan (2026-11-22) | Deliverable | Exit gate |
 |---|---|---|---|
 | R0 — Project definition | Complete | Reciprocal repository links and initial spec, plan, and roadmap | Planning documents are committed and linked from the README. |
@@ -27,7 +36,7 @@ by these milestones.
 
 ## Later candidates
 
-After R4, separately specify and prioritize new model rules, additional data integrations, and measured performance improvements. None is part of the initial port or implied by this roadmap.
+After the current-state port and UAT follow-up, separately specify and prioritize new model rules, additional data integrations, and measured performance improvements. No particular model change has been selected. None is part of the initial port or implied by this roadmap.
 
 ## Decision points
 
