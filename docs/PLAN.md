@@ -12,10 +12,11 @@ state, stopping point, and ordered priorities, read the newest entry of
 | [FlowCompass](https://github.com/thatquantguy44/FlowCompass) | Initial standalone code candidate prepared for UAT | Development and UAT source for the portable SXU front end and engine |
 | [QuantMeridian](https://github.com/thatquantguy44/QuantMeridian) | Current SXU implementation and terminal integration | Terminal integration and consumer of a reviewed, identifiable FlowCompass revision |
 
-The [owner's revision-pinned acceptance](UAT_DECISION.md) completes the FC-001
-parity and browser UAT review gate. Ongoing development ownership remains a
-separate decision after the first reviewed integration back into QuantMeridian.
-The exact integration artifact and pinning method are still open.
+The [owner's revision-pinned acceptance](UAT_DECISION.md) completed the FC-001
+parity and browser UAT review gate. QuantMeridian PR #238 merged the first
+transfer; PR #239 merged an exact-revision local promotion gate. The owner then
+accepted the recurring source split in [SPEC.md](SPEC.md#dependencies-and-ownership).
+These are source-integration and ownership decisions, not production approval.
 
 ## Sequence
 
@@ -57,7 +58,9 @@ The exact integration artifact and pinning method are still open.
 - Document how a FlowCompass release is proposed, tested, accepted, and promoted back to QuantMeridian.
 - Keep future model features in separate scoped specs so the migration baseline remains auditable.
 
-**Gate:** Owner accepts the ownership map and first integration release. FlowCompass may then be identified as the source of truth for the extracted components.
+**Gate:** Owner accepts the ownership map and the first reviewed integration into QuantMeridian source. FlowCompass may then be identified as the source of truth for the extracted components; production release remains a separate decision.
+
+**Recorded outcome (2026-11-22):** The owner accepted the [recurring map](SPEC.md#dependencies-and-ownership) after FlowCompass PR #4 and QuantMeridian PRs #238–239 merged. Future transfers use the pinned manifest, exact source revision, local evidence and separate QuantMeridian review. Neither this outcome nor the prior UAT accepts a future model revision automatically.
 
 ## Verification record for each gate
 
