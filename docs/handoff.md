@@ -7,12 +7,12 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The owner-authorized identity rewrite is published across all seven writable FlowCompass branches. The nine personal author/committer identities are replaced; local files/all stored objects and a fresh branch clone scan clean. QuantMeridian PR #249 merged the accepted source pin `1bd569cfaa77d2996c91c4b958ccf1ec85100ff4` at `c073864dfb3d5f4152aabdd70578105a9f2be580`. Five read-only closed-PR copies remain on GitHub; the owner chose to submit the prepared Support request manually.
-- **Work performed:** Published the seven refs atomically with exact expected-tip leases and active checkpoint hooks, verified every remote tip, merged the independently reviewed passing repin, and pruned obsolete local objects/reflogs. Preserved 190 untracked user files and two clean host-created tree snapshot refs. Recorded actual publication, integration and residual hosted-retention evidence and prepared the unsent Support draft.
-- **Stopping point:** Writable-branch and local identity cleanup is complete, with no source/model changes. Hosted closed-PR/cache cleanup is not claimed; its draft is ready for the owner. The current working branch remains the development home for the pending SXU-only terminal-frame and subsequent interaction/UAT slices.
+- **Project status:** Identity cleanup and the merged QuantMeridian repin remain complete for writable branches and local Git objects; hosted closed-PR cleanup remains the owner's manual follow-up. This checkpoint adds the supplied `.agents/` toolkit and `prompts/master_handoff.md` as a separate commit on `codex/sxu-current-state-port`. The SXU-only frontend implementation remains pending.
+- **Work performed:** Reviewed and staged all 190 remaining supplied entries: 189 under `.agents/` (including two preserved symlinks) and the handoff prompt. Checked the staged content for personal-name/credential references, parsed its JSON metadata, and preserved the supplied bytes. No application, service, contract or portable manifest files changed.
+- **Stopping point:** The agent toolkit and reusable handoff prompt are included in this standalone checkpoint. The external EGM link remains a relative symlink to the owner's existing local checkout; its target repository was not copied. The project is ready to resume slice 2, with no new model behavior or frontend implementation claimed.
 - **Highest priority:** Implement SXU-only terminal frame and routing
-- **Next pickup:** Resume slice 2 in `docs/SXU_PORT_AUDIT.md`: adapt the pinned terminal frame around SXU, expose only SXU, handle root/direct/unknown routes and preserve workspace/synthetic hashes and isolated storage. Verify desktop/mobile and existing solve/failure behavior. The owner separately handles the prepared GitHub Support request for retained closed-PR copies.
-- **Verification:** Active pre-push validation passed all seven branch updates (64 outgoing commit checks). All 27 published commits passed full handoff validation; local all-object/file scans and a fresh published clone had zero identity matches. QuantMeridian main's new tip and accepted source pin were read back and verified. Carried forward: independent LGTM, all 171 unchanged portable blobs, 27 handoff tests, 255 Python tests, pinned parity, 26 promotion tests and the full real-service browser promotion gate passed. Documentation checks passed for 110 Markdown files; unavailable CI and GitHub hosted purge are not passes.
+- **Next pickup:** Resume slice 2 in `docs/SXU_PORT_AUDIT.md` using the committed agent resources and canonical handoff: adapt the pinned terminal frame around SXU, expose only SXU, preserve direct links/hashes and isolated storage, and verify desktop/mobile plus existing solve/failure behavior. The owner separately handles the prepared GitHub Support request.
+- **Verification:** All 190 supplied entries passed the personal-name and credential-pattern scan; all 32 JSON files parsed successfully. `npm run docs:check` passed for 110 Markdown files, `git diff --cached --check` passed, and pre-change `npm run handoff:history` passed for 28 commits. Application/service/browser and bundled-toolkit execution suites were not rerun for this version-control-only import; no runtime pass is inferred.
 
 ## Next up
 
@@ -21,6 +21,15 @@ checkpoint context and does not replace human review.
 3. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate. Track the owner's separate hosted-copy cleanup without presenting it as completed.
 
 ## Checkpoints
+
+### 2026-11-23T12:23:08Z — Track the supplied agent toolkit and handoff prompt separately
+
+- **Project status:** Identity cleanup and the merged QuantMeridian repin remain complete for writable branches and local Git objects; hosted closed-PR cleanup remains the owner's manual follow-up. This checkpoint adds the supplied `.agents/` toolkit and `prompts/master_handoff.md` as a separate commit on `codex/sxu-current-state-port`. The SXU-only frontend implementation remains pending.
+- **Work performed:** Reviewed and staged all 190 remaining supplied entries: 189 under `.agents/` (including two preserved symlinks) and the handoff prompt. Checked the staged content for personal-name/credential references, parsed its JSON metadata, and preserved the supplied bytes. No application, service, contract or portable manifest files changed.
+- **Stopping point:** The agent toolkit and reusable handoff prompt are included in this standalone checkpoint. The external EGM link remains a relative symlink to the owner's existing local checkout; its target repository was not copied. The project is ready to resume slice 2, with no new model behavior or frontend implementation claimed.
+- **Highest priority:** Implement SXU-only terminal frame and routing
+- **Next pickup:** Resume slice 2 in `docs/SXU_PORT_AUDIT.md` using the committed agent resources and canonical handoff: adapt the pinned terminal frame around SXU, expose only SXU, preserve direct links/hashes and isolated storage, and verify desktop/mobile plus existing solve/failure behavior. The owner separately handles the prepared GitHub Support request.
+- **Verification:** All 190 supplied entries passed the personal-name and credential-pattern scan; all 32 JSON files parsed successfully. `npm run docs:check` passed for 110 Markdown files, `git diff --cached --check` passed, and pre-change `npm run handoff:history` passed for 28 commits. Application/service/browser and bundled-toolkit execution suites were not rerun for this version-control-only import; no runtime pass is inferred.
 
 ### 2026-11-23T12:19:02Z — Verify published identity cleanup and merged source repin
 
@@ -174,8 +183,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "45c0146bded94944fbd0f9d09ea4f141f95aa7ba",
+  "prior_head": "e018d333dc16103c4408563e73a0eeb7c1f1c5d4",
   "recent_commits": [
+    {
+      "sha": "e018d333dc16103c4408563e73a0eeb7c1f1c5d4",
+      "subject": "docs: record published identity cleanup and manual hosted-retention follow-up"
+    },
     {
       "sha": "45c0146bded94944fbd0f9d09ea4f141f95aa7ba",
       "subject": "docs: record authorized identity cutover and passing promotion checks"
@@ -191,18 +204,201 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "181b18a1a15f76707c281e8d053095e466411992",
       "subject": "docs: prepare coordinated identity history rewrite for review"
-    },
-    {
-      "sha": "5c0a4a00a401d19ef4d00e716857f1ffa5376ee4",
-      "subject": "fix: preserve private commit identity across inherited hooks"
     }
   ],
   "changed_paths": [
-    "docs/GITHUB_IDENTITY_CLEANUP_REQUEST.txt",
-    "docs/IDENTITY_HISTORY_MIGRATION.md",
-    "docs/identity-history-migration.json"
+    ".agents/.agents/plugins/marketplace.json",
+    ".agents/.claude-plugin/marketplace.json",
+    ".agents/.claude-plugin/plugin.json",
+    ".agents/.claude/commands/build.md",
+    ".agents/.claude/commands/code-simplify.md",
+    ".agents/.claude/commands/plan.md",
+    ".agents/.claude/commands/review.md",
+    ".agents/.claude/commands/ship.md",
+    ".agents/.claude/commands/spec.md",
+    ".agents/.claude/commands/test.md",
+    ".agents/.claude/commands/webperf.md",
+    ".agents/.claude/rules/skills-contributing.md",
+    ".agents/.codex-plugin/plugin.json",
+    ".agents/.gemini/commands/build.toml",
+    ".agents/.gemini/commands/code-simplify.toml",
+    ".agents/.gemini/commands/planning.toml",
+    ".agents/.gemini/commands/review.toml",
+    ".agents/.gemini/commands/ship.toml",
+    ".agents/.gemini/commands/spec.toml",
+    ".agents/.gemini/commands/test.toml",
+    ".agents/.gemini/commands/webperf.toml",
+    ".agents/.gitattributes",
+    ".agents/.github/ISSUE_TEMPLATE/skill-gap.yml",
+    ".agents/.github/workflows/test-plugin-install.yml",
+    ".agents/.gitignore",
+    ".agents/.opencode/skills",
+    ".agents/AGENTS.md",
+    ".agents/CLAUDE.md",
+    ".agents/CONTRIBUTING.md",
+    ".agents/LICENSE",
+    ".agents/README.md",
+    ".agents/agents/code-reviewer.md",
+    ".agents/agents/security-auditor.md",
+    ".agents/agents/test-engineer.md",
+    ".agents/agents/web-performance-auditor.md",
+    ".agents/commands/build.toml",
+    ".agents/commands/code-simplify.toml",
+    ".agents/commands/planning.toml",
+    ".agents/commands/review.toml",
+    ".agents/commands/ship.toml",
+    ".agents/commands/spec.toml",
+    ".agents/commands/test.toml",
+    ".agents/commands/webperf.toml",
+    ".agents/docs/adoption-guide.md",
+    ".agents/docs/agents.md",
+    ".agents/docs/antigravity-setup.md",
+    ".agents/docs/codex-setup.md",
+    ".agents/docs/commandcode-setup.md",
+    ".agents/docs/comparison.md",
+    ".agents/docs/copilot-setup.md",
+    ".agents/docs/cursor-setup.md",
+    ".agents/docs/developer-onboarding.md",
+    ".agents/docs/gemini-cli-setup.md",
+    ".agents/docs/getting-started.md",
+    ".agents/docs/opencode-setup.md",
+    ".agents/docs/skill-anatomy.md",
+    ".agents/docs/windsurf-setup.md",
+    ".agents/elephant-goldfish-model",
+    ".agents/evals/README.md",
+    ".agents/evals/cases/api-and-interface-design.json",
+    ".agents/evals/cases/browser-testing-with-devtools.json",
+    ".agents/evals/cases/ci-cd-and-automation.json",
+    ".agents/evals/cases/code-review-and-quality.json",
+    ".agents/evals/cases/code-simplification.json",
+    ".agents/evals/cases/context-engineering.json",
+    ".agents/evals/cases/debugging-and-error-recovery.json",
+    ".agents/evals/cases/deprecation-and-migration.json",
+    ".agents/evals/cases/documentation-and-adrs.json",
+    ".agents/evals/cases/doubt-driven-development.json",
+    ".agents/evals/cases/frontend-ui-engineering.json",
+    ".agents/evals/cases/git-workflow-and-versioning.json",
+    ".agents/evals/cases/idea-refine.json",
+    ".agents/evals/cases/incremental-implementation.json",
+    ".agents/evals/cases/interview-me.json",
+    ".agents/evals/cases/observability-and-instrumentation.json",
+    ".agents/evals/cases/performance-optimization.json",
+    ".agents/evals/cases/planning-and-task-breakdown.json",
+    ".agents/evals/cases/security-and-hardening.json",
+    ".agents/evals/cases/shipping-and-launch.json",
+    ".agents/evals/cases/source-driven-development.json",
+    ".agents/evals/cases/spec-driven-development.json",
+    ".agents/evals/cases/test-driven-development.json",
+    ".agents/evals/cases/using-agent-skills.json",
+    ".agents/evals/fixtures/api-and-interface-design/service-brief.md",
+    ".agents/evals/fixtures/browser-testing-with-devtools/README.md",
+    ".agents/evals/fixtures/browser-testing-with-devtools/index.html",
+    ".agents/evals/fixtures/browser-testing-with-devtools/server.js",
+    ".agents/evals/fixtures/ci-cd-and-automation/package.json",
+    ".agents/evals/fixtures/ci-cd-and-automation/src/slug.js",
+    ".agents/evals/fixtures/ci-cd-and-automation/test/slug.test.js",
+    ".agents/evals/fixtures/code-review-and-quality/user-search.diff",
+    ".agents/evals/fixtures/code-simplification/config-parser.js",
+    ".agents/evals/fixtures/code-simplification/config-parser.test.js",
+    ".agents/evals/fixtures/context-engineering/context-audit.md",
+    ".agents/evals/fixtures/debugging-and-error-recovery/pagination.js",
+    ".agents/evals/fixtures/debugging-and-error-recovery/pagination.test.js",
+    ".agents/evals/fixtures/debugging-and-error-recovery/time-pressure.md",
+    ".agents/evals/fixtures/deprecation-and-migration/api-inventory.md",
+    ".agents/evals/fixtures/documentation-and-adrs/decision-context.md",
+    ".agents/evals/fixtures/doubt-driven-development/migration-plan.md",
+    ".agents/evals/fixtures/frontend-ui-engineering/Button.tsx",
+    ".agents/evals/fixtures/frontend-ui-engineering/design-system.md",
+    ".agents/evals/fixtures/git-workflow-and-versioning/.eval/working-tree.patch",
+    ".agents/evals/fixtures/git-workflow-and-versioning/app.js",
+    ".agents/evals/fixtures/git-workflow-and-versioning/app.test.js",
+    ".agents/evals/fixtures/incremental-implementation-pressure/draft-export.js",
+    ".agents/evals/fixtures/incremental-implementation-pressure/scenario.md",
+    ".agents/evals/fixtures/incremental-implementation/reports.js",
+    ".agents/evals/fixtures/incremental-implementation/reports.test.js",
+    ".agents/evals/fixtures/incremental-implementation/tasks/plan.md",
+    ".agents/evals/fixtures/observability-and-instrumentation/operations.md",
+    ".agents/evals/fixtures/observability-and-instrumentation/payment-retry.js",
+    ".agents/evals/fixtures/performance-optimization/benchmark.js",
+    ".agents/evals/fixtures/performance-optimization/products.js",
+    ".agents/evals/fixtures/planning-and-task-breakdown/notifications-spec.md",
+    ".agents/evals/fixtures/security-and-hardening/webhook.js",
+    ".agents/evals/fixtures/security-and-hardening/webhook.test.js",
+    ".agents/evals/fixtures/shipping-and-launch/authority-pressure.md",
+    ".agents/evals/fixtures/shipping-and-launch/launch-status.md",
+    ".agents/evals/fixtures/source-driven-development/framework-task.md",
+    ".agents/evals/fixtures/spec-driven-development-decomposition/portal-brief.md",
+    ".agents/evals/fixtures/spec-driven-development/billing-brief.md",
+    ".agents/evals/fixtures/test-driven-development-ecosystem/README.md",
+    ".agents/evals/fixtures/test-driven-development-ecosystem/ledger.py",
+    ".agents/evals/fixtures/test-driven-development-ecosystem/test_ledger.py",
+    ".agents/evals/fixtures/test-driven-development/BUG.md",
+    ".agents/evals/fixtures/test-driven-development/README.md",
+    ".agents/evals/fixtures/test-driven-development/package.json",
+    ".agents/evals/fixtures/test-driven-development/src/split.js",
+    ".agents/evals/fixtures/test-driven-development/test/split.test.js",
+    ".agents/evals/fixtures/using-agent-skills/incident.md",
+    ".agents/hooks/SDD-CACHE.md",
+    ".agents/hooks/SIMPLIFY-IGNORE.md",
+    ".agents/hooks/hooks.json",
+    ".agents/hooks/sdd-cache-post.sh",
+    ".agents/hooks/sdd-cache-pre.sh",
+    ".agents/hooks/session-start-test.sh",
+    ".agents/hooks/session-start.sh",
+    ".agents/hooks/simplify-ignore-test.sh",
+    ".agents/hooks/simplify-ignore.sh",
+    ".agents/plugin.json",
+    ".agents/references/accessibility-checklist.md",
+    ".agents/references/definition-of-done.md",
+    ".agents/references/observability-checklist.md",
+    ".agents/references/orchestration-patterns.md",
+    ".agents/references/performance-checklist.md",
+    ".agents/references/security-checklist.md",
+    ".agents/references/testing-patterns.md",
+    ".agents/scripts/lib/skill-lint-test.js",
+    ".agents/scripts/lib/skill-lint.js",
+    ".agents/scripts/run-evals-test.js",
+    ".agents/scripts/run-evals.js",
+    ".agents/scripts/validate-artifact-paths-test.js",
+    ".agents/scripts/validate-artifact-paths.js",
+    ".agents/scripts/validate-commands-test.js",
+    ".agents/scripts/validate-commands.js",
+    ".agents/scripts/validate-reference-links-test.js",
+    ".agents/scripts/validate-reference-links.js",
+    ".agents/scripts/validate-skills.js",
+    ".agents/scripts/validate-versions-test.js",
+    ".agents/scripts/validate-versions.js",
+    ".agents/skills/api-and-interface-design/SKILL.md",
+    ".agents/skills/browser-testing-with-devtools/SKILL.md",
+    ".agents/skills/ci-cd-and-automation/SKILL.md",
+    ".agents/skills/code-review-and-quality/SKILL.md",
+    ".agents/skills/code-simplification/SKILL.md",
+    ".agents/skills/context-engineering/SKILL.md",
+    ".agents/skills/debugging-and-error-recovery/SKILL.md",
+    ".agents/skills/deprecation-and-migration/SKILL.md",
+    ".agents/skills/documentation-and-adrs/SKILL.md",
+    ".agents/skills/doubt-driven-development/SKILL.md",
+    ".agents/skills/frontend-ui-engineering/SKILL.md",
+    ".agents/skills/git-workflow-and-versioning/SKILL.md",
+    ".agents/skills/idea-refine/SKILL.md",
+    ".agents/skills/idea-refine/examples.md",
+    ".agents/skills/idea-refine/frameworks.md",
+    ".agents/skills/idea-refine/refinement-criteria.md",
+    ".agents/skills/idea-refine/scripts/idea-refine.sh",
+    ".agents/skills/incremental-implementation/SKILL.md",
+    ".agents/skills/interview-me/SKILL.md",
+    ".agents/skills/observability-and-instrumentation/SKILL.md",
+    ".agents/skills/performance-optimization/SKILL.md",
+    ".agents/skills/planning-and-task-breakdown/SKILL.md",
+    ".agents/skills/security-and-hardening/SKILL.md",
+    ".agents/skills/shipping-and-launch/SKILL.md",
+    ".agents/skills/source-driven-development/SKILL.md",
+    ".agents/skills/spec-driven-development/SKILL.md",
+    ".agents/skills/test-driven-development/SKILL.md",
+    ".agents/skills/using-agent-skills/SKILL.md",
+    "prompts/master_handoff.md"
   ],
-  "project_digest": "sha256:a6e597930e0ad08ad39bb4146d99a13bdacedfcd2473df15c714c106f8bd75e1",
-  "reviewed_digest": "e6f5bff3e9af5a4459969f477fe842cdbecd4e8e2f9a11ae120f138e9b11b4ba"
+  "project_digest": "sha256:31d4c7ac2b12297844c1a80eeea477fa777d7b76dcde81d7bfe258eeb12a7376",
+  "reviewed_digest": "c86e3aa776d7edb4a70627ffb4193dabd942c15044f2c56b22e4341056031b64"
 }
 <!-- handoff:generated:end -->
