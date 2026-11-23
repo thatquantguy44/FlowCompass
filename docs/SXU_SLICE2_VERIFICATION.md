@@ -98,6 +98,40 @@ because the standalone frame omits the Gold DB test ribbon. The simplified
 footer fits phones without carrying over the reference's clipped terminal
 status items. FlowCompass keeps its existing wrapping page-header actions.
 
+## 2026-11-23 follow-up: pinned-browser Guide readiness
+
+An EGM-Lite Section 4 Goldfish review of `42a0777` returned `[✅ LGTM]` after
+reading its complete 17-file diff and eight captures. A subsequent full run
+on the pinned Chromium 141.0.7390.37 passed 24 of 25 cases. The existing Guide
+keyboard test failed because it assumed an unchanged tab order while Guide
+content was still loading.
+
+The pre-slice baseline `ac3afff` passed five ordinary Guide-test repetitions.
+A controlled probe on that baseline held the help-module request, wrapped
+focus to Search while loading, released the request, then pressed Tab after
+section buttons appeared. Focus moved to Quick start and remained inside the
+drawer. The loader and focus handler were unchanged by slice 2; this reproduced
+the timing gap in the test's loaded-content assumption.
+
+The follow-up based on `42a0777` changes only the browser test and evidence:
+the existing test waits for section navigation before asserting its tab order,
+retaining every prior focus assertion. A new case holds and releases the real
+local help-module request, checking focus containment during loading, retained
+Search focus after arrival, navigation into the first section, Escape and
+opener restoration. Its request gate is released in `finally` for cleanup.
+
+Both Guide cases passed five repetitions each (**10/10**). The complete suite
+then passed **26/26** on Chromium 141 with the real local Python service, using
+the same prepared Python 3.12.0 / SciPy 1.18.1 environment. The pinned browser
+was obtained from Playwright's official CDN and unpacked with the system
+utility; `npm run setup:browser` is still not claimed as a completed check.
+No application, service, contract or portable file changed. Earlier unit,
+typecheck/build and visual evidence remain the historical results above and
+were not rerun for this test-only follow-up.
+
+A fresh EGM-Lite Goldfish review of this follow-up returned `[✅ LGTM]` after
+reading the complete three-file diff, source context and runtime evidence.
+
 ## Remaining work
 
 Slice 3 adds SXU-only commands/shortcuts, guide disclosure focus alignment and

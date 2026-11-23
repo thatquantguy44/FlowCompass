@@ -7,12 +7,12 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** Slice 2 is implemented and locally verified on `codex/sxu-current-state-port`: the QuantMeridian-style frame exposes only SXU, with explicit routes and responsive navigation. Full current-state owner UAT remains pending. The completed writable-history identity cleanup and merged QuantMeridian repin are unchanged; hosted closed-PR cleanup remains the owner's manual follow-up.
-- **Work performed:** Adapted the pinned terminal frame, collapsed desktop rail and modal phone drawer; added root/canonical SXU routing with query/hash preservation and unknown-route recovery. Added 11 browser cases, fixed the existing select-all test for macOS, and recorded eight inspected visual captures and standalone differences in `docs/SXU_SLICE2_VERIFICATION.md`. Independent review identified a URL normalization edge case, which was reproduced and fixed before a clean second review.
-- **Stopping point:** Slice 2 is ready for owner inspection and slice 3 development. All 171 portable files still match the pinned QuantMeridian source; no solver, service, contract, storage or manifest changed. Commands, guide Full page/Browse guides destinations and richer local status adapters remain pending. The current Guide drawer works; unsupported guide destinations use the explicit unavailable page.
+- **Project status:** Slice 2 and its Guide-test follow-up are locally verified on `codex/sxu-current-state-port`. The SXU-only frame remains intact, and the pinned Chromium 141 suite now passes all 26 cases. Full current-state owner UAT remains pending; completed writable-history identity cleanup and the owner's manual hosted-copy follow-up are unchanged.
+- **Work performed:** Preserved every existing Guide focus assertion and waited for loaded section navigation before checking tab order. Added a controlled-loading case that holds and releases the local help request, verifies focus containment and retention as content arrives, and checks Escape/opener restoration. Recorded the prior EGM review, baseline diagnosis and current passing checks in `docs/SXU_SLICE2_VERIFICATION.md`.
+- **Stopping point:** The Guide test timing gap is resolved with a test-only change. Both Guide cases passed five repetitions and the complete 26-case suite passed on Chromium 141. Application, service, contracts, portable files and visual captures are unchanged. Slice 3 commands, Guide destinations/disclosure focus and local status adapters remain next.
 - **Highest priority:** Complete shell commands and interaction/status adapters
-- **Next pickup:** Implement slice 3 from `docs/SXU_PORT_AUDIT.md`: SXU-only command search/hotkeys, guide disclosure focus and standalone guide destinations, and truthful local ticker/status adapters. Preserve SIM scopes, hash links and drawer/modal focus; rerun the relevant browser workflows. The owner separately handles the prepared GitHub Support request.
-- **Verification:** Typecheck and build passed; 432 unit tests passed with 11 optional database tests skipped after allowing required loopback sockets. All 25 real-service browser cases passed at the four UAT widths, including verified solve and failure flows. All 171 portable Git blobs match the pin; eight visual captures were inspected and independent re-review found no remaining concrete issues. Documentation checks passed for 111 Markdown files and pre-change history passed for 29 commits. Chromium 149 was selected explicitly because the default browser download did not complete. Python-only/dual parity, physical-device, screen-reader, production and hosted-CI checks were not rerun or claimed; detailed warnings/limits are in the verification report.
+- **Next pickup:** Implement slice 3 from `docs/SXU_PORT_AUDIT.md`: SXU-only command search/hotkeys, Guide disclosure focus and standalone Full page/Browse guides destinations, and truthful local ticker/status adapters. Preserve SIM scopes, hash links and drawer/modal focus, including the controlled-loading regression check. The owner separately handles the prepared GitHub Support request.
+- **Verification:** On pinned Chromium 141.0.7390.37, both Guide cases passed five repetitions each (10/10) and the complete real-service browser suite passed 26/26. The earlier 24/25 failure was isolated to the existing Guide test's async-content assumption and reproduced with a controlled pre-slice probe. A fresh EGM-Lite Goldfish review of the follow-up returned LGTM after reading the full diff and runtime evidence. All 30 reachable pre-change commits passed handoff validation. The earlier 432-unit-test/typecheck/build and visual results are carried forward on unchanged application source; those suites were not rerun for this test-only fix. Default browser setup, physical-device, screen-reader, production and hosted-CI passes are not claimed.
 
 ## Next up
 
@@ -20,6 +20,15 @@ checkpoint context and does not replace human review.
 2. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate. Track the owner's separate hosted-copy cleanup without presenting it as completed.
 
 ## Checkpoints
+
+### 2026-11-23T13:23:09Z — Stabilize Guide focus verification after asynchronous loading
+
+- **Project status:** Slice 2 and its Guide-test follow-up are locally verified on `codex/sxu-current-state-port`. The SXU-only frame remains intact, and the pinned Chromium 141 suite now passes all 26 cases. Full current-state owner UAT remains pending; completed writable-history identity cleanup and the owner's manual hosted-copy follow-up are unchanged.
+- **Work performed:** Preserved every existing Guide focus assertion and waited for loaded section navigation before checking tab order. Added a controlled-loading case that holds and releases the local help request, verifies focus containment and retention as content arrives, and checks Escape/opener restoration. Recorded the prior EGM review, baseline diagnosis and current passing checks in `docs/SXU_SLICE2_VERIFICATION.md`.
+- **Stopping point:** The Guide test timing gap is resolved with a test-only change. Both Guide cases passed five repetitions and the complete 26-case suite passed on Chromium 141. Application, service, contracts, portable files and visual captures are unchanged. Slice 3 commands, Guide destinations/disclosure focus and local status adapters remain next.
+- **Highest priority:** Complete shell commands and interaction/status adapters
+- **Next pickup:** Implement slice 3 from `docs/SXU_PORT_AUDIT.md`: SXU-only command search/hotkeys, Guide disclosure focus and standalone Full page/Browse guides destinations, and truthful local ticker/status adapters. Preserve SIM scopes, hash links and drawer/modal focus, including the controlled-loading regression check. The owner separately handles the prepared GitHub Support request.
+- **Verification:** On pinned Chromium 141.0.7390.37, both Guide cases passed five repetitions each (10/10) and the complete real-service browser suite passed 26/26. The earlier 24/25 failure was isolated to the existing Guide test's async-content assumption and reproduced with a controlled pre-slice probe. A fresh EGM-Lite Goldfish review of the follow-up returned LGTM after reading the full diff and runtime evidence. All 30 reachable pre-change commits passed handoff validation. The earlier 432-unit-test/typecheck/build and visual results are carried forward on unchanged application source; those suites were not rerun for this test-only fix. Default browser setup, physical-device, screen-reader, production and hosted-CI passes are not claimed.
 
 ### 2026-11-23T12:57:25Z — Implement SXU-only terminal frame and routing
 
@@ -191,8 +200,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "ac3afffb4801236765651fe808f9238a9eb24e8e",
+  "prior_head": "42a077720976435fa7d6e1a60e3e489bc91eeb7d",
   "recent_commits": [
+    {
+      "sha": "42a077720976435fa7d6e1a60e3e489bc91eeb7d",
+      "subject": "feat: add SXU-only terminal frame and routing"
+    },
     {
       "sha": "ac3afffb4801236765651fe808f9238a9eb24e8e",
       "subject": "chore: track agent toolkit and handoff prompt"
@@ -208,31 +221,13 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "6d7c303ed75e4cc8ed4a425806544da38307a600",
       "subject": "docs: normalize proposed identity repin patch"
-    },
-    {
-      "sha": "545abc3a601047039d908dfb21f8697cab13f38a",
-      "subject": "docs: record verified identity rewrite rehearsal and repin patch"
     }
   ],
   "changed_paths": [
-    "README.md",
-    "docs/SXU_PORT_AUDIT.md",
     "docs/SXU_SLICE2_VERIFICATION.md",
-    "docs/evidence/sxu-slice2/flowcompass-1440.png",
-    "docs/evidence/sxu-slice2/flowcompass-320.png",
-    "docs/evidence/sxu-slice2/flowcompass-390.png",
-    "docs/evidence/sxu-slice2/flowcompass-768.png",
-    "docs/evidence/sxu-slice2/flowcompass-collapsed.png",
-    "docs/evidence/sxu-slice2/flowcompass-drawer.png",
-    "docs/evidence/sxu-slice2/quantmeridian-1440.png",
-    "docs/evidence/sxu-slice2/quantmeridian-390.png",
-    "src/App.tsx",
-    "src/components/shell/AppShell.tsx",
-    "src/components/shell/Sidebar.tsx",
-    "tests/e2e/sxu-keyboard.spec.ts",
-    "tests/e2e/sxu-shell.spec.ts"
+    "tests/e2e/sxu-keyboard.spec.ts"
   ],
-  "project_digest": "sha256:5923d996ca5962e4cd227dc3abd3c7a96ea9d601eda52d9944078231d6fabb01",
-  "reviewed_digest": "b5c5a8c8ff62eb857b5348293efad2b6d9589e338cbf1b9147473f7df6dd980b"
+  "project_digest": "sha256:81b2755387a9e558a3cb22c588f2941921d0e14695e7899baabd07702ab426bb",
+  "reviewed_digest": "430b3177dea38bffb8ebe8c4f23131f8a8094f697b270cff00e9e9279e7d42f2"
 }
 <!-- handoff:generated:end -->
