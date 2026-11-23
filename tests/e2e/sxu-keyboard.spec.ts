@@ -103,7 +103,7 @@ test("keyboard alone loads, solves, edits, and closes a fictional workspace", as
   await expect(editor).toBeVisible();
   const amount = editor.getByRole("spinbutton", { name: "Required amount" });
   await tabTo(page, amount);
-  await page.keyboard.press("Control+A");
+  await page.keyboard.press("ControlOrMeta+A");
   await page.keyboard.type("300");
   await expect(amount).toHaveValue("300");
   await tabTo(page, editor.getByRole("button", { name: "Save use" }));

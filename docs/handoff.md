@@ -7,20 +7,28 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** Identity cleanup and the merged QuantMeridian repin remain complete for writable branches and local Git objects; hosted closed-PR cleanup remains the owner's manual follow-up. This checkpoint adds the supplied `.agents/` toolkit and `prompts/master_handoff.md` as a separate commit on `codex/sxu-current-state-port`. The SXU-only frontend implementation remains pending.
-- **Work performed:** Reviewed and staged all 190 remaining supplied entries: 189 under `.agents/` (including two preserved symlinks) and the handoff prompt. Checked the staged content for personal-name/credential references, parsed its JSON metadata, and preserved the supplied bytes. No application, service, contract or portable manifest files changed.
-- **Stopping point:** The agent toolkit and reusable handoff prompt are included in this standalone checkpoint. The external EGM link remains a relative symlink to the owner's existing local checkout; its target repository was not copied. The project is ready to resume slice 2, with no new model behavior or frontend implementation claimed.
-- **Highest priority:** Implement SXU-only terminal frame and routing
-- **Next pickup:** Resume slice 2 in `docs/SXU_PORT_AUDIT.md` using the committed agent resources and canonical handoff: adapt the pinned terminal frame around SXU, expose only SXU, preserve direct links/hashes and isolated storage, and verify desktop/mobile plus existing solve/failure behavior. The owner separately handles the prepared GitHub Support request.
-- **Verification:** All 190 supplied entries passed the personal-name and credential-pattern scan; all 32 JSON files parsed successfully. `npm run docs:check` passed for 110 Markdown files, `git diff --cached --check` passed, and pre-change `npm run handoff:history` passed for 28 commits. Application/service/browser and bundled-toolkit execution suites were not rerun for this version-control-only import; no runtime pass is inferred.
+- **Project status:** Slice 2 is implemented and locally verified on `codex/sxu-current-state-port`: the QuantMeridian-style frame exposes only SXU, with explicit routes and responsive navigation. Full current-state owner UAT remains pending. The completed writable-history identity cleanup and merged QuantMeridian repin are unchanged; hosted closed-PR cleanup remains the owner's manual follow-up.
+- **Work performed:** Adapted the pinned terminal frame, collapsed desktop rail and modal phone drawer; added root/canonical SXU routing with query/hash preservation and unknown-route recovery. Added 11 browser cases, fixed the existing select-all test for macOS, and recorded eight inspected visual captures and standalone differences in `docs/SXU_SLICE2_VERIFICATION.md`. Independent review identified a URL normalization edge case, which was reproduced and fixed before a clean second review.
+- **Stopping point:** Slice 2 is ready for owner inspection and slice 3 development. All 171 portable files still match the pinned QuantMeridian source; no solver, service, contract, storage or manifest changed. Commands, guide Full page/Browse guides destinations and richer local status adapters remain pending. The current Guide drawer works; unsupported guide destinations use the explicit unavailable page.
+- **Highest priority:** Complete shell commands and interaction/status adapters
+- **Next pickup:** Implement slice 3 from `docs/SXU_PORT_AUDIT.md`: SXU-only command search/hotkeys, guide disclosure focus and standalone guide destinations, and truthful local ticker/status adapters. Preserve SIM scopes, hash links and drawer/modal focus; rerun the relevant browser workflows. The owner separately handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 432 unit tests passed with 11 optional database tests skipped after allowing required loopback sockets. All 25 real-service browser cases passed at the four UAT widths, including verified solve and failure flows. All 171 portable Git blobs match the pin; eight visual captures were inspected and independent re-review found no remaining concrete issues. Documentation checks passed for 111 Markdown files and pre-change history passed for 29 commits. Chromium 149 was selected explicitly because the default browser download did not complete. Python-only/dual parity, physical-device, screen-reader, production and hosted-CI checks were not rerun or claimed; detailed warnings/limits are in the verification report.
 
 ## Next up
 
-1. **Implement SXU-only terminal frame and routing** — Build slice 2 from the current-source audit: adapted terminal chrome, one-module navigation, explicit SXU/root/unknown routes and hash preservation. Verify desktop/mobile behavior and existing SXU solve/failure workflows.
-2. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and truthful local ticker/status presentation, with keyboard and mobile checks.
-3. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate. Track the owner's separate hosted-copy cleanup without presenting it as completed.
+1. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and standalone guide destinations, and truthful local ticker/status presentation, with keyboard and mobile checks.
+2. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate. Track the owner's separate hosted-copy cleanup without presenting it as completed.
 
 ## Checkpoints
+
+### 2026-11-23T12:57:25Z — Implement SXU-only terminal frame and routing
+
+- **Project status:** Slice 2 is implemented and locally verified on `codex/sxu-current-state-port`: the QuantMeridian-style frame exposes only SXU, with explicit routes and responsive navigation. Full current-state owner UAT remains pending. The completed writable-history identity cleanup and merged QuantMeridian repin are unchanged; hosted closed-PR cleanup remains the owner's manual follow-up.
+- **Work performed:** Adapted the pinned terminal frame, collapsed desktop rail and modal phone drawer; added root/canonical SXU routing with query/hash preservation and unknown-route recovery. Added 11 browser cases, fixed the existing select-all test for macOS, and recorded eight inspected visual captures and standalone differences in `docs/SXU_SLICE2_VERIFICATION.md`. Independent review identified a URL normalization edge case, which was reproduced and fixed before a clean second review.
+- **Stopping point:** Slice 2 is ready for owner inspection and slice 3 development. All 171 portable files still match the pinned QuantMeridian source; no solver, service, contract, storage or manifest changed. Commands, guide Full page/Browse guides destinations and richer local status adapters remain pending. The current Guide drawer works; unsupported guide destinations use the explicit unavailable page.
+- **Highest priority:** Complete shell commands and interaction/status adapters
+- **Next pickup:** Implement slice 3 from `docs/SXU_PORT_AUDIT.md`: SXU-only command search/hotkeys, guide disclosure focus and standalone guide destinations, and truthful local ticker/status adapters. Preserve SIM scopes, hash links and drawer/modal focus; rerun the relevant browser workflows. The owner separately handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 432 unit tests passed with 11 optional database tests skipped after allowing required loopback sockets. All 25 real-service browser cases passed at the four UAT widths, including verified solve and failure flows. All 171 portable Git blobs match the pin; eight visual captures were inspected and independent re-review found no remaining concrete issues. Documentation checks passed for 111 Markdown files and pre-change history passed for 29 commits. Chromium 149 was selected explicitly because the default browser download did not complete. Python-only/dual parity, physical-device, screen-reader, production and hosted-CI checks were not rerun or claimed; detailed warnings/limits are in the verification report.
 
 ### 2026-11-23T12:23:08Z — Track the supplied agent toolkit and handoff prompt separately
 
@@ -183,8 +191,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "e018d333dc16103c4408563e73a0eeb7c1f1c5d4",
+  "prior_head": "ac3afffb4801236765651fe808f9238a9eb24e8e",
   "recent_commits": [
+    {
+      "sha": "ac3afffb4801236765651fe808f9238a9eb24e8e",
+      "subject": "chore: track agent toolkit and handoff prompt"
+    },
     {
       "sha": "e018d333dc16103c4408563e73a0eeb7c1f1c5d4",
       "subject": "docs: record published identity cleanup and manual hosted-retention follow-up"
@@ -200,205 +212,27 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "545abc3a601047039d908dfb21f8697cab13f38a",
       "subject": "docs: record verified identity rewrite rehearsal and repin patch"
-    },
-    {
-      "sha": "181b18a1a15f76707c281e8d053095e466411992",
-      "subject": "docs: prepare coordinated identity history rewrite for review"
     }
   ],
   "changed_paths": [
-    ".agents/.agents/plugins/marketplace.json",
-    ".agents/.claude-plugin/marketplace.json",
-    ".agents/.claude-plugin/plugin.json",
-    ".agents/.claude/commands/build.md",
-    ".agents/.claude/commands/code-simplify.md",
-    ".agents/.claude/commands/plan.md",
-    ".agents/.claude/commands/review.md",
-    ".agents/.claude/commands/ship.md",
-    ".agents/.claude/commands/spec.md",
-    ".agents/.claude/commands/test.md",
-    ".agents/.claude/commands/webperf.md",
-    ".agents/.claude/rules/skills-contributing.md",
-    ".agents/.codex-plugin/plugin.json",
-    ".agents/.gemini/commands/build.toml",
-    ".agents/.gemini/commands/code-simplify.toml",
-    ".agents/.gemini/commands/planning.toml",
-    ".agents/.gemini/commands/review.toml",
-    ".agents/.gemini/commands/ship.toml",
-    ".agents/.gemini/commands/spec.toml",
-    ".agents/.gemini/commands/test.toml",
-    ".agents/.gemini/commands/webperf.toml",
-    ".agents/.gitattributes",
-    ".agents/.github/ISSUE_TEMPLATE/skill-gap.yml",
-    ".agents/.github/workflows/test-plugin-install.yml",
-    ".agents/.gitignore",
-    ".agents/.opencode/skills",
-    ".agents/AGENTS.md",
-    ".agents/CLAUDE.md",
-    ".agents/CONTRIBUTING.md",
-    ".agents/LICENSE",
-    ".agents/README.md",
-    ".agents/agents/code-reviewer.md",
-    ".agents/agents/security-auditor.md",
-    ".agents/agents/test-engineer.md",
-    ".agents/agents/web-performance-auditor.md",
-    ".agents/commands/build.toml",
-    ".agents/commands/code-simplify.toml",
-    ".agents/commands/planning.toml",
-    ".agents/commands/review.toml",
-    ".agents/commands/ship.toml",
-    ".agents/commands/spec.toml",
-    ".agents/commands/test.toml",
-    ".agents/commands/webperf.toml",
-    ".agents/docs/adoption-guide.md",
-    ".agents/docs/agents.md",
-    ".agents/docs/antigravity-setup.md",
-    ".agents/docs/codex-setup.md",
-    ".agents/docs/commandcode-setup.md",
-    ".agents/docs/comparison.md",
-    ".agents/docs/copilot-setup.md",
-    ".agents/docs/cursor-setup.md",
-    ".agents/docs/developer-onboarding.md",
-    ".agents/docs/gemini-cli-setup.md",
-    ".agents/docs/getting-started.md",
-    ".agents/docs/opencode-setup.md",
-    ".agents/docs/skill-anatomy.md",
-    ".agents/docs/windsurf-setup.md",
-    ".agents/elephant-goldfish-model",
-    ".agents/evals/README.md",
-    ".agents/evals/cases/api-and-interface-design.json",
-    ".agents/evals/cases/browser-testing-with-devtools.json",
-    ".agents/evals/cases/ci-cd-and-automation.json",
-    ".agents/evals/cases/code-review-and-quality.json",
-    ".agents/evals/cases/code-simplification.json",
-    ".agents/evals/cases/context-engineering.json",
-    ".agents/evals/cases/debugging-and-error-recovery.json",
-    ".agents/evals/cases/deprecation-and-migration.json",
-    ".agents/evals/cases/documentation-and-adrs.json",
-    ".agents/evals/cases/doubt-driven-development.json",
-    ".agents/evals/cases/frontend-ui-engineering.json",
-    ".agents/evals/cases/git-workflow-and-versioning.json",
-    ".agents/evals/cases/idea-refine.json",
-    ".agents/evals/cases/incremental-implementation.json",
-    ".agents/evals/cases/interview-me.json",
-    ".agents/evals/cases/observability-and-instrumentation.json",
-    ".agents/evals/cases/performance-optimization.json",
-    ".agents/evals/cases/planning-and-task-breakdown.json",
-    ".agents/evals/cases/security-and-hardening.json",
-    ".agents/evals/cases/shipping-and-launch.json",
-    ".agents/evals/cases/source-driven-development.json",
-    ".agents/evals/cases/spec-driven-development.json",
-    ".agents/evals/cases/test-driven-development.json",
-    ".agents/evals/cases/using-agent-skills.json",
-    ".agents/evals/fixtures/api-and-interface-design/service-brief.md",
-    ".agents/evals/fixtures/browser-testing-with-devtools/README.md",
-    ".agents/evals/fixtures/browser-testing-with-devtools/index.html",
-    ".agents/evals/fixtures/browser-testing-with-devtools/server.js",
-    ".agents/evals/fixtures/ci-cd-and-automation/package.json",
-    ".agents/evals/fixtures/ci-cd-and-automation/src/slug.js",
-    ".agents/evals/fixtures/ci-cd-and-automation/test/slug.test.js",
-    ".agents/evals/fixtures/code-review-and-quality/user-search.diff",
-    ".agents/evals/fixtures/code-simplification/config-parser.js",
-    ".agents/evals/fixtures/code-simplification/config-parser.test.js",
-    ".agents/evals/fixtures/context-engineering/context-audit.md",
-    ".agents/evals/fixtures/debugging-and-error-recovery/pagination.js",
-    ".agents/evals/fixtures/debugging-and-error-recovery/pagination.test.js",
-    ".agents/evals/fixtures/debugging-and-error-recovery/time-pressure.md",
-    ".agents/evals/fixtures/deprecation-and-migration/api-inventory.md",
-    ".agents/evals/fixtures/documentation-and-adrs/decision-context.md",
-    ".agents/evals/fixtures/doubt-driven-development/migration-plan.md",
-    ".agents/evals/fixtures/frontend-ui-engineering/Button.tsx",
-    ".agents/evals/fixtures/frontend-ui-engineering/design-system.md",
-    ".agents/evals/fixtures/git-workflow-and-versioning/.eval/working-tree.patch",
-    ".agents/evals/fixtures/git-workflow-and-versioning/app.js",
-    ".agents/evals/fixtures/git-workflow-and-versioning/app.test.js",
-    ".agents/evals/fixtures/incremental-implementation-pressure/draft-export.js",
-    ".agents/evals/fixtures/incremental-implementation-pressure/scenario.md",
-    ".agents/evals/fixtures/incremental-implementation/reports.js",
-    ".agents/evals/fixtures/incremental-implementation/reports.test.js",
-    ".agents/evals/fixtures/incremental-implementation/tasks/plan.md",
-    ".agents/evals/fixtures/observability-and-instrumentation/operations.md",
-    ".agents/evals/fixtures/observability-and-instrumentation/payment-retry.js",
-    ".agents/evals/fixtures/performance-optimization/benchmark.js",
-    ".agents/evals/fixtures/performance-optimization/products.js",
-    ".agents/evals/fixtures/planning-and-task-breakdown/notifications-spec.md",
-    ".agents/evals/fixtures/security-and-hardening/webhook.js",
-    ".agents/evals/fixtures/security-and-hardening/webhook.test.js",
-    ".agents/evals/fixtures/shipping-and-launch/authority-pressure.md",
-    ".agents/evals/fixtures/shipping-and-launch/launch-status.md",
-    ".agents/evals/fixtures/source-driven-development/framework-task.md",
-    ".agents/evals/fixtures/spec-driven-development-decomposition/portal-brief.md",
-    ".agents/evals/fixtures/spec-driven-development/billing-brief.md",
-    ".agents/evals/fixtures/test-driven-development-ecosystem/README.md",
-    ".agents/evals/fixtures/test-driven-development-ecosystem/ledger.py",
-    ".agents/evals/fixtures/test-driven-development-ecosystem/test_ledger.py",
-    ".agents/evals/fixtures/test-driven-development/BUG.md",
-    ".agents/evals/fixtures/test-driven-development/README.md",
-    ".agents/evals/fixtures/test-driven-development/package.json",
-    ".agents/evals/fixtures/test-driven-development/src/split.js",
-    ".agents/evals/fixtures/test-driven-development/test/split.test.js",
-    ".agents/evals/fixtures/using-agent-skills/incident.md",
-    ".agents/hooks/SDD-CACHE.md",
-    ".agents/hooks/SIMPLIFY-IGNORE.md",
-    ".agents/hooks/hooks.json",
-    ".agents/hooks/sdd-cache-post.sh",
-    ".agents/hooks/sdd-cache-pre.sh",
-    ".agents/hooks/session-start-test.sh",
-    ".agents/hooks/session-start.sh",
-    ".agents/hooks/simplify-ignore-test.sh",
-    ".agents/hooks/simplify-ignore.sh",
-    ".agents/plugin.json",
-    ".agents/references/accessibility-checklist.md",
-    ".agents/references/definition-of-done.md",
-    ".agents/references/observability-checklist.md",
-    ".agents/references/orchestration-patterns.md",
-    ".agents/references/performance-checklist.md",
-    ".agents/references/security-checklist.md",
-    ".agents/references/testing-patterns.md",
-    ".agents/scripts/lib/skill-lint-test.js",
-    ".agents/scripts/lib/skill-lint.js",
-    ".agents/scripts/run-evals-test.js",
-    ".agents/scripts/run-evals.js",
-    ".agents/scripts/validate-artifact-paths-test.js",
-    ".agents/scripts/validate-artifact-paths.js",
-    ".agents/scripts/validate-commands-test.js",
-    ".agents/scripts/validate-commands.js",
-    ".agents/scripts/validate-reference-links-test.js",
-    ".agents/scripts/validate-reference-links.js",
-    ".agents/scripts/validate-skills.js",
-    ".agents/scripts/validate-versions-test.js",
-    ".agents/scripts/validate-versions.js",
-    ".agents/skills/api-and-interface-design/SKILL.md",
-    ".agents/skills/browser-testing-with-devtools/SKILL.md",
-    ".agents/skills/ci-cd-and-automation/SKILL.md",
-    ".agents/skills/code-review-and-quality/SKILL.md",
-    ".agents/skills/code-simplification/SKILL.md",
-    ".agents/skills/context-engineering/SKILL.md",
-    ".agents/skills/debugging-and-error-recovery/SKILL.md",
-    ".agents/skills/deprecation-and-migration/SKILL.md",
-    ".agents/skills/documentation-and-adrs/SKILL.md",
-    ".agents/skills/doubt-driven-development/SKILL.md",
-    ".agents/skills/frontend-ui-engineering/SKILL.md",
-    ".agents/skills/git-workflow-and-versioning/SKILL.md",
-    ".agents/skills/idea-refine/SKILL.md",
-    ".agents/skills/idea-refine/examples.md",
-    ".agents/skills/idea-refine/frameworks.md",
-    ".agents/skills/idea-refine/refinement-criteria.md",
-    ".agents/skills/idea-refine/scripts/idea-refine.sh",
-    ".agents/skills/incremental-implementation/SKILL.md",
-    ".agents/skills/interview-me/SKILL.md",
-    ".agents/skills/observability-and-instrumentation/SKILL.md",
-    ".agents/skills/performance-optimization/SKILL.md",
-    ".agents/skills/planning-and-task-breakdown/SKILL.md",
-    ".agents/skills/security-and-hardening/SKILL.md",
-    ".agents/skills/shipping-and-launch/SKILL.md",
-    ".agents/skills/source-driven-development/SKILL.md",
-    ".agents/skills/spec-driven-development/SKILL.md",
-    ".agents/skills/test-driven-development/SKILL.md",
-    ".agents/skills/using-agent-skills/SKILL.md",
-    "prompts/master_handoff.md"
+    "README.md",
+    "docs/SXU_PORT_AUDIT.md",
+    "docs/SXU_SLICE2_VERIFICATION.md",
+    "docs/evidence/sxu-slice2/flowcompass-1440.png",
+    "docs/evidence/sxu-slice2/flowcompass-320.png",
+    "docs/evidence/sxu-slice2/flowcompass-390.png",
+    "docs/evidence/sxu-slice2/flowcompass-768.png",
+    "docs/evidence/sxu-slice2/flowcompass-collapsed.png",
+    "docs/evidence/sxu-slice2/flowcompass-drawer.png",
+    "docs/evidence/sxu-slice2/quantmeridian-1440.png",
+    "docs/evidence/sxu-slice2/quantmeridian-390.png",
+    "src/App.tsx",
+    "src/components/shell/AppShell.tsx",
+    "src/components/shell/Sidebar.tsx",
+    "tests/e2e/sxu-keyboard.spec.ts",
+    "tests/e2e/sxu-shell.spec.ts"
   ],
-  "project_digest": "sha256:31d4c7ac2b12297844c1a80eeea477fa777d7b76dcde81d7bfe258eeb12a7376",
-  "reviewed_digest": "c86e3aa776d7edb4a70627ffb4193dabd942c15044f2c56b22e4341056031b64"
+  "project_digest": "sha256:5923d996ca5962e4cd227dc3abd3c7a96ea9d601eda52d9944078231d6fabb01",
+  "reviewed_digest": "b5c5a8c8ff62eb857b5348293efad2b6d9589e338cbf1b9147473f7df6dd980b"
 }
 <!-- handoff:generated:end -->

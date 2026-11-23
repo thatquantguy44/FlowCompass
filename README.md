@@ -8,8 +8,9 @@ with SXU as the only module exposed here. FlowCompass is where ongoing SXU
 development and UAT happen; reviewed changes are promoted back to QuantMeridian
 over time. The [current-state audit](docs/SXU_PORT_AUDIT.md) pins QuantMeridian
 revision `d19e30c10dca28f951b379dd6f3294d24c1cda45` and records all 171 portable
-files matching this port. The next implementation slice is the SXU-only
-terminal frame and routing, followed by shell interactions and UAT. The
+files matching this port. The SXU-only terminal frame and routing are implemented
+with [slice 2 browser and visual evidence](docs/SXU_SLICE2_VERIFICATION.md).
+Shell commands, guide/status adapters and owner UAT follow. The
 earlier accepted revision remains historical evidence, not proof of parity
 with a newer QuantMeridian revision.
 
@@ -68,6 +69,11 @@ The launcher binds both services to localhost and gives them a matching
 ephemeral credential. Override `SXU_PORT`, `SXU_WEB_PORT`, or `SXU_PYTHON` if
 needed. The browser Synthetic PoC is visibly labeled SIM; the workspace uses
 the Python service for verified user-book solves.
+
+The root URL opens `/sources-uses`, retaining mode hashes and query parameters.
+The frame exposes only SXU, with a collapsible desktop sidebar and a phone
+navigation drawer. Market feeds are explicitly unavailable in this standalone
+workbench; the module's SIM switch keeps its existing scope.
 
 For local documentation, unit, contract, parity, and build checks:
 

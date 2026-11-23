@@ -46,6 +46,9 @@ standalone adapters and terminal integration require separate review.
 
 ## Frontend and integration findings
 
+These observations describe the pre-implementation audit. The slice statuses
+below and the master handoff record subsequent work.
+
 | Area | Observed difference | Implementation consequence |
 | --- | --- | --- |
 | Terminal frame | QuantMeridian's `RootLayout` and `components/shell/AppShell.tsx` supply ticker, command bar, sidebar, status bar and global shortcuts. FlowCompass's `App.tsx` renders the SXU page directly. | Adapt the terminal frame around the existing page; expose only SXU. |
@@ -76,7 +79,9 @@ No runtime or visual parity acceptance is implied.
 
 ### Slice 2: SXU-only terminal frame and routing
 
-**Status:** Next; no implementation in this checkpoint.
+**Status:** Implemented and locally verified on 2026-11-23; owner acceptance of
+the complete current-state port remains pending. See the
+[slice 2 verification and captures](SXU_SLICE2_VERIFICATION.md).
 
 - Adapt the pinned terminal frame, command-bar appearance and collapsible
   sidebar around the existing Sources & Uses page. Keep the relevant
@@ -100,7 +105,8 @@ contract baseline need no new economic rule.
 
 - Add SXU-only command search and keyboard shortcuts; preserve guide/modal
   focus trapping, Escape handling and focus restoration. Align guide
-  disclosure focus behavior with the pinned source.
+  disclosure focus behavior with the pinned source, and resolve the existing
+  standalone Full page/Browse guides destinations.
 - Adapt ticker/status presentation to the available local capabilities. Keep
   SIM and snapshot scopes clear and prevent unsupported navigation or provider
   requests.
@@ -126,6 +132,11 @@ With a full local QuantMeridian checkout containing the pinned commit, the
 following command compares all manifest paths directly. This reproduction
 recipe was not run here because that checkout is absent; the audit above used
 the connector and comparison method described earlier.
+
+The paragraph above records the original audit's method. Slice 2 subsequently
+used a full local checkout and repeated the comparison successfully: all 171
+portable files still match the pinned revision. No portable file or manifest
+was changed by the frame implementation.
 
 ```bash
 python3 - /path/to/QuantMeridian <<'PY'
