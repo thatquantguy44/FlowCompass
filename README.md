@@ -29,6 +29,7 @@ with a newer QuantMeridian revision.
   evidence, and limits of the FC-001 review gate.
 - [Handoff workflow](docs/HANDOFF_WORKFLOW.md): Git and filesystem checkpoint
   commands, hooks, CI, and recovery.
+- [Identity history rewrite proposal](docs/IDENTITY_HISTORY_REWRITE.md): prepared cleanup scope, checkpoint constraints, and coordinated QuantMeridian repinning for owner review.
 
 The master handoff records the current gate status and next pickup.
 
