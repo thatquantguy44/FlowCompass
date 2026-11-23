@@ -1,6 +1,6 @@
 {
   "schema_version": "flowcompass-identity-migration/1",
-  "status": "validated; owner authorized publication; pending remote verification",
+  "status": "published: all seven writable branches verified; local and fresh-clone identity scans clean; hosted PR retention remains",
   "frozen_source_commit": "342ec5ae4eccb1b57c3ba1e0489215e257c51921",
   "candidate_tip": "6d7c303ed75e4cc8ed4a425806544da38307a600",
   "identity_commits_replaced": 9,
@@ -172,7 +172,6 @@
     }
   ],
   "unrun": [
-    "remote publication verification",
     "GitHub hosted pull-request/cache purge"
   ],
   "promotion_gate": {
@@ -238,6 +237,67 @@
       "refs/pull/4/head",
       "refs/pull/5/head"
     ],
-    "status": "old heads observed; not writable branch refs; separate GitHub cleanup required"
-  }
+    "status": "old heads observed; not writable branch refs; separate GitHub cleanup required",
+    "forks_count": 0,
+    "support_request_draft": "docs/GITHUB_IDENTITY_CLEANUP_REQUEST.txt",
+    "owner_decision": "Owner chose to submit the prepared Support request manually; no request was sent by this workflow."
+  },
+  "publication": {
+    "status": "published and remote tips verified",
+    "branches": [
+      {
+        "branch": "codex/sxu-current-state-port",
+        "before": "d758717ef1a7b49799cb39c5b19cb4d81814b7d9",
+        "after": "45c0146bded94944fbd0f9d09ea4f141f95aa7ba"
+      },
+      {
+        "branch": "docs/fc001-owner-acceptance",
+        "before": "79386a894455b58a2a5b56d5c457fc3509d6f5e0",
+        "after": "9c9a0b177fecdd4469ab070e66080d68ce3aa07e"
+      },
+      {
+        "branch": "docs/sxu-recurring-ownership",
+        "before": "f366699edceea876cf24cb2b7b7cf5ecf0427a26",
+        "after": "66d4b3f5daa70fb5b837e3d97c4b20b8352a8b08"
+      },
+      {
+        "branch": "feat/sxu-dual-runtime-parity",
+        "before": "cf7ae0c3a2c97cc4ea5ba2835a3bff68fd67fde5",
+        "after": "a763a86ae506e479077528bed63ba93dde6b0e2f"
+      },
+      {
+        "branch": "feat/sxu-keyboard-mobile-uat",
+        "before": "311850e24f603c0279edf95be37126325cf2a217",
+        "after": "5d8461a714eba1782bbf50d73dce882b888fa7e9"
+      },
+      {
+        "branch": "feat/sxu-standalone-port",
+        "before": "7f364a589c0c00a6b47a4c08e0b9684519fbfac6",
+        "after": "205bdee8ba4ff8e553483a3f59e5015f06b8ff29"
+      },
+      {
+        "branch": "main",
+        "before": "e6d05574a0ef68dd510e47840c97ca5f4bd38c42",
+        "after": "73813f305badc02722ff828b015295518833e108"
+      }
+    ]
+  },
+  "quantmeridian_integration": {
+    "pull_request": 249,
+    "merged": true,
+    "merge_commit": "c073864dfb3d5f4152aabdd70578105a9f2be580",
+    "verified_main_source_pin": "1bd569cfaa77d2996c91c4b958ccf1ec85100ff4"
+  },
+  "local_cleanup": {
+    "obsolete_objects_and_reflogs_pruned": true,
+    "untracked_files_preserved": 190,
+    "host_tree_snapshot_refs_preserved": 2
+  },
+  "fresh_published_clone_scan": {
+    "commits": 27,
+    "trees": 108,
+    "blobs": 349,
+    "personal_identity_matches": 0
+  },
+  "publication_verified_at_utc": "2026-11-23 12:16:36 UTC"
 }

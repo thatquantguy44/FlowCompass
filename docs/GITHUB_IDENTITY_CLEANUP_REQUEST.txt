@@ -1,0 +1,42 @@
+Draft support request — not submitted.
+
+Subject: Retained personal commit metadata after repository history cleanup
+
+Repository: https://github.com/thatquantguy44/FlowCompass (private)
+
+I own this repository and authorized rewriting its commit history to remove
+my personal author/committer name and email, replacing them with my verified
+GitHub alias and noreply address. All seven writable branches were updated
+atomically and verified from a fresh clone. The local repository and fresh
+branch clone contain no remaining personal-identity matches. No file content
+was removed; portable SXU source, fixtures and contracts are unchanged.
+
+GitHub still exposes these five closed pull-request heads:
+refs/pull/1/head 7f364a589c0c00a6b47a4c08e0b9684519fbfac6
+refs/pull/2/head cf7ae0c3a2c97cc4ea5ba2835a3bff68fd67fde5
+refs/pull/3/head 311850e24f603c0279edf95be37126325cf2a217
+refs/pull/4/head 79386a894455b58a2a5b56d5c457fc3509d6f5e0
+refs/pull/5/head f366699edceea876cf24cb2b7b7cf5ecf0427a26
+
+The first changed original commit is:
+0e855c6b80fd3b26d34530e78c0c14d33c31499e
+
+The original nine identity-bearing commits are:
+0e855c6b80fd3b26d34530e78c0c14d33c31499e
+7f364a589c0c00a6b47a4c08e0b9684519fbfac6
+cf7ae0c3a2c97cc4ea5ba2835a3bff68fd67fde5
+40abc1ebc290bc3c87ba1985c696d746918466b5
+311850e24f603c0279edf95be37126325cf2a217
+79386a894455b58a2a5b56d5c457fc3509d6f5e0
+f366699edceea876cf24cb2b7b7cf5ecf0427a26
+cfea1f4068b9eb57d9947802e654aa5b1e021b02
+d758717ef1a7b49799cb39c5b19cb4d81814b7d9
+
+Please evaluate eligibility for dereferencing these retained closed-PR heads
+and purging the superseded original commit objects and cached views. Please
+preserve pull-request conversations where possible. The API reported zero
+forks when checked after publication. No LFS cleanup is requested.
+
+The complete old-to-new map and verification receipt are available at:
+docs/identity-history-migration.json on branch codex/sxu-current-state-port.
+The dependent QuantMeridian source pin was updated in merged PR #249.
