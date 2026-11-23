@@ -25,6 +25,11 @@ pending; the accepted extraction does not establish parity with current
 QuantMeridian. Ongoing improvements are developed here and promoted back in
 reviewed increments through the existing exact-revision integration path.
 
+The [current-source audit](SXU_PORT_AUDIT.md) completes the source comparison
+slice with all 171 portable files matching the pinned QuantMeridian snapshot.
+The SXU-only frame/routing and shell interaction slices remain to be built and
+verified; no new visual or runtime UAT acceptance is recorded by that audit.
+
 | Phase | Status at initial plan (2026-11-22) | Deliverable | Exit gate |
 |---|---|---|---|
 | R0 — Project definition | Complete | Reciprocal repository links and initial spec, plan, and roadmap | Planning documents are committed and linked from the README. |

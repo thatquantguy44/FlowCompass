@@ -7,20 +7,29 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The initial SXU extraction, parity/UAT baseline and recurring source ownership are accepted. The owner clarified that FlowCompass should port SXU's current QuantMeridian frontend and behavior as faithfully as practical, expose only SXU, and serve as the development and UAT repository with reviewed changes promoted back over time. Current-state frontend parity remains a follow-up, not an accepted result.
-- **Work performed:** Updated the specification, README, plan and roadmap to record the clarified goal, explicit frontend fidelity requirement and pending acceptance criterion. Replaced the unspecified model-candidate priority with a current-source comparison and SXU-only frontend/workflow follow-up; no runtime code or promotion manifest changed.
-- **Stopping point:** Planning is aligned with the owner's goal. A current QuantMeridian comparison revision has not yet been selected or audited, and no new frontend implementation or UAT evidence was produced. The earlier accepted baseline and exact-revision promotion path remain intact.
-- **Highest priority:** Audit current QuantMeridian SXU and frontend gaps
-- **Next pickup:** Pin the current QuantMeridian source revision, compare its SXU UI, relevant shell/styling dependencies, workflows and service behavior with FlowCompass, and record gaps and necessary standalone adapters. Use that inventory to complete the SXU-only experience here before choosing new model capabilities, then run UAT and promote reviewed increments through the existing QuantMeridian gate.
-- **Verification:** This documentation update passed `npm run docs:check` for 17 Markdown files, `git diff --check` and the staged `npm run handoff:check`; the pre-change reachable Git history passed `npm run handoff:history` (19 commits). Runtime, parity and browser tests were not rerun because no runtime code changed. Earlier acceptance evidence remains pinned to its recorded revisions and does not verify current QuantMeridian parity. GitHub Actions remains recorded as unrun under the existing billing block.
+- **Project status:** Branch `codex/sxu-current-state-port` contains the clarified port/development plan in commit `cfea1f4068b9eb57d9947802e654aa5b1e021b02`. The current-source audit pins QuantMeridian `d19e30c10dca28f951b379dd6f3294d24c1cda45` and finds all 171 portable files equal to FlowCompass at that comparison revision. The SXU-only terminal shell and its visual/workflow UAT remain pending.
+- **Work performed:** Created the working branch and committed the existing staged planning changes. Audited current QuantMeridian through the connected private repository, recorded source hashes, frontend and adapter differences, and bounded implementation slices in `docs/SXU_PORT_AUDIT.md`; linked the audit from current planning documents. Installed the required checkpoint hooks while preserving the prior hooks. No runtime code or portable manifest changed.
+- **Stopping point:** The portable-source audit is complete. The next slice is the SXU-only terminal frame and explicit routing; shell commands, guide focus and status adapters follow. The branch has no new model rule, browser capture or runtime acceptance from this audit, and no changes have been promoted to QuantMeridian.
+- **Highest priority:** Implement SXU-only terminal frame and routing
+- **Next pickup:** Implement slice 2 in `docs/SXU_PORT_AUDIT.md` using the pinned QuantMeridian shell: wrap the existing SXU page in the adapted terminal frame, expose SXU-only navigation, handle direct/root/unknown routes and preserve workspace/synthetic hashes and storage isolation. Verify the existing solve/failure paths and desktop/mobile layout, then take slice 3 for command, guide-focus and status interactions.
+- **Verification:** All 171 portable local Git blob hashes match the pinned current QuantMeridian snapshot: four changed source paths were checked directly and 167 remain equal to the manifest baseline. The source-to-main comparison returned identical at audit time. `npm run docs:check` passed for 18 Markdown files, `git diff --check` and the staged `npm run handoff:check` passed, and `npm run handoff:history` passed for 20 existing commits. Runtime, solver, parity and browser suites were not rerun for this documentation/source audit; no local QuantMeridian checkout was available. GitHub Actions remains recorded as unrun under the existing billing block.
 
 ## Next up
 
-1. **Audit current QuantMeridian SXU and frontend gaps** — Pin the current source revision and inventory UI, shell/styling, workflow, service and integration differences against this port. Preserve the prior accepted baseline; document standalone adaptations and unavailable integrations.
-2. **Complete SXU-only frontend and workflow parity** — Bring over or adapt the relevant current SXU experience, with only SXU exposed, then collect visual, fictional-case, keyboard and desktop/mobile UAT evidence against the pinned comparison revision.
-3. **Develop in FlowCompass and promote reviewed increments** — Make subsequent SXU changes and run UAT here, then transfer exact reviewed revisions through the existing manifest and QuantMeridian promotion gate, including terminal adaptation and rollback review. Scope new model rules separately when prioritized.
+1. **Implement SXU-only terminal frame and routing** — Build slice 2 from the current-source audit: adapted terminal chrome, one-module navigation, explicit SXU/root/unknown routes and hash preservation. Verify desktop/mobile behavior and existing SXU solve/failure workflows.
+2. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and truthful local ticker/status presentation, with keyboard and mobile checks.
+3. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate.
 
 ## Checkpoints
+
+### 2026-11-23T03:48:35Z — Pin current SXU source audit and prepare implementation branch
+
+- **Project status:** Branch `codex/sxu-current-state-port` contains the clarified port/development plan in commit `cfea1f4068b9eb57d9947802e654aa5b1e021b02`. The current-source audit pins QuantMeridian `d19e30c10dca28f951b379dd6f3294d24c1cda45` and finds all 171 portable files equal to FlowCompass at that comparison revision. The SXU-only terminal shell and its visual/workflow UAT remain pending.
+- **Work performed:** Created the working branch and committed the existing staged planning changes. Audited current QuantMeridian through the connected private repository, recorded source hashes, frontend and adapter differences, and bounded implementation slices in `docs/SXU_PORT_AUDIT.md`; linked the audit from current planning documents. Installed the required checkpoint hooks while preserving the prior hooks. No runtime code or portable manifest changed.
+- **Stopping point:** The portable-source audit is complete. The next slice is the SXU-only terminal frame and explicit routing; shell commands, guide focus and status adapters follow. The branch has no new model rule, browser capture or runtime acceptance from this audit, and no changes have been promoted to QuantMeridian.
+- **Highest priority:** Implement SXU-only terminal frame and routing
+- **Next pickup:** Implement slice 2 in `docs/SXU_PORT_AUDIT.md` using the pinned QuantMeridian shell: wrap the existing SXU page in the adapted terminal frame, expose SXU-only navigation, handle direct/root/unknown routes and preserve workspace/synthetic hashes and storage isolation. Verify the existing solve/failure paths and desktop/mobile layout, then take slice 3 for command, guide-focus and status interactions.
+- **Verification:** All 171 portable local Git blob hashes match the pinned current QuantMeridian snapshot: four changed source paths were checked directly and 167 remain equal to the manifest baseline. The source-to-main comparison returned identical at audit time. `npm run docs:check` passed for 18 Markdown files, `git diff --check` and the staged `npm run handoff:check` passed, and `npm run handoff:history` passed for 20 existing commits. Runtime, solver, parity and browser suites were not rerun for this documentation/source audit; no local QuantMeridian checkout was available. GitHub Actions remains recorded as unrun under the existing billing block.
 
 ### 2026-11-23T03:41:25Z — Clarify current-state SXU port and ongoing development goal
 
@@ -100,8 +109,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "73813f305badc02722ff828b015295518833e108",
+  "prior_head": "0ebef5284997787289d511014c1d92ddeb37a607",
   "recent_commits": [
+    {
+      "sha": "0ebef5284997787289d511014c1d92ddeb37a607",
+      "subject": "docs: align current-state SXU port and development plan"
+    },
     {
       "sha": "73813f305badc02722ff828b015295518833e108",
       "subject": "Merge pull request #5 from thatquantguy44/docs/sxu-recurring-ownership"
@@ -117,19 +130,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "9c9a0b177fecdd4469ab070e66080d68ce3aa07e",
       "subject": "docs: record owner FC-001 parity and UAT acceptance"
-    },
-    {
-      "sha": "0da994cdb87e036c28e9f09e844e63c00cc1c3bf",
-      "subject": "Merge pull request #3 from thatquantguy44/feat/sxu-keyboard-mobile-uat"
     }
   ],
   "changed_paths": [
     "README.md",
     "docs/PLAN.md",
     "docs/ROADMAP.md",
-    "docs/SPEC.md"
+    "docs/SXU_PORT_AUDIT.md"
   ],
-  "project_digest": "sha256:8b9000bd187adc161950727420cfe66cd2bf6dcf266ffea7f9719b2da85f013b",
-  "reviewed_digest": "957d2073d008785cf6833ff1b45fbd7b36bd178818d2b76e580e944e55eccf34"
+  "project_digest": "sha256:aaf4537201263727cf7e86dbb36d37a41ac68249db541165faba65b9837325af",
+  "reviewed_digest": "bf962b1dae68bcb339570d97fd5a522b19b7fb91aaed006ca8715871e6dfec95"
 }
 <!-- handoff:generated:end -->

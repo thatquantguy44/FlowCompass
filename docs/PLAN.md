@@ -46,6 +46,13 @@ No new calculation or optimization feature has been selected by this plan.
 The [master handoff](handoff.md) owns the current ordered pickup; the original
 migration gates below retain their initial context.
 
+The [current-state audit and slices](SXU_PORT_AUDIT.md) pin QuantMeridian
+revision `d19e30c10dca28f951b379dd6f3294d24c1cda45` and record all 171 portable
+files matching FlowCompass at the compared revision. The next implementation
+slice is the SXU-only terminal frame and explicit routing, followed by shell
+commands and interaction/status adapters. Source equality is not runtime or
+visual UAT acceptance.
+
 ## Sequence
 
 ### 1. Record the baseline and extraction boundary

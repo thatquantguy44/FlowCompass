@@ -6,8 +6,10 @@ The current objective is to bring over SXU in its current QuantMeridian state
 as faithfully as practical, including its frontend appearance and workflows,
 with SXU as the only module exposed here. FlowCompass is where ongoing SXU
 development and UAT happen; reviewed changes are promoted back to QuantMeridian
-over time. The next step is to pin and compare a current QuantMeridian revision
-with this port, then close the documented frontend and workflow gaps. The
+over time. The [current-state audit](docs/SXU_PORT_AUDIT.md) pins QuantMeridian
+revision `d19e30c10dca28f951b379dd6f3294d24c1cda45` and records all 171 portable
+files matching this port. The next implementation slice is the SXU-only
+terminal frame and routing, followed by shell interactions and UAT. The
 earlier accepted revision remains historical evidence, not proof of parity
 with a newer QuantMeridian revision.
 
@@ -22,6 +24,7 @@ with a newer QuantMeridian revision.
 - [Roadmap](docs/ROADMAP.md): milestone background and decision points; the
   handoff owns current project order.
 - [Extraction record](docs/EXTRACTION.md): pinned source revision, included scope, and local validation.
+- [Current-state port audit](docs/SXU_PORT_AUDIT.md): current QuantMeridian source comparison, frontend gaps, and bounded implementation slices.
 - [Owner parity and UAT decision](docs/UAT_DECISION.md): accepted code revision,
   evidence, and limits of the FC-001 review gate.
 - [Handoff workflow](docs/HANDOFF_WORKFLOW.md): Git and filesystem checkpoint
