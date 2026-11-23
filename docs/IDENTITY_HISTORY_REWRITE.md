@@ -1,8 +1,9 @@
 # Coordinated identity-history rewrite proposal
 
-**Status:** Prepared for owner review. The owner authorized preparation, not
-rewriting published history or force-pushing. No existing commits or remote
-refs have been rewritten. This proposal is subordinate to the
+**Status:** Prepared for owner review, with a verified isolated rehearsal. The
+owner authorized preparation, not rewriting published history or force-pushing.
+The original checkout's history and all published refs remain unchanged.
+This proposal is subordinate to the
 [master handoff](handoff.md).
 
 ## Objective and completed protection
@@ -19,6 +20,32 @@ removing recovery entries. Future commits in this checkout now use the alias;
 the opt-in [inherited-hook protection](HANDOFF_WORKFLOW.md#git-mode) prevents a
 host-level hook from persisting its personal identity back into local config.
 Other clones need the same local configuration.
+
+## Isolated rehearsal results
+
+The [complete receipt and commit/ref map](identity-history-rewrite-rehearsal.json)
+record a disposable candidate built from frozen source commit
+`4106a99a1221fb1a5f71c567f4758b09a67df76f`. Its candidate tip is
+`181b18a1a15f76707c281e8d053095e466411992`; it has not been published.
+
+| Check | Result |
+| --- | --- |
+| Personal metadata | Replaced identities in nine commit objects; 17 commit IDs changed including descendants. |
+| Historical evidence | Human handoff prose preserved; machine context regenerated. All other project file blobs are unchanged at every mapped commit. |
+| Full candidate history | 24 commits, 12 checkpoints and five transports passed the existing checker. |
+| Candidate object scan | All 464 stored candidate objects scanned; zero personal-name matches after pruning originals only in the disposable checkout. |
+| Portable SXU | All 171 portable files retain their source blobs. |
+| Handoff regression suite | All 27 tests passed in the candidate. |
+| Documentation and Git integrity | All 19 tracked Markdown files and `git fsck --full --no-reflogs` passed. |
+| Signatures | Five signatures removed from changed commits; original signatures cannot authenticate rewritten objects. |
+| Remaining gates | SXU runtime/parity suites, QuantMeridian promotion gate, publication and hosted cleanup were not run. |
+
+The proposed accepted-source counterpart is
+`1bd569cfaa77d2996c91c4b958ccf1ec85100ff4`. The
+[QuantMeridian pin patch](quantmeridian-identity-repin.patch) changes only that
+source revision; it is a review artifact, not an applied QuantMeridian change.
+The map targets the frozen snapshot. Refresh the remote inventory and rerun
+preparation to include any subsequent source commits before publication.
 
 ## Audited history scope
 
@@ -80,8 +107,9 @@ complete remote purge; the local snapshot does not prove their absence.
    portable file and fictional fixture has the same blob as its original
    counterpart. Run full handoff-history and staged checks, documentation
    checks, all 27 handoff tests and the relevant SXU contract/parity checks.
-   Produce the final mapping and validation receipt for owner review. None
-   of this candidate verification has run yet.
+   Produce the final mapping and validation receipt for owner review. The
+   rehearsal above passed the history, object, documentation and handoff-test
+   checks; SXU runtime/parity and QuantMeridian promotion checks remain unrun.
 5. **Prepare QuantMeridian repinning.** Apply the exact dependency changes
    below in a separate QuantMeridian candidate. Validate its promotion gate
    against the rewritten FlowCompass checkout. Review both repositories'
@@ -121,8 +149,7 @@ does not change as a consequence of rewriting FlowCompass alone.
 
 The review should approve the seven-branch scope (or explicitly revise it),
 replacement identity, coordinated QuantMeridian repin and maintenance window.
-After an isolated candidate exists, review the exact commit/ref map,
-checkpoint results, portable-source equivalence and signature changes before
-any shared ref is replaced. This document provides the scope and process; it
-does not claim a completed candidate, successful history rewrite, remote
-publication or complete erasure from external copies.
+Review the isolated candidate's exact commit/ref map, checkpoint results,
+portable-source equivalence and signature changes before any shared ref is
+replaced. This document records a passing local rehearsal; it does not claim
+publication of rewritten history or complete erasure from external copies.

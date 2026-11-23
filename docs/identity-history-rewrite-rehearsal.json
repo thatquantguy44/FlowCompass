@@ -1,0 +1,221 @@
+{
+  "schema_version": "identity-rewrite-rehearsal/1",
+  "status": "isolated rehearsal; no publication authorized or performed",
+  "frozen_source_commit": "4106a99a1221fb1a5f71c567f4758b09a67df76f",
+  "candidate_tip": "181b18a1a15f76707c281e8d053095e466411992",
+  "identity_commits_replaced": 9,
+  "changed_commit_ids": 17,
+  "removed_signatures": 5,
+  "preserved_historical_human_handoffs": true,
+  "project_blobs_outside_handoff_unchanged": true,
+  "portable_files_unchanged": 171,
+  "all_candidate_objects_scanned": 464,
+  "personal_identity_matches": 0,
+  "full_history_validation": {
+    "mode": "git",
+    "commits": 24,
+    "checkpoints": 12,
+    "transports": 5,
+    "message": "Full reachable history passed checkpoint validation."
+  },
+  "commit_map": [
+    {
+      "before": "da949aaf96e016d06e70b6c7d4b59372cca27981",
+      "after": "da949aaf96e016d06e70b6c7d4b59372cca27981"
+    },
+    {
+      "before": "c8f11a1af6cad332beeef96065dc6c075ca6daaf",
+      "after": "c8f11a1af6cad332beeef96065dc6c075ca6daaf"
+    },
+    {
+      "before": "58f6ae44e0fb11f9aaf168c5c53c6aa61f23ec95",
+      "after": "58f6ae44e0fb11f9aaf168c5c53c6aa61f23ec95"
+    },
+    {
+      "before": "d7d334a4aa2f094e160d03b536d3da2b24f20c4b",
+      "after": "d7d334a4aa2f094e160d03b536d3da2b24f20c4b"
+    },
+    {
+      "before": "9d6ad3acdcc2918811a002e103b0d6bd945d8a5b",
+      "after": "9d6ad3acdcc2918811a002e103b0d6bd945d8a5b"
+    },
+    {
+      "before": "e94d9f077afb4107dad57d5a175d2888b00fbaed",
+      "after": "e94d9f077afb4107dad57d5a175d2888b00fbaed"
+    },
+    {
+      "before": "72ee5585f5bdbfba58c21b899f6b8255d188be16",
+      "after": "72ee5585f5bdbfba58c21b899f6b8255d188be16"
+    },
+    {
+      "before": "0e855c6b80fd3b26d34530e78c0c14d33c31499e",
+      "after": "4a8a3221849fc0cfd7996059efeac453cd981a2d"
+    },
+    {
+      "before": "7f364a589c0c00a6b47a4c08e0b9684519fbfac6",
+      "after": "205bdee8ba4ff8e553483a3f59e5015f06b8ff29"
+    },
+    {
+      "before": "ec96b84bafc13819d9617374b89dcec041df33f3",
+      "after": "309942a8ed0a4e8140c161f5171ce5096549068f"
+    },
+    {
+      "before": "cf7ae0c3a2c97cc4ea5ba2835a3bff68fd67fde5",
+      "after": "a763a86ae506e479077528bed63ba93dde6b0e2f"
+    },
+    {
+      "before": "914cb52458172396d946897dfff4828dfee526eb",
+      "after": "fe97c68af7c54505b7f4bf3f6441a207079fcbc8"
+    },
+    {
+      "before": "40abc1ebc290bc3c87ba1985c696d746918466b5",
+      "after": "1bd569cfaa77d2996c91c4b958ccf1ec85100ff4"
+    },
+    {
+      "before": "311850e24f603c0279edf95be37126325cf2a217",
+      "after": "5d8461a714eba1782bbf50d73dce882b888fa7e9"
+    },
+    {
+      "before": "47d773a8c5ab5c0ffd9a68fdfd21140cd11e5dd4",
+      "after": "0da994cdb87e036c28e9f09e844e63c00cc1c3bf"
+    },
+    {
+      "before": "79386a894455b58a2a5b56d5c457fc3509d6f5e0",
+      "after": "9c9a0b177fecdd4469ab070e66080d68ce3aa07e"
+    },
+    {
+      "before": "933cd1598cc3ae7ac89ae3a88d9ff299cbbbf36b",
+      "after": "1f83c0d0bdf46f0835316c05aacb7fc73a26e578"
+    },
+    {
+      "before": "f366699edceea876cf24cb2b7b7cf5ecf0427a26",
+      "after": "66d4b3f5daa70fb5b837e3d97c4b20b8352a8b08"
+    },
+    {
+      "before": "e6d05574a0ef68dd510e47840c97ca5f4bd38c42",
+      "after": "73813f305badc02722ff828b015295518833e108"
+    },
+    {
+      "before": "cfea1f4068b9eb57d9947802e654aa5b1e021b02",
+      "after": "0ebef5284997787289d511014c1d92ddeb37a607"
+    },
+    {
+      "before": "d758717ef1a7b49799cb39c5b19cb4d81814b7d9",
+      "after": "eceb7d06616314f2ba254d83407ab5ac0c6b1ff2"
+    },
+    {
+      "before": "c1a5b63c9cc27e03b62bc273e385c60707493eb1",
+      "after": "856a039a4ba11e5cf52c825dbcca7a689d8eb259"
+    },
+    {
+      "before": "a70500bcb963d422b987b8b3092aa7a6156cb83c",
+      "after": "5c0a4a00a401d19ef4d00e716857f1ffa5376ee4"
+    },
+    {
+      "before": "4106a99a1221fb1a5f71c567f4758b09a67df76f",
+      "after": "181b18a1a15f76707c281e8d053095e466411992"
+    }
+  ],
+  "ref_map": [
+    {
+      "ref": "refs/heads/codex/sxu-current-state-port",
+      "before": "4106a99a1221fb1a5f71c567f4758b09a67df76f",
+      "after": "181b18a1a15f76707c281e8d053095e466411992"
+    },
+    {
+      "ref": "refs/heads/main",
+      "before": "e6d05574a0ef68dd510e47840c97ca5f4bd38c42",
+      "after": "73813f305badc02722ff828b015295518833e108"
+    },
+    {
+      "ref": "refs/remotes/origin/codex/sxu-current-state-port",
+      "before": "d758717ef1a7b49799cb39c5b19cb4d81814b7d9",
+      "after": "eceb7d06616314f2ba254d83407ab5ac0c6b1ff2"
+    },
+    {
+      "ref": "refs/remotes/origin/docs/fc001-owner-acceptance",
+      "before": "79386a894455b58a2a5b56d5c457fc3509d6f5e0",
+      "after": "9c9a0b177fecdd4469ab070e66080d68ce3aa07e"
+    },
+    {
+      "ref": "refs/remotes/origin/docs/sxu-recurring-ownership",
+      "before": "f366699edceea876cf24cb2b7b7cf5ecf0427a26",
+      "after": "66d4b3f5daa70fb5b837e3d97c4b20b8352a8b08"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/sxu-dual-runtime-parity",
+      "before": "cf7ae0c3a2c97cc4ea5ba2835a3bff68fd67fde5",
+      "after": "a763a86ae506e479077528bed63ba93dde6b0e2f"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/sxu-keyboard-mobile-uat",
+      "before": "311850e24f603c0279edf95be37126325cf2a217",
+      "after": "5d8461a714eba1782bbf50d73dce882b888fa7e9"
+    },
+    {
+      "ref": "refs/remotes/origin/feat/sxu-standalone-port",
+      "before": "7f364a589c0c00a6b47a4c08e0b9684519fbfac6",
+      "after": "205bdee8ba4ff8e553483a3f59e5015f06b8ff29"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "before": "e6d05574a0ef68dd510e47840c97ca5f4bd38c42",
+      "after": "73813f305badc02722ff828b015295518833e108"
+    }
+  ],
+  "unrun": [
+    "SXU runtime/parity suites",
+    "QuantMeridian promotion gate",
+    "remote publication and hosted cleanup"
+  ],
+  "prepared_at_utc": "2026-11-23 04:11:14 UTC",
+  "validation_commands": {
+    "npm run test:handoff": "27 passed in the isolated candidate",
+    "npm run docs:check": "19 tracked Markdown files passed in the isolated candidate",
+    "npm run handoff:history": "24 commits, 12 checkpoints and 5 transports passed",
+    "git fsck --full --no-reflogs": "passed",
+    "stored Git object identity scan": "zero matches; unreachable original objects pruned only in the disposable candidate",
+    "QuantMeridian proposed pin patch": "git apply --check passed against the pinned original file in an isolated directory; not applied to QuantMeridian"
+  },
+  "publication_proposal": [
+    {
+      "branch": "codex/sxu-current-state-port",
+      "observed_remote_tip": "d758717ef1a7b49799cb39c5b19cb4d81814b7d9",
+      "proposed_tip": "181b18a1a15f76707c281e8d053095e466411992"
+    },
+    {
+      "branch": "docs/fc001-owner-acceptance",
+      "observed_remote_tip": "79386a894455b58a2a5b56d5c457fc3509d6f5e0",
+      "proposed_tip": "9c9a0b177fecdd4469ab070e66080d68ce3aa07e"
+    },
+    {
+      "branch": "docs/sxu-recurring-ownership",
+      "observed_remote_tip": "f366699edceea876cf24cb2b7b7cf5ecf0427a26",
+      "proposed_tip": "66d4b3f5daa70fb5b837e3d97c4b20b8352a8b08"
+    },
+    {
+      "branch": "feat/sxu-dual-runtime-parity",
+      "observed_remote_tip": "cf7ae0c3a2c97cc4ea5ba2835a3bff68fd67fde5",
+      "proposed_tip": "a763a86ae506e479077528bed63ba93dde6b0e2f"
+    },
+    {
+      "branch": "feat/sxu-keyboard-mobile-uat",
+      "observed_remote_tip": "311850e24f603c0279edf95be37126325cf2a217",
+      "proposed_tip": "5d8461a714eba1782bbf50d73dce882b888fa7e9"
+    },
+    {
+      "branch": "feat/sxu-standalone-port",
+      "observed_remote_tip": "7f364a589c0c00a6b47a4c08e0b9684519fbfac6",
+      "proposed_tip": "205bdee8ba4ff8e553483a3f59e5015f06b8ff29"
+    },
+    {
+      "branch": "main",
+      "observed_remote_tip": "e6d05574a0ef68dd510e47840c97ca5f4bd38c42",
+      "proposed_tip": "73813f305badc02722ff828b015295518833e108"
+    }
+  ],
+  "accepted_source_mapping": {
+    "before": "40abc1ebc290bc3c87ba1985c696d746918466b5",
+    "after": "1bd569cfaa77d2996c91c4b958ccf1ec85100ff4"
+  }
+}
