@@ -18,6 +18,12 @@ does not establish current frontend fidelity or parity with a newer revision.
 
 **Current baseline:** QuantMeridian remains the integrated SXU terminal. The FlowCompass port from QuantMeridian commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` has an [owner-accepted parity and browser UAT review](UAT_DECISION.md) pinned to FlowCompass code revision `40abc1ebc290bc3c87ba1985c696d746918466b5`. FlowCompass PR #4 merged that decision; QuantMeridian PR #238 merged the first pinned sync-back, and PR #239 merged the local promotion gate. The owner subsequently accepted the recurring ownership split below. See the [master handoff](handoff.md) for current status. Authorized collaborators can consult the [QuantMeridian SXU specification](https://github.com/thatquantguy44/QuantMeridian/blob/main/docs/specs/spec012/SPEC.md); that repository is private.
 
+The authorized identity migration maps the accepted portable source to
+`1bd569cfaa77d2996c91c4b958ccf1ec85100ff4` with identical portable code,
+contracts and fixtures. Historical acceptance records retain the original
+revision ID; the [migration receipt](IDENTITY_HISTORY_MIGRATION.md) records
+the exact mapping, new local verification and publication status.
+
 ## Requirements
 
 | ID | Priority | Requirement | Verification |

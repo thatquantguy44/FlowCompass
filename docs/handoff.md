@@ -7,21 +7,30 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The coordinated identity rewrite now has a verified isolated rehearsal, recorded in `docs/identity-history-rewrite-rehearsal.json`. Frozen source `4106a99a1221fb1a5f71c567f4758b09a67df76f` maps to candidate `181b18a1a15f76707c281e8d053095e466411992`. The disposable candidate has no personal-name matches; the original checkout and published branches still retain nine historical identity-bearing commit objects.
-- **Work performed:** Removed an extra trailing blank line from the generated QuantMeridian review patch after the staged whitespace check reported it, then verified that the normalized patch still applies to the pinned original. The isolated rehearsal and commit/ref mapping are unchanged.
-- **Stopping point:** The rehearsal, proposal and repin patch are ready for owner review. The candidate was frozen before this receipt checkpoint; final preparation must include later work and refreshed remote tips. No force-push, QuantMeridian repin, branch-protection change or hosted cleanup occurred. User-supplied skills/prompts remain untouched, and the SXU frontend slices remain pending.
-- **Highest priority:** Review coordinated identity history rewrite
-- **Next pickup:** Review `docs/IDENTITY_HISTORY_REWRITE.md`, its rehearsal receipt and proposed QuantMeridian pin patch. If proceeding, agree on the seven-branch scope and maintenance window, refresh/rebuild the frozen candidate including subsequent work, and run the remaining SXU and QuantMeridian promotion gates before explicit publication approval. Do not replace shared refs during review.
-- **Verification:** The normalized patch passed `git apply --check` and `git diff --check`; reachable pre-change history passed for 25 commits. Carried forward from the verified rehearsal: all 27 handoff tests, 24 candidate commits, 171 unchanged portable files, 19 tracked candidate Markdown files and Git fsck passed, and all 464 candidate objects scanned clean. The 109-file current documentation check passed. SXU runtime/parity, QuantMeridian promotion and publication remain unrun.
+- **Project status:** The owner authorized execution of the nine-identity/seven-branch cleanup. The refreshed 26-commit candidate preserves all portable behavior and has independent LGTM review plus a passing full QuantMeridian promotion gate. The accepted source maps to `1bd569cfaa77d2996c91c4b958ccf1ec85100ff4`; QuantMeridian PR #249 is ready for coordinated integration. Shared-ref publication has not yet been verified.
+- **Work performed:** Rebuilt the complete history including all five local privacy commits, preserved historical human handoff prose and every non-handoff project blob, prepared exact branch leases and an external private recovery bundle, and recorded the final migration receipt. Created and independently reviewed the metadata-only QuantMeridian repin with actual runtime evidence.
+- **Stopping point:** All local publication checks pass and the owner-authorized cutover is ready. Publish atomically from the original checkout while retaining old objects for active pre-push validation; verify the remote tips, integrate PR #249, then prune obsolete local history. GitHub's five retained closed-PR refs require separate hosted cleanup.
+- **Highest priority:** Verify published identity migration
+- **Next pickup:** Complete and verify the authorized seven-branch cutover, merge the passing metadata-only QuantMeridian repin, and record the observed remote state. Preserve untracked skills/prompts and clean host snapshot refs. After local object cleanup and hosted-retention accounting, resume the SXU-only terminal-frame slice.
+- **Verification:** Independent fresh-context review returned LGTM with no findings, verifying all 26 mapped commits, exactly nine identity replacements, unchanged messages/timestamps/topology/human handoffs and 171 portable files. All 27 handoff tests, 255 Python tests, pinned parity and 26 promotion tests passed. The full QuantMeridian gate passed at `e15d1f625bf43ba8bb009d2b06545a79abad9261`, including the real-service browser workflow. Remote publication, PR integration and hosted purge are not yet claimed.
 
 ## Next up
 
-1. **Review coordinated identity history rewrite** — Review the verified isolated rehearsal, complete commit/ref map and QuantMeridian pin patch in `docs/IDENTITY_HISTORY_REWRITE.md`. Refresh the frozen scope and complete the remaining runtime/promotion gates before seeking approval to replace shared refs.
+1. **Verify published identity migration** — Apply the owner-authorized, fully checked atomic cutover and QuantMeridian repin; verify remote refs and local object cleanup, and record GitHub's retained closed-PR copies separately.
 2. **Implement SXU-only terminal frame and routing** — Build slice 2 from the current-source audit: adapted terminal chrome, one-module navigation, explicit SXU/root/unknown routes and hash preservation. Verify desktop/mobile behavior and existing SXU solve/failure workflows.
 3. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and truthful local ticker/status presentation, with keyboard and mobile checks.
 4. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate.
 
 ## Checkpoints
+
+### 2026-11-23T10:16:05Z — Authorize and validate identity-history publication
+
+- **Project status:** The owner authorized execution of the nine-identity/seven-branch cleanup. The refreshed 26-commit candidate preserves all portable behavior and has independent LGTM review plus a passing full QuantMeridian promotion gate. The accepted source maps to `1bd569cfaa77d2996c91c4b958ccf1ec85100ff4`; QuantMeridian PR #249 is ready for coordinated integration. Shared-ref publication has not yet been verified.
+- **Work performed:** Rebuilt the complete history including all five local privacy commits, preserved historical human handoff prose and every non-handoff project blob, prepared exact branch leases and an external private recovery bundle, and recorded the final migration receipt. Created and independently reviewed the metadata-only QuantMeridian repin with actual runtime evidence.
+- **Stopping point:** All local publication checks pass and the owner-authorized cutover is ready. Publish atomically from the original checkout while retaining old objects for active pre-push validation; verify the remote tips, integrate PR #249, then prune obsolete local history. GitHub's five retained closed-PR refs require separate hosted cleanup.
+- **Highest priority:** Verify published identity migration
+- **Next pickup:** Complete and verify the authorized seven-branch cutover, merge the passing metadata-only QuantMeridian repin, and record the observed remote state. Preserve untracked skills/prompts and clean host snapshot refs. After local object cleanup and hosted-retention accounting, resume the SXU-only terminal-frame slice.
+- **Verification:** Independent fresh-context review returned LGTM with no findings, verifying all 26 mapped commits, exactly nine identity replacements, unchanged messages/timestamps/topology/human handoffs and 171 portable files. All 27 handoff tests, 255 Python tests, pinned parity and 26 promotion tests passed. The full QuantMeridian gate passed at `e15d1f625bf43ba8bb009d2b06545a79abad9261`, including the real-service browser workflow. Remote publication, PR integration and hosted purge are not yet claimed.
 
 ### 2026-11-23T04:14:06Z — Normalize the reviewed QuantMeridian pin patch
 
@@ -157,8 +166,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "545abc3a601047039d908dfb21f8697cab13f38a",
+  "prior_head": "6d7c303ed75e4cc8ed4a425806544da38307a600",
   "recent_commits": [
+    {
+      "sha": "6d7c303ed75e4cc8ed4a425806544da38307a600",
+      "subject": "docs: normalize proposed identity repin patch"
+    },
     {
       "sha": "545abc3a601047039d908dfb21f8697cab13f38a",
       "subject": "docs: record verified identity rewrite rehearsal and repin patch"
@@ -174,16 +187,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "856a039a4ba11e5cf52c825dbcca7a689d8eb259",
       "subject": "docs: record identity privacy audit and anonymous commit policy"
-    },
-    {
-      "sha": "eceb7d06616314f2ba254d83407ab5ac0c6b1ff2",
-      "subject": "docs: audit current SXU source and define frontend slices"
     }
   ],
   "changed_paths": [
-    "docs/quantmeridian-identity-repin.patch"
+    "docs/IDENTITY_HISTORY_MIGRATION.md",
+    "docs/IDENTITY_HISTORY_REWRITE.md",
+    "docs/SPEC.md",
+    "docs/identity-history-migration.json"
   ],
-  "project_digest": "sha256:a2dcb819b25c79d61bfd5f0f4af91e57caf88c38e69638cd3b1796fc38f8ac8a",
-  "reviewed_digest": "1f3c8ee712fae81acecaf6bcc76efd2c9f1a731eb2ee12dc7b642b9ae9313649"
+  "project_digest": "sha256:38fda90b45a9f2de79f1edb9a5ae25ec8be4bb913d3778dd01089cb82ea7d875",
+  "reviewed_digest": "5d84795e88b1005ea0e696dc285d6884546c95e755ddd80a663e5f15d453faf5"
 }
 <!-- handoff:generated:end -->

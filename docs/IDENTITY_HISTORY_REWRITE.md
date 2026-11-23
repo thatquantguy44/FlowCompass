@@ -1,8 +1,9 @@
 # Coordinated identity-history rewrite proposal
 
-**Status:** Prepared for owner review, with a verified isolated rehearsal. The
-owner authorized preparation, not rewriting published history or force-pushing.
-The original checkout's history and all published refs remain unchanged.
+**Status:** The owner subsequently authorized execution. The refreshed,
+independently reviewed candidate and full passing promotion evidence are in
+the [execution record](IDENTITY_HISTORY_MIGRATION.md). The earlier rehearsal
+and reviewed proposal below are retained as preparation evidence.
 This proposal is subordinate to the
 [master handoff](handoff.md).
 
@@ -26,7 +27,7 @@ Other clones need the same local configuration.
 The [complete receipt and commit/ref map](identity-history-rewrite-rehearsal.json)
 record a disposable candidate built from frozen source commit
 `4106a99a1221fb1a5f71c567f4758b09a67df76f`. Its candidate tip is
-`181b18a1a15f76707c281e8d053095e466411992`; it has not been published.
+`181b18a1a15f76707c281e8d053095e466411992`; it was not published during that rehearsal.
 
 | Check | Result |
 | --- | --- |
