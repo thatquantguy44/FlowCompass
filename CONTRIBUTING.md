@@ -22,6 +22,13 @@ must remain fictional unless the repository owner explicitly approves a
 different dataset. Changes intended for QuantMeridian use the reviewed local
 port helper and separate integration checks; copying files is not acceptance.
 
+Keep the owner's personal name, personal email and home-directory paths out of
+project files, fixtures, screenshots and imported terminal chrome. Use generic
+UAT identity labels. Configure Git with an approved account alias and noreply
+email before committing; inspect both author and committer identities. Local
+Git configuration is not shared with other clones, and changing it does not
+redact existing commits or reflogs.
+
 The owner does not plan to pay for GitHub Actions. If billing prevents the
 configured jobs from starting, record them as **unrun**, list the exact local
 checks performed and their limits, and keep the Git checkpoint hooks active.

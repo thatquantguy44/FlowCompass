@@ -7,20 +7,30 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** Branch `codex/sxu-current-state-port` contains the clarified port/development plan in commit `cfea1f4068b9eb57d9947802e654aa5b1e021b02`. The current-source audit pins QuantMeridian `d19e30c10dca28f951b379dd6f3294d24c1cda45` and finds all 171 portable files equal to FlowCompass at that comparison revision. The SXU-only terminal shell and its visual/workflow UAT remain pending.
-- **Work performed:** Created the working branch and committed the existing staged planning changes. Audited current QuantMeridian through the connected private repository, recorded source hashes, frontend and adapter differences, and bounded implementation slices in `docs/SXU_PORT_AUDIT.md`; linked the audit from current planning documents. Installed the required checkpoint hooks while preserving the prior hooks. No runtime code or portable manifest changed.
-- **Stopping point:** The portable-source audit is complete. The next slice is the SXU-only terminal frame and explicit routing; shell commands, guide focus and status adapters follow. The branch has no new model rule, browser capture or runtime acceptance from this audit, and no changes have been promoted to QuantMeridian.
-- **Highest priority:** Implement SXU-only terminal frame and routing
-- **Next pickup:** Implement slice 2 in `docs/SXU_PORT_AUDIT.md` using the pinned QuantMeridian shell: wrap the existing SXU page in the adapted terminal frame, expose SXU-only navigation, handle direct/root/unknown routes and preserve workspace/synthetic hashes and storage isolation. Verify the existing solve/failure paths and desktop/mobile layout, then take slice 3 for command, guide-focus and status interactions.
-- **Verification:** All 171 portable local Git blob hashes match the pinned current QuantMeridian snapshot: four changed source paths were checked directly and 167 remain equal to the manifest baseline. The source-to-main comparison returned identical at audit time. `npm run docs:check` passed for 18 Markdown files, `git diff --check` and the staged `npm run handoff:check` passed, and `npm run handoff:history` passed for 20 existing commits. Runtime, solver, parity and browser suites were not rerun for this documentation/source audit; no local QuantMeridian checkout was available. GitHub Actions remains recorded as unrun under the existing billing block.
+- **Project status:** The current-source SXU audit and implementation branch remain in place. The identity-privacy audit found no owner-name references in working-tree files or stored file/tree objects, but nine existing Git commits retain personal author/committer metadata on shared history. Current project files and local plaintext Git metadata are clean; a full history scrub is not complete.
+- **Work performed:** Configured this checkout to use the verified GitHub account alias and noreply email for future commits, replaced the saved absolute prior-hook path with an equivalent relative path, and redacted 19 actor identities across seven local reflog files while preserving their recovery data. Added identity-privacy guidance to the specification and contributor instructions. No runtime code, portable files or existing commit IDs changed.
+- **Stopping point:** Safe local cleanup and the repository audit are complete. A decision on coordinated published-history redaction is pending; nine historical commit identities remain. The owner's untracked `.agents/` and `prompts/` content was scanned and left untouched. SXU terminal-frame implementation is still pending.
+- **Highest priority:** Review published Git history identity redaction
+- **Next pickup:** Decide whether to preserve shared history with the anonymous identity used going forward or prepare a coordinated history rewrite. Redaction would change shared commit IDs and require reconciling checkpoint context and QuantMeridian's pinned FlowCompass references; do not rewrite or force-push without the owner's explicit decision. After that scope is resolved, resume slice 2 in `docs/SXU_PORT_AUDIT.md`.
+- **Verification:** Scanned 455 working-tree files, including ignored and untracked files, with no owner-name matches or read errors. Checked all stored Git objects: 521 file blobs and 176 trees were clean; nine of 21 commits contained personal identity metadata. The final local plaintext metadata scan was clean, effective author/committer identities used the account alias and noreply email, and reflog recovery hashes/selectors/messages were unchanged. `npm run docs:check` passed for 108 Markdown files including the untracked skills; `git diff --check` passed and `npm run handoff:history` passed for the 21 pre-change commits. No runtime tests were rerun for this documentation/local-metadata change.
 
 ## Next up
 
-1. **Implement SXU-only terminal frame and routing** — Build slice 2 from the current-source audit: adapted terminal chrome, one-module navigation, explicit SXU/root/unknown routes and hash preservation. Verify desktop/mobile behavior and existing SXU solve/failure workflows.
-2. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and truthful local ticker/status presentation, with keyboard and mobile checks.
-3. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate.
+1. **Review published Git history identity redaction** — Resolve the owner's pending scope decision. Existing personal identity metadata is confined to nine historical commit objects; removing it changes shared revisions and needs coordinated checkpoint and QuantMeridian pin updates.
+2. **Implement SXU-only terminal frame and routing** — Build slice 2 from the current-source audit: adapted terminal chrome, one-module navigation, explicit SXU/root/unknown routes and hash preservation. Verify desktop/mobile behavior and existing SXU solve/failure workflows.
+3. **Complete shell commands and interaction/status adapters** — Build slice 3: SXU-only command search and hotkeys, guide disclosure focus parity and truthful local ticker/status presentation, with keyboard and mobile checks.
+4. **Review current-state UAT and promote increments** — Record exact revisions, visual and functional evidence and remaining exceptions for owner review; develop subsequent SXU changes here and promote reviewed increments through the existing manifest and QuantMeridian gate.
 
 ## Checkpoints
+
+### 2026-11-23T03:56:54Z — Audit identity privacy and anonymize future local commits
+
+- **Project status:** The current-source SXU audit and implementation branch remain in place. The identity-privacy audit found no owner-name references in working-tree files or stored file/tree objects, but nine existing Git commits retain personal author/committer metadata on shared history. Current project files and local plaintext Git metadata are clean; a full history scrub is not complete.
+- **Work performed:** Configured this checkout to use the verified GitHub account alias and noreply email for future commits, replaced the saved absolute prior-hook path with an equivalent relative path, and redacted 19 actor identities across seven local reflog files while preserving their recovery data. Added identity-privacy guidance to the specification and contributor instructions. No runtime code, portable files or existing commit IDs changed.
+- **Stopping point:** Safe local cleanup and the repository audit are complete. A decision on coordinated published-history redaction is pending; nine historical commit identities remain. The owner's untracked `.agents/` and `prompts/` content was scanned and left untouched. SXU terminal-frame implementation is still pending.
+- **Highest priority:** Review published Git history identity redaction
+- **Next pickup:** Decide whether to preserve shared history with the anonymous identity used going forward or prepare a coordinated history rewrite. Redaction would change shared commit IDs and require reconciling checkpoint context and QuantMeridian's pinned FlowCompass references; do not rewrite or force-push without the owner's explicit decision. After that scope is resolved, resume slice 2 in `docs/SXU_PORT_AUDIT.md`.
+- **Verification:** Scanned 455 working-tree files, including ignored and untracked files, with no owner-name matches or read errors. Checked all stored Git objects: 521 file blobs and 176 trees were clean; nine of 21 commits contained personal identity metadata. The final local plaintext metadata scan was clean, effective author/committer identities used the account alias and noreply email, and reflog recovery hashes/selectors/messages were unchanged. `npm run docs:check` passed for 108 Markdown files including the untracked skills; `git diff --check` passed and `npm run handoff:history` passed for the 21 pre-change commits. No runtime tests were rerun for this documentation/local-metadata change.
 
 ### 2026-11-23T03:48:35Z — Pin current SXU source audit and prepare implementation branch
 
@@ -109,8 +119,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "0ebef5284997787289d511014c1d92ddeb37a607",
+  "prior_head": "eceb7d06616314f2ba254d83407ab5ac0c6b1ff2",
   "recent_commits": [
+    {
+      "sha": "eceb7d06616314f2ba254d83407ab5ac0c6b1ff2",
+      "subject": "docs: audit current SXU source and define frontend slices"
+    },
     {
       "sha": "0ebef5284997787289d511014c1d92ddeb37a607",
       "subject": "docs: align current-state SXU port and development plan"
@@ -126,19 +140,13 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "1f83c0d0bdf46f0835316c05aacb7fc73a26e578",
       "subject": "Merge pull request #4 from thatquantguy44/docs/fc001-owner-acceptance"
-    },
-    {
-      "sha": "9c9a0b177fecdd4469ab070e66080d68ce3aa07e",
-      "subject": "docs: record owner FC-001 parity and UAT acceptance"
     }
   ],
   "changed_paths": [
-    "README.md",
-    "docs/PLAN.md",
-    "docs/ROADMAP.md",
-    "docs/SXU_PORT_AUDIT.md"
+    "CONTRIBUTING.md",
+    "docs/SPEC.md"
   ],
-  "project_digest": "sha256:aaf4537201263727cf7e86dbb36d37a41ac68249db541165faba65b9837325af",
-  "reviewed_digest": "bf962b1dae68bcb339570d97fd5a522b19b7fb91aaed006ca8715871e6dfec95"
+  "project_digest": "sha256:9ababc17f681fa96034d89f73a17c1b6be7259889860e63a11f6344dd6f826ab",
+  "reviewed_digest": "76b93e4eaf269a43082f33a21f7e91e045bcf09116abd3e4493048e3067d4976"
 }
 <!-- handoff:generated:end -->

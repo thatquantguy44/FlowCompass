@@ -38,6 +38,7 @@ does not establish current frontend fidelity or parity with a newer revision.
 - **Reliability:** Invalid input, service failure, and failed verification must have visible states and must not reuse a prior plan as a fresh result.
 - **Performance:** Measure representative solve and page interaction times before setting release thresholds; no unmeasured capacity or latency claim is implied.
 - **Security and data:** UAT uses synthetic or explicitly approved data. Credentials stay outside the repository. Any future public release requires a separate publication review.
+- **Identity privacy:** Project content, fictional fixtures and adapted terminal chrome must use generic UAT identities and omit the owner's personal name, personal email and home-directory paths. Git authorship uses an approved account alias and noreply email; existing history requires a separately coordinated redaction if it contains personal identity data.
 - **Compatibility:** QuantMeridian integration must reject unsupported contract or engine revisions rather than silently interpreting them.
 
 ## Scope boundaries
