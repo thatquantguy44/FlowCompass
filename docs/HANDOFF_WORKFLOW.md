@@ -53,6 +53,22 @@ Install the repository's hooks once per clone:
 npm run handoff:hooks
 ```
 
+For an approved private commit identity, configure repository-local
+`user.name` and `user.email`, then opt into preserving them across inherited
+pre-commit hooks:
+
+```bash
+git config --local handoff.preserveCommitIdentity true
+```
+
+The wrapper still executes the inherited checks and honors rejection. With
+this option enabled, it restores the explicit local identity after the
+inherited hook, including when that hook fails, before checkpoint validation.
+The option defaults to false, is local to this checkout, and does not redact
+existing commits or override explicit author/committer environment variables.
+Confirm `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` before
+committing. Configure the alias and noreply email in each new clone.
+
 The installer activates the versioned pre-commit and pre-push hooks while
 preserving any pre-existing local hook checks. For every nonempty project
 commit, including code, tests, configuration, tooling, or documentation:

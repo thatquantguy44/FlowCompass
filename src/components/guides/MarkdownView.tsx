@@ -10,7 +10,12 @@ function Inline({ text }: { text: string }) {
       case "bold": return <strong key={index} className="font-semibold text-term-text">{token.text}</strong>;
       case "italic": return <em key={index}>{token.text}</em>;
       case "link":
-        if (token.href.startsWith("/")) return <Link key={index} href={token.href} className="text-term-blue underline">{token.text}</Link>;
+        if (token.href.startsWith("/")) {
+          const route = token.href.split(/[?#]/, 1)[0].replace(/\/+$/, "").toLowerCase();
+          const available = ["/sources-uses", "/guides", "/guides/sxu", "/guides/sxu/help", "/guides/sxu/whitepaper"].includes(route);
+          return available ? <Link key={index} href={token.href} className="text-term-blue underline">{token.text}</Link>
+            : <span key={index} title="Unavailable in the SXU workbench">{token.text}</span>;
+        }
         if (token.href.startsWith("#")) return <a key={index} href={token.href} className="text-term-blue underline">{token.text}</a>;
         if (token.href.startsWith("https://")) return <a key={index} href={token.href} target="_blank" rel="noopener noreferrer" className="text-term-blue underline">{token.text}</a>;
         return <span key={index}>{token.text}</span>;

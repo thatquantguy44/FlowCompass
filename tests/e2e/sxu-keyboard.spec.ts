@@ -103,7 +103,7 @@ test("keyboard alone loads, solves, edits, and closes a fictional workspace", as
   await expect(editor).toBeVisible();
   const amount = editor.getByRole("spinbutton", { name: "Required amount" });
   await tabTo(page, amount);
-  await page.keyboard.press("Control+A");
+  await page.keyboard.press("ControlOrMeta+A");
   await page.keyboard.type("300");
   await expect(amount).toHaveValue("300");
   await tabTo(page, editor.getByRole("button", { name: "Save use" }));
@@ -125,6 +125,8 @@ test("guide traps focus, supports arrow-key tabs, and restores its opener", asyn
   const fullPage = guide.getByRole("link", { name: "Full page" });
   const close = guide.getByRole("button", { name: "Close guide (Esc)" });
   await expect(close).toBeFocused();
+  // Loading inserts section controls into the tab order; assert the loaded order only once ready.
+  await expect(guide.getByRole("navigation", { name: "Sections" })).toBeVisible();
 
   await page.keyboard.press("Shift+Tab");
   await expect(fullPage).toBeFocused();
@@ -152,6 +154,46 @@ test("guide traps focus, supports arrow-key tabs, and restores its opener", asyn
   await page.keyboard.press("Escape");
   await expect(guide).toHaveCount(0);
   await expect(opener).toBeFocused();
+});
+
+test("guide keeps focus inside as its content finishes loading", async ({ page }) => {
+  let releaseHelp!: () => void;
+  const helpAvailable = new Promise<void>(resolve => { releaseHelp = resolve; });
+  let helpRequested = false;
+  await page.route("**/sxu-help.md*", async route => {
+    helpRequested = true;
+    await helpAvailable;
+    await route.continue();
+  });
+
+  try {
+    const opener = page.getByTestId("open-guide");
+    await tabTo(page, opener);
+    await page.keyboard.press("Enter");
+    const guide = page.getByRole("dialog", { name: "SXU guide" });
+    const close = guide.getByRole("button", { name: "Close guide (Esc)" });
+    const fullPage = guide.getByRole("link", { name: "Full page" });
+    const search = guide.getByRole("searchbox", { name: "Search this guide" });
+    await expect.poll(() => helpRequested).toBe(true);
+    await expect(guide.getByTestId("guide-body")).toContainText("Loading…");
+    await expect(close).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(fullPage).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(search).toBeFocused();
+
+    releaseHelp();
+    const sections = guide.getByRole("navigation", { name: "Sections" });
+    await expect(sections).toBeVisible();
+    await expect(search).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(sections.getByRole("button").first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(guide).toHaveCount(0);
+    await expect(opener).toBeFocused();
+  } finally {
+    releaseHelp();
+  }
 });
 
 test("keyboard can reach and scroll verified flows at phone width", async ({ page }) => {

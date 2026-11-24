@@ -2,6 +2,20 @@
 
 **FlowCompass** is the standalone development and user acceptance testing (UAT) home for **Sources & Uses (SXU)**, the funding allocation model in [QuantMeridian](https://github.com/thatquantguy44/QuantMeridian). Its front end, Python service, and contracts were extracted from QuantMeridian commit `1c3edab6ffb16d476b7e3d5945aa9d20ec30b145` for parity work.
 
+The current objective is to bring over SXU in its current QuantMeridian state
+as faithfully as practical, including its frontend appearance and workflows,
+with SXU as the only module exposed here. FlowCompass is where ongoing SXU
+development and UAT happen; reviewed changes are promoted back to QuantMeridian
+over time. The [current-state audit](docs/SXU_PORT_AUDIT.md) pins QuantMeridian
+revision `d19e30c10dca28f951b379dd6f3294d24c1cda45` and records all 171 portable
+files matching this port. The SXU-only terminal frame and routing are implemented
+with [slice 2 browser and visual evidence](docs/SXU_SLICE2_VERIFICATION.md).
+SXU-only commands, full-page Guides and local status adapters are implemented
+with [slice 3 verification](docs/SXU_SLICE3_VERIFICATION.md). Owner UAT review
+is next. The
+earlier accepted revision remains historical evidence, not proof of parity
+with a newer QuantMeridian revision.
+
 ## Planning documents
 
 - [Canonical handoff](docs/handoff.md): current status, newest checkpoint,
@@ -13,10 +27,12 @@
 - [Roadmap](docs/ROADMAP.md): milestone background and decision points; the
   handoff owns current project order.
 - [Extraction record](docs/EXTRACTION.md): pinned source revision, included scope, and local validation.
+- [Current-state port audit](docs/SXU_PORT_AUDIT.md): current QuantMeridian source comparison, frontend gaps, and bounded implementation slices.
 - [Owner parity and UAT decision](docs/UAT_DECISION.md): accepted code revision,
   evidence, and limits of the FC-001 review gate.
 - [Handoff workflow](docs/HANDOFF_WORKFLOW.md): Git and filesystem checkpoint
   commands, hooks, CI, and recovery.
+- [Identity history rewrite proposal](docs/IDENTITY_HISTORY_REWRITE.md): prepared cleanup scope, checkpoint constraints, and coordinated QuantMeridian repinning for owner review.
 
 The master handoff records the current gate status and next pickup.
 
@@ -55,6 +71,20 @@ The launcher binds both services to localhost and gives them a matching
 ephemeral credential. Override `SXU_PORT`, `SXU_WEB_PORT`, or `SXU_PYTHON` if
 needed. The browser Synthetic PoC is visibly labeled SIM; the workspace uses
 the Python service for verified user-book solves.
+
+The root URL opens `/sources-uses`, retaining mode hashes and query parameters.
+The frame exposes only SXU, with a collapsible desktop sidebar and a phone
+navigation drawer. Market feeds are explicitly unavailable in this standalone
+workbench; the module's SIM switch keeps its existing scope.
+
+Open command search with the header button, Ctrl/⌘+K, or `/` outside text entry.
+Use arrow keys and Enter to select an SXU action; Escape closes the search.
+Alt+1 returns to SXU outside text fields and dialogs. Existing dialogs retain
+their keyboard control.
+
+The documentation library is at `/guides`, with full-page readers at
+`/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
+**Browse guides** button still opens its workspace templates.
 
 For local documentation, unit, contract, parity, and build checks:
 
