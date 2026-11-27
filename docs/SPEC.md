@@ -1,7 +1,7 @@
 # FlowCompass: initial specification
 
 **ID:** FC-001  
-**Status:** FC-001 extraction, parity, UAT and recurring ownership accepted (2026-11-22); production use not approved
+**Status:** FC-001 extraction, parity, UAT and recurring ownership accepted (2026-11-22); current-state SXU UAT accepted (2026-11-27); production use not approved
 **Scope:** Standalone SXU development, UAT, and integration back into QuantMeridian.
 
 ## Purpose
@@ -93,4 +93,4 @@ The 171-file port manifest and the first pinned sync-back answer questions 1–2
 - **FC-AC-003:** Failure, unverified-result, and synthetic-provenance cases behave as specified.
 - **FC-AC-004:** The first QuantMeridian integration references an exact FlowCompass revision and demonstrates compatibility and rollback.
 - **FC-AC-005:** The owner accepts the extraction boundary and UAT evidence before FlowCompass is named the model source of truth.
-- **FC-AC-006:** The current-state port follow-up has a pinned QuantMeridian comparison revision, an SXU-only frontend, reviewed visual and workflow UAT, and an explicit record of standalone adaptations and remaining gaps. This follow-up is pending; the earlier FC-001 acceptance does not satisfy it automatically.
+- **FC-AC-006:** The current-state port follow-up has a pinned QuantMeridian comparison revision, an SXU-only frontend, reviewed visual and workflow UAT, and an explicit record of standalone adaptations and remaining gaps. The owner accepted FlowCompass candidate `8bd6002280e09d56ae8378447d4adfbfa17ea36a` against QuantMeridian `d19e30c10dca28f951b379dd6f3294d24c1cda45` on 2026-11-27 with the limits in the [slice 3 decision](SXU_SLICE3_VERIFICATION.md#owner-decision-and-remaining-integration). This acceptance does not apply automatically to future revisions or production use.

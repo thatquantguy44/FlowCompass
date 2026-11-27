@@ -1,7 +1,8 @@
 # SXU slice 3 verification — commands, Guides and local status
 
 Recorded 2026-11-23 for [slice 3](SXU_PORT_AUDIT.md#slice-3-shell-commands-guide-focus-and-status-adapters).
-Owner acceptance of the complete current-state port remains a separate gate.
+The owner accepted the complete current-state port on 2026-11-27; the exact
+decision and its limits are recorded below.
 
 ## Compared revisions and scope
 
@@ -135,11 +136,23 @@ context and runtime logs. Native launch and completion were observed with
 established. This records the post-implementation diff review. EGM packaging
 and installation fixtures and the full design-review pipeline were not run.
 
-## Remaining gate
+## Owner decision and remaining integration
 
-Slice 4 is owner review of this exact candidate, functional/visual evidence
-and standalone differences, followed by a recorded acceptance decision.
+**Owner decision (2026-11-27 UTC):** In response to the current-state UAT
+decision request naming FlowCompass candidate `8bd6002280e09d56ae8378447d4adfbfa17ea36a`
+(merged into `main` at `6dc0e9abd58d14b7ac3f25f21b0a4e489f1078fa`),
+QuantMeridian reference `d19e30c10dca28f951b379dd6f3294d24c1cda45`,
+this verification record and its documented limits, the repository owner
+replied **“Please accept this.”** This accepts the SXU-only current-state
+visual and workflow UAT candidate and closes FC-AC-006 for that exact
+comparison. The prior local test results above remain evidence from their
+original run; this decision did not rerun the suites.
+
 Physical phones, screen readers, Safari/Firefox, production deployment and
 hosted CI were not tested. Guide print styling was tested through media
-emulation. No QuantMeridian code, promotion pin or production deployment was
-changed, and no new economic/model behavior is claimed.
+emulation, not an actual OS print/PDF dialog. Python-only and dual-runtime
+parity were not rerun for this slice. The acceptance does not approve
+production use, a future model revision, or automatic QuantMeridian
+integration. No QuantMeridian code or promotion pin changed; any portable
+increment still requires the existing promotion gate, and terminal-only
+adaptations require separate integration and rollback review.
