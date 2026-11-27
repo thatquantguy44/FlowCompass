@@ -86,6 +86,12 @@ The documentation library is at `/guides`, with full-page readers at
 `/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
 **Browse guides** button still opens its workspace templates.
 
+In the workspace, **Explore fictional demos** opens four opt-in SXU use-case
+packs. Each has base, stress, and hard-gap examples and a guided comparison
+using the verified local service. Loading a pack makes a separate editable SIM
+book; workspace templates still start empty. The [demo scope and data
+boundaries](docs/SXU_DEMO_PACKS.md) describe what each result can establish.
+
 For local documentation, unit, contract, parity, and build checks:
 
 ```bash

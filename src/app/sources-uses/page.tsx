@@ -23,6 +23,7 @@ import {
 } from "@/data/sourcesUses";
 
 import { OptionalToolsBoundary } from "./OptionalToolsBoundary";
+import { WorkspaceDemoGallery } from "./WorkspaceDemoGallery";
 import { WorkspaceTemplates } from "./WorkspaceTemplates";
 import { WorkspacePointInTime } from "./WorkspacePointInTime";
 
@@ -70,13 +71,15 @@ export default function SourcesUses() {
   const [selectedPair, setSelectedPair] = useState<{ sourceId: string; useId: string } | null>(null);
   const [notice, setNotice] = useState<{ kind: "success" | "error"; message: string } | null>(null);
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  const [demosOpen, setDemosOpen] = useState(false);
   const importRef = useRef<HTMLInputElement>(null);
   const retainedInvalid = useRef<unknown[]>([]), storageWritable = useRef(true);
   // Module SIM switch: on by default until the page is wired to a production model. Off hides
   // all synthetic data and leaves only the user's own configurations.
   const [simOn, setSimOn] = useState<boolean>(readSimPreference);
   const [mode, setMode] = useState<PageMode>(() => initialMode(simOn));
-  const configuration = configurations.find((item) => item.id === activeId) ?? null;
+  const visibleConfigurations = simOn ? configurations : configurations.filter((item) => !isSimConfiguration(item));
+  const configuration = visibleConfigurations.find((item) => item.id === activeId) ?? null;
   const issues = useMemo(() => configuration ? validateConfiguration(configuration) : [], [configuration]);
   const filteredSources = useMemo(() => configuration?.sources.filter((source) => matchesSearch(source, search)) ?? [], [configuration, search]);
   const filteredUses = useMemo(() => configuration?.uses.filter((use) => matchesSearch(use, search)) ?? [], [configuration, search]);
@@ -91,7 +94,7 @@ export default function SourcesUses() {
           retainedInvalid.current = parsed.filter((item) => validateConfiguration(item).length !== 0);
           if (retainedInvalid.current.length) {setNeedsRecovery(true);setNotice({kind:"error",message:"Some saved configurations need repair and were retained in browser storage. Download the saved configurations before clearing storage."});}
           setConfigurations(valid);
-          setActiveId(valid[0]?.id ?? "");
+          setActiveId((simOn ? valid : valid.filter((item) => !isSimConfiguration(item)))[0]?.id ?? "");
         } else {storageWritable.current=false;setNeedsRecovery(true);setNotice({kind:"error",message:"Saved configurations are not a list; browser storage was preserved."});}
       }
     } catch {
@@ -141,6 +144,22 @@ export default function SourcesUses() {
     setNotice({ kind:"success", message:"Fictional SIM book loaded. Select Load sample evidence and current plan, then analyze it." });
   }
 
+  function loadDemoConfiguration(item: SourcesUsesConfiguration) {
+    if (!simOn) return;
+    const issues = validateConfiguration(item);
+    if (issues.length) {
+      setNotice({ kind: "error", message: `Fictional demo could not be loaded: ${issues[0].message}` });
+      return;
+    }
+    setConfigurations((current) => [item, ...current]);
+    setActiveId(item.id);
+    setTab("sources");
+    setSelectedPair(null);
+    setDemosOpen(false);
+    switchMode("workspace");
+    setNotice({ kind: "success", message: `Loaded “${item.name}” as an editable fictional SIM book. Its assumptions remain user-reviewable.` });
+  }
+
   function switchMode(next: PageMode) {
     setMode(next);
     try { window.history.replaceState(null, "", `#${next}`); } catch { /* non-browser */ }
@@ -151,9 +170,14 @@ export default function SourcesUses() {
     setSimOn(next);
     try { window.localStorage.setItem(SIM_PREFERENCE_KEY, next ? "1" : "0"); } catch { /* storage unavailable */ }
     if (!next) {
+      setDemosOpen(false);
+      setEditTarget(null);
+      setSelectedPair(null);
+      setActiveId(configurations.find((item) => !isSimConfiguration(item))?.id ?? "");
       switchMode("workspace");
       setNotice({ kind: "success", message: "SIM is off. Only your own configurations are shown; no synthetic data or results." });
     } else {
+      if (!configurations.some((item) => item.id === activeId)) setActiveId(configurations[0]?.id ?? "");
       switchMode("synthetic");
       setNotice(null);
     }
@@ -172,7 +196,7 @@ export default function SourcesUses() {
     if (!configuration || !window.confirm(`Delete “${configuration.name}”? This only removes the browser-saved copy.`)) return;
     const remaining = configurations.filter((item) => item.id !== configuration.id);
     setConfigurations(remaining);
-    setActiveId(remaining[0]?.id ?? "");
+    setActiveId((simOn ? remaining : remaining.filter((item) => !isSimConfiguration(item)))[0]?.id ?? "");
     setNotice({ kind: "success", message: "Configuration deleted from this browser." });
   }
 
@@ -239,6 +263,7 @@ export default function SourcesUses() {
       const text = await file.text();
       const imported = file.name.toLowerCase().endsWith(".csv") ? parseConfigurationCsv(text) : parseConfigurationJson(text);
       const item = { ...imported, id: newId("cfg"), name: imported.name || file.name.replace(/\.(json|csv)$/i, "") };
+      if (!simOn && isSimConfiguration(item)) throw new Error("This book contains SIM records. Turn SIM on before importing it.");
       setConfigurations((current) => [item, ...current]);
       setActiveId(item.id);
       setTab("sources");
@@ -316,6 +341,7 @@ export default function SourcesUses() {
             <button type="button" onClick={() => setTemplatesOpen(true)} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-amber">Workspace templates</button>
             <button onClick={() => importRef.current?.click()} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-text-dim"><Upload size={14} /> Import</button>
             <button onClick={loadWorkspaceExample} disabled={!simOn} title={!simOn ? "Turn SIM on to load the fictional sample" : "Load a separate fictional SIM funding book"} className="flex items-center gap-1.5 rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40"><Sparkles size={14} /> Load synthetic sample</button>
+            <button type="button" onClick={() => setDemosOpen(true)} disabled={!simOn} title={!simOn ? "Turn SIM on to explore fictional demos" : "Explore opt-in fictional funding demos"} className="flex items-center gap-1.5 rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40"><Layers3 size={14} /> Explore fictional demos</button>
             <input ref={importRef} type="file" accept=".json,.csv,application/json,text/csv" className="hidden" onChange={importFile} />
             {configuration && <div className="flex overflow-hidden rounded-md border border-term-border">
               <button onClick={() => download(`${fileSlug(configuration.name)}.json`, JSON.stringify(configuration, null, 2), "application/json")} className="flex items-center gap-1.5 bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:bg-term-panel-3"><FileJson2 size={14} /> JSON</button>
@@ -337,9 +363,9 @@ export default function SourcesUses() {
           <div className="w-full max-w-xl rounded-xl border border-term-border bg-term-panel p-6 text-center shadow-2xl shadow-black/20 md:p-9">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-term-amber/25 bg-term-amber/10 text-term-amber"><SlidersHorizontal size={22} /></div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-term-amber">Start with your own inputs</p>
-            <h3 className="mt-2 text-lg font-semibold text-term-text">No saved configurations yet</h3>
-            <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-term-text-dim">Create a blank workspace or import a configuration file. Nothing is prefilled with generated book data.</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2"><button onClick={createConfiguration} className="flex items-center gap-1.5 rounded-md bg-term-amber px-3 py-2 text-xs font-semibold text-black hover:bg-[#ffa329]"><Plus size={14} /> Create configuration</button><button onClick={() => setTemplatesOpen(true)} className="rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-amber">Browse guides</button><button onClick={() => importRef.current?.click()} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-text-dim"><Upload size={14} /> Import file</button></div>
+            <h3 className="mt-2 text-lg font-semibold text-term-text">{!simOn && configurations.length ? "No user configurations visible" : "No saved configurations yet"}</h3>
+            <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-term-text-dim">{!simOn && configurations.length ? "Saved SIM books are hidden while SIM is off. Turn SIM on to review them, or create or import your own book." : "Create a blank workspace or import a configuration file. Nothing is prefilled with generated book data."}</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2"><button onClick={createConfiguration} className="flex items-center gap-1.5 rounded-md bg-term-amber px-3 py-2 text-xs font-semibold text-black hover:bg-[#ffa329]"><Plus size={14} /> Create configuration</button><button onClick={() => setTemplatesOpen(true)} className="rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-amber">Browse guides</button><button type="button" onClick={() => setDemosOpen(true)} disabled={!simOn} title={!simOn ? "Turn SIM on to explore fictional demos" : undefined} className="rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40">Explore fictional demos</button><button onClick={() => importRef.current?.click()} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-text-dim"><Upload size={14} /> Import file</button></div>
           </div>
         </div>
       ) : (
@@ -350,7 +376,7 @@ export default function SourcesUses() {
                 <div className="min-w-0 flex-1">
                   <label htmlFor="configuration-name" className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.15em] text-term-text-mute">Active configuration</label>
                   <div className="flex flex-col gap-2 sm:flex-row">
-                    <div className="relative min-w-0 sm:w-64"><select aria-label="Choose configuration" value={activeId} onChange={(event) => { setActiveId(event.target.value); setSelectedPair(null); }} className="w-full appearance-none rounded-md border border-term-border bg-term-panel-2 px-3 py-2 pr-8 text-xs text-term-text outline-none transition focus:border-term-amber">{configurations.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><ChevronDown size={14} className="pointer-events-none absolute right-2.5 top-2.5 text-term-text-mute" /></div>
+                    <div className="relative min-w-0 sm:w-64"><select aria-label="Choose configuration" value={activeId} onChange={(event) => { setActiveId(event.target.value); setSelectedPair(null); }} className="w-full appearance-none rounded-md border border-term-border bg-term-panel-2 px-3 py-2 pr-8 text-xs text-term-text outline-none transition focus:border-term-amber">{visibleConfigurations.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><ChevronDown size={14} className="pointer-events-none absolute right-2.5 top-2.5 text-term-text-mute" /></div>
                     <input id="configuration-name" value={configuration.name} onChange={(event) => updateActive((current) => ({ ...current, name: event.target.value }))} className="min-w-0 flex-1 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs font-medium text-term-text outline-none transition placeholder:text-term-text-mute focus:border-term-amber" placeholder="Name this configuration" />
                     <input value={configuration.description} onChange={(event) => updateActive((current) => ({ ...current, description: event.target.value }))} className="min-w-0 flex-1 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text-dim outline-none transition placeholder:text-term-text-mute focus:border-term-amber" placeholder="Optional description" />
                   </div>
@@ -420,6 +446,7 @@ export default function SourcesUses() {
 
       <RecordEditor target={editTarget} onClose={() => setEditTarget(null)} onSave={saveRecord} />
       <WorkspaceTemplates open={templatesOpen} onClose={() => setTemplatesOpen(false)} onStart={startTemplate} />
+      <WorkspaceDemoGallery open={demosOpen} onClose={() => setDemosOpen(false)} onLoad={loadDemoConfiguration} allowSim={simOn} />
     </div>
   );
 }
@@ -489,6 +516,7 @@ function StatusDot({ status }: { status: CompatibilityStatus }) { return <span c
 function statusClasses(status: CompatibilityStatus) { return status === "allowed" ? "border-term-up/30 bg-term-up/10 text-term-up hover:bg-term-up/15" : status === "denied" ? "border-term-down/30 bg-term-down/10 text-term-down hover:bg-term-down/15" : "border-term-border bg-term-panel-2 text-term-text-mute hover:border-term-text-mute hover:text-term-text-dim"; }
 function nextStatus(status: CompatibilityStatus): CompatibilityStatus { return status === "unspecified" ? "allowed" : status === "allowed" ? "denied" : "unspecified"; }
 function matchesSearch(value: ConfigurableSource | ConfigurableUse, query: string) { const q = query.trim().toLowerCase(); return !q || [value.label, value.category, value.currency, value.legalEntity, value.assetClass, value.id, ...value.tags].some((item) => item.toLowerCase().includes(q)); }
+function isSimConfiguration(value: SourcesUsesConfiguration) { return [...value.sources, ...value.uses, ...value.compatibility, ...(value.laneCosts ?? [])].some((row) => row.provenance === "sim"); }
 function formatAmount(value: number) { return new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 }).format(value); }
 function formatBound(value: number | null) { return value == null ? "—" : formatAmount(value); }
 function fileSlug(value: string) { return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "sources-uses"; }
