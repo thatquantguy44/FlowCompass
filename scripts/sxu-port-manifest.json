@@ -113,6 +113,14 @@
       "baseline_blob": "3a00f663821f3373c307eee0f23c02c4ea76eb13"
     },
     {
+      "path": "contracts/sources_uses/fixtures/source-map-v1-invalid.json",
+      "baseline_blob": "0f61809cff585a607f41b0a3d03506f4b5c35ede"
+    },
+    {
+      "path": "contracts/sources_uses/fixtures/source-map-v1-valid.json",
+      "baseline_blob": "7e0139725d5a9c8619c55181a6222afc1ac2d8da"
+    },
+    {
       "path": "contracts/sources_uses/resilience-request-v2.schema.json",
       "baseline_blob": "b7f9c862d1c4897b654dc1e5d90c8ad6d70d7210"
     },
@@ -127,6 +135,10 @@
     {
       "path": "contracts/sources_uses/solve-request.schema.json",
       "baseline_blob": "751215bbb189213cabf277a512b6a509b4021329"
+    },
+    {
+      "path": "contracts/sources_uses/source-map-v1.schema.json",
+      "baseline_blob": "b68d6f790b53dd6660da5d2f59b562eff4f70e01"
     },
     {
       "path": "services/optimization_core/pyproject.toml",
@@ -337,12 +349,24 @@
       "baseline_blob": "35fddc03c35024cd0bef3bbee3913890fba9471a"
     },
     {
+      "path": "src/app/sources-uses/WorkspaceCaseReplay.tsx",
+      "baseline_blob": "cd2ba2088ef0fdb4c45277bf260cf79552e9979a"
+    },
+    {
       "path": "src/app/sources-uses/WorkspaceCollateral.tsx",
       "baseline_blob": "f52cb6c30b454da5d4a5f40b93dd935c5bad967f"
     },
     {
       "path": "src/app/sources-uses/WorkspaceCostAttribution.tsx",
       "baseline_blob": "ddb44428c07f263e76bb3ba571c10fc3c5c058f0"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceDataPreflight.tsx",
+      "baseline_blob": "1f99cc776d30db400b1f3ba6c4aa352db49db1df"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceDemoGallery.tsx",
+      "baseline_blob": "bbcbfa50da731650cbae468eba4e79d3d391ca57"
     },
     {
       "path": "src/app/sources-uses/WorkspaceFundingLaneDetails.tsx",
@@ -461,6 +485,14 @@
       "baseline_blob": "36b7d86bba98cfb90ff6dbdb8e9f837dadd35a0e"
     },
     {
+      "path": "src/lib/sourcesUsesCaseBundle.test.ts",
+      "baseline_blob": "f61ca827e47544fd03062d3ea1a99bdaf903fc43"
+    },
+    {
+      "path": "src/lib/sourcesUsesCaseBundle.ts",
+      "baseline_blob": "05baab9eb33bdc29809b78d646b0abc7000399b2"
+    },
+    {
       "path": "src/lib/sourcesUsesClient.test.ts",
       "baseline_blob": "0c1c1f7928a806afe894c6c0c199a590b631b22b"
     },
@@ -505,12 +537,68 @@
       "baseline_blob": "f40b3421040e73ac06d0490c69c15470e5f084ca"
     },
     {
+      "path": "src/lib/sourcesUsesCostDemoContext.test.ts",
+      "baseline_blob": "7ecab3ec1d19fbd855ab54cf9bea47722cabac36"
+    },
+    {
+      "path": "src/lib/sourcesUsesCostDemoContext.ts",
+      "baseline_blob": "9a705a0fda3d647200e6973dab426b82e0066351"
+    },
+    {
+      "path": "src/lib/sourcesUsesCostDemoExpectations.json",
+      "baseline_blob": "e5cc07a2f6ed3c658b2a10ea4cb868bdada335c1"
+    },
+    {
+      "path": "src/lib/sourcesUsesDailyFundingEvidence.test.ts",
+      "baseline_blob": "eb2a51dd6f944a31e10ee200537ac974c71424e9"
+    },
+    {
+      "path": "src/lib/sourcesUsesDailyFundingEvidence.ts",
+      "baseline_blob": "13be8581caf64235722c0e5528e3378600235f64"
+    },
+    {
+      "path": "src/lib/sourcesUsesDailyFundingExpectations.json",
+      "baseline_blob": "f6f2ef55c3bf7e46806f5a258d71c667f0fe1128"
+    },
+    {
+      "path": "src/lib/sourcesUsesDataPreflight.test.ts",
+      "baseline_blob": "d8de38b0ec8b4fbefdb82dbe71d102938c0fa5f0"
+    },
+    {
+      "path": "src/lib/sourcesUsesDataPreflight.ts",
+      "baseline_blob": "a93a99958ce231de0f79466216e76c6f04f910e7"
+    },
+    {
       "path": "src/lib/sourcesUsesDates.ts",
       "baseline_blob": "ffa76cd340a5fd810c1ac1025cbc98fc668b6446"
     },
     {
       "path": "src/lib/sourcesUsesDecimal.ts",
       "baseline_blob": "7cc30cf67b7f2299cd5f40edfd5094dc6aac1fcb"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidence.test.ts",
+      "baseline_blob": "472b8983240e9016bc5a289cc6757b133b38dbee"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidence.ts",
+      "baseline_blob": "5d5f4c21980e3ccb98900102ae0196ffd16e959f"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidenceExpectations.json",
+      "baseline_blob": "0f1cf3c95201e140518d29626f14fc200f8f6eea"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoExpectations.json",
+      "baseline_blob": "bed3fe7843d3604ee15219b678b99db631c88741"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoPacks.test.ts",
+      "baseline_blob": "bea41caccad1bcf2a15c1edc7922d776ed8b9ee3"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoPacks.ts",
+      "baseline_blob": "f7121439ecdf1f8a8c050b808a1799974032a9b8"
     },
     {
       "path": "src/lib/sourcesUsesExplanation.test.ts",

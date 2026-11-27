@@ -7,20 +7,29 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** FlowCompass PR #8 merged into `main` at `4fe4cafd434a20c29fc4feb5dc9360a15684bd03` on 2026-11-27. Branch `codex/sxu-daily-evidence-replay` starts at that merge and has a locally verified daily-funding evidence and historical replay candidate for review. The earlier current-state SXU UAT acceptance remains revision-pinned; this new behavior and real-data use are not owner accepted or approved for production. The owner's manual hosted-copy follow-up is unchanged.
-- **Work performed:** Reconciled the PR #8 merge and audited its manifest dependency closure plus this branch's additional imports in `docs/SXU_PR8_PROMOTION_SCOPE.md`. Added fixed-as-of, hash-bound fictional daily-funding capacity, obligation and eligibility cases for base/stress books with populated, partial and mismatched outcomes. Added `sxu-case-bundle/1` export and offline replay checks for exact pinned gallery books or unchanged preflight source packets, including declared units, raw packet when applicable, checked historical solve/analysis identities, explicit input-only load and SIM-off protection. Documented the boundary and added unit, real-service browser and phone checks.
-- **Stopping point:** The three requested follow-ups are implemented and locally verified on this FlowCompass branch, awaiting review. Bundle import never installs a saved result as current; a fresh solve/analysis is explicit. The PR #8 and new-branch portable import closures are documented, but the 171-file manifest and QuantMeridian source/pin remain unchanged. No authenticated origin, live provider, real production data, terminal integration, qualified benchmark or production deployment was established.
+- **Project status:** FlowCompass PR #8 remains merged at `4fe4cafd434a20c29fc4feb5dc9360a15684bd03`. Draft PR #9 on `codex/sxu-daily-evidence-replay` now has a 193-path portable manifest candidate for the owner's requested QuantMeridian transfer. The prior current-state SXU UAT acceptance remains revision-pinned; PR #9 behavior, real-data use and production release are not owner accepted.
+- **Work performed:** Expanded `scripts/sxu-port-manifest.json` from 171 to 193 sorted paths by adding the 22 new portable UI components, helpers, source-map schema, fictional fixtures and unit evidence introduced by PRs #8 and #9. Each new `baseline_blob` records its first promoted source blob; the 171 existing entries and original baseline remain intact. This source checkpoint supersedes the pre-transfer manifest-membership statements in `docs/SXU_PR8_PROMOTION_SCOPE.md`, which remain a historical dependency audit. No solver, service, versioned solve API or terminal code changed in this source checkpoint.
+- **Stopping point:** The FlowCompass source boundary and its local verification are ready for exact-revision QuantMeridian integration and independent review. Draft PR #9 remains open; the target pin, terminal adapter, full promotion receipt and reviewer decision are separate work. No authenticated source origin, live provider, real production data, funding action or deployment was established.
 - **Highest priority:** Review daily-funding evidence and replay candidate
-- **Next pickup:** Review the exact branch candidate, including the pinned daily cases, bundle unit/source restrictions, tamper rejection, historical-result presentation, SIM-off behavior and `docs/SXU_PR8_PROMOTION_SCOPE.md`; record owner acceptance or change requests before a promotion claim. Then choose an exact portable increment and terminal adaptation scope for a separate QuantMeridian gate. Trusted source-adapter conformance and measured release limits remain separate work. The owner separately handles the prepared GitHub Support request.
-- **Verification:** Typecheck and build passed; 459 unit tests passed with 11 optional PostgreSQL tests skipped. The full local real-service Chromium browser suite passed 65/65; after adding a 320px replay-dialog keyboard/layout case, the focused new spec passed 5/5. All 27 handoff-policy tests and documentation links for 116 Markdown files passed; `git diff --check` passed. The build retained existing Vite mixed-import and large-chunk warnings. Python-only/dual parity, physical devices, screen readers, Safari/Firefox, production, hosted CI and QuantMeridian integration remain unclaimed.
+- **Next pickup:** Review the exact PR #9 source candidate and its 193-path manifest, including new runtime closure, SIM evidence isolation, replay tamper rejection and fictional-case expectations. Complete the separate QuantMeridian terminal adapter and full pinned gate on clean commits before calling the transfer integrated. Trusted source-adapter conformance and measured release limits remain separate work; the owner handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 459 TypeScript unit tests passed with 11 optional PostgreSQL tests skipped; 255 Python tests and pinned fictional-service parity passed. The full local real-service Chromium suite passed 66/66 using installed system Chromium (the managed-browser attempt could not launch in this workspace). All 27 handoff-policy tests and documentation links for 117 Markdown files passed; `git diff --check` passed. Build retained existing Vite mixed-import and large-chunk warnings. Dual-runtime parity, physical devices, screen readers, Safari/Firefox, hosted CI, QuantMeridian integration and production use remain unclaimed.
 
 ## Next up
 
-1. **Review daily-funding evidence and replay candidate** — Inspect the new branch's dated daily cases, pinned service identities, historical bundle import/export and SIM/unit guards; record an owner decision on this exact candidate.
-2. **Choose a portable promotion increment** — Use the PR #8 and current-branch dependency audit to decide the exact FlowCompass source/manifest scope, QuantMeridian adapters, gate checks and rollback before any transfer claim.
-3. **Specify trusted source-adapter conformance** — Define authenticated origin, access, units, clocks, reconciliation, rejection and durable lineage for future approved data; keep measured release limits and production decisions separate.
+1. **Review daily-funding evidence and replay candidate** — Inspect draft PR #9 at its exact new source checkpoint and the 193-path manifest; record an owner acceptance or change request without inferring production approval.
+2. **Complete reviewed QuantMeridian transfer** — Pin this source revision, adapt the terminal-only entry points and storage, run the clean-commit full promotion gate, review the integration and record rollback.
+3. **Specify trusted source-adapter conformance** — Define authenticated origin, access, units, clocks, reconciliation, rejection and durable lineage for future approved data; keep release limits separate.
 
 ## Checkpoints
+
+### 2026-11-27T21:23:19Z — Expand portable demo and evidence transfer scope
+
+- **Project status:** FlowCompass PR #8 remains merged at `4fe4cafd434a20c29fc4feb5dc9360a15684bd03`. Draft PR #9 on `codex/sxu-daily-evidence-replay` now has a 193-path portable manifest candidate for the owner's requested QuantMeridian transfer. The prior current-state SXU UAT acceptance remains revision-pinned; PR #9 behavior, real-data use and production release are not owner accepted.
+- **Work performed:** Expanded `scripts/sxu-port-manifest.json` from 171 to 193 sorted paths by adding the 22 new portable UI components, helpers, source-map schema, fictional fixtures and unit evidence introduced by PRs #8 and #9. Each new `baseline_blob` records its first promoted source blob; the 171 existing entries and original baseline remain intact. This source checkpoint supersedes the pre-transfer manifest-membership statements in `docs/SXU_PR8_PROMOTION_SCOPE.md`, which remain a historical dependency audit. No solver, service, versioned solve API or terminal code changed in this source checkpoint.
+- **Stopping point:** The FlowCompass source boundary and its local verification are ready for exact-revision QuantMeridian integration and independent review. Draft PR #9 remains open; the target pin, terminal adapter, full promotion receipt and reviewer decision are separate work. No authenticated source origin, live provider, real production data, funding action or deployment was established.
+- **Highest priority:** Review daily-funding evidence and replay candidate
+- **Next pickup:** Review the exact PR #9 source candidate and its 193-path manifest, including new runtime closure, SIM evidence isolation, replay tamper rejection and fictional-case expectations. Complete the separate QuantMeridian terminal adapter and full pinned gate on clean commits before calling the transfer integrated. Trusted source-adapter conformance and measured release limits remain separate work; the owner handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 459 TypeScript unit tests passed with 11 optional PostgreSQL tests skipped; 255 Python tests and pinned fictional-service parity passed. The full local real-service Chromium suite passed 66/66 using installed system Chromium (the managed-browser attempt could not launch in this workspace). All 27 handoff-policy tests and documentation links for 117 Markdown files passed; `git diff --check` passed. Build retained existing Vite mixed-import and large-chunk warnings. Dual-runtime parity, physical devices, screen readers, Safari/Firefox, hosted CI, QuantMeridian integration and production use remain unclaimed.
 
 ### 2026-11-27T20:20:18Z — Add daily funding evidence and historical replay
 
@@ -246,8 +255,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "4fe4cafd434a20c29fc4feb5dc9360a15684bd03",
+  "prior_head": "e8e10c7545a4d71a6aa9563034cce3bd066b1ecc",
   "recent_commits": [
+    {
+      "sha": "e8e10c7545a4d71a6aa9563034cce3bd066b1ecc",
+      "subject": "feat(sxu): add daily evidence and replay bundles"
+    },
     {
       "sha": "4fe4cafd434a20c29fc4feb5dc9360a15684bd03",
       "subject": "Merge pull request #8 from thatquantguy44/codex/sxu-use-case-demos"
@@ -263,31 +276,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "7437f862fd445ead85ff373e7632f2ef2bb85c64",
       "subject": "Merge pull request #7 from thatquantguy44/docs/current-state-sxu-uat-acceptance"
-    },
-    {
-      "sha": "8ea1cb6f1a88806a60d4808bffc2de2f91add17a",
-      "subject": "docs: record current-state SXU UAT acceptance"
     }
   ],
   "changed_paths": [
-    "README.md",
-    "docs/SXU_CASE_BUNDLE.md",
-    "docs/SXU_DEMO_PACKS.md",
-    "docs/SXU_PR8_PROMOTION_SCOPE.md",
-    "docs/SXU_SOURCE_MAP.md",
-    "src/app/sources-uses/WorkspaceAnalysis.tsx",
-    "src/app/sources-uses/WorkspaceCaseReplay.tsx",
-    "src/app/sources-uses/WorkspaceDataPreflight.tsx",
-    "src/app/sources-uses/page.tsx",
-    "src/lib/sourcesUsesCaseBundle.test.ts",
-    "src/lib/sourcesUsesCaseBundle.ts",
-    "src/lib/sourcesUsesDailyFundingEvidence.test.ts",
-    "src/lib/sourcesUsesDailyFundingEvidence.ts",
-    "src/lib/sourcesUsesDailyFundingExpectations.json",
-    "src/lib/sourcesUsesDemoEvidence.ts",
-    "tests/e2e/sxu-replay-followup.spec.ts"
+    "scripts/sxu-port-manifest.json"
   ],
-  "project_digest": "sha256:d6f660d15f8f66993a21ceff2a44720ef3bb716a03cfde0e09dfbd74fb603853",
-  "reviewed_digest": "c6ab561a1e97f0f58fe0861671ab9d3b50f949ab6d3691d12019d0b02ad4bae2"
+  "project_digest": "sha256:3139f026d332e66dc47337005d17271ba64d5b2298d3e357c2f9b787a4e505c3",
+  "reviewed_digest": "30edd0c872260daed698b07313785a75cd01e98ccff9beb36fc0cf9a492e51fb"
 }
 <!-- handoff:generated:end -->
