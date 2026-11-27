@@ -20,15 +20,17 @@ by these milestones.
 QuantMeridian frontend and behavior as faithfully as practical, expose only
 SXU, and develop and run UAT in FlowCompass. First pin a current QuantMeridian
 revision and audit gaps, then complete the SXU-only frontend and workflows and
-review visual, functional, keyboard and responsive UAT. This follow-up is
-pending; the accepted extraction does not establish parity with current
-QuantMeridian. Ongoing improvements are developed here and promoted back in
-reviewed increments through the existing exact-revision integration path.
+review visual, functional, keyboard and responsive UAT. The owner accepted
+the exact current-state UAT candidate on 2026-11-27 with the
+[recorded limits](SXU_SLICE3_VERIFICATION.md#owner-decision-and-remaining-integration).
+Ongoing improvements are developed here and promoted back in reviewed
+increments through the existing exact-revision integration path.
 
 The [current-source audit](SXU_PORT_AUDIT.md) completes the source comparison
 slice with all 171 portable files matching the pinned QuantMeridian snapshot.
-The SXU-only frame/routing and shell interaction slices remain to be built and
-verified; no new visual or runtime UAT acceptance is recorded by that audit.
+The SXU-only frame/routing and shell interaction slices are implemented and
+locally verified. Their later owner decision is recorded in the slice 3 report;
+the original source audit alone did not establish visual or runtime acceptance.
 
 | Phase | Status at initial plan (2026-11-22) | Deliverable | Exit gate |
 |---|---|---|---|

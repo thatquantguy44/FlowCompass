@@ -7,18 +7,27 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** Slice 3 is implemented and locally verified on `codex/sxu-current-state-port`: SXU-only command search/shortcuts, full-page Guides, disclosure focus and explicit local status presentation are complete. Full current-state owner UAT is the next gate. Writable-history identity cleanup and the owner's separate hosted-copy follow-up are unchanged.
-- **Work performed:** Added four local commands with keyboard/mouse/touch selection and modal/typing guards, searchable SXU-only Guide library/readers with deep links and print layout, pinned disclosure-focus parity and static capability labels without provider probes or extra SIM switches. Added 17 browser cases, inspected 13 local/reference captures and documented source comparisons and limitations in `docs/SXU_SLICE3_VERIFICATION.md`. Corrected the earlier Browse guides description: that existing button opens workspace templates, whose workflow is preserved and tested.
-- **Stopping point:** Slice 3 implementation and automated checks are complete; the candidate and evidence are prepared for owner UAT. All 171 portable files still match the pinned QuantMeridian source. No model, service, contract, preference key, manifest, QuantMeridian source or promotion pin changed. The earlier Guide-route gap is resolved; complete current-state acceptance remains unclaimed.
-- **Highest priority:** Review current-state UAT and promote increments
-- **Next pickup:** Review the exact FlowCompass candidate and `docs/SXU_SLICE3_VERIFICATION.md`, including desktop/mobile captures, command and Guide workflows, truthful local-service differences and remaining test limits. Record the owner's current-state UAT decision before claiming FC-AC-006. Promote only reviewed increments through the existing manifest and QuantMeridian gate; terminal-only changes require their own integration review. The owner separately handles the prepared GitHub Support request.
-- **Verification:** Typecheck and build passed; 432 unit tests passed with 11 optional database tests skipped. All 43 real-service browser cases passed on pinned Chromium 141, including the 26 prior workflows, controlled Guide failures/disclosures, command/modal/typing guards, modified-number key events, print media and phone touch checks. All 171 portable Git blobs match the pin; 13 captures were inspected with reference identities masked. Local visual inspection had zero console errors or uncaught exceptions and retained two React Router future-flag warnings; existing Vite import/chunk warnings remain. A fresh EGM-Lite Goldfish diff review returned LGTM after the complete 29-file scope, images and runtime evidence were reviewed. Documentation checks passed for 112 Markdown files and all 31 reachable pre-change commits passed handoff validation. Python-only/dual parity, actual OS print/PDF, physical-device, screen-reader, production and hosted-CI passes are not claimed.
+- **Project status:** The owner accepted the SXU-only current-state visual and workflow UAT candidate `8bd6002` (merged into `main` at `6dc0e9a`) against QuantMeridian `d19e30c` on 2026-11-27, closing FC-AC-006 for that exact comparison. Production use, future model revisions and QuantMeridian integration remain separate decisions. The owner's manual hosted-copy follow-up is unchanged.
+- **Work performed:** Recorded the owner's explicit “Please accept this” decision and its limits in `docs/SXU_SLICE3_VERIFICATION.md`; reconciled FC-AC-006, the current-source audit, README, plan and roadmap. No application, service, contract, fixture, manifest or QuantMeridian source changed.
+- **Stopping point:** Current-state owner UAT is accepted with the documented standalone adaptations and test limits. The 171 portable files remain at the previously verified QuantMeridian pin; no new portable increment, terminal integration, promotion pin or production deployment was made by this documentation decision. No next model capability has been selected.
+- **Highest priority:** Scope next portable SXU candidate
+- **Next pickup:** Select and specify one bounded portable SXU improvement in FlowCompass, with fictional cases, acceptance criteria and verification before implementation. Review any future manifest-scoped transfer through the QuantMeridian promotion gate; terminal-only shell adaptations require separate integration and rollback review. The owner separately handles the prepared GitHub Support request.
+- **Verification:** For this documentation-only decision, `npm run docs:check` passed for 112 Markdown files, `npm run test:handoff` passed 27 policy tests, `npm run handoff:history` passed all 33 pre-change reachable commits and `git diff --check` passed. The earlier slice 3 typecheck/build, 432 unit tests, 43 browser cases, 171 portable-blob matches and visual review are carried forward as historical evidence, not rerun here. Python-only/dual parity, actual OS print/PDF, physical devices, screen readers, Safari/Firefox, production and hosted CI remain unclaimed.
 
 ## Next up
 
-1. **Review current-state UAT and promote increments** — Review the exact slice 3 candidate, visual/functional evidence and standalone differences, record the owner's acceptance decision, then promote reviewed increments through the manifest and QuantMeridian gate. Keep the owner's hosted-copy cleanup separate.
+1. **Scope next portable SXU candidate** — Choose one bounded improvement, record fictional cases and acceptance criteria, then implement and verify it in FlowCompass. Promote only a separately reviewed exact revision through the QuantMeridian gate; keep terminal integration and the owner's hosted-copy cleanup separate.
 
 ## Checkpoints
+
+### 2026-11-27T14:49:15Z — Record owner acceptance of current-state SXU UAT
+
+- **Project status:** The owner accepted the SXU-only current-state visual and workflow UAT candidate `8bd6002` (merged into `main` at `6dc0e9a`) against QuantMeridian `d19e30c` on 2026-11-27, closing FC-AC-006 for that exact comparison. Production use, future model revisions and QuantMeridian integration remain separate decisions. The owner's manual hosted-copy follow-up is unchanged.
+- **Work performed:** Recorded the owner's explicit “Please accept this” decision and its limits in `docs/SXU_SLICE3_VERIFICATION.md`; reconciled FC-AC-006, the current-source audit, README, plan and roadmap. No application, service, contract, fixture, manifest or QuantMeridian source changed.
+- **Stopping point:** Current-state owner UAT is accepted with the documented standalone adaptations and test limits. The 171 portable files remain at the previously verified QuantMeridian pin; no new portable increment, terminal integration, promotion pin or production deployment was made by this documentation decision. No next model capability has been selected.
+- **Highest priority:** Scope next portable SXU candidate
+- **Next pickup:** Select and specify one bounded portable SXU improvement in FlowCompass, with fictional cases, acceptance criteria and verification before implementation. Review any future manifest-scoped transfer through the QuantMeridian promotion gate; terminal-only shell adaptations require separate integration and rollback review. The owner separately handles the prepared GitHub Support request.
+- **Verification:** For this documentation-only decision, `npm run docs:check` passed for 112 Markdown files, `npm run test:handoff` passed 27 policy tests, `npm run handoff:history` passed all 33 pre-change reachable commits and `git diff --check` passed. The earlier slice 3 typecheck/build, 432 unit tests, 43 browser cases, 171 portable-blob matches and visual review are carried forward as historical evidence, not rerun here. Python-only/dual parity, actual OS print/PDF, physical devices, screen readers, Safari/Firefox, production and hosted CI remain unclaimed.
 
 ### 2026-11-23T14:00:47Z — Complete SXU commands, Guides and local status adapters
 
@@ -208,8 +217,16 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "4021b7cd34a41914edbbf93ce2e7dc2c9697123a",
+  "prior_head": "6dc0e9abd58d14b7ac3f25f21b0a4e489f1078fa",
   "recent_commits": [
+    {
+      "sha": "6dc0e9abd58d14b7ac3f25f21b0a4e489f1078fa",
+      "subject": "Merge pull request #6 from thatquantguy44/codex/sxu-current-state-port"
+    },
+    {
+      "sha": "8bd6002280e09d56ae8378447d4adfbfa17ea36a",
+      "subject": "feat: add SXU commands, guides, and local status adapters"
+    },
     {
       "sha": "4021b7cd34a41914edbbf93ce2e7dc2c9697123a",
       "subject": "test: wait for guide content before checking focus"
@@ -221,47 +238,17 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "ac3afffb4801236765651fe808f9238a9eb24e8e",
       "subject": "chore: track agent toolkit and handoff prompt"
-    },
-    {
-      "sha": "e018d333dc16103c4408563e73a0eeb7c1f1c5d4",
-      "subject": "docs: record published identity cleanup and manual hosted-retention follow-up"
-    },
-    {
-      "sha": "45c0146bded94944fbd0f9d09ea4f141f95aa7ba",
-      "subject": "docs: record authorized identity cutover and passing promotion checks"
     }
   ],
   "changed_paths": [
     "README.md",
+    "docs/PLAN.md",
+    "docs/ROADMAP.md",
+    "docs/SPEC.md",
     "docs/SXU_PORT_AUDIT.md",
-    "docs/SXU_SLICE2_VERIFICATION.md",
-    "docs/SXU_SLICE3_VERIFICATION.md",
-    "docs/evidence/sxu-slice3/commands-1440.png",
-    "docs/evidence/sxu-slice3/commands-320.png",
-    "docs/evidence/sxu-slice3/commands-390.png",
-    "docs/evidence/sxu-slice3/guide-1440.png",
-    "docs/evidence/sxu-slice3/guide-320.png",
-    "docs/evidence/sxu-slice3/guide-390.png",
-    "docs/evidence/sxu-slice3/guide-768.png",
-    "docs/evidence/sxu-slice3/library-1440.png",
-    "docs/evidence/sxu-slice3/library-390.png",
-    "docs/evidence/sxu-slice3/reference-commands-1440.png",
-    "docs/evidence/sxu-slice3/reference-guide-1440.png",
-    "docs/evidence/sxu-slice3/reference-guide-390.png",
-    "docs/evidence/sxu-slice3/workbench-1440.png",
-    "src/App.tsx",
-    "src/components/guides/GuideDrawer.tsx",
-    "src/components/guides/GuidePages.tsx",
-    "src/components/guides/MarkdownView.tsx",
-    "src/components/shell/AppShell.tsx",
-    "src/components/shell/CommandPalette.tsx",
-    "src/components/shell/LocalStatus.tsx",
-    "src/components/shell/Sidebar.tsx",
-    "tests/e2e/sxu-commands.spec.ts",
-    "tests/e2e/sxu-guides.spec.ts",
-    "tests/e2e/sxu-local-status.spec.ts"
+    "docs/SXU_SLICE3_VERIFICATION.md"
   ],
-  "project_digest": "sha256:a320a9c0ed9d19bbf20598b1cacce93f00f7541bf7a753e990d876ed8bb9ebbc",
-  "reviewed_digest": "fb4af2b2fd0f9ec6ca40cfa943c2d3aa8d7df50fd5a4ca4b9001afaf1105769b"
+  "project_digest": "sha256:9ca1a0f564941dd30ecf6af6691709b1135272f21a63e7a917885d0bc715b9b4",
+  "reviewed_digest": "18d5eff8f6d3183d0449b0b3dfc5878eec6237616a4210013ec44542a63604d8"
 }
 <!-- handoff:generated:end -->

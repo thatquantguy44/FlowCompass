@@ -11,10 +11,10 @@ revision `d19e30c10dca28f951b379dd6f3294d24c1cda45` and records all 171 portable
 files matching this port. The SXU-only terminal frame and routing are implemented
 with [slice 2 browser and visual evidence](docs/SXU_SLICE2_VERIFICATION.md).
 SXU-only commands, full-page Guides and local status adapters are implemented
-with [slice 3 verification](docs/SXU_SLICE3_VERIFICATION.md). Owner UAT review
-is next. The
-earlier accepted revision remains historical evidence, not proof of parity
-with a newer QuantMeridian revision.
+with [slice 3 verification and the owner's current-state UAT decision](docs/SXU_SLICE3_VERIFICATION.md#owner-decision-and-remaining-integration).
+The 2026-11-27 acceptance applies to the exact current-state candidate and
+documented limits. Subsequent changes still require their own review and the
+QuantMeridian integration gate.
 
 ## Planning documents
 

@@ -48,10 +48,11 @@ migration gates below retain their initial context.
 
 The [current-state audit and slices](SXU_PORT_AUDIT.md) pin QuantMeridian
 revision `d19e30c10dca28f951b379dd6f3294d24c1cda45` and record all 171 portable
-files matching FlowCompass at the compared revision. The next implementation
-slice is the SXU-only terminal frame and explicit routing, followed by shell
-commands and interaction/status adapters. Source equality is not runtime or
-visual UAT acceptance.
+files matching FlowCompass at the compared revision. The terminal frame,
+routing, commands and interaction/status adapters were implemented, and the
+owner accepted the exact current-state UAT candidate on 2026-11-27. See the
+[slice 3 decision and limits](SXU_SLICE3_VERIFICATION.md#owner-decision-and-remaining-integration).
+Further SXU changes and QuantMeridian integration retain separate gates.
 
 ## Sequence
 

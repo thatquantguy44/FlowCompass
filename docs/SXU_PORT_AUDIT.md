@@ -79,8 +79,8 @@ No runtime or visual parity acceptance is implied.
 
 ### Slice 2: SXU-only terminal frame and routing
 
-**Status:** Implemented and locally verified on 2026-11-23; owner acceptance of
-the complete current-state port remains pending. See the
+**Status:** Implemented and locally verified on 2026-11-23; the owner accepted
+the complete current-state candidate on 2026-11-27. See the
 [slice 2 verification and captures](SXU_SLICE2_VERIFICATION.md).
 
 - Adapt the pinned terminal frame, command-bar appearance and collapsible
@@ -103,7 +103,8 @@ contract baseline need no new economic rule.
 
 **Status:** Implemented and locally verified on 2026-11-23; see
 [slice 3 evidence and standalone adaptations](SXU_SLICE3_VERIFICATION.md).
-The complete current-state port still awaits owner UAT.
+The owner accepted the complete current-state UAT candidate on 2026-11-27;
+see the [decision and limits](SXU_SLICE3_VERIFICATION.md#owner-decision-and-remaining-integration).
 
 - Add SXU-only command search and keyboard shortcuts; preserve guide/modal
   focus trapping, Escape handling and focus restoration. Align guide
@@ -121,13 +122,15 @@ new shell interactions; prior SXU solve and failure checks still pass.
 
 ### Slice 4: current-state UAT review and recurring promotion
 
-**Status:** Follows implementation and verification.
+**Status:** Current-state UAT accepted on 2026-11-27 for FlowCompass `8bd6002`
+against QuantMeridian `d19e30c`; recurring promotion remains a separate gate.
 
-Record the exact FlowCompass candidate, pinned QuantMeridian reference,
-fictional scenarios, visual captures, exceptions and owner decision. Develop
-subsequent SXU changes here and promote reviewed revisions through the existing
-manifest and QuantMeridian gate. Keep terminal-only adapters and rollback
-review separate in each integration.
+The [slice 3 report](SXU_SLICE3_VERIFICATION.md) records the exact FlowCompass
+candidate, pinned QuantMeridian reference, fictional scenarios, visual
+captures, exceptions and owner decision. Develop subsequent SXU changes here
+and promote reviewed revisions through the existing manifest and QuantMeridian
+gate. Keep terminal-only adapters and rollback review separate in each
+integration.
 
 ## Repeating the portable source check
 
