@@ -1,0 +1,97 @@
+{
+  "schema_version": "sxu-demo-evidence-expectations/1",
+  "demo_evidence_version": "sxu-demo-evidence/1",
+  "as_of": "2026-11-27T09:00:00.000Z",
+  "repo": [
+    {
+      "variant_id": "base",
+      "kind": "complete",
+      "configuration_hash": "f97004def3e254d3555c329f0cc2dc67800339f99bdf9c6cea7309f6da1eabec",
+      "resilience_hash": "d8e6782e0ca6aa26a536d1875795e52a366cc2e69b04970dfbf7f96dd206816e",
+      "qualification": "INCOMPLETE",
+      "unknown_maturity_capacity": 0,
+      "scenario_status": "infeasible",
+      "minimum_hard_gap": 30
+    },
+    {
+      "variant_id": "base",
+      "kind": "missing",
+      "configuration_hash": "f97004def3e254d3555c329f0cc2dc67800339f99bdf9c6cea7309f6da1eabec",
+      "resilience_hash": "800abceddd2b4ea806e77799266ef1414bcef961dae0fb597609935e08d4046e",
+      "qualification": "INCOMPLETE",
+      "unknown_maturity_capacity": 90,
+      "scenario_status": null,
+      "minimum_hard_gap": null
+    },
+    {
+      "variant_id": "stress",
+      "kind": "complete",
+      "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+      "resilience_hash": "f7274f03739967bafe2c6a29005049c7e9e754edb7295ed346d2e81a0ee76615",
+      "qualification": "INCOMPLETE",
+      "unknown_maturity_capacity": 0,
+      "scenario_status": "infeasible",
+      "minimum_hard_gap": 30
+    },
+    {
+      "variant_id": "stress",
+      "kind": "missing",
+      "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+      "resilience_hash": "1ab623066eb3c2e99a6427f545d1b3cd7bbb5e901040ac95a2113c232fd9dff2",
+      "qualification": "INCOMPLETE",
+      "unknown_maturity_capacity": 30,
+      "scenario_status": null,
+      "minimum_hard_gap": null
+    }
+  ],
+  "margin": [
+    {
+      "variant_id": "base",
+      "kind": "complete",
+      "configuration_hash": "f6621095504ddc092debb60b2b4a78d093a7d52cb477972afaaf5b7308e7813d",
+      "request_hash": "24d45dba8382f91a4b417a6f82a61df5c9d30ba1c11cebdb40b6dd38331b1436",
+      "timing_hash": "f77a8438ab1ca6b5713e9d7fdbf3e8853d302c0ea641c5c7b04ceb426f3b8509",
+      "solve_status": "optimal",
+      "solve_coverage": 110,
+      "status": "COMPLETE",
+      "timely_coverage": false,
+      "maximum_deficit": 30
+    },
+    {
+      "variant_id": "base",
+      "kind": "missing",
+      "configuration_hash": "f6621095504ddc092debb60b2b4a78d093a7d52cb477972afaaf5b7308e7813d",
+      "request_hash": "24d45dba8382f91a4b417a6f82a61df5c9d30ba1c11cebdb40b6dd38331b1436",
+      "timing_hash": "9497503ed34f08ddfd512290d76b6c72674b72e6abe8d9201f347468738bf8c3",
+      "solve_status": "optimal",
+      "solve_coverage": 110,
+      "status": "INCOMPLETE",
+      "timely_coverage": null,
+      "maximum_deficit": null
+    },
+    {
+      "variant_id": "stress",
+      "kind": "complete",
+      "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76",
+      "request_hash": "9b243654619cb4e4e581e8c754359e692386b984d26d02ee44c1172987d6fafb",
+      "timing_hash": "732c0a058547707e4192a4498c8f31b245beda6af4f9fc55d4d482ef5b9cb7df",
+      "solve_status": "optimal",
+      "solve_coverage": 140,
+      "status": "COMPLETE",
+      "timely_coverage": false,
+      "maximum_deficit": 60
+    },
+    {
+      "variant_id": "stress",
+      "kind": "missing",
+      "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76",
+      "request_hash": "9b243654619cb4e4e581e8c754359e692386b984d26d02ee44c1172987d6fafb",
+      "timing_hash": "7fd9189ced7e7be8db004148fe63ae8427f6c1b60279bbc7f5d96068305ffc4f",
+      "solve_status": "optimal",
+      "solve_coverage": 140,
+      "status": "INCOMPLETE",
+      "timely_coverage": null,
+      "maximum_deficit": null
+    }
+  ]
+}

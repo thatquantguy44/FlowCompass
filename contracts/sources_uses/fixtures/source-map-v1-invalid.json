@@ -1,0 +1,204 @@
+{
+  "schema_version": "sxu-source-map/1",
+  "source_system": "Fictional Treasury Export",
+  "export_id": "fictional-export-missing-pair",
+  "exported_at": "2026-06-01T12:00:00Z",
+  "book_id": "fictional-book-001",
+  "book_name": "Fictional funding book",
+  "book_description": "Synthetic source-system shaped example; all amounts are individual USD.",
+  "book_updated_at": "2026-06-01T11:30:00Z",
+  "currency": "USD",
+  "amount_unit": "USD",
+  "rate_unit": "basis_points_per_year",
+  "haircut_unit": "percent",
+  "as_of": "2026-06-01T12:00:00Z",
+  "horizon_days": 7,
+  "sources": [
+    {
+      "source_id": "src-cash",
+      "label": "Fictional cash",
+      "category": "Cash",
+      "capacity_native": 100,
+      "cost_bps": 25,
+      "currency": "USD",
+      "legal_entity": "Fictional Entity A",
+      "asset_class": "Cash",
+      "tenor_days": 1,
+      "priority_tier": 1,
+      "minimum_native": null,
+      "maximum_native": null,
+      "lot_size_native": null,
+      "haircut_pct": 0,
+      "internality": "internal",
+      "tags": [
+        "FICTIONAL"
+      ],
+      "provenance": "sim",
+      "maturity_date": "2026-06-10",
+      "counterparty": "Fictional Treasury",
+      "capacity_evidence": {
+        "origin": "Fictional capacity ledger",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      },
+      "rate_evidence": {
+        "origin": "Fictional rate sheet",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      }
+    },
+    {
+      "source_id": "src-repo",
+      "label": "Fictional repo",
+      "category": "Secured funding",
+      "capacity_native": 80,
+      "cost_bps": 75,
+      "currency": "USD",
+      "legal_entity": "Fictional Entity A",
+      "asset_class": "Cash",
+      "tenor_days": 7,
+      "priority_tier": 1,
+      "minimum_native": null,
+      "maximum_native": null,
+      "lot_size_native": null,
+      "haircut_pct": 5,
+      "internality": "external",
+      "tags": [
+        "FICTIONAL"
+      ],
+      "provenance": "sim",
+      "maturity_date": "2026-06-08",
+      "counterparty": "Fictional Repo Bank",
+      "capacity_evidence": {
+        "origin": "Fictional capacity ledger",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      },
+      "rate_evidence": {
+        "origin": "Fictional rate sheet",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      }
+    }
+  ],
+  "uses": [
+    {
+      "use_id": "use-margin",
+      "label": "Fictional margin call",
+      "category": "Margin",
+      "obligation_native": 90,
+      "bid_bps": 0,
+      "currency": "USD",
+      "legal_entity": "Fictional Entity A",
+      "asset_class": "Cash",
+      "tenor_days": 1,
+      "priority_tier": 1,
+      "minimum_native": null,
+      "maximum_native": null,
+      "lot_size_native": null,
+      "policy": "hard",
+      "shortfall_penalty_bps": 0,
+      "tags": [
+        "FICTIONAL"
+      ],
+      "provenance": "sim",
+      "obligation_evidence": {
+        "origin": "Fictional obligation ledger",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      }
+    },
+    {
+      "use_id": "use-buffer",
+      "label": "Fictional liquidity buffer",
+      "category": "Liquidity",
+      "obligation_native": 50,
+      "bid_bps": 0,
+      "currency": "USD",
+      "legal_entity": "Fictional Entity A",
+      "asset_class": "Cash",
+      "tenor_days": 7,
+      "priority_tier": 2,
+      "minimum_native": null,
+      "maximum_native": null,
+      "lot_size_native": null,
+      "policy": "soft",
+      "shortfall_penalty_bps": 100,
+      "tags": [
+        "FICTIONAL"
+      ],
+      "provenance": "sim",
+      "obligation_evidence": {
+        "origin": "Fictional obligation ledger",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      }
+    }
+  ],
+  "eligibility": [
+    {
+      "source_id": "src-cash",
+      "use_id": "use-buffer",
+      "status": "allowed",
+      "note": "Fictional policy",
+      "provenance": "sim",
+      "evidence": {
+        "origin": "Fictional policy register",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      }
+    },
+    {
+      "source_id": "src-repo",
+      "use_id": "use-margin",
+      "status": "allowed",
+      "note": "Fictional policy",
+      "provenance": "sim",
+      "evidence": {
+        "origin": "Fictional policy register",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      }
+    },
+    {
+      "source_id": "src-repo",
+      "use_id": "use-buffer",
+      "status": "denied",
+      "note": "Fictional policy",
+      "provenance": "sim",
+      "evidence": {
+        "origin": "Fictional policy register",
+        "effective_at": "2026-05-31T00:00:00Z",
+        "captured_at": "2026-05-31T12:00:00Z",
+        "expires_at": "2026-06-02T00:00:00Z",
+        "reconciliation": "RECONCILED",
+        "provenance": "sim"
+      }
+    }
+  ],
+  "baseline": null
+}

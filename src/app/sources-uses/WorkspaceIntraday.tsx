@@ -6,6 +6,7 @@ import { laneRequestHash } from "@/lib/sourcesUsesLaneCost";
 import { solveWorkspace, workspaceRequest } from "@/lib/sourcesUsesClient";
 import { solveRequestHash } from "@/lib/sourcesUsesContract";
 import { evaluateIntraday, type IntradayInput } from "@/lib/sourcesUsesIntraday";
+import { createMarginDemoTiming, DEMO_EVIDENCE_VERSION, matchingDemoEvidenceVariant, type DemoEvidenceKind } from "@/lib/sourcesUsesDemoEvidence";
 
 type Artifact = { request: Awaited<ReturnType<typeof workspaceRequest>> | Awaited<ReturnType<typeof laneWorkspaceRequest>>; solve: Awaited<ReturnType<typeof solveWorkspace>>["result"] | Awaited<ReturnType<typeof solveLaneWorkspace>>["result"]; timing: IntradayInput; result: Awaited<ReturnType<typeof evaluateIntraday>> };
 const evidence = () => ({ origin: null, captured_at: null, expires_at: null, provenance: "user_input" as const, reconciliation: "MISSING" as const });
@@ -14,18 +15,35 @@ const number = (value: number) => value.toLocaleString(undefined, { maximumFract
 export function WorkspaceIntraday({ configuration, allowSim }: { configuration: SourcesUsesConfiguration; allowSim: boolean }) {
   const [text, setText] = useState(""), [saved, setSaved] = useState<{configuration: SourcesUsesConfiguration; allowSim: boolean; text: string; artifact: Artifact} | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null);
+  const [marginDemo, setMarginDemo] = useState(false);
   const active = useRef<AbortController | null>(null), generation = useRef(0), latest = useRef({configuration, allowSim, text});
   latest.current = {configuration, allowSim, text};
   useEffect(() => { generation.current++; active.current?.abort(); active.current = null; setText(""); setSaved(null); setError(null); setBusy(false); return () => active.current?.abort(); }, [configuration, allowSim]);
+  useEffect(() => {
+    let current = true;
+    setMarginDemo(false);
+    if (allowSim) void matchingDemoEvidenceVariant(configuration, "margin-call").then(variant => {
+      if (current) setMarginDemo(variant !== null);
+    });
+    return () => { current = false; };
+  }, [configuration, allowSim]);
   function edit(value: string) { generation.current++; active.current?.abort(); active.current = null; setText(value); setSaved(null); setError(null); setBusy(false); }
   async function template() {
-    const id = ++generation.current;
+    const id = ++generation.current; active.current?.abort(); active.current = null; setSaved(null); setError(null); setBusy(false);
     try {
       const request = await (configuration.schemaVersion === 2 ? laneWorkspaceRequest : workspaceRequest)(configuration, allowSim);
       const requestHash = request.api_schema_version === "2.0.0" ? await laneRequestHash(request) : await solveRequestHash(request);
       const timing: IntradayInput = { schema_version: request.api_schema_version === "2.0.0" ? "sxu-intraday/2" : "sxu-intraday/1", configuration_hash: request.configuration_hash, request_hash: requestHash, as_of: "", sources: request.configuration.sources.map(s => ({ source_id: s.id, instruction_at: null, available_at: null, cutoff_at: null, time_to_cash_minutes: null, calendar: "UNKNOWN", evidence: evidence() })), uses: request.configuration.uses.map(u => ({ use_id: u.id, deadline_at: null, evidence: evidence() })) };
       if (id === generation.current && latest.current.configuration === configuration && latest.current.allowSim === allowSim) edit(JSON.stringify(timing, null, 2));
     } catch (cause) { if (id === generation.current) setError(cause instanceof Error ? cause.message : "Template unavailable."); }
+  }
+  async function loadFictionalTiming(kind: DemoEvidenceKind) {
+    const id = ++generation.current; active.current?.abort(); active.current = null; setSaved(null); setError(null); setBusy(false);
+    try {
+      if (!allowSim) throw new Error("Turn SIM on before loading fictional timing.");
+      const timing = await createMarginDemoTiming(configuration, kind);
+      if (id === generation.current && latest.current.configuration === configuration && latest.current.allowSim === allowSim) edit(JSON.stringify(timing, null, 2));
+    } catch (cause) { if (id === generation.current) setError(cause instanceof Error ? cause.message : "Fictional timing unavailable."); }
   }
   async function importFile(file: File) {
     const id = ++generation.current; active.current?.abort(); active.current = null; setSaved(null); setError(null); setBusy(false);
@@ -52,7 +70,8 @@ export function WorkspaceIntraday({ configuration, allowSim }: { configuration: 
   }
   return <section aria-label="Intraday funding timeline"><Panel title="Intraday funding timeline" code="TIME" resizable={false}><div className="space-y-3 p-3 text-xs text-term-text-dim">
     <p>Attach declared availability, time-to-cash, cutoff, calendar status and obligation deadlines to a freshly verified allocation. Lane-cost books use their checked v2 plan and preserve its identity. Each allocation remains assigned to its use. Missing timing or evidence prevents a coverage claim; source origin is not authenticated.</p>
-    <div className="flex flex-wrap items-center gap-2"><button type="button" className="term-btn" onClick={() => void template()}>Create timing template</button><label>Import timing JSON <input aria-label="Import timing JSON" type="file" accept=".json,application/json" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (file) void importFile(file); }} /></label></div>
+    <div className="flex flex-wrap items-center gap-2"><button type="button" className="term-btn" onClick={() => void template()}>Create timing template</button>{allowSim && marginDemo && <><button type="button" className="term-btn" onClick={() => void loadFictionalTiming("complete")}>Load fictional margin timing</button><button type="button" className="term-btn" onClick={() => void loadFictionalTiming("missing")}>Load incomplete fictional margin timing</button><button type="button" className="term-btn" onClick={() => void loadFictionalTiming("stale")}>Load mismatched fictional margin timing</button></>}<label>Import timing JSON <input aria-label="Import timing JSON" type="file" accept=".json,application/json" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; if (file) void importFile(file); }} /></label></div>
+    {allowSim && marginDemo && <p className="text-2xs">{DEMO_EVIDENCE_VERSION} · Opt-in fictional source availability and obligation deadlines, bound to this unchanged demo book. Amounts and timing gaps for this book are USD millions. The complete case deliberately has a late facility; it can show a timing gap despite modeled amount coverage. These are SIM claims, not settlement records.</p>}
     {text && <label className="block">Intraday timing JSON<textarea aria-label="Intraday timing JSON" className="mt-1 h-52 w-full rounded border border-term-border bg-term-panel p-2 font-mono text-2xs" value={text} onChange={event => edit(event.target.value)} spellCheck={false} /></label>}
     {configuration.schemaVersion === 2 && <p className="text-2xs">An unreported lane cost remains unreported and is modeled as zero incremental cost in the solve. Timing does not establish that funding is available.</p>}
     <p className="text-2xs">Enter offset timestamps and your calendar decision. Same-instant funding is available before deadlines. No opening cash, inferred transfers, business calendar, or lender forecast is assumed. This is a static LIQ handoff, not settlement evidence.</p>

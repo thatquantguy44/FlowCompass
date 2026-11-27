@@ -7,20 +7,29 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The owner's current-state SXU UAT acceptance remains pinned to its earlier candidate. Branch `codex/sxu-use-case-demos`, created from `main` at `7437f86`, has a locally verified fictional demo and guided-comparison candidate for review. Neither this candidate nor any real-data use is owner accepted or approved for production. The owner's manual hosted-copy follow-up is unchanged.
-- **Work performed:** Added four opt-in, versioned fictional workspace packs for daily funding, repo refinancing, margin-call coverage and funding-cost review, each with base, stress and hard-gap books. Pinned all twelve configuration/request hashes and real-service outcomes. Added a guided verified-LP comparison, explicit per-pack decision boundaries, fresh-copy loading, SIM-off isolation, JSON export, browser coverage, README guidance and `docs/SXU_DEMO_PACKS.md`. No optimizer, versioned service contract, portable manifest or QuantMeridian source changed.
-- **Stopping point:** The branch candidate is implemented and locally verified, awaiting owner review. The packs demonstrate static modeled coverage and cost under declared SIM inputs; they do not supply authenticated origin, dated repo maturity, payment timing, a comparable current plan or qualified benchmarks. None of the 171 existing manifest paths changed. No promotion pin, terminal integration or production deployment was made.
-- **Highest priority:** Review fictional SXU demo candidate
-- **Next pickup:** Review the four packs and guided comparison, including the twelve pinned service cases, SIM boundaries and `docs/SXU_DEMO_PACKS.md`; record the owner's acceptance or change request for this branch before any promotion claim. Next, specify a production-shaped mapping/preflight layer for configuration, dated evidence and optional current-plan inputs with explicit rejection of missing or ambiguous fields. Keep QuantMeridian authentication and deployment separate. The owner separately handles the prepared GitHub Support request.
-- **Verification:** Typecheck and build passed; 437 unit tests passed with 11 optional PostgreSQL tests skipped. All 52 real-service Chromium 156 browser cases passed, including 9 new gallery cases across all twelve pinned books, failure, keyboard, SIM-off and 320px phone checks. All 27 handoff-policy tests and documentation links for 113 Markdown files passed; `git diff --check` passed. The build retained existing Vite mixed-import and large-chunk warnings. Python-only/dual parity, physical devices, screen readers, Safari/Firefox, production, hosted CI and QuantMeridian integration remain unclaimed.
+- **Project status:** The owner's current-state SXU UAT acceptance remains pinned to its earlier candidate. Branch `codex/sxu-use-case-demos` now has a locally verified four-slice evidence and offline preflight expansion on draft PR #8, awaiting owner review. Neither this candidate nor real-data use is owner accepted or approved for production. The owner's manual hosted-copy follow-up is unchanged.
+- **Work performed:** Added a versioned fictional `sxu-source-map/1` packet, strict offline mapper, positive and negative fixtures, and a preview that requires explicit load into the existing book and `sxu-context/1` contracts. Added hash-bound fictional repo maturity, margin timing, and funding-cost/current-plan walkthroughs with populated, missing, mismatched, and missing-fee outcomes as applicable. Added source-lineage export, SIM-evidence visibility across reloads, phone layout, documentation, unit and real-service browser checks. The prior twelve demo books and guided comparison remain on the branch.
+- **Stopping point:** All four follow-up slices are implemented and locally verified on FlowCompass. Supplied source identities and evidence origins remain unauthenticated; no provider connection, real production data, qualified benchmark, promotion pin, terminal integration or production deployment was made. Three existing paths in the 171-file portable manifest changed; manifest membership is unchanged, and any QuantMeridian transfer needs separate review.
+- **Highest priority:** Review expanded SXU use-case candidate
+- **Next pickup:** Review the exact branch and draft PR #8, including the source-map contract, explicit preflight load, repo/margin/cost evidence variants, SIM and unit boundaries, and the pinned service outcomes; record the owner's acceptance or change request. Then scope any reviewed portable transfer and separately specify a trusted source adapter with origin, access, timing and reconciliation controls. The owner separately handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 452 unit tests passed with 11 optional PostgreSQL tests skipped. All 61 local real-service Chromium browser cases passed, including the 320px preflight, explicit solve, SIM-off/reload and evidence walkthroughs. All 27 handoff-policy tests and documentation links for 114 Markdown files passed; `git diff --check` passed. The build retained existing Vite mixed-import and large-chunk warnings. Python-only/dual parity, physical devices, screen readers, Safari/Firefox, production, hosted CI and QuantMeridian integration remain unclaimed.
 
 ## Next up
 
-1. **Review fictional SXU demo candidate** — Inspect the four opt-in packs and guided comparison on `codex/sxu-use-case-demos`, then record an owner decision on this exact branch candidate before any promotion claim.
-2. **Specify production-shaped SXU mapping and preflight** — Map future source-system fields into the existing configuration, `sxu-context/1` evidence and optional current-plan contracts. Require explicit IDs, units, currency, legal entity, eligibility, provenance and clocks; reject ambiguous or missing facts with fictional positive and negative fixtures.
-3. **Extend evidence-aware use-case demos** — Scope versioned fictional context fixtures for repo maturity, margin timing and comparable funding-cost analysis. Keep unavailable claims unavailable until the existing evidence contracts and qualified benchmark requirements are satisfied.
+1. **Review expanded SXU use-case candidate** — Inspect the four packs, guided comparison, source-map preflight and three evidence walkthroughs on draft PR #8; record an owner decision on this exact candidate before any promotion claim.
+2. **Scope reviewed portable transfer** — Decide which of the three changed manifest-listed UI paths and new helpers belong in a future QuantMeridian increment, then run the separate manifest and integration review for that exact scope.
+3. **Specify a trusted source adapter** — Design authenticated origin, access, clocks, reconciliation, error handling and durable lineage for future approved production data while retaining the strict `sxu-source-map/1` units and eligibility boundary.
 
 ## Checkpoints
+
+### 2026-11-27T19:07:49Z — Add offline preflight and evidence-aware SXU demos
+
+- **Project status:** The owner's current-state SXU UAT acceptance remains pinned to its earlier candidate. Branch `codex/sxu-use-case-demos` now has a locally verified four-slice evidence and offline preflight expansion on draft PR #8, awaiting owner review. Neither this candidate nor real-data use is owner accepted or approved for production. The owner's manual hosted-copy follow-up is unchanged.
+- **Work performed:** Added a versioned fictional `sxu-source-map/1` packet, strict offline mapper, positive and negative fixtures, and a preview that requires explicit load into the existing book and `sxu-context/1` contracts. Added hash-bound fictional repo maturity, margin timing, and funding-cost/current-plan walkthroughs with populated, missing, mismatched, and missing-fee outcomes as applicable. Added source-lineage export, SIM-evidence visibility across reloads, phone layout, documentation, unit and real-service browser checks. The prior twelve demo books and guided comparison remain on the branch.
+- **Stopping point:** All four follow-up slices are implemented and locally verified on FlowCompass. Supplied source identities and evidence origins remain unauthenticated; no provider connection, real production data, qualified benchmark, promotion pin, terminal integration or production deployment was made. Three existing paths in the 171-file portable manifest changed; manifest membership is unchanged, and any QuantMeridian transfer needs separate review.
+- **Highest priority:** Review expanded SXU use-case candidate
+- **Next pickup:** Review the exact branch and draft PR #8, including the source-map contract, explicit preflight load, repo/margin/cost evidence variants, SIM and unit boundaries, and the pinned service outcomes; record the owner's acceptance or change request. Then scope any reviewed portable transfer and separately specify a trusted source adapter with origin, access, timing and reconciliation controls. The owner separately handles the prepared GitHub Support request.
+- **Verification:** Typecheck and build passed; 452 unit tests passed with 11 optional PostgreSQL tests skipped. All 61 local real-service Chromium browser cases passed, including the 320px preflight, explicit solve, SIM-off/reload and evidence walkthroughs. All 27 handoff-policy tests and documentation links for 114 Markdown files passed; `git diff --check` passed. The build retained existing Vite mixed-import and large-chunk warnings. Python-only/dual parity, physical devices, screen readers, Safari/Firefox, production, hosted CI and QuantMeridian integration remain unclaimed.
 
 ### 2026-11-27T17:40:52Z — Build fictional SXU use-case demo candidate
 
@@ -228,8 +237,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "7437f862fd445ead85ff373e7632f2ef2bb85c64",
+  "prior_head": "a6808312682064312f715feb44086808d54f3e23",
   "recent_commits": [
+    {
+      "sha": "a6808312682064312f715feb44086808d54f3e23",
+      "subject": "feat(sxu): add fictional use-case demo packs"
+    },
     {
       "sha": "7437f862fd445ead85ff373e7632f2ef2bb85c64",
       "subject": "Merge pull request #7 from thatquantguy44/docs/current-state-sxu-uat-acceptance"
@@ -245,23 +258,31 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "8bd6002280e09d56ae8378447d4adfbfa17ea36a",
       "subject": "feat: add SXU commands, guides, and local status adapters"
-    },
-    {
-      "sha": "4021b7cd34a41914edbbf93ce2e7dc2c9697123a",
-      "subject": "test: wait for guide content before checking focus"
     }
   ],
   "changed_paths": [
     "README.md",
+    "contracts/sources_uses/fixtures/source-map-v1-invalid.json",
+    "contracts/sources_uses/fixtures/source-map-v1-valid.json",
+    "contracts/sources_uses/source-map-v1.schema.json",
     "docs/SXU_DEMO_PACKS.md",
-    "src/app/sources-uses/WorkspaceDemoGallery.tsx",
+    "docs/SXU_SOURCE_MAP.md",
+    "src/app/sources-uses/WorkspaceAnalysis.tsx",
+    "src/app/sources-uses/WorkspaceDataPreflight.tsx",
+    "src/app/sources-uses/WorkspaceIntraday.tsx",
+    "src/app/sources-uses/WorkspaceResilience.tsx",
     "src/app/sources-uses/page.tsx",
-    "src/lib/sourcesUsesDemoExpectations.json",
-    "src/lib/sourcesUsesDemoPacks.test.ts",
-    "src/lib/sourcesUsesDemoPacks.ts",
-    "tests/e2e/sxu-demo-gallery.spec.ts"
+    "src/lib/sourcesUsesCostDemoContext.test.ts",
+    "src/lib/sourcesUsesCostDemoContext.ts",
+    "src/lib/sourcesUsesCostDemoExpectations.json",
+    "src/lib/sourcesUsesDataPreflight.test.ts",
+    "src/lib/sourcesUsesDataPreflight.ts",
+    "src/lib/sourcesUsesDemoEvidence.test.ts",
+    "src/lib/sourcesUsesDemoEvidence.ts",
+    "src/lib/sourcesUsesDemoEvidenceExpectations.json",
+    "tests/e2e/sxu-data-slices.spec.ts"
   ],
-  "project_digest": "sha256:d3ade30be92a7a0b9aa825b4dc64e5fa0c4ce31d3c67c7b5c75a938f6327d74a",
-  "reviewed_digest": "9bbb16706824751aa4de5cdfc5c6916b70cab8f3f363971150caf8e1ef1bd84f"
+  "project_digest": "sha256:ec74044fa448e894139c2d1cc73abfbe83737328b544f4d527e7d1a09a536f96",
+  "reviewed_digest": "4164020bbf3fd46d7668f1cf4ade4d8437c7c867f8edcfe4ca9b9ee34b3b5814"
 }
 <!-- handoff:generated:end -->

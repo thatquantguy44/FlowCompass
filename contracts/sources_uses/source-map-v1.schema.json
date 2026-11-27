@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sxu-source-map/1",
+  "title": "Offline SXU source-system mapping packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_system", "export_id", "exported_at", "book_id", "book_name", "book_description", "book_updated_at", "currency", "amount_unit", "rate_unit", "haircut_unit", "as_of", "horizon_days", "sources", "uses", "eligibility", "baseline"],
+  "properties": {
+    "schema_version": { "const": "sxu-source-map/1" },
+    "source_system": { "$ref": "#/$defs/text" },
+    "export_id": { "$ref": "#/$defs/id" },
+    "exported_at": { "$ref": "#/$defs/stamp" },
+    "book_id": { "$ref": "#/$defs/id" },
+    "book_name": { "$ref": "#/$defs/text" },
+    "book_description": { "type": "string", "maxLength": 2000 },
+    "book_updated_at": { "$ref": "#/$defs/stamp" },
+    "currency": { "$ref": "#/$defs/currency" },
+    "amount_unit": { "$ref": "#/$defs/currency" },
+    "rate_unit": { "const": "basis_points_per_year" },
+    "haircut_unit": { "const": "percent" },
+    "as_of": { "$ref": "#/$defs/stamp" },
+    "horizon_days": { "type": "integer", "minimum": 1, "maximum": 3650 },
+    "sources": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "$ref": "#/$defs/source" } },
+    "uses": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "$ref": "#/$defs/use" } },
+    "eligibility": { "type": "array", "maxItems": 2500, "items": { "$ref": "#/$defs/eligibility" } },
+    "baseline": { "anyOf": [{ "$ref": "#/$defs/baseline" }, { "type": "null" }] }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[!-~]+$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "\\S" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "stamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$" },
+    "nullableStamp": { "anyOf": [{ "$ref": "#/$defs/stamp" }, { "type": "null" }] },
+    "nullableNonnegative": { "type": ["number", "null"], "minimum": 0 },
+    "nullableRate": { "type": ["number", "null"], "minimum": 0, "maximum": 10000000 },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["origin", "effective_at", "captured_at", "expires_at", "reconciliation", "provenance"],
+      "properties": {
+        "origin": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+        "effective_at": { "$ref": "#/$defs/nullableStamp" },
+        "captured_at": { "$ref": "#/$defs/nullableStamp" },
+        "expires_at": { "$ref": "#/$defs/nullableStamp" },
+        "reconciliation": { "enum": ["RECONCILED", "UNRECONCILED", "CONFLICT", "MISSING"] },
+        "provenance": { "enum": ["user_input", "warehouse", "provider", "sim"] }
+      }
+    },
+    "nullableEvidence": { "anyOf": [{ "$ref": "#/$defs/evidence" }, { "type": "null" }] },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "label", "category", "capacity_native", "cost_bps", "currency", "legal_entity", "asset_class", "tenor_days", "priority_tier", "minimum_native", "maximum_native", "lot_size_native", "haircut_pct", "internality", "tags", "provenance", "maturity_date", "counterparty", "capacity_evidence", "rate_evidence"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/text" }, "category": { "$ref": "#/$defs/text" },
+        "capacity_native": { "type": "number", "minimum": 0, "maximum": 1000000000000 }, "cost_bps": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "currency": { "$ref": "#/$defs/currency" }, "legal_entity": { "$ref": "#/$defs/text" }, "asset_class": { "$ref": "#/$defs/text" },
+        "tenor_days": { "$ref": "#/$defs/nullableNonnegative" }, "priority_tier": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "minimum_native": { "$ref": "#/$defs/nullableNonnegative" }, "maximum_native": { "$ref": "#/$defs/nullableNonnegative" }, "lot_size_native": { "$ref": "#/$defs/nullableNonnegative" },
+        "haircut_pct": { "type": "number", "minimum": 0, "maximum": 100 }, "internality": { "enum": ["internal", "external", "unclassified"] },
+        "tags": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 128 } }, "provenance": { "enum": ["user_input", "sim"] },
+        "maturity_date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, "counterparty": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] },
+        "capacity_evidence": { "$ref": "#/$defs/nullableEvidence" }, "rate_evidence": { "$ref": "#/$defs/nullableEvidence" }
+      }
+    },
+    "use": {
+      "type": "object", "additionalProperties": false,
+      "required": ["use_id", "label", "category", "obligation_native", "bid_bps", "currency", "legal_entity", "asset_class", "tenor_days", "priority_tier", "minimum_native", "maximum_native", "lot_size_native", "policy", "shortfall_penalty_bps", "tags", "provenance", "obligation_evidence"],
+      "properties": {
+        "use_id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/text" }, "category": { "$ref": "#/$defs/text" },
+        "obligation_native": { "type": "number", "minimum": 0, "maximum": 1000000000000 }, "bid_bps": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "currency": { "$ref": "#/$defs/currency" }, "legal_entity": { "$ref": "#/$defs/text" }, "asset_class": { "$ref": "#/$defs/text" },
+        "tenor_days": { "$ref": "#/$defs/nullableNonnegative" }, "priority_tier": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "minimum_native": { "$ref": "#/$defs/nullableNonnegative" }, "maximum_native": { "$ref": "#/$defs/nullableNonnegative" }, "lot_size_native": { "$ref": "#/$defs/nullableNonnegative" },
+        "policy": { "enum": ["hard", "soft"] }, "shortfall_penalty_bps": { "type": "number", "minimum": 0, "maximum": 10000000 },
+        "tags": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 128 } }, "provenance": { "enum": ["user_input", "sim"] },
+        "obligation_evidence": { "$ref": "#/$defs/nullableEvidence" }
+      }
+    },
+    "eligibility": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "use_id", "status", "note", "provenance", "evidence"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/id" }, "use_id": { "$ref": "#/$defs/id" }, "status": { "enum": ["allowed", "denied"] },
+        "note": { "type": "string", "maxLength": 2000 }, "provenance": { "enum": ["user_input", "sim"] }, "evidence": { "$ref": "#/$defs/nullableEvidence" }
+      }
+    },
+    "flow": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "use_id", "nominal_native"],
+      "properties": { "source_id": { "$ref": "#/$defs/id" }, "use_id": { "$ref": "#/$defs/id" }, "nominal_native": { "type": "number", "minimum": 0, "maximum": 1000000000000 } }
+    },
+    "baseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["configuration_hash", "as_of", "currency", "amount_unit", "flows", "movement_cost_bps"],
+      "properties": {
+        "configuration_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "as_of": { "$ref": "#/$defs/stamp" },
+        "currency": { "$ref": "#/$defs/currency" }, "amount_unit": { "$ref": "#/$defs/currency" },
+        "flows": { "type": "array", "maxItems": 2500, "items": { "$ref": "#/$defs/flow" } },
+        "movement_cost_bps": { "$ref": "#/$defs/nullableRate" }
+      }
+    }
+  }
+}
