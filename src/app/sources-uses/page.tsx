@@ -27,6 +27,7 @@ import {
 import { OptionalToolsBoundary } from "./OptionalToolsBoundary";
 import { WorkspaceDemoGallery } from "./WorkspaceDemoGallery";
 import { WorkspaceDataPreflight } from "./WorkspaceDataPreflight";
+import { WorkspaceCaseReplay } from "./WorkspaceCaseReplay";
 import { WorkspaceTemplates } from "./WorkspaceTemplates";
 import { WorkspacePointInTime } from "./WorkspacePointInTime";
 
@@ -86,7 +87,8 @@ export default function SourcesUses() {
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [demosOpen, setDemosOpen] = useState(false);
   const [preflightOpen, setPreflightOpen] = useState(false);
-  const [preflightContexts, setPreflightContexts] = useState<Record<string, { updatedAt: string; text: string; containsSim: boolean; lineage: DataPreflightLineage }>>({});
+  const [replayOpen, setReplayOpen] = useState(false);
+  const [checkedContexts, setCheckedContexts] = useState<Record<string, { updatedAt: string; text: string; containsSim: boolean; lineage: DataPreflightLineage | null; sourceMapPacketText: string | null }>>({});
   const [simEvidenceBookIds, setSimEvidenceBookIds] = useState<string[] | null>(readSimEvidenceBookIds);
   const importRef = useRef<HTMLInputElement>(null);
   const retainedInvalid = useRef<unknown[]>([]), storageWritable = useRef(true);
@@ -96,6 +98,7 @@ export default function SourcesUses() {
   const [mode, setMode] = useState<PageMode>(() => initialMode(simOn));
   const visibleConfigurations = simOn ? configurations : simEvidenceBookIds === null ? [] : configurations.filter((item) => !isSimConfiguration(item) && !simEvidenceBookIds.includes(item.id));
   const configuration = visibleConfigurations.find((item) => item.id === activeId) ?? null;
+  const checkedContext = configuration ? checkedContexts[configuration.id] : undefined;
   const issues = useMemo(() => configuration ? validateConfiguration(configuration) : [], [configuration]);
   const filteredSources = useMemo(() => configuration?.sources.filter((source) => matchesSearch(source, search)) ?? [], [configuration, search]);
   const filteredUses = useMemo(() => configuration?.uses.filter((use) => matchesSearch(use, search)) ?? [], [configuration, search]);
@@ -186,11 +189,11 @@ export default function SourcesUses() {
     setNotice({ kind: "success", message: `Loaded “${item.name}” as an editable fictional SIM book. Its assumptions remain user-reviewable.` });
   }
 
-  function loadPreflightPayload(payload: { configuration: SourcesUsesConfiguration; context: AnalysisContext; containsSim: boolean; lineage: DataPreflightLineage }) {
+  function loadCheckedBook(payload: { configuration: SourcesUsesConfiguration; context: AnalysisContext; containsSim: boolean; sourceLineage: DataPreflightLineage | null; sourceMapPacketText: string | null }, source: "preflight" | "replay") {
     const item = { ...payload.configuration, id: newId("cfg") };
     const validation = validateConfiguration(item);
     if (validation.length) {
-      setNotice({ kind: "error", message: `Preflight book could not be loaded: ${validation[0].message}` });
+      setNotice({ kind: "error", message: `Checked book could not be loaded: ${validation[0].message}` });
       return;
     }
     if (!simOn && (payload.containsSim || isSimConfiguration(item))) {
@@ -199,25 +202,36 @@ export default function SourcesUses() {
     }
     if (payload.containsSim) {
       if (simEvidenceBookIds === null) {
-        setNotice({ kind: "error", message: "SIM evidence visibility metadata needs repair before this book can be loaded. Export the preflight receipt to preserve it." });
+        setNotice({ kind: "error", message: "SIM evidence visibility metadata needs repair before this book can be loaded. Export the checked case to preserve it." });
         return;
       }
       const ids = [...new Set([...simEvidenceBookIds, item.id])];
       try { window.localStorage.setItem(SIM_EVIDENCE_BOOKS_KEY, JSON.stringify(ids)); }
       catch {
-        setNotice({ kind: "error", message: "SIM evidence visibility could not be saved. Export the preflight receipt before loading this book." });
+        setNotice({ kind: "error", message: "SIM evidence visibility could not be saved. Export the checked case before loading this book." });
         return;
       }
       setSimEvidenceBookIds(ids);
     }
     setConfigurations((current) => [item, ...current]);
-    setPreflightContexts((current) => ({ ...current, [item.id]: { updatedAt: item.updatedAt, text: JSON.stringify(payload.context, null, 2), containsSim: payload.containsSim, lineage: payload.lineage } }));
+    setCheckedContexts((current) => ({ ...current, [item.id]: { updatedAt: item.updatedAt, text: JSON.stringify(payload.context, null, 2), containsSim: payload.containsSim, lineage: payload.sourceLineage, sourceMapPacketText: payload.sourceMapPacketText } }));
     setActiveId(item.id);
     setTab("sources");
     setSelectedPair(null);
     setPreflightOpen(false);
+    setReplayOpen(false);
     switchMode("workspace");
-    setNotice({ kind: "success", message: `Loaded “${item.name}” from offline preflight. Its source evidence is available in the analysis panel for review.` });
+    setNotice({ kind: "success", message: source === "preflight"
+      ? `Loaded “${item.name}” from offline preflight. Its source evidence is available in the analysis panel for review.`
+      : `Loaded “${item.name}” from a checked historical case bundle. Run a fresh solve or analysis before treating any result as current.` });
+  }
+
+  function loadPreflightPayload(payload: { configuration: SourcesUsesConfiguration; context: AnalysisContext; containsSim: boolean; lineage: DataPreflightLineage; sourceMapPacketText: string }) {
+    loadCheckedBook({ ...payload, sourceLineage: payload.lineage }, "preflight");
+  }
+
+  function loadReplayPayload(payload: { configuration: SourcesUsesConfiguration; context: AnalysisContext; containsSim: boolean; sourceLineage: DataPreflightLineage | null; sourceMapPacketText: string | null }) {
+    loadCheckedBook(payload, "replay");
   }
 
   function switchMode(next: PageMode) {
@@ -256,7 +270,7 @@ export default function SourcesUses() {
     if (!configuration || !window.confirm(`Delete “${configuration.name}”? This only removes the browser-saved copy.`)) return;
     const remaining = configurations.filter((item) => item.id !== configuration.id);
     setConfigurations(remaining);
-    setPreflightContexts((current) => { const next = { ...current }; delete next[configuration.id]; return next; });
+    setCheckedContexts((current) => { const next = { ...current }; delete next[configuration.id]; return next; });
     setSimEvidenceBookIds((current) => current?.filter((id) => id !== configuration.id) ?? null);
     setActiveId((simOn ? remaining : simEvidenceBookIds === null ? [] : remaining.filter((item) => !isSimConfiguration(item) && !simEvidenceBookIds.includes(item.id)))[0]?.id ?? "");
     setNotice({ kind: "success", message: "Configuration deleted from this browser." });
@@ -403,6 +417,7 @@ export default function SourcesUses() {
             <button type="button" onClick={() => setTemplatesOpen(true)} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-amber">Workspace templates</button>
             <button onClick={() => importRef.current?.click()} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-text-dim"><Upload size={14} /> Import</button>
             <button type="button" onClick={() => setPreflightOpen(true)} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-amber">Preflight source file</button>
+            <button type="button" onClick={() => setReplayOpen(true)} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-amber">Replay case bundle</button>
             <button onClick={loadWorkspaceExample} disabled={!simOn} title={!simOn ? "Turn SIM on to load the fictional sample" : "Load a separate fictional SIM funding book"} className="flex items-center gap-1.5 rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40"><Sparkles size={14} /> Load synthetic sample</button>
             <button type="button" onClick={() => setDemosOpen(true)} disabled={!simOn} title={!simOn ? "Turn SIM on to explore fictional demos" : "Explore opt-in fictional funding demos"} className="flex items-center gap-1.5 rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40"><Layers3 size={14} /> Explore fictional demos</button>
             <input ref={importRef} type="file" accept=".json,.csv,application/json,text/csv" className="hidden" onChange={importFile} />
@@ -428,7 +443,7 @@ export default function SourcesUses() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-term-amber">Start with your own inputs</p>
             <h3 className="mt-2 text-lg font-semibold text-term-text">{!simOn && configurations.length ? "No user configurations visible" : "No saved configurations yet"}</h3>
             <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-term-text-dim">{!simOn && configurations.length ? "Saved SIM books are hidden while SIM is off. Turn SIM on to review them, or create or import your own book." : "Create a blank workspace or import a configuration file. Nothing is prefilled with generated book data."}</p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2"><button onClick={createConfiguration} className="flex items-center gap-1.5 rounded-md bg-term-amber px-3 py-2 text-xs font-semibold text-black hover:bg-[#ffa329]"><Plus size={14} /> Create configuration</button><button onClick={() => setTemplatesOpen(true)} className="rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-amber">Browse guides</button><button type="button" onClick={() => setDemosOpen(true)} disabled={!simOn} title={!simOn ? "Turn SIM on to explore fictional demos" : undefined} className="rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40">Explore fictional demos</button><button type="button" onClick={() => setPreflightOpen(true)} className="rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-amber">Preflight source file</button><button onClick={() => importRef.current?.click()} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-text-dim"><Upload size={14} /> Import file</button></div>
+            <div className="mt-5 flex flex-wrap justify-center gap-2"><button onClick={createConfiguration} className="flex items-center gap-1.5 rounded-md bg-term-amber px-3 py-2 text-xs font-semibold text-black hover:bg-[#ffa329]"><Plus size={14} /> Create configuration</button><button onClick={() => setTemplatesOpen(true)} className="rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-amber">Browse guides</button><button type="button" onClick={() => setDemosOpen(true)} disabled={!simOn} title={!simOn ? "Turn SIM on to explore fictional demos" : undefined} className="rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40">Explore fictional demos</button><button type="button" onClick={() => setPreflightOpen(true)} className="rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-amber">Preflight source file</button><button type="button" onClick={() => setReplayOpen(true)} className="rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-amber">Replay case bundle</button><button onClick={() => importRef.current?.click()} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text hover:border-term-text-dim"><Upload size={14} /> Import file</button></div>
           </div>
         </div>
       ) : (
@@ -449,7 +464,7 @@ export default function SourcesUses() {
                   <button onClick={deleteConfiguration} title="Delete configuration" aria-label="Delete configuration" className="rounded-md border border-term-border p-2 text-term-text-mute transition hover:border-term-down/50 hover:text-term-down"><Trash2 size={14} /></button>
                 </div>
               </div>
-              {preflightContexts[configuration.id] && <div className="mt-3 flex flex-wrap items-start justify-between gap-2 border-t border-term-border pt-2 text-[10px] text-term-text-dim"><p className="min-w-0 break-all">Offline source lineage (supplied, origin unverified): {preflightContexts[configuration.id].lineage.sourceSystem} · source book {preflightContexts[configuration.id].lineage.sourceBookId} · export {preflightContexts[configuration.id].lineage.exportId} at {preflightContexts[configuration.id].lineage.exportedAt}.{preflightContexts[configuration.id].updatedAt !== configuration.updatedAt ? " This browser book has changed since preflight; recheck its evidence before analysis." : ""}</p><button type="button" className="term-btn shrink-0" onClick={() => download(`${fileSlug(configuration.name)}-source-lineage.json`, JSON.stringify({ source_map_version: SOURCE_MAP_VERSION, browser_configuration_id: configuration.id, source_lineage: preflightContexts[configuration.id].lineage, origin_authenticated: false }, null, 2), "application/json")}>Export lineage JSON</button></div>}
+              {checkedContext?.lineage && <div className="mt-3 flex flex-wrap items-start justify-between gap-2 border-t border-term-border pt-2 text-[10px] text-term-text-dim"><p className="min-w-0 break-all">Offline source lineage (supplied, origin unverified): {checkedContext.lineage.sourceSystem} · source book {checkedContext.lineage.sourceBookId} · export {checkedContext.lineage.exportId} at {checkedContext.lineage.exportedAt}.{checkedContext.updatedAt !== configuration.updatedAt ? " This browser book has changed since preflight; recheck its evidence before analysis." : ""}</p><button type="button" className="term-btn shrink-0" onClick={() => download(`${fileSlug(configuration.name)}-source-lineage.json`, JSON.stringify({ source_map_version: SOURCE_MAP_VERSION, browser_configuration_id: configuration.id, source_lineage: checkedContext.lineage, origin_authenticated: false }, null, 2), "application/json")}>Export lineage JSON</button></div>}
             </div>
             <div className="grid grid-cols-3 divide-x divide-term-border rounded-lg border border-term-border bg-term-panel">
               {[{ label: "Sources", value: configuration.sources.length }, { label: "Uses", value: configuration.uses.length }, { label: "Rules", value: configuredPairs }].map((item) => <div key={item.label} className="min-w-0 px-2.5 py-2.5 sm:px-3"><div className="truncate text-[9px] uppercase tracking-wider text-term-text-mute">{item.label}</div><div className="mt-1 text-lg font-semibold leading-none text-term-text">{item.value}</div><div className="mt-1 text-[9px] text-term-text-dim">{item.label === "Rules" ? "explicit" : "configured"}</div></div>)}
@@ -458,7 +473,7 @@ export default function SourcesUses() {
 
           <WorkspaceLaneCosts configuration={configuration} update={updateActive} allowSim={simOn} />
           <WorkspaceSolver key={configuration.id} configuration={configuration} allowSim={simOn} />
-          <OptionalToolsBoundary><Suspense fallback={<p role="status" className="p-3 text-xs text-term-text-dim">Loading evidence and rollover tools…</p>}>{configuration.schemaVersion===2 ? <WorkspaceLaneAnalysis configuration={configuration} allowSim={simOn}/> : <WorkspaceAnalysis key={`analysis-${configuration.id}`} configuration={configuration} allowSim={simOn} workspaceSample={simOn && isWorkspaceExample(configuration)} initialContext={preflightContexts[configuration.id]?.updatedAt === configuration.updatedAt ? preflightContexts[configuration.id].text : undefined} />}</Suspense></OptionalToolsBoundary>
+          <OptionalToolsBoundary><Suspense fallback={<p role="status" className="p-3 text-xs text-term-text-dim">Loading evidence and rollover tools…</p>}>{configuration.schemaVersion===2 ? <WorkspaceLaneAnalysis configuration={configuration} allowSim={simOn}/> : <WorkspaceAnalysis key={`analysis-${configuration.id}`} configuration={configuration} allowSim={simOn} workspaceSample={simOn && isWorkspaceExample(configuration)} initialContext={checkedContext?.updatedAt === configuration.updatedAt ? checkedContext.text : undefined} sourceMapPacketText={checkedContext?.updatedAt === configuration.updatedAt ? checkedContext.sourceMapPacketText ?? undefined : undefined} sourceLineage={checkedContext?.updatedAt === configuration.updatedAt ? checkedContext.lineage ?? undefined : undefined} />}</Suspense></OptionalToolsBoundary>
 
           <div className="grid flex-1 gap-3 xl:grid-cols-[minmax(0,1fr)_300px]">
             <Panel accent className="min-h-[540px] overflow-hidden rounded-lg" bodyClassName="flex flex-1 flex-col">
@@ -512,6 +527,7 @@ export default function SourcesUses() {
       <WorkspaceTemplates open={templatesOpen} onClose={() => setTemplatesOpen(false)} onStart={startTemplate} />
       <WorkspaceDemoGallery open={demosOpen} onClose={() => setDemosOpen(false)} onLoad={loadDemoConfiguration} allowSim={simOn} />
       <WorkspaceDataPreflight open={preflightOpen} onClose={() => setPreflightOpen(false)} onLoad={loadPreflightPayload} allowSim={simOn} />
+      <WorkspaceCaseReplay open={replayOpen} onClose={() => setReplayOpen(false)} onLoad={loadReplayPayload} allowSim={simOn} />
     </div>
   );
 }

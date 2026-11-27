@@ -7,7 +7,7 @@ import { timestampMicros } from "@/lib/sourcesUsesDates";
 
 const MAX_IMPORT_BYTES = 512 * 1024;
 
-type CheckedImport = { configuration: SourcesUsesConfiguration; context: AnalysisContext; containsSim: boolean; lineage: DataPreflightLineage };
+type CheckedImport = { configuration: SourcesUsesConfiguration; context: AnalysisContext; containsSim: boolean; lineage: DataPreflightLineage; sourceMapPacketText: string };
 type EvidencePreview = { id: string; field: string; evidence: SourceEvidence | null };
 
 function evidencePreview(context: AnalysisContext): EvidencePreview[] {
@@ -38,6 +38,7 @@ export function WorkspaceDataPreflight({ open, onClose, onLoad, allowSim }: {
 }) {
   const [fileName, setFileName] = useState("");
   const [result, setResult] = useState<DataPreflightResult | null>(null);
+  const [sourceMapPacketText, setSourceMapPacketText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const generation = useRef(0);
@@ -48,6 +49,7 @@ export function WorkspaceDataPreflight({ open, onClose, onLoad, allowSim }: {
       generation.current++;
       setFileName("");
       setResult(null);
+      setSourceMapPacketText("");
       setError("");
       setBusy(false);
       if (fileInput.current) fileInput.current.value = "";
@@ -61,6 +63,7 @@ export function WorkspaceDataPreflight({ open, onClose, onLoad, allowSim }: {
     const id = ++generation.current;
     setFileName(file.name);
     setResult(null);
+    setSourceMapPacketText("");
     setError("");
     setBusy(true);
     try {
@@ -68,7 +71,10 @@ export function WorkspaceDataPreflight({ open, onClose, onLoad, allowSim }: {
       const text = await file.text();
       if (id !== generation.current) return;
       const checked = await preflightProductionShape(text);
-      if (id === generation.current) setResult(checked);
+      if (id === generation.current) {
+        setResult(checked);
+        if (checked.valid) setSourceMapPacketText(text);
+      }
     } catch (cause) {
       if (id === generation.current) setError(cause instanceof Error ? cause.message : "Could not check this source mapping file.");
     } finally {
@@ -78,7 +84,7 @@ export function WorkspaceDataPreflight({ open, onClose, onLoad, allowSim }: {
 
   const containsSim = result?.lineage?.containsSim ?? false;
   const structurallyReady = result?.status === "READY" && result.valid && result.configuration !== null && result.context !== null && result.lineage !== null;
-  const canLoad = structurallyReady && (allowSim || !containsSim);
+  const canLoad = structurallyReady && sourceMapPacketText !== "" && (allowSim || !containsSim);
   const rows = result?.context ? evidencePreview(result.context) : [];
   const asOf = result?.context ? timestampMicros(result.context.as_of) : null;
   const evidenceRows = asOf === null ? [] : rows.map(row => ({ ...row, status: evidenceStatus(row.evidence, asOf) }));
@@ -89,7 +95,8 @@ export function WorkspaceDataPreflight({ open, onClose, onLoad, allowSim }: {
 
   function load() {
     if (!canLoad || !result?.configuration || !result.context || !result.lineage) return;
-    onLoad({ configuration: result.configuration, context: result.context, containsSim, lineage: result.lineage });
+    if (!sourceMapPacketText) return;
+    onLoad({ configuration: result.configuration, context: result.context, containsSim, lineage: result.lineage, sourceMapPacketText });
     onClose();
   }
 

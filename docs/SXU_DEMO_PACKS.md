@@ -66,6 +66,13 @@ longer offers its canned evidence.
   1/7/30-day horizons. The populated SIM case has a modeled hard gap; SIM
   origin remains unqualified for a real maturity or lender claim. Missing
   maturity disables that source selection, and a mismatched context is rejected.
+- **Daily funding:** The exact base and stress books can load dated fictional
+  capacity, rate, obligation and eligibility claims. The
+  [pinned daily cases](../src/lib/sourcesUsesDailyFundingExpectations.json)
+  include populated, partly missing and mismatched contexts at one invented
+  as-of. Missing claims remain visible; even the populated SIM case cannot
+  qualify an actual balance, funding movement or source origin. No current
+  plan or payment timing is inferred.
 - **Margin timing:** The intraday panel can load populated, missing-deadline,
   or mismatched timing. The populated case deliberately has late facility
   availability, so an optimal amount allocation can still have a timed gap.
@@ -86,10 +93,17 @@ findings before any solve, blocks invalid or ambiguous packets, and requires an
 explicit load. The book is auto-saved in this browser; mapped evidence and the
 source lineage are held in memory for that book during the session. A small
 SIM-visibility marker is saved under a separate browser-storage key for a book
-that has SIM evidence so SIM-off
-still hides it after a reload. Export the preflight receipt to preserve the
-original source-book ID, normalized data and
+that has SIM evidence so SIM-off still hides it after a reload. Export the
+preflight receipt to preserve the original source-book ID, normalized data and
 unverified lineage. See the [source mapping specification](SXU_SOURCE_MAP.md).
+
+After a verified evidence analysis of an unchanged pinned gallery book or an
+unchanged preflight-mapped book, **Export replay case bundle** can capture the
+declared unit, inputs and checked historical result. **Replay case bundle**
+checks a bundle locally, previews its identities and copies only its book and
+evidence after an explicit load. It never treats the saved result as a fresh
+solve. The [case-bundle contract](SXU_CASE_BUNDLE.md) defines the import checks,
+unit distinction and limitations.
 
 ## Production-data boundary
 
@@ -123,6 +137,10 @@ own measured and reviewed change. See the [service contract and limits](../servi
   distinguish populated, incomplete and mismatched inputs through the existing
   analysis panels. Cost results never invent a missing movement fee or a
   qualified benchmark.
+- Daily-funding dated cases remain bound to the exact base or stress book;
+  partial or mismatched evidence cannot produce a qualified balance claim.
+- A replay bundle retains exact unit and input/result identities, rejects
+  tampering and unsupported source books, and loads only inputs for a fresh run.
 - Source-map preflight rejects invalid units, clocks, eligibility, identities
   and unsupported limits with field-level findings. SIM-off hides a loaded
   book that contains SIM evidence even if its book rows are user input.
