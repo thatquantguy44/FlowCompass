@@ -66,6 +66,11 @@ savings claim is unavailable. Authentication of data origin, trusted access,
 durable operational history and deployment belong to a separate QuantMeridian
 integration review under the [ownership boundary](SPEC.md#dependencies-and-ownership).
 
+After a fresh verified evidence analysis, an unchanged mapped packet can be
+included in a [historical case bundle](SXU_CASE_BUNDLE.md). The bundle checks
+the raw packet against the exact book and context again and preserves its
+native unit declaration; it does not upgrade the supplied origin claim.
+
 ## Acceptance checks
 
 - The positive fictional packet maps to a valid book and hash-bound context;

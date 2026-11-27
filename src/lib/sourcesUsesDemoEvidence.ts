@@ -14,7 +14,7 @@ export type DemoEvidenceKind = "complete" | "missing" | "stale";
 /** Only the pinned, unchanged SIM base/stress books can receive demo evidence. */
 export async function matchingDemoEvidenceVariant(
   configuration: SourcesUsesConfiguration,
-  packId: "repo-refinancing" | "margin-call",
+  packId: "daily-funding" | "repo-refinancing" | "margin-call",
 ): Promise<"base" | "stress" | null> {
   if (configuration.schemaVersion !== 1 || expectations.demo_pack_version !== DEMO_PACK_VERSION) return null;
   if ([...configuration.sources, ...configuration.uses, ...configuration.compatibility].some(row => row.provenance !== "sim")) return null;

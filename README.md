@@ -92,14 +92,19 @@ using the verified local service. Loading a pack makes a separate editable SIM
 book; workspace templates still start empty. The [demo scope and data
 boundaries](docs/SXU_DEMO_PACKS.md) describe what each result can establish.
 
-Matching repo, margin, and funding-cost books also offer opt-in fictional
-evidence examples in their existing analysis panels. Repo and margin examples
-have populated, missing, and mismatched cases; cost has declared and missing
-movement-fee cases. They show when a rollover, timing, or cost claim is unavailable.
+Matching daily-funding, repo, margin, and funding-cost books also offer opt-in
+fictional evidence examples in their existing analysis panels. Daily funding,
+repo, and margin include populated, incomplete, and mismatched cases; cost has
+declared and missing movement-fee cases. They show when a balance, rollover,
+timing, or cost claim is unavailable.
 **Preflight source file** checks a versioned offline source export before
 loading a browser copy; the [source-map contract](docs/SXU_SOURCE_MAP.md)
 defines required units, identities, clocks, eligibility, and limits. Neither
 path authenticates a provider or connects to production data.
+The [historical case bundle](docs/SXU_CASE_BUNDLE.md) links an unchanged pinned
+demo or mapped packet to its checked analysis identities for explicit replay.
+The [PR #8 promotion-scope audit](docs/SXU_PR8_PROMOTION_SCOPE.md) identifies
+the portable dependency closure and separate QuantMeridian review steps.
 
 For local documentation, unit, contract, parity, and build checks:
 
