@@ -1,0 +1,47 @@
+{
+  "schema_version": "sxu-cost-demo-expectations/1",
+  "demo_pack_version": "sxu-demo-packs/1",
+  "as_of": "2026-11-27T09:00:00.000Z",
+  "service_python": "3.12.14",
+  "service_scipy": "1.18.1",
+  "entries": [
+    {
+      "movement_fee": "declared",
+      "configuration_hash": "dc3b4db75efe68b3d6f54211ed95f6594209664d2814fc5ee4e2d3086d6c5eea",
+      "request_hash": "22b5e6db5009b785c0be8a2e4a2cb2571191a95caed00cee1cb04701df22a09b",
+      "analysis_hash": "26389faaeb1cf3c8f74e4e7cfb3ae7104c4157eee54a4a4c3701b1e30d5bde6f",
+      "solve_status": "optimal",
+      "solve_verified": true,
+      "coverage": 120,
+      "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+      "origin_authenticated": false,
+      "contains_sim": true,
+      "comparison_status": "COMPARABLE",
+      "baseline_cost_annual": 0.88,
+      "proposed_cost_annual": 0.44,
+      "modeled_savings_horizon": 0.03616438356164384,
+      "movement_nominal": 80,
+      "movement_cost": 0.008,
+      "net_savings_horizon": 0.028164383561643837
+    },
+    {
+      "movement_fee": "missing",
+      "configuration_hash": "dc3b4db75efe68b3d6f54211ed95f6594209664d2814fc5ee4e2d3086d6c5eea",
+      "request_hash": "22b5e6db5009b785c0be8a2e4a2cb2571191a95caed00cee1cb04701df22a09b",
+      "analysis_hash": "2ed9b88a4e413d58f26f77b2a7c6d1c544c785faeb878bc64f9b33e7f0c7b762",
+      "solve_status": "optimal",
+      "solve_verified": true,
+      "coverage": 120,
+      "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+      "origin_authenticated": false,
+      "contains_sim": true,
+      "comparison_status": "COMPARABLE",
+      "baseline_cost_annual": 0.88,
+      "proposed_cost_annual": 0.44,
+      "modeled_savings_horizon": 0.03616438356164384,
+      "movement_nominal": 80,
+      "movement_cost": null,
+      "net_savings_horizon": null
+    }
+  ]
+}

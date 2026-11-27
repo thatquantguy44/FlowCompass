@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+import { validateConfiguration } from "@/data/sourcesUses";
+import { workspaceRequest } from "./sourcesUsesClient";
+import { solveRequestHash } from "./sourcesUsesContract";
+import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./sourcesUsesDemoPacks";
+import expectations from "./sourcesUsesDemoExpectations.json";
+
+describe("fictional SXU demo packs", () => {
+  it("offers four versioned use cases with base, stress and failure choices", () => {
+    expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
+    expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
+      "daily-funding", "repo-refinancing", "margin-call", "funding-cost",
+    ]);
+    for (const pack of DEMO_PACKS) {
+      expect(pack.question).toBeTruthy();
+      expect(pack.nextAnalysis).toBeTruthy();
+      expect(pack.assumptions.length).toBeGreaterThan(0);
+      expect(pack.limits.length).toBeGreaterThan(0);
+      expect(pack.variants.map((variant) => [variant.id, variant.expectedStatus])).toEqual([
+        ["base", "optimal"], ["stress", "optimal"], ["failure", "infeasible"],
+      ]);
+    }
+  });
+
+  it("builds isolated, valid, explicitly fictional books and stable content hashes", async () => {
+    for (const pack of DEMO_PACKS) {
+      const hashes = new Set<string>();
+      for (const variant of pack.variants) {
+        const first = createDemoConfiguration(pack.id, variant.id, "demo-first");
+        const second = createDemoConfiguration(pack.id, variant.id, "demo-second");
+        expect(validateConfiguration(first)).toEqual([]);
+        expect(first).not.toBe(second);
+        expect(first.sources).not.toBe(second.sources);
+        expect(first.name).toContain("SIM");
+        expect(first.description).toContain(DEMO_PACK_VERSION);
+        expect(first.schemaVersion).toBe(1);
+        expect([...first.sources, ...first.uses].every((row) => row.currency === "USD" && row.provenance === "sim" && row.tags.includes("SIM"))).toBe(true);
+        expect(first.compatibility.length).toBeGreaterThan(0);
+        expect(first.compatibility.every((rule) => rule.status === "allowed" && rule.provenance === "sim")).toBe(true);
+        expect([...first.sources, ...first.uses].every((row) => (row.minimum ?? 0) === 0 && (row.lotSize ?? 0) === 0)).toBe(true);
+        const request = await workspaceRequest(first, true);
+        const repeated = await workspaceRequest(second, true);
+        expect(request.configuration_hash).toBe(repeated.configuration_hash);
+        hashes.add(request.configuration_hash);
+        await expect(workspaceRequest(first, false)).rejects.toThrow("SIM records");
+      }
+      expect(hashes.size).toBe(3);
+    }
+  });
+
+  it("pins every versioned variant to the reviewed service result", async () => {
+    expect(expectations.schema_version).toBe("sxu-demo-expectations/1");
+    expect(expectations.demo_pack_version).toBe(DEMO_PACK_VERSION);
+    expect(expectations.model_version).toBe("sxu-continuous-lp/1");
+    expect(expectations.entries).toHaveLength(DEMO_PACKS.reduce((total, pack) => total + pack.variants.length, 0));
+    for (const pack of DEMO_PACKS) {
+      for (const variant of pack.variants) {
+        const entry = expectations.entries.find((row) => row.pack_id === pack.id && row.variant_id === variant.id);
+        expect(entry).toBeDefined();
+        expect(entry?.status).toBe(variant.expectedStatus);
+        expect(entry?.verified).toBe(variant.expectedStatus === "optimal");
+        expect(entry?.source_mode).toBe("SIM");
+        const request = await workspaceRequest(createDemoConfiguration(pack.id, variant.id), true);
+        expect(request.configuration_hash).toBe(entry?.configuration_hash);
+        expect(await solveRequestHash(request)).toBe(entry?.request_hash);
+        if (variant.expectedStatus === "infeasible") {
+          expect(entry?.coverage).toBeNull();
+          expect(entry?.demand).toBeNull();
+          expect(entry?.funding_cost_annual).toBeNull();
+          expect(entry?.minimum_hard_gap).toBeGreaterThan(0);
+        } else {
+          expect(entry?.coverage).toBe(entry?.demand);
+          expect(entry?.funding_cost_annual).toBeGreaterThan(0);
+          expect(entry?.minimum_hard_gap).toBeNull();
+        }
+      }
+    }
+  });
+
+  it("keeps the documented scenario changes and eligibility explicit", () => {
+    const dailyFailure = createDemoConfiguration("daily-funding", "failure");
+    expect(dailyFailure.sources.filter((source) => dailyFailure.compatibility.some((rule) => rule.sourceId === source.id && rule.useId === "MARGIN")).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(70);
+
+    const repoBase = createDemoConfiguration("repo-refinancing", "base");
+    const repoStress = createDemoConfiguration("repo-refinancing", "stress");
+    expect(repoStress.sources.find((source) => source.id === "REPO")?.amount).toBeLessThan(repoBase.sources.find((source) => source.id === "REPO")!.amount);
+    expect(repoBase.compatibility.some((rule) => rule.sourceId === "REPO" && rule.useId === "MARGIN" && rule.status === "allowed")).toBe(false);
+
+    const marginBase = createDemoConfiguration("margin-call", "base");
+    const marginStress = createDemoConfiguration("margin-call", "stress");
+    expect(marginStress.uses.find((use) => use.id === "MARGIN")?.amount).toBeGreaterThan(marginBase.uses.find((use) => use.id === "MARGIN")!.amount);
+
+    const costBase = createDemoConfiguration("funding-cost", "base");
+    const costStress = createDemoConfiguration("funding-cost", "stress");
+    expect(costStress.sources.find((source) => source.id === "REPO")?.costBps).toBeGreaterThan(costBase.sources.find((source) => source.id === "REPO")!.costBps);
+  });
+
+  it("rejects unknown pack and variant IDs", () => {
+    expect(() => createDemoConfiguration("unknown", "base")).toThrow("Unknown fictional demo");
+    expect(() => createDemoConfiguration("daily-funding", "unknown")).toThrow("Unknown fictional demo");
+  });
+});
