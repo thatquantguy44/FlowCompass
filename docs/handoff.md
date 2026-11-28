@@ -7,20 +7,29 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** FlowCompass PR #8 merged at `4fe4cafd434a20c29fc4feb5dc9360a15684bd03` and PR #9 merged into `main` at `68eb50c36063d3bac6069c48a44af83124d5cd44` on 2026-11-27. Branch `codex/sxu-daily-evidence-replay` carries a separately committed 193-path portable manifest candidate at `25267cc7c90afafc96a408a259b8e6a0795ce780` for the owner's QuantMeridian transfer request. The prior current-state SXU UAT acceptance remains revision-pinned; the PR #9 merge is not production or real-data approval.
-- **Work performed:** Verified the merged state of PR #9 from GitHub and corrected the preceding checkpoint's stale statement that PR #9 remained draft. Its original entry is preserved verbatim as history. No manifest, solver, service, contract or browser behavior changed in this correction; the 193-path source checkpoint remains pinned to `25267cc7c90afafc96a408a259b8e6a0795ce780`.
-- **Stopping point:** The 193-path FlowCompass source manifest is committed on the transfer branch, and PR #9's merge status is reconciled. QuantMeridian's target pin, terminal adapter, full promotion receipt, independent review and rollback record remain separate work. No authenticated source origin, live provider, real production data, funding action or deployment was established.
-- **Highest priority:** Complete reviewed QuantMeridian transfer
-- **Next pickup:** Pin source commit `25267cc7c90afafc96a408a259b8e6a0795ce780` and its manifest blob in QuantMeridian, adapt terminal-only entry points and browser storage, run the full clean-commit gate, obtain independent review and record rollback. Separately review PR #9's merged UAT candidate for any owner acceptance decision; the merge alone is not that decision. Trusted source-adapter conformance and measured release limits remain later work.
-- **Verification:** `gh pr view 9` reported state `MERGED`, head `e8e10c7545a4d71a6aa9563034cce3bd066b1ecc`, merge `68eb50c36063d3bac6069c48a44af83124d5cd44`, and merged time `2026-11-27T20:30:16Z`. This docs-only correction is checked by documentation links, diff, staged handoff and history checks; runtime checks are carried from the preceding source checkpoint, not rerun for this correction. Hosted CI, QuantMeridian integration and production use remain unclaimed.
+- **Project status:** FlowCompass PRs #8 and #9 are merged; QuantMeridian `origin/main` contains merged PR #251 for the preceding 193-path portable transfer. Branch `codex/sxu-collateral-ringfence-use-cases` carries a locally verified candidate with six fictional gallery packs, eighteen books, a collateral evidence walkthrough, and a 195-path portable manifest. New use-case behavior has not received owner UAT acceptance or QuantMeridian promotion.
+- **Work performed:** Added collateral haircut pressure and legal-entity ring-fence base, stress and hard-gap books with pinned real-service expectations, explicit SIM provenance and lane rules. Added an exact-book-bound fictional collateral snapshot walkthrough, nominal-versus-delivered coverage comparison, tests and production-data boundaries. Recorded the two new manifest paths and a fail-closed first-transfer procedure; the older 193 manifest entries remain intact.
+- **Stopping point:** The candidate passed local runtime checks and an independent LGTM review. A later QuantMeridian promotion must stage the two absent target paths at their reviewed manifest blobs before the port helper can run; no target change is made here. The examples do not authenticate collateral ownership, unit scale, legal transfer authority, live balances, or a funding action.
+- **Highest priority:** Review expanded fictional use-case candidate
+- **Next pickup:** Review the six-pack FlowCompass candidate and obtain owner UAT feedback for the new collateral and ring-fence paths. Then promote the exact reviewed portable increment to QuantMeridian using the documented first-path stage and its full clean-commit gate. Specify authenticated, unit-safe production adapters separately.
+- **Verification:** Typecheck and build passed; 462 TypeScript unit tests passed with 11 optional database tests skipped, 255 Python tests and pinned parity passed. The full real-service Chromium suite passed 71/71 and the collateral spec passed 3/3 after the unit-scale copy update. All 27 handoff-policy tests, full reachable handoff history, documentation links for 117 files and diff whitespace checks passed. Independent fresh-context code review returned LGTM. Hosted CI, physical devices, live providers, QuantMeridian promotion of this increment and production use are not claimed.
 
 ## Next up
 
-1. **Complete reviewed QuantMeridian transfer** — Pin the 193-path FlowCompass source checkpoint, adapt QuantMeridian terminal state and entry points, run its full promotion gate on clean commits, review and document rollback.
-2. **Review merged PR #9 UAT candidate** — Record any owner acceptance or change request for the exact fictional daily-evidence and replay behavior; do not infer production approval from merge status.
-3. **Specify trusted source-adapter conformance** — Define authenticated origin, access, units, clocks, reconciliation, rejection and durable lineage for future approved data; keep release limits separate.
+1. **Review expanded fictional use-case candidate** — Inspect the six-pack branch and run owner UAT for collateral haircut and ring-fence behavior before an acceptance decision.
+2. **Promote reviewed use-case increment to QuantMeridian** — Pin the FlowCompass source commit, stage the two first-time manifest paths exactly as documented, adapt any terminal boundary, and run the full clean-commit gate and review.
+3. **Specify trusted source-adapter conformance** — Define authenticated origin, access, units and scale, clocks, reconciliation, legal permissions, rejection and durable lineage for future approved data.
 
 ## Checkpoints
+
+### 2026-11-28T14:39:32Z — Add collateral and entity use cases
+
+- **Project status:** FlowCompass PRs #8 and #9 are merged; QuantMeridian `origin/main` contains merged PR #251 for the preceding 193-path portable transfer. Branch `codex/sxu-collateral-ringfence-use-cases` carries a locally verified candidate with six fictional gallery packs, eighteen books, a collateral evidence walkthrough, and a 195-path portable manifest. New use-case behavior has not received owner UAT acceptance or QuantMeridian promotion.
+- **Work performed:** Added collateral haircut pressure and legal-entity ring-fence base, stress and hard-gap books with pinned real-service expectations, explicit SIM provenance and lane rules. Added an exact-book-bound fictional collateral snapshot walkthrough, nominal-versus-delivered coverage comparison, tests and production-data boundaries. Recorded the two new manifest paths and a fail-closed first-transfer procedure; the older 193 manifest entries remain intact.
+- **Stopping point:** The candidate passed local runtime checks and an independent LGTM review. A later QuantMeridian promotion must stage the two absent target paths at their reviewed manifest blobs before the port helper can run; no target change is made here. The examples do not authenticate collateral ownership, unit scale, legal transfer authority, live balances, or a funding action.
+- **Highest priority:** Review expanded fictional use-case candidate
+- **Next pickup:** Review the six-pack FlowCompass candidate and obtain owner UAT feedback for the new collateral and ring-fence paths. Then promote the exact reviewed portable increment to QuantMeridian using the documented first-path stage and its full clean-commit gate. Specify authenticated, unit-safe production adapters separately.
+- **Verification:** Typecheck and build passed; 462 TypeScript unit tests passed with 11 optional database tests skipped, 255 Python tests and pinned parity passed. The full real-service Chromium suite passed 71/71 and the collateral spec passed 3/3 after the unit-scale copy update. All 27 handoff-policy tests, full reachable handoff history, documentation links for 117 files and diff whitespace checks passed. Independent fresh-context code review returned LGTM. Hosted CI, physical devices, live providers, QuantMeridian promotion of this increment and production use are not claimed.
 
 ### 2026-11-27T21:26:48Z — Correct PR #9 merge status
 
@@ -264,8 +273,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "25267cc7c90afafc96a408a259b8e6a0795ce780",
+  "prior_head": "128a194958831805942b014b41e1602f69cc3fd9",
   "recent_commits": [
+    {
+      "sha": "128a194958831805942b014b41e1602f69cc3fd9",
+      "subject": "docs: correct FlowCompass PR 9 merge status"
+    },
     {
       "sha": "25267cc7c90afafc96a408a259b8e6a0795ce780",
       "subject": "chore(sxu): expand portable demo evidence manifest"
@@ -281,14 +294,23 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "7931083a5826d13b147d057172c5eee3f93866e7",
       "subject": "feat(sxu): add offline preflight and evidence demos"
-    },
-    {
-      "sha": "a6808312682064312f715feb44086808d54f3e23",
-      "subject": "feat(sxu): add fictional use-case demo packs"
     }
   ],
-  "changed_paths": [],
-  "project_digest": "sha256:3139f026d332e66dc47337005d17271ba64d5b2298d3e357c2f9b787a4e505c3",
-  "reviewed_digest": "b047f115e83b88c8c87920a0746380b01e0a471ac058e577b5375ee4f89f21be"
+  "changed_paths": [
+    "README.md",
+    "docs/SXU_DEMO_PACKS.md",
+    "scripts/sxu-port-manifest.json",
+    "src/app/sources-uses/WorkspaceCollateral.tsx",
+    "src/app/sources-uses/WorkspaceDemoGallery.tsx",
+    "src/lib/sourcesUsesCollateralDemoEvidence.test.ts",
+    "src/lib/sourcesUsesCollateralDemoEvidence.ts",
+    "src/lib/sourcesUsesDemoExpectations.json",
+    "src/lib/sourcesUsesDemoPacks.test.ts",
+    "src/lib/sourcesUsesDemoPacks.ts",
+    "tests/e2e/sxu-collateral-demo.spec.ts",
+    "tests/e2e/sxu-demo-gallery.spec.ts"
+  ],
+  "project_digest": "sha256:27755c772ec263db52c92fc36362c556a63308893c26f9769eed8f92367d24da",
+  "reviewed_digest": "c39d04bc0fe63e2e69c15dc097b4c761d1d6f3b23a3edec7107d9ff57f4f894d"
 }
 <!-- handoff:generated:end -->

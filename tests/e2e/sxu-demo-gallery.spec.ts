@@ -88,6 +88,8 @@ for (const { title: pack, id: packId } of [
   { title: "Repo refinancing", id: "repo-refinancing" },
   { title: "Margin-call coverage", id: "margin-call" },
   { title: "Funding-cost review", id: "funding-cost" },
+  { title: "Collateral haircut pressure", id: "collateral-haircut" },
+  { title: "Legal-entity ring fence", id: "entity-ring-fence" },
 ]) {
   test(`${pack} compares verified stress and withholds an infeasible failure`, async ({ page }) => {
     const solveResponses: Array<Promise<unknown>> = [];
@@ -100,11 +102,28 @@ for (const { title: pack, id: packId } of [
       await expect(checklist).toContainText("Actual non-roll, lender maturity, and 1/7/30-day rollover coverage");
       await expect(checklist).toContainText("Funding resilience and rollover");
     }
+    if (packId === "collateral-haircut") {
+      await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Actual collateral ownership");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("haircutPct");
+    }
+    if (packId === "entity-ring-fence") {
+      await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Legal transfer authority");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("B_CASH");
+    }
     await gallery.getByRole("radio", { name: /stress/i }).check();
     await gallery.getByRole("button", { name: "Run guided comparison" }).click();
     await expect(gallery.getByTestId("demo-base-result")).toContainText("Verified LP allocation");
     await expect(gallery.getByTestId("demo-variant-result")).toContainText("Verified LP allocation");
     await expect(gallery.getByTestId("demo-comparison")).toBeVisible();
+    if (packId === "collateral-haircut") {
+      const repoRow = gallery.getByRole("table", { name: "Demo funding flow changes" }).getByRole("row", { name: /REPO → PAYMENT/ });
+      await expect(repoRow.getByRole("cell")).toHaveText(["REPO → PAYMENT", "100", "100", "0", "90", "60", "-30"]);
+    }
+    if (packId === "entity-ring-fence") {
+      const flows = gallery.getByRole("table", { name: "Demo funding flow changes" });
+      await expect(flows).toContainText("B_FACILITY → B_PAYMENT");
+      await expect(flows).not.toContainText("A_CASH → B_PAYMENT");
+    }
 
     await gallery.getByRole("radio", { name: /failure/i }).check();
     await expect(gallery.getByTestId("demo-base-result")).toHaveCount(0);
@@ -113,6 +132,9 @@ for (const { title: pack, id: packId } of [
     await expect(gallery.getByTestId("demo-base-result")).toContainText("Verified LP allocation");
     await expect(gallery.getByTestId("demo-variant-result")).toContainText("No allocation");
     await expect(gallery.getByTestId("demo-comparison")).toContainText(/withheld|unavailable|not comparable/i);
+    if (packId === "collateral-haircut" || packId === "entity-ring-fence") {
+      await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 30 USD millions");
+    }
     const solves = await Promise.all(solveResponses) as SolveRecord[];
     expect(solves).toHaveLength(4);
     expectPinnedSolve(solves[0], packId, "base");

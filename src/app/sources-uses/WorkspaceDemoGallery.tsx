@@ -61,10 +61,13 @@ function flowChanges(base: SolveArtifact, scenario: SolveArtifact) {
       id,
       source: before?.source_id ?? after?.source_id ?? "",
       use: before?.use_id ?? after?.use_id ?? "",
-      before: before?.nominal ?? 0,
-      after: after?.nominal ?? 0,
+      beforeNominal: before?.nominal ?? 0,
+      afterNominal: after?.nominal ?? 0,
+      beforeCoverage: before?.coverage ?? 0,
+      afterCoverage: after?.coverage ?? 0,
     };
-  }).filter(row => Math.abs(row.after - row.before) > 1e-8);
+  }).filter(row => Math.abs(row.afterNominal - row.beforeNominal) > 1e-8
+    || Math.abs(row.afterCoverage - row.beforeCoverage) > 1e-8);
 }
 
 function exportComparison(pack: DemoPack, scenarioId: string, changes: InputChange[], comparison: Comparison) {
@@ -226,8 +229,8 @@ export function WorkspaceDemoGallery({ open, onClose, onLoad, allowSim }: {
             ["Annual objective (USD millions/year)", visible.base.result.totals.objective_annual, visible.scenario.result.totals.objective_annual],
           ] as const).map(([label, before, after]) => <tr key={label} className="border-t border-term-border"><td className="py-1 pr-2">{label}</td><td>{number(before)}</td><td>{number(after)}</td><td>{signed(after - before)}</td></tr>)}</tbody></table></div>
           <h4 className="font-semibold text-term-text">Changed funding flows</h4>
-          {flowChanges(visible.base, visible.scenario).length ? <div className="overflow-x-auto" role="region" aria-label="Scrollable demo funding flows" tabIndex={0}><table aria-label="Demo funding flow changes" className="w-full min-w-[500px] text-left text-[11px]"><thead><tr><th>Source → use</th><th>Base nominal (USD millions)</th><th>Scenario nominal (USD millions)</th><th>Change (USD millions)</th></tr></thead><tbody>{flowChanges(visible.base, visible.scenario).map(row => <tr key={row.id} className="border-t border-term-border"><td className="py-1 pr-2">{row.source} → {row.use}</td><td>{number(row.before)}</td><td>{number(row.after)}</td><td>{signed(row.after - row.before)}</td></tr>)}</tbody></table></div> : <p>No nominal lane flow changed.</p>}
-          <p className="text-[10px]">These are modeled scenario differences under changed inputs, not realized savings or proof that one lane caused another to move. Both runs passed independent allocation checks.</p>
+          {flowChanges(visible.base, visible.scenario).length ? <div className="overflow-x-auto" role="region" aria-label="Scrollable demo funding flows" tabIndex={0}><table aria-label="Demo funding flow changes" className="w-full min-w-[850px] text-left text-[11px]"><thead><tr><th>Source → use</th><th>Base nominal</th><th>Scenario nominal</th><th>Nominal change</th><th>Base coverage</th><th>Scenario coverage</th><th>Coverage change</th></tr></thead><tbody>{flowChanges(visible.base, visible.scenario).map(row => <tr key={row.id} className="border-t border-term-border"><td className="py-1 pr-2">{row.source} → {row.use}</td><td>{number(row.beforeNominal)}</td><td>{number(row.afterNominal)}</td><td>{signed(row.afterNominal - row.beforeNominal)}</td><td>{number(row.beforeCoverage)}</td><td>{number(row.afterCoverage)}</td><td>{signed(row.afterCoverage - row.beforeCoverage)}</td></tr>)}</tbody></table></div> : <p>No lane nominal draw or delivered coverage changed.</p>}
+          <p className="text-[10px]">Flow amounts are fictional USD millions. Coverage is after source haircuts; nominal draw and delivered coverage may differ. These are modeled scenario differences, not realized savings or proof that one lane caused another to move. Both runs passed independent allocation checks.</p>
         </> : <p role="status" className="text-term-amber">A comparable verified allocation is unavailable for at least one book. Allocation and cost changes are withheld.</p>}
         <button type="button" className="term-btn" onClick={() => exportComparison(pack, scenario.id, changes, visible)}>Export comparison JSON</button>
       </section>}

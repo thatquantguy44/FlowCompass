@@ -158,6 +158,84 @@
       "demand": null,
       "funding_cost_annual": null,
       "minimum_hard_gap": 50.0
+    },
+    {
+      "pack_id": "collateral-haircut",
+      "variant_id": "base",
+      "configuration_hash": "17349bb22c2ac83a419674a9709246e8b29f0c1a340d0fa2c872266908fb28f1",
+      "request_hash": "656aa443394c5706e8b5b781943193737fff2d4888ba3f4a6685d46266a5e302",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.43,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "collateral-haircut",
+      "variant_id": "stress",
+      "configuration_hash": "59df79de1035e3a1fcd195b4fcf2377fd4fd625255d238a20108408df4e7aafc",
+      "request_hash": "a3a5910c22f9c4705a1e366628bdcaf34c0202c512212db3cdd349c1e484cdca",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.73,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "collateral-haircut",
+      "variant_id": "failure",
+      "configuration_hash": "cbd9f285a650c6ecf885e2ab629751043a480621ded9d26788c4aba4ccdf90de",
+      "request_hash": "5075a593d8f9cf0bc6b3bee5ce74458126c7bd22b54049f6a41987f10c0f042d",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 30.0
+    },
+    {
+      "pack_id": "entity-ring-fence",
+      "variant_id": "base",
+      "configuration_hash": "72581d60fb1ea721e2a1f112db2892aac9963d143368af7687770e36ff61caed",
+      "request_hash": "2f2947e4dafd39ebac9d9a9dcdc1c95eda05cf24410471845c7ecc6b3da95a46",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 110.0,
+      "demand": 110.0,
+      "funding_cost_annual": 0.145,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "entity-ring-fence",
+      "variant_id": "stress",
+      "configuration_hash": "6cd4ab7f4862e702b7c25a0efdee17282b9b57b29809cf23ec520279fb684c62",
+      "request_hash": "7983f43b9d49bd500a1a46b6224104ff45203f3ab559dec26290cdd0fc8987fe",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 110.0,
+      "demand": 110.0,
+      "funding_cost_annual": 0.685,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "entity-ring-fence",
+      "variant_id": "failure",
+      "configuration_hash": "ad8d4f91dd26ff25f314ed3eb5a4f765eed21909d2dda77b187cec646720ccb8",
+      "request_hash": "8d08613fe80801c6fc76e907863b2d95fe0c034b1c0d2d25d9573863fc260e9c",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 30.0
     }
   ]
 }

@@ -8,8 +8,9 @@ import {
 
 /**
  * Catalog metadata is versioned separately from the existing book contract.
- * A deliberate case-input change must bump this version and regenerate/review
- * sourcesUsesDemoExpectations.json against the real local service.
+ * A deliberate change to an existing case's inputs must bump this version and
+ * regenerate/review sourcesUsesDemoExpectations.json against the real service.
+ * New pack IDs are append-only so existing v1 replay identities remain valid.
  */
 export const DEMO_PACK_VERSION = "sxu-demo-packs/1" as const;
 
@@ -138,6 +139,52 @@ export const DEMO_PACKS: readonly DemoPack[] = [
       { id: "failure", title: "Capacity withdrawal", changeSummary: ["Cash, repo and revolver capacities fall to 20, 20 and 30.", "Hard funding demand exceeds declared capacity."], expectedStatus: "infeasible" },
     ],
   },
+  {
+    id: "collateral-haircut",
+    title: "Collateral haircut pressure",
+    question: "How does a declared repo haircut change delivered funding and the need for a facility?",
+    summary: "A fictional secured repo, cash and facility book with two hard obligations.",
+    assumptions: [
+      "Source amounts are nominal USD millions; the solver counts repo coverage after its declared haircut.",
+      "Every funding lane is explicitly eligible in this example; collateral lot support is assessed separately.",
+      "All book, lot and commitment inputs are fictional SIM claims, not a pledge or reservation.",
+    ],
+    decisionChecklist: {
+      supported: "Verified nominal draws, haircut-adjusted coverage, facility substitution and any modeled hard gap.",
+      unavailable: "Actual collateral ownership, encumbrance, reuse or delivery rights, and executable repo capacity.",
+      nextPanel: "Collateral availability",
+    },
+    nextAnalysis: "Load the matching fictional collateral snapshot, then explicitly assess lot-level support for a verified draw.",
+    limits: ["A verified amount solve does not prove collateral support.", "A collateral assessment does not reserve a lot or authenticate its origin."],
+    variants: [
+      base(),
+      { id: "stress", title: "Higher repo haircut", changeSummary: ["Repo haircut rises from 10% to 40%.", "Cash and facility nominal capacities stay fixed."], expectedStatus: "optimal" },
+      { id: "failure", title: "Hard gap after haircut", changeSummary: ["Repo haircut rises from 10% to 70%.", "Hard obligations exceed haircut-adjusted eligible funding."], expectedStatus: "infeasible" },
+    ],
+  },
+  {
+    id: "entity-ring-fence",
+    title: "Legal-entity ring fence",
+    question: "Can Entity B cover its hard obligation when Entity A has unused cash but transfers are denied?",
+    summary: "Two fictional legal entities with every source/use lane expressly allowed or denied.",
+    assumptions: [
+      "Cash and facility capacities are fictional USD millions held by their stated legal entities.",
+      "All cross-entity lanes are explicitly denied; no transfer permission is inferred from spare cash.",
+      "The B facility is a declared modeling input, not an authenticated commitment or executable draw.",
+    ],
+    decisionChecklist: {
+      supported: "Modeled B coverage and hard gap under the explicit within-entity eligibility rules.",
+      unavailable: "Legal transfer authority, available balances, facility draw rights and settlement timing.",
+      nextPanel: "Lane explanation and eligibility",
+    },
+    nextAnalysis: "Review each denied lane and source evidence before considering any separate intercompany transfer scenario.",
+    limits: ["Aggregate spare capacity is not transferable by default.", "No legal, treasury or provider permission is authenticated."],
+    variants: [
+      base(),
+      { id: "stress", title: "Entity B cash squeeze", changeSummary: ["Entity B cash capacity falls from 80 to 30.", "Its declared facility covers the remaining hard obligation."], expectedStatus: "optimal" },
+      { id: "failure", title: "Entity B funding gap", changeSummary: ["Entity B cash and facility capacities fall to 10 and 30.", "Entity A still has spare cash, but cross-entity lanes remain denied."], expectedStatus: "infeasible" },
+    ],
+  },
 ] as const;
 
 type SourceOverrides = Partial<Pick<ConfigurableSource, "assetClass" | "haircutPct" | "internality" | "legalEntity" | "tenorDays">>;
@@ -167,6 +214,13 @@ function allowed(pairs: readonly (readonly [string, string])[]) {
   return pairs.map(([sourceId, useId]) => ({
     sourceId, useId, status: "allowed" as const,
     note: "Explicit fictional demo eligibility.", provenance: "sim" as const,
+  }));
+}
+
+function denied(pairs: readonly (readonly [string, string])[]) {
+  return pairs.map(([sourceId, useId]) => ({
+    sourceId, useId, status: "denied" as const,
+    note: "Explicit fictional cross-entity transfer prohibition.", provenance: "sim" as const,
   }));
 }
 
@@ -228,6 +282,41 @@ function fundingCost(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id
   };
 }
 
+function collateralHaircut(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const haircut = variant === "base" ? 10 : variant === "stress" ? 40 : 70;
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("CASH", "Fictional available cash", 30, 10, { internality: "internal" }),
+      source("REPO", "Fictional collateral-backed repo", 100, 40, { assetClass: "Government securities", haircutPct: haircut, internality: "external" }),
+      source("FACILITY", "Fictional committed facility", 30, 100, { internality: "external", tenorDays: 30 }),
+    ],
+    uses: [use("PAYMENT", "Fictional payment obligation", 100), use("INVENTORY", "Fictional inventory obligation", 20)],
+    compatibility: allowed([["CASH", "PAYMENT"], ["CASH", "INVENTORY"], ["REPO", "PAYMENT"], ["REPO", "INVENTORY"], ["FACILITY", "PAYMENT"], ["FACILITY", "INVENTORY"]]),
+  };
+}
+
+function entityRingFence(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const bCash = variant === "base" ? 80 : variant === "stress" ? 30 : 10;
+  const bFacility = variant === "failure" ? 30 : 40;
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("A_CASH", "Fictional Entity A cash", 120, 10, { legalEntity: "Fictional Entity A", internality: "internal" }),
+      source("B_CASH", "Fictional Entity B cash", bCash, 15, { legalEntity: "Fictional Entity B", internality: "internal" }),
+      source("B_FACILITY", "Fictional Entity B facility", bFacility, 150, { legalEntity: "Fictional Entity B", internality: "external", tenorDays: 30 }),
+    ],
+    uses: [
+      use("A_PAYMENT", "Fictional Entity A payment", 40, { legalEntity: "Fictional Entity A" }),
+      use("B_PAYMENT", "Fictional Entity B payment", 70, { legalEntity: "Fictional Entity B" }),
+    ],
+    compatibility: [
+      ...allowed([["A_CASH", "A_PAYMENT"], ["B_CASH", "B_PAYMENT"], ["B_FACILITY", "B_PAYMENT"]]),
+      ...denied([["A_CASH", "B_PAYMENT"], ["B_CASH", "A_PAYMENT"], ["B_FACILITY", "A_PAYMENT"]]),
+    ],
+  };
+}
+
 /** Creates a new, opt-in browser workspace book. No demo is loaded implicitly. */
 export function createDemoConfiguration(packId: string, variantId: string, id = newId("cfg")): SourcesUsesConfiguration {
   const pack = DEMO_PACKS.find((entry) => entry.id === packId);
@@ -238,6 +327,8 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
     "repo-refinancing": repoRefinancing,
     "margin-call": marginCall,
     "funding-cost": fundingCost,
+    "collateral-haircut": collateralHaircut,
+    "entity-ring-fence": entityRingFence,
   };
   const build = builders[packId];
   if (!build) throw new Error("Unknown fictional demo pack or variant.");

@@ -509,6 +509,14 @@
       "baseline_blob": "f704589e60f1cc7f8beb69ebc1533a87f6a7dfb4"
     },
     {
+      "path": "src/lib/sourcesUsesCollateralDemoEvidence.test.ts",
+      "baseline_blob": "8c03c14b8b7c08a98309731c9eed79938964493b"
+    },
+    {
+      "path": "src/lib/sourcesUsesCollateralDemoEvidence.ts",
+      "baseline_blob": "62a1a4eed558762eaa42436d03c3adfaefc6be50"
+    },
+    {
       "path": "src/lib/sourcesUsesCollateralLane.test.ts",
       "baseline_blob": "65e3d8e70cadcc1965596c24ba88b2e6241e3036"
     },

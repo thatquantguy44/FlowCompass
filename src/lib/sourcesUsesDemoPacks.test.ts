@@ -6,10 +6,11 @@ import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./source
 import expectations from "./sourcesUsesDemoExpectations.json";
 
 describe("fictional SXU demo packs", () => {
-  it("offers four versioned use cases with base, stress and failure choices", () => {
+  it("offers six versioned use cases with base, stress and failure choices", () => {
     expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
     expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
       "daily-funding", "repo-refinancing", "margin-call", "funding-cost",
+      "collateral-haircut", "entity-ring-fence",
     ]);
     for (const pack of DEMO_PACKS) {
       expect(pack.question).toBeTruthy();
@@ -36,7 +37,7 @@ describe("fictional SXU demo packs", () => {
         expect(first.schemaVersion).toBe(1);
         expect([...first.sources, ...first.uses].every((row) => row.currency === "USD" && row.provenance === "sim" && row.tags.includes("SIM"))).toBe(true);
         expect(first.compatibility.length).toBeGreaterThan(0);
-        expect(first.compatibility.every((rule) => rule.status === "allowed" && rule.provenance === "sim")).toBe(true);
+        expect(first.compatibility.every((rule) => (rule.status === "allowed" || rule.status === "denied") && rule.provenance === "sim")).toBe(true);
         expect([...first.sources, ...first.uses].every((row) => (row.minimum ?? 0) === 0 && (row.lotSize ?? 0) === 0)).toBe(true);
         const request = await workspaceRequest(first, true);
         const repeated = await workspaceRequest(second, true);
@@ -93,6 +94,23 @@ describe("fictional SXU demo packs", () => {
     const costBase = createDemoConfiguration("funding-cost", "base");
     const costStress = createDemoConfiguration("funding-cost", "stress");
     expect(costStress.sources.find((source) => source.id === "REPO")?.costBps).toBeGreaterThan(costBase.sources.find((source) => source.id === "REPO")!.costBps);
+
+    const collateralBooks = (["base", "stress", "failure"] as const).map(variant => createDemoConfiguration("collateral-haircut", variant));
+    expect(collateralBooks.map(book => book.sources.find(source => source.id === "REPO")?.haircutPct)).toEqual([10, 40, 70]);
+    expect(collateralBooks.map(book => book.sources.find(source => source.id === "REPO")?.amount)).toEqual([100, 100, 100]);
+    expect(collateralBooks.every(book => book.compatibility.length === book.sources.length * book.uses.length && book.compatibility.every(rule => rule.status === "allowed"))).toBe(true);
+    expect(collateralBooks.map(book => book.sources.reduce((sum, source) => sum + source.amount * (1 - source.haircutPct / 100), 0))).toEqual([150, 120, 90]);
+
+    const ringBooks = (["base", "stress", "failure"] as const).map(variant => createDemoConfiguration("entity-ring-fence", variant));
+    for (const book of ringBooks) {
+      expect(book.compatibility).toHaveLength(book.sources.length * book.uses.length);
+      for (const source of book.sources) for (const useRow of book.uses) {
+        const [rule] = book.compatibility.filter(row => row.sourceId === source.id && row.useId === useRow.id);
+        expect(rule?.status).toBe(source.legalEntity === useRow.legalEntity ? "allowed" : "denied");
+      }
+    }
+    expect(ringBooks.map(book => book.sources.filter(source => source.legalEntity === "Fictional Entity B").reduce((sum, source) => sum + source.amount, 0))).toEqual([120, 70, 40]);
+    expect(ringBooks[2].sources.find(source => source.id === "A_CASH")!.amount - ringBooks[2].uses.find(useRow => useRow.id === "A_PAYMENT")!.amount).toBe(80);
   });
 
   it("rejects unknown pack and variant IDs", () => {
