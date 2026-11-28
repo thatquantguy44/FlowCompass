@@ -80,3 +80,28 @@ test("mismatched collateral identities fail closed, and edited books lose the ca
   await page.getByRole("switch", { name: /SIM ON/ }).click();
   await expect(panel).toHaveCount(0);
 });
+
+test("phone collateral tables allow keyboard inspection of the far columns", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  const panel = await loadCollateralBook(page, "stress");
+  await panel.getByRole("button", { name: "Load fictional collateral snapshot", exact: true }).click();
+  await panel.getByRole("button", { name: "Assess collateral" }).click();
+  await expect(panel.getByTestId("sxu-collateral-report")).toContainText("Selected draws exceed declared collateral support");
+
+  const sources = panel.getByRole("region", { name: "Scrollable collateral-backed sources" });
+  await expect(sources).toBeVisible();
+  expect(await sources.evaluate(element => element.scrollWidth - element.clientWidth)).toBeGreaterThan(0);
+  await sources.focus();
+  await expect(sources).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => sources.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+
+  await panel.getByText("Reconciled lot values", { exact: true }).click();
+  const lots = panel.getByRole("region", { name: "Scrollable collateral lot reconciliation" });
+  await expect(lots).toBeVisible();
+  expect(await lots.evaluate(element => element.scrollWidth - element.clientWidth)).toBeGreaterThan(0);
+  await lots.focus();
+  await expect(lots).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => lots.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+});

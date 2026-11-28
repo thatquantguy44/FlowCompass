@@ -83,6 +83,29 @@ test("SIM-off mode blocks fictional demo entry", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Fictional demo gallery" })).toHaveCount(0);
 });
 
+test("ring-fence failure directs users to its denied cross-entity eligibility", async ({ page }) => {
+  const gallery = await openGallery(page);
+  await gallery.getByRole("combobox", { name: "Demo pack" }).selectOption({ label: "Legal-entity ring fence" });
+  await expect(gallery.getByRole("region", { name: "Demo decision checklist" }))
+    .toContainText("Configuration sections → Compatibility tab");
+  await gallery.getByRole("radio", { name: /Failure scenario/ }).check();
+  await gallery.getByRole("button", { name: "Load selected scenario into workspace" }).click();
+  await expect(gallery).toHaveCount(0);
+
+  await page.getByRole("tablist", { name: "Configuration sections" })
+    .getByRole("tab", { name: /Compatibility/ }).click();
+  const deniedTransfer = page.getByRole("button", {
+    name: /Fictional Entity A cash to Fictional Entity B payment: denied\. Click to change\./,
+  });
+  await expect(deniedTransfer).toBeVisible();
+  await expect(deniedTransfer).toHaveText("denied");
+  await expect(page.getByRole("button", {
+    name: /Fictional Entity B cash to Fictional Entity A payment: denied\. Click to change\./,
+  })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Workspace funding solver" })
+    .getByTestId("sxu-workspace-result")).toHaveCount(0);
+});
+
 for (const { title: pack, id: packId } of [
   { title: "Daily funding allocation", id: "daily-funding" },
   { title: "Repo refinancing", id: "repo-refinancing" },

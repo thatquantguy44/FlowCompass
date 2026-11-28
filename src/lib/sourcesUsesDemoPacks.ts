@@ -175,9 +175,9 @@ export const DEMO_PACKS: readonly DemoPack[] = [
     decisionChecklist: {
       supported: "Modeled B coverage and hard gap under the explicit within-entity eligibility rules.",
       unavailable: "Legal transfer authority, available balances, facility draw rights and settlement timing.",
-      nextPanel: "Lane explanation and eligibility",
+      nextPanel: "Configuration sections → Compatibility tab",
     },
-    nextAnalysis: "Review each denied lane and source evidence before considering any separate intercompany transfer scenario.",
+    nextAnalysis: "Inspect the denied Entity A cash → Entity B payment lane before considering a separate intercompany transfer scenario; legal permission and source evidence remain unverified.",
     limits: ["Aggregate spare capacity is not transferable by default.", "No legal, treasury or provider permission is authenticated."],
     variants: [
       base(),

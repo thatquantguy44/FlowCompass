@@ -125,8 +125,9 @@ longer offers its canned evidence.
   canned collateral snapshot.
 - **Entity ring fence:** The demo supplies book eligibility rules, not legal
   approval or a source-evidence packet. The denied cross-entity lanes remain
-  denied in all three variants; a separate approved transfer case would need
-  its own authority, timing and evidence contract.
+  denied in all three variants. After loading, the Compatibility tab shows
+  the explicit blocked `A_CASH` → `B_PAYMENT` lane; a separate approved
+  transfer case would need its own authority, timing and evidence contract.
 
 The **Preflight source file** entry provides an offline, versioned path from a
 fictional production-shaped packet to the existing book and `sxu-context/1`
@@ -221,6 +222,9 @@ matching baseline files and never creates a missing path.
 - Collateral base and stress snapshots bind to unchanged pinned books; missing
   commitment evidence withholds support. The ring-fence failure retains its
   hard gap and denied cross-entity lanes despite Entity A's spare cash.
+  Its gallery next step names the Compatibility tab, and the loaded failure
+  book exposes the blocked cross-entity lane there. Collateral report tables
+  remain keyboard scrollable at 320px width.
 - A replay bundle retains exact unit and input/result identities, rejects
   tampering and unsupported source books, and loads only inputs for a fresh run.
 - Source-map preflight rejects invalid units, clocks, eligibility, identities
