@@ -56,7 +56,9 @@ the exact mapping, new local verification and publication status.
 The planning-only [trusted source-adapter conformance specification](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md)
 defines the evidence and fail-closed requirements a future adapter must meet
 before it can change an origin or trust claim. It neither adds live ingestion
-nor changes this FC-001 boundary.
+nor changes this FC-001 boundary. Its [decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md)
+uses a configurable, interchangeable `Owner 1` review slot rather than a
+production authority or implementation assignment.
 
 ## Dependencies and ownership
 

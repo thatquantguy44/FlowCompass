@@ -8,18 +8,27 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** [PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) remains merged into `main` at `39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`. Its reviewed 195-path collateral and ring-fence increment was promoted through [QuantMeridian PR #255](https://github.com/thatquantguy44/QuantMeridian/pull/255), merged at `5c00a33e8374f441a7dcfc8dd62a23d08e185c51`. This records an integration result, not real-data admission, a funding action, collateral reservation, legal-transfer authority, deployment, or production approval.
-- **Work performed:** Reconciled the completed QuantMeridian promotion and drafted [trusted source-adapter conformance requirements](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md). The planning-only profile defines the required identity, unit/scale, timing, lineage, reconciliation, legal-permission, rejection, and audit boundaries before a future adapter can change a trust claim. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, or terminal integration changed.
-- **Stopping point:** The new conformance requirements need review and explicit owner assignments for trust anchors, freshness, authority sources, retention, collateral scale, and rejection visibility. Do not implement a connector, mark a packet trusted, or infer operational authority from this draft.
-- **Highest priority:** Review trusted source-adapter conformance requirements
-- **Next pickup:** Review `docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md`, resolve its six open questions with FlowCompass, QuantMeridian security/integration, and legal/operations owners, then scope a separate versioned profile and fictional conformance-vector candidate. Keep provider connectivity, credentials, production admission, and deployment in QuantMeridian's separately approved boundary.
-- **Verification:** GitHub metadata confirms QuantMeridian PR #255 is merged with the recorded merge commit. Documentation links and anchors passed for 117 Markdown files; `git diff --check` passed. The prior FlowCompass focused browser UAT passed 16/16 for unchanged code; runtime suites were not rerun for this documentation-only work. Remote CI, live provider verification, physical-device/accessibility coverage, and production use remain unverified.
+- **Work performed:** Added [the trusted source-adapter decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md) and aligned the conformance requirements with a configurable, interchangeable generic `Owner 1` slot. Each of the six planning decisions now has a required capability, minimum non-secret evidence, explicit initial `UNASSIGNED` state, and linked requirements. `Owner 1` is not a person, organization, credential, provider account, production operator, trust claim, or approval. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, or terminal integration changed.
+- **Stopping point:** Every `Owner 1` route remains `UNASSIGNED`. The matrix is a planning artifact only; do not construe its generic routing labels as real-world authority or use it to build, connect, or admit a trusted adapter.
+- **Highest priority:** Review and configure `Owner 1` decision routes
+- **Next pickup:** Review each matrix row, record a non-secret capability/evidence/state configuration for `Owner 1`, and resolve the three matrix open questions plus the six conformance open questions. Only then scope a separate versioned profile and fictional conformance-vector candidate.
+- **Verification:** Documentation links and anchors passed for 118 Markdown files; the staged handoff check passed; full reachable handoff history passed (48 commits, 31 checkpoints, 10 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; the prior focused browser UAT remains evidence for unchanged code only. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
-1. **Review trusted source-adapter conformance requirements** — Assign the trust, freshness, authority, retention, collateral-scale, and rejection-policy decisions in [the planning specification](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md) before any adapter implementation.
-2. **Scope a versioned conformance-profile candidate** — After the requirements receive their required sign-offs, define its profile/schema boundary and fictional positive/negative vectors; keep connectors, credentials, operational storage, and deployment in QuantMeridian.
+1. **Review and configure `Owner 1` decision routes** — For each row in [the planning decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md), record the capability, non-secret evidence reference, and explicit state without naming a production authority.
+2. **Scope a versioned conformance-profile candidate** — After every `Owner 1` route is explicitly accepted, define its profile/schema boundary and fictional positive/negative vectors; keep connectors, credentials, operational storage, and deployment outside this planning branch.
 
 ## Checkpoints
+
+### 2026-11-29T22:29:01Z — Add configurable Owner 1 decision routing
+
+- **Project status:** [PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) remains merged into `main` at `39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`. Its reviewed 195-path collateral and ring-fence increment was promoted through [QuantMeridian PR #255](https://github.com/thatquantguy44/QuantMeridian/pull/255), merged at `5c00a33e8374f441a7dcfc8dd62a23d08e185c51`. This records an integration result, not real-data admission, a funding action, collateral reservation, legal-transfer authority, deployment, or production approval.
+- **Work performed:** Added [the trusted source-adapter decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md) and aligned the conformance requirements with a configurable, interchangeable generic `Owner 1` slot. Each of the six planning decisions now has a required capability, minimum non-secret evidence, explicit initial `UNASSIGNED` state, and linked requirements. `Owner 1` is not a person, organization, credential, provider account, production operator, trust claim, or approval. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, or terminal integration changed.
+- **Stopping point:** Every `Owner 1` route remains `UNASSIGNED`. The matrix is a planning artifact only; do not construe its generic routing labels as real-world authority or use it to build, connect, or admit a trusted adapter.
+- **Highest priority:** Review and configure `Owner 1` decision routes
+- **Next pickup:** Review each matrix row, record a non-secret capability/evidence/state configuration for `Owner 1`, and resolve the three matrix open questions plus the six conformance open questions. Only then scope a separate versioned profile and fictional conformance-vector candidate.
+- **Verification:** Documentation links and anchors passed for 118 Markdown files; the staged handoff check passed; full reachable handoff history passed (48 commits, 31 checkpoints, 10 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; the prior focused browser UAT remains evidence for unchanged code only. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-29T22:02:25Z — Reconcile promotion and specify trusted adapter requirements
 
@@ -308,8 +317,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "f2c343acc76e92f2fe779731c945799b94d3af62",
+  "prior_head": "5575e19851ffcbadc07f61379dbbfd0be052c2a1",
   "recent_commits": [
+    {
+      "sha": "5575e19851ffcbadc07f61379dbbfd0be052c2a1",
+      "subject": "docs(sxu): specify trusted adapter conformance"
+    },
     {
       "sha": "f2c343acc76e92f2fe779731c945799b94d3af62",
       "subject": "docs: record owner approval of PR 10 UAT"
@@ -325,19 +338,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11",
       "subject": "fix(sxu): finish ring-fence and collateral demo access"
-    },
-    {
-      "sha": "f2ec5e468b10a5f532b984d5731bf5069d86c54b",
-      "subject": "feat(sxu): add collateral and entity use cases"
     }
   ],
   "changed_paths": [
     "docs/SPEC.md",
-    "docs/SXU_DEMO_PACKS.md",
-    "docs/SXU_SOURCE_MAP.md",
-    "docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md"
+    "docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md",
+    "docs/TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md"
   ],
-  "project_digest": "sha256:242c16e6fe0a75024b24248bbb62cbdacd00eca35e5bd6de86fbc9180f438055",
-  "reviewed_digest": "acdaf8630fb39086692a91674a58c1a1febf91b7c62b4173b424b71302718f62"
+  "project_digest": "sha256:7a6f9cb790b50a24d33b7335434f37ef36d06abd5b42034caea71e127e29746a",
+  "reviewed_digest": "a16931748b7aee7bc109181057ba34fb4d5a03b7e7b57796f7b28b9c6b8fa87c"
 }
 <!-- handoff:generated:end -->

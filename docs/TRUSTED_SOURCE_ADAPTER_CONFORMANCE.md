@@ -42,12 +42,14 @@ transfer, reserve collateral, execute a transaction, or deploy a connector.
   `sxu-source-map/1` behavior, or the current `sxu-collateral/1` schema.
 - Interpreting absent, incomplete, or conflicting records as trusted evidence.
 
-FlowCompass owns the portable profile, its future fictional conformance
-fixtures, and mapper-facing acceptance tests. QuantMeridian owns connector
-runtime, authenticated sessions, credential and authorization enforcement,
-provider-specific policy, durable operational storage, deployment, and any
-decision to admit an adapter output. Neither repository may infer the other
-boundary from a successful local preflight.
+The FlowCompass portable-profile boundary and the future QuantMeridian runtime
+boundary remain separate functional responsibilities. This draft does not
+assign a named person, team, provider, or production operator to either
+boundary. Review routing uses the configurable, interchangeable `Owner 1`
+slot in the [decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md): a
+slot assignment coordinates review only and cannot itself authenticate an
+input, authorize an action, or approve production use. Neither boundary may
+infer the other from a successful local preflight.
 
 ## Existing contract boundary
 
@@ -80,6 +82,7 @@ and valuation basis.
 | TSA-REQ-008 | Must | Validation must be all-or-nothing for trusted admission: unknown fields, duplicate keys, unsupported profile/schema versions, missing required evidence, inconsistent hashes, or any failed binding cannot silently load a trusted workspace. | Negative vectors show path- or assertion-level findings and leave the existing workspace and evidence state unchanged. |
 | TSA-REQ-009 | Must | A successful normalization must retain a non-secret audit receipt containing profile/adapter versions, verified connector binding, source retrieval references/digests, normalized configuration/context hashes, validation result, and rejection warnings. | A reviewer can reproduce the receipt from fictional fixtures and detect a changed source packet, configuration, or context hash. |
 | TSA-REQ-010 | Should | A future profile must define a stable, non-secret rejection-code taxonomy for identity, authority, unit, clock, lineage, reconciliation, and permission failures. | Each negative conformance vector has one primary code and a human-readable, non-sensitive explanation. |
+| TSA-REQ-011 | Must | Each review gate must use a non-secret, configurable routing record whose initial generic slot is `Owner 1`. The slot may be reassigned per gate without changing validation behavior, and assignment alone cannot admit trusted input or grant operational authority. | A fictional review record can reassign `Owner 1` while retaining its gate, capability, evidence reference, and explicit pending/accepted/rejected state; an absent or assignment-only record remains unapproved. |
 
 ## Non-functional requirements
 
@@ -90,6 +93,7 @@ and valuation basis.
 | TSA-NFR-003 | Must | Any failure to verify trust, freshness, authority, or lineage must be visible and fail closed; no prior trusted result may be reused as current. | Browser and unit tests exercise failure/reload paths with no trusted allocation or support claim. |
 | TSA-NFR-004 | Should | The profile must state supported record-count, payload-size, and timing limits by reference to the existing SXU service, without claiming unmeasured connector latency or capacity. | Profile review identifies inherited limits and marks connector SLOs as unresolved until measured. |
 | TSA-NFR-005 | Must | Backward compatibility is explicit: existing `sxu-source-map/1`, demo packs, and untrusted manual inputs retain their current untrusted behavior unless a separately reviewed versioned profile is selected. | Compatibility tests show no silent promotion of existing provenance or reconciliation labels. |
+| TSA-NFR-006 | Must | Review routing is portable and interchangeable: it stores only generic slot identifiers, required capabilities, decision state, and non-secret evidence references. It must not embed a person, credential, provider account, or production organization as an authority. | Matrix review confirms every gate defaults to `Owner 1`, can be reassigned without a schema or mapper change, and lacks a claim of production authority. |
 
 ## Data and dependency requirements
 
@@ -120,22 +124,34 @@ and valuation basis.
 - A future profile/schema or mapper revision requires explicit version
   negotiation and conformance evidence. Silent fallback is prohibited.
 
-## Stakeholders and required sign-offs
+## Configurable review routing
 
-| Decision | Required owner |
-| --- | --- |
-| Portable profile, fictional vectors, and fail-closed mapper behavior | FlowCompass code and contract reviewer |
-| Trust-anchor method, connector identity, authorization scope, and secret handling | QuantMeridian security/integration owner |
-| Legal entity, transfer, collateral, reuse, delivery, facility, and intercompany authority semantics | Appropriate legal/operations authority |
-| Production admission, deployment, and ongoing monitoring | QuantMeridian release owner |
+The planning draft uses one generic, interchangeable review slot named
+`Owner 1`. It is a configurable label, not a person, organization, credential,
+provider account, or production authority. A reviewer may configure a distinct
+`Owner 1` assignment for each gate, provided the record identifies the
+required capability and evidence reference. Reassignment does not alter the
+profile, mapper, validation result, or any prior decision state; an absent,
+pending, or assignment-only record is not approval.
+
+| Decision gate | Default route | Required review capability |
+| --- | --- | --- |
+| Portable profile, fictional vectors, and fail-closed mapper behavior | `Owner 1` | Contract and mapper review |
+| Trust-anchor method, connector identity, authorization scope, and secret handling | `Owner 1` | Trust-boundary and security review |
+| Legal entity, transfer, collateral, reuse, delivery, facility, and intercompany semantics | `Owner 1` | Applicable policy and operational review |
+| Any future admission, deployment, or monitoring proposal | `Owner 1` | Separately approved release review; not authorized by this draft |
+
+The [decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md) defines the
+six required routing records and what they must contain. It does not create an
+integration, assign a real-world authority, or make a production decision.
 
 ## Open Questions
 
 1. Which approved trust mechanism supplies the non-secret connector/session
    binding: signed attestation, workload identity, mTLS-bound retrieval, or a
    different reviewed control?
-2. What freshness thresholds apply by claim type, and who owns exceptions or
-   historical/replay use?
+2. What freshness thresholds apply by claim type, and which configured
+   `Owner 1` review capability decides exceptions or historical/replay use?
 3. Which authority is canonical for legal-entity aliases and for each transfer,
    collateral, reuse, delivery, and facility permission?
 4. Which canonicalization and retention rules permit reproducible digests
@@ -148,7 +164,8 @@ and valuation basis.
 ## Acceptance Criteria
 
 - **TSA-AC-001:** Review accepts the in-scope/out-of-scope boundary and assigns
-  owners for every open question before implementation begins.
+  configurable `Owner 1` routing records and required capabilities for every
+  open question before implementation begins.
 - **TSA-AC-002:** A subsequent versioned profile maps each TSA-REQ and TSA-NFR
   to fictional positive and negative vectors, including identity, unit, clock,
   lineage, reconciliation, legal-permission, and collateral-scale failures.
