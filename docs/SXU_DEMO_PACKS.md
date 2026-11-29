@@ -1,11 +1,17 @@
 # SXU fictional demo packs and guided comparisons
 
-**Scope:** FlowCompass follow-up after the accepted current-state UAT candidate.
-This work adds reproducible fictional workspace books and a guided comparison
-of their verified service solves. It does not change optimization rules,
-versioned solve contracts, or QuantMeridian integration. The evidence follow-up
-edits three existing paths listed in the 171-file portable manifest; manifest
-membership and promotion remain unchanged.
+**Scope:** The original FlowCompass follow-up established four reproducible
+fictional workspace packs and a guided comparison. This branch adds two more
+packs and a collateral evidence walkthrough. It does not change optimization
+rules, versioned solve contracts, or QuantMeridian integration. The new helper
+and test expand the portable manifest from 193 to 195 paths; the earlier
+171-path and 193-path checkpoints remain historical and no new source revision
+has been promoted to QuantMeridian.
+
+The current gallery candidate extends the original four packs with collateral
+haircut pressure and legal-entity ring fencing. These are further fictional
+use cases under the same verified continuous LP and explicit-load boundary;
+they do not establish real collateral support or legal transfer authority.
 
 ## Use cases
 
@@ -20,6 +26,24 @@ create an empty book with no inferred eligibility or market data.
 | Repo refinancing | How does loss of a repo source change eligible funding coverage? | Source capacity and replacement funding. | Contractual maturity, renewal terms, counterparty, and available capacity. |
 | Margin-call coverage | Does the modeled book cover a larger margin obligation? | Obligation amount and any hard funding gap. | Payment deadline, source availability, cutoff, and calendar evidence before a timely-coverage claim. |
 | Funding-cost review | How do declared source rates change the verified proposed allocation and annual modeled cost? | Source-cost assumptions and verified comparison. | A comparable current plan, movement fee, dated firm terms, and qualified benchmark before a savings claim. |
+| Collateral haircut pressure | How does a higher declared repo haircut affect delivered coverage and facility substitution? | Nominal draw versus haircut-adjusted coverage, the facility's modeled use, and a hard gap. | Identified lots, ownership, encumbrance, existing commitments, eligibility, reuse and delivery rights, valuation and haircut evidence. |
+| Legal-entity ring fence | Can Entity B fund its hard obligation when Entity A has spare cash but transfers are denied? | Explicit within-entity eligibility and the B facility; a B hard gap despite aggregate spare cash. | Entity balances, facility commitment and draw rights, legal transfer approval, settlement timing and permission-bound lane evidence. |
+
+For the **collateral haircut** pack, the base book has a 10% repo haircut and
+modeled hard-use coverage. The stress book raises that declared haircut to 40%
+while cash and facility capacities stay fixed; a fresh verified solve can use
+the facility to replace lost delivered repo coverage. The hard-gap book raises
+the haircut to 70% and is infeasible. A verified amount allocation says nothing
+about whether a specific lot can support the repo draw. The separate collateral
+assessment needs an explicit snapshot; it makes no pledge or reservation.
+
+For the **entity ring-fence** pack, base and stress books cover hard obligations
+using only expressly allowed lanes within each fictional legal entity. The
+stress book reduces Entity B cash from 80 to 30, making its declared facility
+more important. In the hard-gap book B cash is 10 and its facility is 30; B's
+obligation is uncovered even though A has spare cash. Every cross-entity lane
+is expressly denied in the book. Neither spare cash nor a user-edited rule
+proves permission to transfer funds across entities.
 
 The gallery uses the workspace's verified continuous LP service. The browser
 Synthetic PoC has a different objective and can return a different allocation;
@@ -31,13 +55,17 @@ the model's numerical and contract rules, not the origin of supplied data.
 1. Pack and variant IDs, assumptions, changed inputs, and expected solve
    statuses are versioned. The [pinned expectations](../src/lib/sourcesUsesDemoExpectations.json)
    record every configuration/request hash and the observed service status,
-   coverage, demand, annual source cost, or hard gap for all twelve books.
-   Deliberate case-input changes require a demo-pack version bump and reviewed
-   replacement expectations. Loading makes a fresh editable copy; it never
+   coverage, demand, annual source cost, or hard gap for all eighteen books.
+   Deliberate changes to an existing case's inputs require a demo-pack version
+   bump and reviewed replacement expectations. The two new pack IDs are
+   append-only; existing v1 case inputs and replay identities stay unchanged.
+   Loading makes a fresh editable copy; it never
    overwrites an existing book or happens automatically.
 2. Every source, use, and explicit compatibility rule in a pack carries SIM
-   provenance. Each book uses one currency and native units, and every allowed
-   source-to-use pair is stated rather than inferred.
+   provenance. Every book uses one currency; gallery amounts are labeled as
+   fictional USD millions. Every allowed or denied source-to-use pair needed by
+   a case is stated rather than inferred. The gallery scale is not silently
+   converted to the source-map contract's individual native USD.
 3. The guided run solves the selected base and variant separately. It shows
    their statuses and request identities, and computes coverage or cost deltas
    only when both results are optimal and independently verified. A failed,
@@ -85,6 +113,21 @@ longer offers its canned evidence.
   gross savings in both; movement cost and net modeled savings are unavailable
   when the fee is missing. Neither result is realized savings or qualified
   benchmark attribution.
+- **Collateral haircut:** An unchanged base or stress book can opt into a
+  fictional lot snapshot in Collateral availability. A complete example
+  declares lot value, an existing stress-case pledge, eligibility, reuse and
+  delivery; an incomplete example leaves commitment evidence missing and
+  withholds a support claim. The panel re-solves and assesses the supplied
+  snapshot only after an explicit action. Its SIM labels and claimed
+  reconciliation do not authenticate origin, confirm all external claims, or
+  reserve collateral. The canned collateral values use the gallery books'
+  fictional USD-million scale. Edited books and the infeasible variant have no
+  canned collateral snapshot.
+- **Entity ring fence:** The demo supplies book eligibility rules, not legal
+  approval or a source-evidence packet. The denied cross-entity lanes remain
+  denied in all three variants. After loading, the Compatibility tab shows
+  the explicit blocked `A_CASH` → `B_PAYMENT` lane; a separate approved
+  transfer case would need its own authority, timing and evidence contract.
 
 The **Preflight source file** entry provides an offline, versioned path from a
 fictional production-shaped packet to the existing book and `sxu-context/1`
@@ -116,15 +159,52 @@ none of these facts for a user's book. A supplied `provider` or `RECONCILED`
 label is not authenticated origin. Trusted adapters and operational review
 belong to QuantMeridian's separate integration boundary.
 
+The collateral use case additionally needs stable lot and claim IDs across
+COLL/IBAL/SXU, a common as-of and valuation basis, complete existing
+commitments, documented ownership/encumbrance, and independently governed
+eligibility, reuse and delivery rights. A complete-looking fictional snapshot
+cannot establish that an actual lot is free or reserved. The current
+`sxu-collateral/1` snapshot has `currency` but no amount-unit or scale field;
+`USD` alone does not distinguish native dollars from USD millions. A future
+production adapter or reviewed contract must bind and validate the snapshot
+scale against its book and reject missing or ambiguous units before a support
+claim. The ring-fence case
+needs authoritative legal-entity identity, effective transfer permissions,
+facility commitment and draw rights, approved intercompany terms and timing.
+No adapter may turn an absent or denied lane into an allowed transfer because
+another entity has spare capacity. Both cases keep unknown or conflicting
+evidence visible and require separate operational review before an action.
+
 The present service solves a single-currency continuous LP with at most 50
 sources, 50 uses, and 20 tiers, a 512 KiB request body, and a 20-second
 deadline. Positive minimum tickets and lot sizes require a separate model
 capability. The packs stay inside these limits; expanding them requires its
 own measured and reviewed change. See the [service contract and limits](../services/sources_uses_api/README.md#model-and-limits).
 
+## Later portable transfer
+
+The 195-path manifest adds
+`src/lib/sourcesUsesCollateralDemoEvidence.ts` and
+`src/lib/sourcesUsesCollateralDemoEvidence.test.ts`. Their first source blobs
+are `62a1a4eed558762eaa42436d03c3adfaefc6be50` and
+`8c03c14b8b7c08a98309731c9eed79938964493b`, respectively. The current
+QuantMeridian target has the earlier 193 paths and neither file; an immediate
+`port-sxu` export correctly reports `TARGET_MISSING` and stops. This branch
+does not transfer either file or change the terminal.
+
+For a later reviewed promotion, pin the exact FlowCompass source commit and
+start from a clean QuantMeridian target branch. Confirm both target paths are
+absent, then stage only these exact first source blobs at those paths, without
+overwriting an existing file. Compare each staged file's Git blob hash to the
+manifest baseline above and review the staged diff. Only then run `port-sxu`
+export dry-run and apply; any other missing or divergent target path remains a
+stop. Run QuantMeridian's full promotion gate on the resulting commit. This
+manual first-path stage is needed because the port helper deliberately updates
+matching baseline files and never creates a missing path.
+
 ## Acceptance checks
 
-- All twelve books pass configuration and request validation, are explicitly
+- All eighteen books pass configuration and request validation, are explicitly
   SIM, and match the pinned hashes and expected outcomes through the local
   service. Hard-gap cases expose no stale allocation.
 - Browser checks cover opening the gallery, choosing a pack and scenario,
@@ -139,6 +219,12 @@ own measured and reviewed change. See the [service contract and limits](../servi
   qualified benchmark.
 - Daily-funding dated cases remain bound to the exact base or stress book;
   partial or mismatched evidence cannot produce a qualified balance claim.
+- Collateral base and stress snapshots bind to unchanged pinned books; missing
+  commitment evidence withholds support. The ring-fence failure retains its
+  hard gap and denied cross-entity lanes despite Entity A's spare cash.
+  Its gallery next step names the Compatibility tab, and the loaded failure
+  book exposes the blocked cross-entity lane there. Collateral report tables
+  remain keyboard scrollable at 320px width.
 - A replay bundle retains exact unit and input/result identities, rejects
   tampering and unsupported source books, and loads only inputs for a fresh run.
 - Source-map preflight rejects invalid units, clocks, eligibility, identities

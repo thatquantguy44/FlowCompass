@@ -86,17 +86,27 @@ The documentation library is at `/guides`, with full-page readers at
 `/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
 **Browse guides** button still opens its workspace templates.
 
-In the workspace, **Explore fictional demos** opens four opt-in SXU use-case
+In the workspace, **Explore fictional demos** opens six opt-in SXU use-case
 packs. Each has base, stress, and hard-gap examples and a guided comparison
 using the verified local service. Loading a pack makes a separate editable SIM
 book; workspace templates still start empty. The [demo scope and data
 boundaries](docs/SXU_DEMO_PACKS.md) describe what each result can establish.
+The added collateral-haircut case shows modeled repo coverage and facility
+substitution; the legal-entity ring-fence case keeps cross-entity lanes
+explicitly denied even when another entity has spare cash. All amounts in the
+gallery are fictional USD millions. Neither case proves collateral rights,
+facility commitments or legal transfer approval.
 
 Matching daily-funding, repo, margin, and funding-cost books also offer opt-in
 fictional evidence examples in their existing analysis panels. Daily funding,
 repo, and margin include populated, incomplete, and mismatched cases; cost has
 declared and missing movement-fee cases. They show when a balance, rollover,
 timing, or cost claim is unavailable.
+An unchanged collateral-haircut base or stress book can also load opt-in
+fictional lot and commitment snapshots for a separate collateral assessment;
+missing commitment evidence withholds support. The assessment does not reserve
+a lot or authenticate its origin.
+
 **Preflight source file** checks a versioned offline source export before
 loading a browser copy; the [source-map contract](docs/SXU_SOURCE_MAP.md)
 defines required units, identities, clocks, eligibility, and limits. Neither
