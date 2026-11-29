@@ -82,3 +82,6 @@ native unit declaration; it does not upgrade the supplied origin claim.
   and SIM-off protection before loading a local workspace copy.
 - Any future source adapter must prove its own identity, timing, lineage,
   permissions, freshness and reconciliation before changing an origin claim.
+  The planning-only [trusted source-adapter conformance specification](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md)
+  defines those future requirements; it does not alter `sxu-source-map/1` or
+  authenticate a current packet.

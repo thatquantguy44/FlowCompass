@@ -7,19 +7,28 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) is merged into `main` at `39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`, with reviewed implementation head `e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11`. The owner explicitly replied `Approve` after reviewing the fictional collateral and ring-fence UAT criteria. This accepts the six-pack, eighteen-book, 195-path FlowCompass increment for UAT; QuantMeridian has not received this increment.
-- **Work performed:** Recorded the explicit owner decision and linked it to the focused UAT evidence and exact merged FlowCompass revision. This is a documentation-only checkpoint; no model, service, contract, fixture, manifest membership, or target-repository file changed.
-- **Stopping point:** The FlowCompass review gate is complete. Do not call the increment integrated, production-ready, or executable: a QuantMeridian promotion must still use an exact source pin, the two-path first-transfer procedure, a clean target commit, its full gate, and independent review.
-- **Highest priority:** Promote reviewed use-case increment to QuantMeridian
-- **Next pickup:** Create a clean QuantMeridian promotion branch from its current target, pin FlowCompass `39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`, confirm and stage the two absent paths at their documented baseline blobs, review the resulting diff, then run the dry-run, apply, full target gate, and independent review. Trusted production-adapter design remains separate work.
-- **Verification:** The focused real-service browser command `PLAYWRIGHT_BROWSERS_PATH=/tmp/flowcompass-playwright npm run test:e2e -- tests/e2e/sxu-collateral-demo.spec.ts tests/e2e/sxu-demo-gallery.spec.ts` passed 16/16 on `main`. It covered base, stress, incomplete, identity-mismatch, SIM-off, ring-fence, keyboard, and 320px table scenarios. A live review additionally observed a supported base collateral assessment and the two explicit cross-entity denials in Compatibility. Historical full-suite and review evidence is carried only for unchanged inputs/contracts. Hosted CI, physical devices, screen readers, Safari/Firefox, live providers, target promotion, and production remain unverified.
+- **Project status:** [PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) remains merged into `main` at `39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`. Its reviewed 195-path collateral and ring-fence increment was promoted through [QuantMeridian PR #255](https://github.com/thatquantguy44/QuantMeridian/pull/255), merged at `5c00a33e8374f441a7dcfc8dd62a23d08e185c51`. This records an integration result, not real-data admission, a funding action, collateral reservation, legal-transfer authority, deployment, or production approval.
+- **Work performed:** Reconciled the completed QuantMeridian promotion and drafted [trusted source-adapter conformance requirements](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md). The planning-only profile defines the required identity, unit/scale, timing, lineage, reconciliation, legal-permission, rejection, and audit boundaries before a future adapter can change a trust claim. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, or terminal integration changed.
+- **Stopping point:** The new conformance requirements need review and explicit owner assignments for trust anchors, freshness, authority sources, retention, collateral scale, and rejection visibility. Do not implement a connector, mark a packet trusted, or infer operational authority from this draft.
+- **Highest priority:** Review trusted source-adapter conformance requirements
+- **Next pickup:** Review `docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md`, resolve its six open questions with FlowCompass, QuantMeridian security/integration, and legal/operations owners, then scope a separate versioned profile and fictional conformance-vector candidate. Keep provider connectivity, credentials, production admission, and deployment in QuantMeridian's separately approved boundary.
+- **Verification:** GitHub metadata confirms QuantMeridian PR #255 is merged with the recorded merge commit. Documentation links and anchors passed for 117 Markdown files; `git diff --check` passed. The prior FlowCompass focused browser UAT passed 16/16 for unchanged code; runtime suites were not rerun for this documentation-only work. Remote CI, live provider verification, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
-1. **Promote reviewed use-case increment to QuantMeridian** — Pin the accepted FlowCompass `main` revision, stage the two first-time manifest paths exactly as documented, adapt any terminal boundary, and run the full clean-commit gate and review.
-2. **Specify trusted source-adapter conformance** — Define authenticated origin, access, units and scale, clocks, reconciliation, legal permissions, rejection and durable lineage for future approved data.
+1. **Review trusted source-adapter conformance requirements** — Assign the trust, freshness, authority, retention, collateral-scale, and rejection-policy decisions in [the planning specification](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md) before any adapter implementation.
+2. **Scope a versioned conformance-profile candidate** — After the requirements receive their required sign-offs, define its profile/schema boundary and fictional positive/negative vectors; keep connectors, credentials, operational storage, and deployment in QuantMeridian.
 
 ## Checkpoints
+
+### 2026-11-29T22:02:25Z — Reconcile promotion and specify trusted adapter requirements
+
+- **Project status:** [PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) remains merged into `main` at `39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`. Its reviewed 195-path collateral and ring-fence increment was promoted through [QuantMeridian PR #255](https://github.com/thatquantguy44/QuantMeridian/pull/255), merged at `5c00a33e8374f441a7dcfc8dd62a23d08e185c51`. This records an integration result, not real-data admission, a funding action, collateral reservation, legal-transfer authority, deployment, or production approval.
+- **Work performed:** Reconciled the completed QuantMeridian promotion and drafted [trusted source-adapter conformance requirements](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md). The planning-only profile defines the required identity, unit/scale, timing, lineage, reconciliation, legal-permission, rejection, and audit boundaries before a future adapter can change a trust claim. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, or terminal integration changed.
+- **Stopping point:** The new conformance requirements need review and explicit owner assignments for trust anchors, freshness, authority sources, retention, collateral scale, and rejection visibility. Do not implement a connector, mark a packet trusted, or infer operational authority from this draft.
+- **Highest priority:** Review trusted source-adapter conformance requirements
+- **Next pickup:** Review `docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md`, resolve its six open questions with FlowCompass, QuantMeridian security/integration, and legal/operations owners, then scope a separate versioned profile and fictional conformance-vector candidate. Keep provider connectivity, credentials, production admission, and deployment in QuantMeridian's separately approved boundary.
+- **Verification:** GitHub metadata confirms QuantMeridian PR #255 is merged with the recorded merge commit. Documentation links and anchors passed for 117 Markdown files; `git diff --check` passed. The prior FlowCompass focused browser UAT passed 16/16 for unchanged code; runtime suites were not rerun for this documentation-only work. Remote CI, live provider verification, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-29T18:59:43Z — Record owner approval of PR #10 UAT
 
@@ -299,8 +308,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "39d63ec1db1d5a8d78986ee6b05ec3b706898ebc",
+  "prior_head": "f2c343acc76e92f2fe779731c945799b94d3af62",
   "recent_commits": [
+    {
+      "sha": "f2c343acc76e92f2fe779731c945799b94d3af62",
+      "subject": "docs: record owner approval of PR 10 UAT"
+    },
     {
       "sha": "39d63ec1db1d5a8d78986ee6b05ec3b706898ebc",
       "subject": "Merge pull request #10 from thatquantguy44/codex/sxu-collateral-ringfence-use-cases"
@@ -316,16 +329,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "f2ec5e468b10a5f532b984d5731bf5069d86c54b",
       "subject": "feat(sxu): add collateral and entity use cases"
-    },
-    {
-      "sha": "128a194958831805942b014b41e1602f69cc3fd9",
-      "subject": "docs: correct FlowCompass PR 9 merge status"
     }
   ],
   "changed_paths": [
-    "docs/SXU_DEMO_PACKS.md"
+    "docs/SPEC.md",
+    "docs/SXU_DEMO_PACKS.md",
+    "docs/SXU_SOURCE_MAP.md",
+    "docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md"
   ],
-  "project_digest": "sha256:a6b55bd91aea5bff8ce3f2b45c104228d348bcf3e2316fa2c87573f325bae335",
-  "reviewed_digest": "c7fcf0516e26d08a517d4ff6316f6dd69b004305eb8df5adbfd0088012afaea2"
+  "project_digest": "sha256:242c16e6fe0a75024b24248bbb62cbdacd00eca35e5bd6de86fbc9180f438055",
+  "reviewed_digest": "acdaf8630fb39086692a91674a58c1a1febf91b7c62b4173b424b71302718f62"
 }
 <!-- handoff:generated:end -->
