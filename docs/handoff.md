@@ -7,20 +7,29 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** FlowCompass draft PR #10 carries the six-pack, eighteen-book fictional use-case candidate and 195-path portable manifest on `codex/sxu-collateral-ringfence-use-cases`. The two requested guide and phone-keyboard finishing slices are locally verified on that branch. QuantMeridian `origin/main` contains merged PR #251 for the preceding 193-path transfer; this increment has not received owner UAT acceptance or target promotion.
-- **Work performed:** Preserved the pinned book inputs and service expectations while directing the ring-fence guide to the actual Compatibility tab and testing its blocked cross-entity lane on load. Named and keyboard-enabled both collateral report scroll regions, with a 320px browser check. Updated the demo guide's next-step and accessibility acceptance text; the solver, service contracts and manifest membership did not change.
-- **Stopping point:** The two finishing slices passed focused real-service browser, typecheck, build, documentation and independent code review. PR #10 remains draft for owner UAT. Later QuantMeridian promotion must stage the two absent target paths at their reviewed manifest blobs before the port helper can run. The examples do not authenticate collateral ownership, unit scale, legal transfer authority, live balances, or a funding action.
+- **Project status:** [Draft PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) is the clean review candidate on `codex/sxu-collateral-ringfence-use-cases`; its remote head is `e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11` before this handoff checkpoint. It contains six opt-in fictional packs, eighteen pinned books, the collateral evidence walkthrough, the ring-fence Compatibility next step, phone-keyboard collateral access and the 195-path portable manifest. QuantMeridian `origin/main` contains the earlier merged 193-path transfer; this increment has not received owner UAT acceptance or target promotion.
+- **Work performed:** Completed and pushed the two requested finishing slices: the ring-fence guide reaches the actual Compatibility tab where the denied cross-entity lane is visible, and both collateral report tables have named keyboard-scroll regions at phone width. The branch also retains the exact-book evidence checks, source transfer procedure and independent reviews from the preceding candidate work. No solver, service contract, book input, expected service result or manifest membership changed in the finishing slice.
+- **Stopping point:** The FlowCompass branch is clean and its handoff is current for final review. Start with owner UAT on PR #10; do not start a QuantMeridian promotion until that feedback is recorded. The separate promotion needs the documented first-path stage, an exact FlowCompass source pin, a clean target commit, full target gate and review. The examples do not authenticate collateral ownership, unit scale, legal transfer authority, live balances, or a funding action.
 - **Highest priority:** Review expanded fictional use-case candidate
-- **Next pickup:** Review draft PR #10 and obtain owner UAT feedback on the collateral and ring-fence paths, including the corrected Compatibility next step and 320px collateral tables. Then promote the exact reviewed portable increment to QuantMeridian using the documented first-path stage and full clean-commit gate. Specify authenticated, unit-safe production adapters separately.
-- **Verification:** The follow-up gallery/collateral real-service Chromium specs passed 16/16; five focused demo-pack unit tests, typecheck, build, documentation links for 117 files and diff whitespace checks passed. The new ring-fence browser assertion initially expected uppercase `DENIED`; it was corrected to the rendered lowercase `denied` before its focused 1/1 and combined 16/16 passes. Fresh independent follow-up review returned LGTM. The preceding `f2ec5e4` checkpoint's full Chromium 71/71, 462 TypeScript unit tests with 11 optional database skips, 255 Python tests, parity, 27 handoff tests and transfer rehearsal are carried forward on unchanged inputs/contracts, not rerun for these UI changes. Hosted CI, physical devices, live providers, target promotion and production use remain unclaimed.
+- **Next pickup:** Run owner UAT from PR #10: load the collateral base and stress books, assess complete and incomplete snapshots, inspect the ring-fence failure book's `A_CASH` → `B_PAYMENT` denial in Compatibility, and inspect collateral tables at 320px with keyboard scroll. Record acceptance or concrete changes. If accepted, promote the exact reviewed source commit to a new QuantMeridian branch using the first-path procedure in `docs/SXU_DEMO_PACKS.md`, then run that repository's full gate and review. Specify authenticated, unit-safe production adapters separately.
+- **Verification:** The remote branch head was read back as `e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11` before this handoff checkpoint. The final follow-up gallery/collateral real-service Chromium specs passed 16/16; five focused demo-pack unit tests, typecheck, build, documentation links for 117 files and diff whitespace checks passed. Fresh independent follow-up review returned LGTM. The preceding `f2ec5e4` checkpoint's full Chromium 71/71, 462 TypeScript unit tests with 11 optional database skips, 255 Python tests, parity, 27 handoff tests and transfer rehearsal are carried forward on unchanged inputs/contracts, not rerun for this handoff-only update. Hosted CI, physical devices, live providers, target promotion and production use remain unclaimed.
 
 ## Next up
 
-1. **Review expanded fictional use-case candidate** — Inspect draft PR #10 and run owner UAT for collateral haircut and ring-fence behavior, including the Compatibility next step and phone-width collateral tables, before an acceptance decision.
+1. **Review expanded fictional use-case candidate** — Run owner UAT from draft PR #10 for collateral haircut and ring-fence behavior, including the Compatibility next step and phone-width collateral tables, then record acceptance or change requests.
 2. **Promote reviewed use-case increment to QuantMeridian** — Pin the FlowCompass source commit, stage the two first-time manifest paths exactly as documented, adapt any terminal boundary, and run the full clean-commit gate and review.
 3. **Specify trusted source-adapter conformance** — Define authenticated origin, access, units and scale, clocks, reconciliation, legal permissions, rejection and durable lineage for future approved data.
 
 ## Checkpoints
+
+### 2026-11-29T01:37:11Z — Record PR #10 final pickup
+
+- **Project status:** [Draft PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) is the clean review candidate on `codex/sxu-collateral-ringfence-use-cases`; its remote head is `e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11` before this handoff checkpoint. It contains six opt-in fictional packs, eighteen pinned books, the collateral evidence walkthrough, the ring-fence Compatibility next step, phone-keyboard collateral access and the 195-path portable manifest. QuantMeridian `origin/main` contains the earlier merged 193-path transfer; this increment has not received owner UAT acceptance or target promotion.
+- **Work performed:** Completed and pushed the two requested finishing slices: the ring-fence guide reaches the actual Compatibility tab where the denied cross-entity lane is visible, and both collateral report tables have named keyboard-scroll regions at phone width. The branch also retains the exact-book evidence checks, source transfer procedure and independent reviews from the preceding candidate work. No solver, service contract, book input, expected service result or manifest membership changed in the finishing slice.
+- **Stopping point:** The FlowCompass branch is clean and its handoff is current for final review. Start with owner UAT on PR #10; do not start a QuantMeridian promotion until that feedback is recorded. The separate promotion needs the documented first-path stage, an exact FlowCompass source pin, a clean target commit, full target gate and review. The examples do not authenticate collateral ownership, unit scale, legal transfer authority, live balances, or a funding action.
+- **Highest priority:** Review expanded fictional use-case candidate
+- **Next pickup:** Run owner UAT from PR #10: load the collateral base and stress books, assess complete and incomplete snapshots, inspect the ring-fence failure book's `A_CASH` → `B_PAYMENT` denial in Compatibility, and inspect collateral tables at 320px with keyboard scroll. Record acceptance or concrete changes. If accepted, promote the exact reviewed source commit to a new QuantMeridian branch using the first-path procedure in `docs/SXU_DEMO_PACKS.md`, then run that repository's full gate and review. Specify authenticated, unit-safe production adapters separately.
+- **Verification:** The remote branch head was read back as `e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11` before this handoff checkpoint. The final follow-up gallery/collateral real-service Chromium specs passed 16/16; five focused demo-pack unit tests, typecheck, build, documentation links for 117 files and diff whitespace checks passed. Fresh independent follow-up review returned LGTM. The preceding `f2ec5e4` checkpoint's full Chromium 71/71, 462 TypeScript unit tests with 11 optional database skips, 255 Python tests, parity, 27 handoff tests and transfer rehearsal are carried forward on unchanged inputs/contracts, not rerun for this handoff-only update. Hosted CI, physical devices, live providers, target promotion and production use remain unclaimed.
 
 ### 2026-11-28T20:08:51Z — Finish ring-fence guide and collateral phone access
 
@@ -282,8 +291,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "f2ec5e468b10a5f532b984d5731bf5069d86c54b",
+  "prior_head": "e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11",
   "recent_commits": [
+    {
+      "sha": "e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11",
+      "subject": "fix(sxu): finish ring-fence and collateral demo access"
+    },
     {
       "sha": "f2ec5e468b10a5f532b984d5731bf5069d86c54b",
       "subject": "feat(sxu): add collateral and entity use cases"
@@ -299,20 +312,10 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "e8e10c7545a4d71a6aa9563034cce3bd066b1ecc",
       "subject": "feat(sxu): add daily evidence and replay bundles"
-    },
-    {
-      "sha": "4fe4cafd434a20c29fc4feb5dc9360a15684bd03",
-      "subject": "Merge pull request #8 from thatquantguy44/codex/sxu-use-case-demos"
     }
   ],
-  "changed_paths": [
-    "docs/SXU_DEMO_PACKS.md",
-    "src/app/sources-uses/WorkspaceCollateral.tsx",
-    "src/lib/sourcesUsesDemoPacks.ts",
-    "tests/e2e/sxu-collateral-demo.spec.ts",
-    "tests/e2e/sxu-demo-gallery.spec.ts"
-  ],
+  "changed_paths": [],
   "project_digest": "sha256:58d8e886224361822f5bdf95e36bb94e12f864ec5285015be7a7c80b93b5f67c",
-  "reviewed_digest": "a2c46eeb7936fe036d104ae4f4bd2b881a1ffcbf5bd6a991fc933f5aafd7ca13"
+  "reviewed_digest": "777a5f242243e374a903a60414059822fc13f877f61336b27c94cfae0564cec9"
 }
 <!-- handoff:generated:end -->
