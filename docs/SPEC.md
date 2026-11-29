@@ -53,6 +53,13 @@ the exact mapping, new local verification and publication status.
 
 **Out of scope for FC-001:** new optimization rules, live data ingestion, trade execution, production deployment, automatic bidirectional synchronization, and a claim that UAT approval authorizes production use. New model capabilities require their own scoped specifications.
 
+The planning-only [trusted source-adapter conformance specification](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md)
+defines the evidence and fail-closed requirements a future adapter must meet
+before it can change an origin or trust claim. It neither adds live ingestion
+nor changes this FC-001 boundary. Its [decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md)
+uses a configurable, interchangeable `Owner 1` review slot rather than a
+production authority or implementation assignment.
+
 ## Dependencies and ownership
 
 The initial behavior baseline was the SXU implementation in QuantMeridian. The owner accepted this recurring division on 2026-11-22, after the first pinned sync-back and promotion-gate merges:

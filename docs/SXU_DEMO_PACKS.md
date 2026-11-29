@@ -159,6 +159,11 @@ none of these facts for a user's book. A supplied `provider` or `RECONCILED`
 label is not authenticated origin. Trusted adapters and operational review
 belong to QuantMeridian's separate integration boundary.
 
+The planning-only [trusted source-adapter conformance specification](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md)
+defines what a future portable profile and QuantMeridian runtime boundary must
+prove before an origin or trust claim changes. It does not connect these demos
+to a provider or make their fictional evidence operational.
+
 The collateral use case additionally needs stable lot and claim IDs across
 COLL/IBAL/SXU, a common as-of and valuation basis, complete existing
 commitments, documented ownership/encumbrance, and independently governed
