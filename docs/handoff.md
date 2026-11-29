@@ -7,19 +7,28 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10) remains merged into `main` at `39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`. Its reviewed 195-path collateral and ring-fence increment was promoted through [QuantMeridian PR #255](https://github.com/thatquantguy44/QuantMeridian/pull/255), merged at `5c00a33e8374f441a7dcfc8dd62a23d08e185c51`. This records an integration result, not real-data admission, a funding action, collateral reservation, legal-transfer authority, deployment, or production approval.
-- **Work performed:** Added [the trusted source-adapter decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md) and aligned the conformance requirements with a configurable, interchangeable generic `Owner 1` slot. Each of the six planning decisions now has a required capability, minimum non-secret evidence, explicit initial `UNASSIGNED` state, and linked requirements. `Owner 1` is not a person, organization, credential, provider account, production operator, trust claim, or approval. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, or terminal integration changed.
-- **Stopping point:** Every `Owner 1` route remains `UNASSIGNED`. The matrix is a planning artifact only; do not construe its generic routing labels as real-world authority or use it to build, connect, or admit a trusted adapter.
-- **Highest priority:** Review and configure `Owner 1` decision routes
-- **Next pickup:** Review each matrix row, record a non-secret capability/evidence/state configuration for `Owner 1`, and resolve the three matrix open questions plus the six conformance open questions. Only then scope a separate versioned profile and fictional conformance-vector candidate.
-- **Verification:** Documentation links and anchors passed for 118 Markdown files; the staged handoff check passed; full reachable handoff history passed (48 commits, 31 checkpoints, 10 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; the prior focused browser UAT remains evidence for unchanged code only. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) merged into `main` at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`, carrying reviewed head `39d3b94332928d2ea1038a2da61dca9c84a2a085`. The owner explicitly approved its planning-only trusted source-adapter conformance and configurable `Owner 1` routing documentation. This approval accepts the documented planning boundary only; it does not assign any `Owner 1` route, admit a trusted input, authorize an operational action, or approve production use.
+- **Work performed:** Reconciled the completed PR #11 merge and recorded the owner's explicit approval of the planning documentation. The conformance specification and decision matrix remain unchanged at the reviewed merged revision: all six routes remain generic `Owner 1` slots with initial `UNASSIGNED` states. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
+- **Stopping point:** The documentation planning boundary is accepted, but every `Owner 1` route remains `UNASSIGNED`. Do not treat the approval as a trust, legal, operational, connector, or production decision.
+- **Highest priority:** Configure `Owner 1` decision routes
+- **Next pickup:** For each matrix row, record a non-secret `Owner 1` capability/evidence/state configuration and resolve the three matrix open questions plus the six conformance open questions. Only after every route is explicitly accepted may a separate versioned profile and fictional conformance-vector candidate be scoped.
+- **Verification:** GitHub metadata confirms PR #11 merged at the recorded merge commit with reviewed head `39d3b94332928d2ea1038a2da61dca9c84a2a085`. Documentation links and anchors passed for 118 Markdown files; the staged handoff check passed; full reachable handoff history passed (50 commits, 32 checkpoints, 11 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
-1. **Review and configure `Owner 1` decision routes** — For each row in [the planning decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md), record the capability, non-secret evidence reference, and explicit state without naming a production authority.
+1. **Configure `Owner 1` decision routes** — For each row in [the planning decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md), record the capability, non-secret evidence reference, and explicit state without naming a production authority.
 2. **Scope a versioned conformance-profile candidate** — After every `Owner 1` route is explicitly accepted, define its profile/schema boundary and fictional positive/negative vectors; keep connectors, credentials, operational storage, and deployment outside this planning branch.
 
 ## Checkpoints
+
+### 2026-11-29T22:41:44Z — Record owner approval of trusted-adapter planning
+
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) merged into `main` at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`, carrying reviewed head `39d3b94332928d2ea1038a2da61dca9c84a2a085`. The owner explicitly approved its planning-only trusted source-adapter conformance and configurable `Owner 1` routing documentation. This approval accepts the documented planning boundary only; it does not assign any `Owner 1` route, admit a trusted input, authorize an operational action, or approve production use.
+- **Work performed:** Reconciled the completed PR #11 merge and recorded the owner's explicit approval of the planning documentation. The conformance specification and decision matrix remain unchanged at the reviewed merged revision: all six routes remain generic `Owner 1` slots with initial `UNASSIGNED` states. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
+- **Stopping point:** The documentation planning boundary is accepted, but every `Owner 1` route remains `UNASSIGNED`. Do not treat the approval as a trust, legal, operational, connector, or production decision.
+- **Highest priority:** Configure `Owner 1` decision routes
+- **Next pickup:** For each matrix row, record a non-secret `Owner 1` capability/evidence/state configuration and resolve the three matrix open questions plus the six conformance open questions. Only after every route is explicitly accepted may a separate versioned profile and fictional conformance-vector candidate be scoped.
+- **Verification:** GitHub metadata confirms PR #11 merged at the recorded merge commit with reviewed head `39d3b94332928d2ea1038a2da61dca9c84a2a085`. Documentation links and anchors passed for 118 Markdown files; the staged handoff check passed; full reachable handoff history passed (50 commits, 32 checkpoints, 11 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-29T22:29:01Z — Add configurable Owner 1 decision routing
 
@@ -317,8 +326,16 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "5575e19851ffcbadc07f61379dbbfd0be052c2a1",
+  "prior_head": "102b7abe38a6410eaf0dbb56a984eb78b74f3d0e",
   "recent_commits": [
+    {
+      "sha": "102b7abe38a6410eaf0dbb56a984eb78b74f3d0e",
+      "subject": "Merge pull request #11 from thatquantguy44/docs/trusted-source-adapter-conformance"
+    },
+    {
+      "sha": "39d3b94332928d2ea1038a2da61dca9c84a2a085",
+      "subject": "docs(sxu): add configurable Owner 1 routing"
+    },
     {
       "sha": "5575e19851ffcbadc07f61379dbbfd0be052c2a1",
       "subject": "docs(sxu): specify trusted adapter conformance"
@@ -330,22 +347,10 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "39d63ec1db1d5a8d78986ee6b05ec3b706898ebc",
       "subject": "Merge pull request #10 from thatquantguy44/codex/sxu-collateral-ringfence-use-cases"
-    },
-    {
-      "sha": "53abd098b2176469ff68e5eaf9f44d42926ec17a",
-      "subject": "docs(handoff): record PR 10 review pickup"
-    },
-    {
-      "sha": "e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11",
-      "subject": "fix(sxu): finish ring-fence and collateral demo access"
     }
   ],
-  "changed_paths": [
-    "docs/SPEC.md",
-    "docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md",
-    "docs/TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md"
-  ],
+  "changed_paths": [],
   "project_digest": "sha256:7a6f9cb790b50a24d33b7335434f37ef36d06abd5b42034caea71e127e29746a",
-  "reviewed_digest": "a16931748b7aee7bc109181057ba34fb4d5a03b7e7b57796f7b28b9c6b8fa87c"
+  "reviewed_digest": "d640399711b529d3c4e327e94fc42c8492850f79537294b824e04387e09b47d4"
 }
 <!-- handoff:generated:end -->
