@@ -181,6 +181,27 @@ deadline. Positive minimum tickets and lot sizes require a separate model
 capability. The packs stay inside these limits; expanding them requires its
 own measured and reviewed change. See the [service contract and limits](../services/sources_uses_api/README.md#model-and-limits).
 
+## Owner UAT decision
+
+On 2026-11-29, the repository owner explicitly replied `Approve` after the
+focused UAT review of [PR #10](https://github.com/thatquantguy44/FlowCompass/pull/10).
+The approved FlowCompass tree is merged `main` revision
+`39d63ec1db1d5a8d78986ee6b05ec3b706898ebc`, whose reviewed implementation
+head is `e8ed1b9d1b4f3f39d81ddf73933d4f78f6be6c11`.
+
+The decision accepts this FlowCompass UAT increment only: the six fictional
+packs and eighteen pinned books, the collateral base/stress/incomplete
+assessment behavior, the ring-fence Compatibility denial, and keyboard
+scrolling of collateral tables at 320px. The focused local browser suite
+passed 16/16 on this merged checkout, and a live review observed the supported
+base collateral assessment and both denied cross-entity cash lanes.
+
+This decision does not establish authenticated collateral ownership, amount
+scale, legal transfer authority, live balances, executable facility rights, or
+a funding action. It does not approve production use or apply any change to
+QuantMeridian. A later promotion must pin this exact FlowCompass revision and
+pass the separate first-path, target-gate, and independent-review steps below.
+
 ## Later portable transfer
 
 The 195-path manifest adds
