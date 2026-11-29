@@ -1,11 +1,10 @@
 # Trusted source-adapter decision workbook
 
-**Status:** Draft, non-production planning aid. TSA-RM-001 through TSA-RM-003
-and TSA-DM-001 are accepted in the [Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md).
-All remaining recommendations are `PENDING` until an `Owner 1` record
-explicitly accepts or rejects them. No entry selects a live provider, identifies
-a real person or organization, authenticates data, authorizes an action, or
-approves deployment.
+**Status:** Draft, non-production planning aid. All nine routing-model and
+adapter-gate recommendations are accepted in the [Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md).
+They define only fictional-vector and profile-scoping boundaries; no entry
+selects a live provider, identifies a real person or organization,
+authenticates data, authorizes an action, or approves deployment.
 
 ## Problem and intended decision
 
@@ -87,71 +86,70 @@ trust mechanism in this workbook.
 
 ### TSA-DM-002 — Freshness and replay shape
 
-**Recommendation:** Require each fictional claim class to declare its own
-freshness, future-skew, effective-time, captured-time, and expiry-time limits.
-Vectors should prove ordering and stale/future rejection using the limits they
-declare; they must not establish a universal operational threshold.
+**Accepted recommendation:** Require each fictional claim class to declare its
+own `max_age_seconds`. For a fresh/current vector, require
+`effective_at <= as_of`, `captured_at <= as_of`, `as_of < expires_at`, and
+`as_of - captured_at <= max_age_seconds`; set future skew to zero. A replay
+must declare its historical anchor and is `HISTORICAL_ONLY`, never fresh or
+current. These are conformance-vector rules, not operational thresholds.
 
 | Required capability | Evidence needed to accept | State |
 | --- | --- | --- |
-| Time, replay, and policy review | A fictional claim-class table plus fresh, stale, future, missing, and cross-record-inconsistent examples. | `PENDING` |
+| Time, replay, and policy review | A fictional claim-class table plus fresh, stale, future, missing, replay, and cross-record-inconsistent examples. | `ACCEPTED` — TSA-DEC-005 |
 
 ### TSA-DM-003 — Entity and permission shape
 
-**Recommendation:** Use fictional canonical entity IDs and a separately
-versioned fictional permission record with explicit allowed, denied, unknown,
-and stale states. A missing or conflicting record remains denied/unknown;
-spare capacity cannot override a ring fence.
+**Accepted recommendation:** Use `fixture-permission/1` with an exact source
+entity, target entity, action, policy version, effective/expiry times, and
+`ALLOWED`, `DENIED`, or `UNKNOWN` state. A missing, stale, conflicting, or
+unknown permission is denied; an alias map cannot grant a right, and spare
+capacity cannot override a ring fence.
 
 | Required capability | Evidence needed to accept | State |
 | --- | --- | --- |
-| Entity, permission, and operational-policy review | A fictional alias map, explicit denied lane, allowed in-force lane, and stale/conflicting permission cases. | `PENDING` |
+| Entity, permission, and operational-policy review | A fictional alias map, explicit denied lane, allowed in-force lane, and stale/conflicting permission cases. | `ACCEPTED` — TSA-DEC-006 |
 
 ### TSA-DM-004 — Canonicalization and retention shape
 
-**Recommendation:** Evaluate canonical JSON serialization with a SHA-256
-digest for fictional vectors, while retaining only the minimal fictional
-envelope, digest, schema/profile version, and normalized-output hashes in
-FlowCompass. Raw provider records and real retention periods remain out of
-scope pending a separate policy decision.
+**Accepted recommendation:** Reuse FlowCompass sorted-key `canonicalJson` with
+SHA-256; sort record collections by stable ID before hashing. Retain only
+fictional envelopes, retrieval references, profile/schema versions, digests,
+and normalized-output hashes in FlowCompass. Raw provider records and real
+retention periods remain out of scope.
 
 | Required capability | Evidence needed to accept | State |
 | --- | --- | --- |
-| Data-minimization and reproducibility review | Equivalent reordered fictional inputs that produce a stable digest, plus a changed-record rejection and a payload-redaction example. | `PENDING` |
+| Data-minimization and reproducibility review | Equivalent reordered fictional inputs that produce a stable digest, plus a changed-record rejection and a payload-redaction example. | `ACCEPTED` — TSA-DEC-007 |
 
 ### TSA-DM-005 — Collateral scale and valuation shape
 
-**Recommendation:** Evaluate a separately versioned adapter envelope that
-binds amount, currency, exact unit/scale, valuation basis, as-of time, and
-lot/claim IDs before considering a change to `sxu-collateral/1`. It keeps the
-existing fictional collateral schema unchanged and rejects ambiguous `USD_mm`
-or missing-scale input.
+**Accepted recommendation:** Use `trusted-adapter-envelope/1` around the
+existing collateral input before considering a collateral-schema change. It
+must bind `amount_unit` equal to currency, `unit_scale` equal to `1`, valuation
+basis/as-of, lot/claim IDs, and configuration/request hashes. Reject scale
+conversion, `USD_mm`, missing units, or stale valuations.
 
 | Required capability | Evidence needed to accept | State |
 | --- | --- | --- |
-| Contract and unit/valuation review | Explicit native-unit and converted fictional examples, plus missing-scale and stale-valuation rejections. | `PENDING` |
+| Contract and unit/valuation review | Explicit native-unit examples, plus scale-conversion, missing-unit, and stale-valuation rejections. | `ACCEPTED` — TSA-DEC-008 |
 
 ### TSA-DM-006 — Rejection visibility shape
 
-**Recommendation:** Define stable, non-secret public categories for identity,
-authority, unit, clock, lineage, reconciliation, and permission failures.
-Fictional vectors may include a human-readable non-sensitive explanation;
-they must not contain private provider details, credentials, or a hidden
-operational audit record.
+**Accepted recommendation:** Define one stable public primary code from
+schema/version, identity, authority, unit, clock, lineage, reconciliation, or
+permission categories, with a safe remediation message. Fictional vectors must
+not expose provider IDs, credentials, payload fragments, or operational
+details.
 
 | Required capability | Evidence needed to accept | State |
 | --- | --- | --- |
-| Disclosure and operational-audit review | A fictional category table with one negative vector per category and confirmation that no sensitive detail is required. | `PENDING` |
+| Disclosure and operational-audit review | A fictional category table with one negative vector per category and confirmation that no sensitive detail is required. | `ACCEPTED` — TSA-DEC-009 |
 
 ## Sequencing and readiness
 
-1. TSA-RM-001 through TSA-RM-003 and TSA-DM-001 are accepted in
-   `TSA-DEC-001` through `TSA-DEC-004`.
-2. Accept or reject TSA-DM-002 through TSA-DM-006 with their listed fictional
-   evidence. A rejected recommendation must name the replacement proposal.
-3. Confirm all nine routes are explicitly `ACCEPTED` before opening a new
-   profile/vector branch. `PENDING`, `UNASSIGNED`, or missing routes block it.
-4. In the later branch, map every TSA-REQ and TSA-NFR to positive and negative
+1. All nine routes are accepted in `TSA-DEC-001` through `TSA-DEC-009`.
+2. Open a separate profile/vector branch from the merged decision record.
+3. In that later branch, map every TSA-REQ and TSA-NFR to positive and negative
    fictional vectors; continue to exclude live integration and production.
 
 ## Constraints & risks
@@ -169,23 +167,18 @@ operational audit record.
 
 ## Open Questions
 
-1. What claim-class freshness, future-skew, effective-time, captured-time, and
-   expiry-time shape should TSA-DM-002 accept for fictional conformance
-   vectors?
-2. Which fictional entity/permission record shape should TSA-DM-003 accept?
-3. Is canonical JSON plus SHA-256 an acceptable fictional-vector baseline, or
-   should the first profile nominate another canonicalization/digest method?
-4. Does a separately versioned adapter envelope adequately isolate collateral
-   scale/valuation work, or should the first candidate instead propose a new
-   `sxu-collateral` schema version?
-5. Which non-secret categories and explanation limits should TSA-DM-006 use?
+1. What is the smallest versioned profile schema that expresses the accepted
+   rules without changing existing source-map or collateral behavior?
+2. Which minimal fictional positive and negative vectors cover every TSA-REQ
+   and TSA-NFR without adding provider connectivity or secrets?
+3. Which mapper-facing test boundary should host the new profile/vector suite?
 
 ## Acceptance Criteria
 
 - **TSA-WB-AC-001:** All nine routes name `Owner 1`, a required capability and
   minimum non-secret evidence without identifying a person, provider,
-  credential, or production organization. TSA-RM-001 through TSA-RM-003 and
-  TSA-DM-001 are visibly `ACCEPTED`; the remaining routes remain `PENDING`.
+  credential, or production organization, and are visibly `ACCEPTED` in
+  TSA-DEC-001 through TSA-DEC-009.
 - **TSA-WB-AC-002:** Each recommendation maps to its corresponding
   TSA-DM/TSA-REQ/TSA-NFR requirement and states the evidence needed to change
   its status.

@@ -67,8 +67,10 @@ initial `UNASSIGNED` state or grant any authority.
 
 Accepted and rejected outcomes are recorded separately in
 [the Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md).
-TSA-DM-001 has a simulated-only `fixture-attestation/1` decision; TSA-DM-002
-through TSA-DM-006 remain `UNASSIGNED`.
+All six adapter gates now have non-production decisions: simulated-only
+`fixture-attestation/1`; per-claim freshness/replay; fail-closed fictional
+permissions; canonical JSON/SHA-256; native-unit adapter-envelope collateral;
+and non-secret public rejection codes. None is a live or operational approval.
 
 ## Constraints & risks
 
