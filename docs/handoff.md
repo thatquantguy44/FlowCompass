@@ -7,19 +7,28 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) merged into `main` at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`, carrying reviewed head `39d3b94332928d2ea1038a2da61dca9c84a2a085`. The owner explicitly approved its planning-only trusted source-adapter conformance and configurable `Owner 1` routing documentation. This approval accepts the documented planning boundary only; it does not assign any `Owner 1` route, admit a trusted input, authorize an operational action, or approve production use.
-- **Work performed:** Reconciled the completed PR #11 merge and recorded the owner's explicit approval of the planning documentation. The conformance specification and decision matrix remain unchanged at the reviewed merged revision: all six routes remain generic `Owner 1` slots with initial `UNASSIGNED` states. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
-- **Stopping point:** The documentation planning boundary is accepted, but every `Owner 1` route remains `UNASSIGNED`. Do not treat the approval as a trust, legal, operational, connector, or production decision.
-- **Highest priority:** Configure `Owner 1` decision routes
-- **Next pickup:** For each matrix row, record a non-secret `Owner 1` capability/evidence/state configuration and resolve the three matrix open questions plus the six conformance open questions. Only after every route is explicitly accepted may a separate versioned profile and fictional conformance-vector candidate be scoped.
-- **Verification:** GitHub metadata confirms PR #11 merged at the recorded merge commit with reviewed head `39d3b94332928d2ea1038a2da61dca9c84a2a085`. Documentation links and anchors passed for 118 Markdown files; the staged handoff check passed; full reachable handoff history passed (50 commits, 32 checkpoints, 11 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) merged into `main` at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`; [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12) merged its owner-approval record at `7817fa110efe7d9484acf005d614b46b067bad21`. The owner accepted the planning boundary only. The current branch prepares a decision workbook to help configure the generic `Owner 1` routes without adopting a trust, legal, operational, connector, or production decision.
+- **Work performed:** Added [the decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md), with test-only `PENDING` proposals, required capabilities, and non-secret evidence for the three routing-model questions and six adapter gates. It leaves the decision matrix's six routes `UNASSIGNED` until a separate `Owner 1` record explicitly accepts or rejects each one. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
+- **Stopping point:** The workbook makes every priority reviewable, but no route or recommendation is accepted. Do not treat a `PENDING` proposal, generic `Owner 1` label, or fictional evidence as a trust, legal, operational, connector, or production decision.
+- **Highest priority:** Review workbook and configure `Owner 1` decision routes
+- **Next pickup:** Review the three routing-model and six adapter-gate workbook proposals. For each route, record a non-secret `Owner 1` capability/evidence/state configuration and accept or reject the proposal; a rejection must name a replacement. Only after every route is explicitly accepted may a separate versioned profile and fictional conformance-vector candidate be scoped.
+- **Verification:** GitHub metadata confirms PRs #11 and #12 merged at the recorded commits. Documentation links and anchors passed for 119 Markdown files; the staged handoff check passed; full reachable handoff history passed (52 commits, 33 checkpoints, 12 transports); and `git diff --check` passed. Runtime suites are not needed for the new documentation; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
-1. **Configure `Owner 1` decision routes** — For each row in [the planning decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md), record the capability, non-secret evidence reference, and explicit state without naming a production authority.
+1. **Review workbook and configure `Owner 1` decision routes** — For each proposal in [the decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md), record the capability, non-secret evidence reference, and explicit accept/reject state without naming a production authority.
 2. **Scope a versioned conformance-profile candidate** — After every `Owner 1` route is explicitly accepted, define its profile/schema boundary and fictional positive/negative vectors; keep connectors, credentials, operational storage, and deployment outside this planning branch.
 
 ## Checkpoints
+
+### 2026-11-29T23:06:29Z — Add trusted-adapter decision workbook
+
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) merged into `main` at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`; [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12) merged its owner-approval record at `7817fa110efe7d9484acf005d614b46b067bad21`. The owner accepted the planning boundary only. The current branch prepares a decision workbook to help configure the generic `Owner 1` routes without adopting a trust, legal, operational, connector, or production decision.
+- **Work performed:** Added [the decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md), with test-only `PENDING` proposals, required capabilities, and non-secret evidence for the three routing-model questions and six adapter gates. It leaves the decision matrix's six routes `UNASSIGNED` until a separate `Owner 1` record explicitly accepts or rejects each one. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
+- **Stopping point:** The workbook makes every priority reviewable, but no route or recommendation is accepted. Do not treat a `PENDING` proposal, generic `Owner 1` label, or fictional evidence as a trust, legal, operational, connector, or production decision.
+- **Highest priority:** Review workbook and configure `Owner 1` decision routes
+- **Next pickup:** Review the three routing-model and six adapter-gate workbook proposals. For each route, record a non-secret `Owner 1` capability/evidence/state configuration and accept or reject the proposal; a rejection must name a replacement. Only after every route is explicitly accepted may a separate versioned profile and fictional conformance-vector candidate be scoped.
+- **Verification:** GitHub metadata confirms PRs #11 and #12 merged at the recorded commits. Documentation links and anchors passed for 119 Markdown files; the staged handoff check passed; full reachable handoff history passed (52 commits, 33 checkpoints, 12 transports); and `git diff --check` passed. Runtime suites are not needed for the new documentation; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-29T22:41:44Z — Record owner approval of trusted-adapter planning
 
@@ -326,8 +335,16 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "102b7abe38a6410eaf0dbb56a984eb78b74f3d0e",
+  "prior_head": "7817fa110efe7d9484acf005d614b46b067bad21",
   "recent_commits": [
+    {
+      "sha": "7817fa110efe7d9484acf005d614b46b067bad21",
+      "subject": "Merge pull request #12 from thatquantguy44/docs/record-pr11-approval"
+    },
+    {
+      "sha": "fccaae0d661bf8b05775d3e25ac32c01a96a2b73",
+      "subject": "docs(handoff): record PR 11 approval"
+    },
     {
       "sha": "102b7abe38a6410eaf0dbb56a984eb78b74f3d0e",
       "subject": "Merge pull request #11 from thatquantguy44/docs/trusted-source-adapter-conformance"
@@ -339,18 +356,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "5575e19851ffcbadc07f61379dbbfd0be052c2a1",
       "subject": "docs(sxu): specify trusted adapter conformance"
-    },
-    {
-      "sha": "f2c343acc76e92f2fe779731c945799b94d3af62",
-      "subject": "docs: record owner approval of PR 10 UAT"
-    },
-    {
-      "sha": "39d63ec1db1d5a8d78986ee6b05ec3b706898ebc",
-      "subject": "Merge pull request #10 from thatquantguy44/codex/sxu-collateral-ringfence-use-cases"
     }
   ],
-  "changed_paths": [],
-  "project_digest": "sha256:7a6f9cb790b50a24d33b7335434f37ef36d06abd5b42034caea71e127e29746a",
-  "reviewed_digest": "d640399711b529d3c4e327e94fc42c8492850f79537294b824e04387e09b47d4"
+  "changed_paths": [
+    "docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md",
+    "docs/TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md",
+    "docs/TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md"
+  ],
+  "project_digest": "sha256:3d662244efb96171e6499a0bf7d5e9506fc20d25ff1ead327f60020f16b656c3",
+  "reviewed_digest": "356e3cf532b6cc651f9ea7a4427b8046c86c0702368dd8c60d3249f1ea624070"
 }
 <!-- handoff:generated:end -->

@@ -144,6 +144,9 @@ pending, or assignment-only record is not approval.
 The [decision matrix](TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md) defines the
 six required routing records and what they must contain. It does not create an
 integration, assign a real-world authority, or make a production decision.
+The companion [decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md)
+offers `PENDING` test-only recommendations and evidence criteria for each
+route; it is not an accepted profile or operating policy.
 
 ## Open Questions
 

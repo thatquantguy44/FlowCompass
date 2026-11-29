@@ -60,6 +60,11 @@ capability, or `UNASSIGNED`/`PENDING` state blocks the related next-phase work.
 | TSA-DM-005 | Choose whether a future collateral schema or adapter envelope binds scale and valuation basis. | TSA-REQ-003, TSA-REQ-006; Open Question 5 | `Owner 1` | Contract and unit/valuation review | Fictional native-unit and rejected-ambiguous-scale examples | `UNASSIGNED` |
 | TSA-DM-006 | Set safe visibility rules for rejection codes. | TSA-REQ-010; Open Question 6 | `Owner 1` | Disclosure and operational-audit review | Fictional public/private code classification | `UNASSIGNED` |
 
+The [decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md) gives
+each matrix row a test-only proposal and the evidence required to accept or
+reject it. Its recommendations are `PENDING`; they do not change this matrix's
+initial `UNASSIGNED` state or grant any authority.
+
 ## Constraints & risks
 
 - `Owner 1` must not conceal a missing review. A generic slot with no
