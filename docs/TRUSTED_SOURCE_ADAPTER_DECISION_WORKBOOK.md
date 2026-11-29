@@ -1,9 +1,11 @@
 # Trusted source-adapter decision workbook
 
-**Status:** Draft, non-production planning aid. Every recommendation in this
-workbook is `PENDING` until an `Owner 1` decision record explicitly accepts or
-rejects it. It does not select a live provider, identify a real person or
-organization, authenticate data, authorize an action, or approve deployment.
+**Status:** Draft, non-production planning aid. TSA-RM-001 through TSA-RM-003
+and TSA-DM-001 are accepted in the [Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md).
+All remaining recommendations are `PENDING` until an `Owner 1` record
+explicitly accepts or rejects them. No entry selects a live provider, identifies
+a real person or organization, authenticates data, authorizes an action, or
+approves deployment.
 
 ## Problem and intended decision
 
@@ -58,15 +60,16 @@ the two time fields. A route with missing fields remains `UNASSIGNED`.
 `Owner 1` may be reassigned for a later decision without changing a profile,
 mapper, fixture, validation result, or earlier record. A route cannot be
 treated as accepted merely because it has an `Owner 1` label or a recommendation
-in this workbook.
+in this workbook. The current accepted records are in
+[TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md).
 
 ## Routing-model recommendations
 
 | Route | Recommendation | Why it is the least-commitment option | Evidence needed to accept | State |
 | --- | --- | --- | --- | --- |
-| TSA-RM-001 | Store each decision in a versioned, repository-visible planning/profile-review artifact, with non-secret references only. | It is durable and reviewable without inventing an operational system or identity store. | A reviewed artifact location and change procedure; no private data in the record. | `PENDING` |
-| TSA-RM-002 | Create a distinct record per matrix route. A single evidence item may be cited by several routes, but each route must keep its own state and acceptance. | It prevents one broad sign-off from silently approving unrelated trust, legal, or disclosure decisions. | A sample set of nine distinct fictional records showing a shared evidence reference, if used. | `PENDING` |
-| TSA-RM-003 | Evidence should state generic capability tags, a reviewed artifact reference, and a decision rationale—never a named production organization, account, credential, or personal identity. | It preserves interchangeability and supports audit without claiming real-world authority. | A redacted fictional record that satisfies every field in the generic record table. | `PENDING` |
+| TSA-RM-001 | Store each decision in a versioned, repository-visible planning/profile-review artifact, with non-secret references only. | It is durable and reviewable without inventing an operational system or identity store. | A reviewed artifact location and change procedure; no private data in the record. | `ACCEPTED` — TSA-DEC-001 |
+| TSA-RM-002 | Create a distinct record per matrix route. A single evidence item may be cited by several routes, but each route must keep its own state and acceptance. | It prevents one broad sign-off from silently approving unrelated trust, legal, or disclosure decisions. | A sample set of nine distinct fictional records showing a shared evidence reference, if used. | `ACCEPTED` — TSA-DEC-002 |
+| TSA-RM-003 | Evidence should state generic capability tags, a reviewed artifact reference, and a decision rationale—never a named production organization, account, credential, or personal identity. | It preserves interchangeability and supports audit without claiming real-world authority. | A redacted fictional record that satisfies every field in the generic record table. | `ACCEPTED` — TSA-DEC-003 |
 
 ## Adapter-gate recommendations
 
@@ -80,7 +83,7 @@ trust mechanism in this workbook.
 
 | Required capability | Evidence needed to accept | State |
 | --- | --- | --- |
-| Trust-boundary and security review | A fictional accepted/rejected envelope pair, including an altered-binding rejection and the explicit simulated boundary. | `PENDING` |
+| Trust-boundary and security review | A fictional accepted/rejected envelope pair, including an altered-binding rejection and the explicit simulated boundary. | `ACCEPTED` — TSA-DEC-004 |
 
 ### TSA-DM-002 — Freshness and replay shape
 
@@ -142,9 +145,9 @@ operational audit record.
 
 ## Sequencing and readiness
 
-1. Accept or reject all three routing-model recommendations with explicit
-   generic `Owner 1` records.
-2. Accept or reject each adapter-gate recommendation with its listed fictional
+1. TSA-RM-001 through TSA-RM-003 and TSA-DM-001 are accepted in
+   `TSA-DEC-001` through `TSA-DEC-004`.
+2. Accept or reject TSA-DM-002 through TSA-DM-006 with their listed fictional
    evidence. A rejected recommendation must name the replacement proposal.
 3. Confirm all nine routes are explicitly `ACCEPTED` before opening a new
    profile/vector branch. `PENDING`, `UNASSIGNED`, or missing routes block it.
@@ -166,22 +169,23 @@ operational audit record.
 
 ## Open Questions
 
-1. Does `Owner 1` accept the proposed versioned review-artifact location, or
-   require a different non-secret planning record before any profile work?
-2. Should the conformance-only `fixture-attestation/1` shape be included in
-   the first fictional profile, or should that profile remain entirely
-   untrusted until a later reviewed mechanism is selected?
+1. What claim-class freshness, future-skew, effective-time, captured-time, and
+   expiry-time shape should TSA-DM-002 accept for fictional conformance
+   vectors?
+2. Which fictional entity/permission record shape should TSA-DM-003 accept?
 3. Is canonical JSON plus SHA-256 an acceptable fictional-vector baseline, or
    should the first profile nominate another canonicalization/digest method?
 4. Does a separately versioned adapter envelope adequately isolate collateral
    scale/valuation work, or should the first candidate instead propose a new
    `sxu-collateral` schema version?
+5. Which non-secret categories and explanation limits should TSA-DM-006 use?
 
 ## Acceptance Criteria
 
-- **TSA-WB-AC-001:** All nine routes name `Owner 1`, a required capability,
-  minimum non-secret evidence, and `PENDING` status without identifying a
-  person, provider, credential, or production organization.
+- **TSA-WB-AC-001:** All nine routes name `Owner 1`, a required capability and
+  minimum non-secret evidence without identifying a person, provider,
+  credential, or production organization. TSA-RM-001 through TSA-RM-003 and
+  TSA-DM-001 are visibly `ACCEPTED`; the remaining routes remain `PENDING`.
 - **TSA-WB-AC-002:** Each recommendation maps to its corresponding
   TSA-DM/TSA-REQ/TSA-NFR requirement and states the evidence needed to change
   its status.

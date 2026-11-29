@@ -7,19 +7,28 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) merged into `main` at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`; [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12) merged its owner-approval record at `7817fa110efe7d9484acf005d614b46b067bad21`. The owner accepted the planning boundary only. The current branch prepares a decision workbook to help configure the generic `Owner 1` routes without adopting a trust, legal, operational, connector, or production decision.
-- **Work performed:** Added [the decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md), with test-only `PENDING` proposals, required capabilities, and non-secret evidence for the three routing-model questions and six adapter gates. It leaves the decision matrix's six routes `UNASSIGNED` until a separate `Owner 1` record explicitly accepts or rejects each one. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
-- **Stopping point:** The workbook makes every priority reviewable, but no route or recommendation is accepted. Do not treat a `PENDING` proposal, generic `Owner 1` label, or fictional evidence as a trust, legal, operational, connector, or production decision.
-- **Highest priority:** Review workbook and configure `Owner 1` decision routes
-- **Next pickup:** Review the three routing-model and six adapter-gate workbook proposals. For each route, record a non-secret `Owner 1` capability/evidence/state configuration and accept or reject the proposal; a rejection must name a replacement. Only after every route is explicitly accepted may a separate versioned profile and fictional conformance-vector candidate be scoped.
-- **Verification:** GitHub metadata confirms PRs #11 and #12 merged at the recorded commits. Documentation links and anchors passed for 119 Markdown files; the staged handoff check passed; full reachable handoff history passed (52 commits, 33 checkpoints, 12 transports); and `git diff --check` passed. Runtime suites are not needed for the new documentation; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) and [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12) remain merged at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e` and `7817fa110efe7d9484acf005d614b46b067bad21`. The current [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13) branch records four accepted, non-production `Owner 1` planning decisions: all three routing-model decisions and simulated-only `fixture-attestation/1`. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Added [the Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md) and marked TSA-RM-001 through TSA-RM-003 and TSA-DM-001 `ACCEPTED`. The accepted attestation is fictional, carries no signing material, and must never set `originAuthenticated` to `true`. TSA-DM-002 through TSA-DM-006 remain `UNASSIGNED` with `PENDING` workbook proposals. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
+- **Stopping point:** Four planning decisions are accepted, but freshness/replay, entity/permission, canonicalization/retention, collateral scale/valuation, and rejection visibility remain unresolved. Do not treat the accepted generic routing or fictional attestation as a trust, legal, operational, connector, or production decision.
+- **Highest priority:** Decide freshness and replay policy
+- **Next pickup:** Accept or reject the TSA-DM-002 claim-class freshness/replay shape from the decision workbook, recording a non-secret `Owner 1` capability/evidence/state decision. Then decide the four remaining adapter gates independently; only a complete nine-route acceptance can scope a separate versioned profile and fictional-vector candidate.
+- **Verification:** GitHub metadata confirms PRs #11 and #12 merged at the recorded commits; PR #13 remains a draft, and hosted checks for this updated commit are unverified. Documentation links and anchors passed for 120 Markdown files; the staged handoff check passed; full reachable handoff history passed (53 commits, 34 checkpoints, 12 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
-1. **Review workbook and configure `Owner 1` decision routes** — For each proposal in [the decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md), record the capability, non-secret evidence reference, and explicit accept/reject state without naming a production authority.
-2. **Scope a versioned conformance-profile candidate** — After every `Owner 1` route is explicitly accepted, define its profile/schema boundary and fictional positive/negative vectors; keep connectors, credentials, operational storage, and deployment outside this planning branch.
+1. **Decide freshness and replay policy** — Accept or reject the TSA-DM-002 claim-class time/replay proposal in [the decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md) and record its non-secret `Owner 1` decision.
+2. **Resolve the four remaining adapter gates** — Independently decide entity/permission, canonicalization/retention, collateral scale/valuation, and rejection visibility before scoping any versioned profile or fictional vectors.
 
 ## Checkpoints
+
+### 2026-11-29T23:16:25Z — Accept initial Owner 1 planning decisions
+
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11) and [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12) remain merged at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e` and `7817fa110efe7d9484acf005d614b46b067bad21`. The current [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13) branch records four accepted, non-production `Owner 1` planning decisions: all three routing-model decisions and simulated-only `fixture-attestation/1`. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Added [the Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md) and marked TSA-RM-001 through TSA-RM-003 and TSA-DM-001 `ACCEPTED`. The accepted attestation is fictional, carries no signing material, and must never set `originAuthenticated` to `true`. TSA-DM-002 through TSA-DM-006 remain `UNASSIGNED` with `PENDING` workbook proposals. No provider connector, credential, live-data route, schema, fixture, mapper, solver, service, terminal integration, or deployment changed.
+- **Stopping point:** Four planning decisions are accepted, but freshness/replay, entity/permission, canonicalization/retention, collateral scale/valuation, and rejection visibility remain unresolved. Do not treat the accepted generic routing or fictional attestation as a trust, legal, operational, connector, or production decision.
+- **Highest priority:** Decide freshness and replay policy
+- **Next pickup:** Accept or reject the TSA-DM-002 claim-class freshness/replay shape from the decision workbook, recording a non-secret `Owner 1` capability/evidence/state decision. Then decide the four remaining adapter gates independently; only a complete nine-route acceptance can scope a separate versioned profile and fictional-vector candidate.
+- **Verification:** GitHub metadata confirms PRs #11 and #12 merged at the recorded commits; PR #13 remains a draft, and hosted checks for this updated commit are unverified. Documentation links and anchors passed for 120 Markdown files; the staged handoff check passed; full reachable handoff history passed (53 commits, 34 checkpoints, 12 transports); and `git diff --check` passed. Runtime suites are not needed for this documentation-only update; remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-29T23:06:29Z — Add trusted-adapter decision workbook
 
@@ -335,8 +344,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "7817fa110efe7d9484acf005d614b46b067bad21",
+  "prior_head": "d1366800a4d278edbda7c2c776afceabc7c35f53",
   "recent_commits": [
+    {
+      "sha": "d1366800a4d278edbda7c2c776afceabc7c35f53",
+      "subject": "docs(sxu): add trusted adapter decision workbook"
+    },
     {
       "sha": "7817fa110efe7d9484acf005d614b46b067bad21",
       "subject": "Merge pull request #12 from thatquantguy44/docs/record-pr11-approval"
@@ -352,18 +365,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "39d3b94332928d2ea1038a2da61dca9c84a2a085",
       "subject": "docs(sxu): add configurable Owner 1 routing"
-    },
-    {
-      "sha": "5575e19851ffcbadc07f61379dbbfd0be052c2a1",
-      "subject": "docs(sxu): specify trusted adapter conformance"
     }
   ],
   "changed_paths": [
     "docs/TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md",
     "docs/TRUSTED_SOURCE_ADAPTER_DECISION_MATRIX.md",
-    "docs/TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md"
+    "docs/TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md",
+    "docs/TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md"
   ],
-  "project_digest": "sha256:3d662244efb96171e6499a0bf7d5e9506fc20d25ff1ead327f60020f16b656c3",
-  "reviewed_digest": "356e3cf532b6cc651f9ea7a4427b8046c86c0702368dd8c60d3249f1ea624070"
+  "project_digest": "sha256:4c5a9914d4ecc52a08c559a7307d472cdc49f9d2a9ea5d8d379a16c610397393",
+  "reviewed_digest": "75601df312c3606eaee495d0f462060bc903022da788336ffbb1207a4bc864e2"
 }
 <!-- handoff:generated:end -->

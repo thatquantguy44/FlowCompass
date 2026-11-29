@@ -65,6 +65,11 @@ each matrix row a test-only proposal and the evidence required to accept or
 reject it. Its recommendations are `PENDING`; they do not change this matrix's
 initial `UNASSIGNED` state or grant any authority.
 
+Accepted and rejected outcomes are recorded separately in
+[the Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md).
+TSA-DM-001 has a simulated-only `fixture-attestation/1` decision; TSA-DM-002
+through TSA-DM-006 remain `UNASSIGNED`.
+
 ## Constraints & risks
 
 - `Owner 1` must not conceal a missing review. A generic slot with no

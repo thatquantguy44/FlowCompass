@@ -146,7 +146,9 @@ six required routing records and what they must contain. It does not create an
 integration, assign a real-world authority, or make a production decision.
 The companion [decision workbook](TRUSTED_SOURCE_ADAPTER_DECISION_WORKBOOK.md)
 offers `PENDING` test-only recommendations and evidence criteria for each
-route; it is not an accepted profile or operating policy.
+route; its accepted/rejected outcomes are recorded in the
+[Owner 1 decision record](TRUSTED_SOURCE_ADAPTER_OWNER1_DECISIONS.md). Neither
+document is an accepted profile or operating policy.
 
 ## Open Questions
 
