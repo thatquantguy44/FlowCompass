@@ -5,6 +5,7 @@ import { chmodSync, cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeF
 import { devNull } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LEGACY_HANDOFF_MIGRATIONS, matchesLegacyHandoffMigration } from "../scripts/handoff/git.mjs";
 
 const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tempRoot = path.join(source, ".data", "handoff-test-repos");
@@ -97,6 +98,23 @@ function refLine(localRef, localSha, remoteRef, remoteSha) {
   return `${localRef} ${localSha} ${remoteRef} ${remoteSha}\n`;
 }
 const ZERO = "0".repeat(40);
+
+test("legacy PR #19 migration only accepts its audited immutable fingerprint", () => {
+  assert.equal(LEGACY_HANDOFF_MIGRATIONS.length, 1);
+  const [migration] = LEGACY_HANDOFF_MIGRATIONS;
+  const exact = {
+    sha: migration.sha,
+    parents: [...migration.parents],
+    masterPath: migration.masterPath,
+    handoffBlob: migration.handoffBlob,
+    handoffSha256: migration.handoffSha256,
+  };
+  assert.equal(matchesLegacyHandoffMigration(exact), true);
+  assert.equal(matchesLegacyHandoffMigration({ ...exact, sha: "0".repeat(40) }), false);
+  assert.equal(matchesLegacyHandoffMigration({ ...exact, parents: [...exact.parents].reverse() }), false);
+  assert.equal(matchesLegacyHandoffMigration({ ...exact, handoffBlob: "0".repeat(40) }), false);
+  assert.equal(matchesLegacyHandoffMigration({ ...exact, handoffSha256: "0".repeat(64) }), false);
+});
 
 test("bootstrap checkpoint and installed hook accept a real valid commit", t => {
   const repo = fresh(t);
