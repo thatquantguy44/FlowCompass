@@ -12,7 +12,7 @@ checkpoint context and does not replace human review.
 - **Stopping point:** The three integrated packs remain fictional candidate demonstrations, not payment, funding, legal, or operational approval. Timing, maturity, source-loss, and reverse-stress inputs are supplied SIM claims. The next runnable priority is Counterparty outage. Collateral and inventory domains remain excluded.
 - **Highest priority:** Review first three funding demo-pack candidates
 - **Next pickup:** Review the integrated Payment-day triage, Liquidity contingency, and Repo/refinancing maturity-cliff packs against their pinned outcomes, failure withholding, panel analytics, and fictional-evidence limits. Then build the Counterparty-outage pack with a declared source removal and uncovered-use attribution. Keep all inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
-- **Verification:** Individual candidate branches passed focused checks before this reconciliation: Payment-day triage passed typecheck, build, 465 unit tests with 11 optional database skips, and 3 focused Chromium tests; Liquidity contingency passed typecheck, build, 7 focused unit tests, 2 focused Chromium checks, and manifest-order validation; Repo/refinancing maturity cliff passed typecheck, 9 focused unit tests, 13 gallery browser tests, and 2 maturity/resilience browser tests. This combined reconciliation passed typecheck, 12 focused unit tests, a Vite production build with existing dynamic-import/chunk-size warnings, documentation links and anchors for 120 Markdown files, and the combined 29-test local Chromium gallery/data-slices run. Staged handoff and history checks remain pending this checkpoint. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Verification:** Individual candidate branches passed focused checks before this reconciliation: Payment-day triage passed typecheck, build, 465 unit tests with 11 optional database skips, and 3 focused Chromium tests; Liquidity contingency passed typecheck, build, 7 focused unit tests, 2 focused Chromium checks, and manifest-order validation; Repo/refinancing maturity cliff passed typecheck, 9 focused unit tests, 13 gallery browser tests, and 2 maturity/resilience browser tests. This combined reconciliation passed typecheck, 12 focused unit tests, a Vite production build with existing dynamic-import/chunk-size warnings, documentation links and anchors for 120 Markdown files, and the combined 29-test local Chromium gallery/data-slices run. The staged handoff check, `git diff --check`, and full reachable handoff history passed (63 commits, 42 checkpoints, 14 transports). Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
@@ -31,6 +31,15 @@ All thirteen entries below are **high-priority implementation work**. Every runn
 11. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-11-30T03:42:57Z — Record first-three-pack integration validation
+
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), and [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14) are merged at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`, `7817fa110efe7d9484acf005d614b46b067bad21`, `f398ead32619e2ee5e030260384c043964063126`, and `634a0e9aec8270069398ec3f4b57865948371b8b`. [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15) remains the draft guide-template baseline; `feat/first-three-funding-packs` integrates the first three completed high-priority funding-only packs. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Integrated runnable fictional, single-currency Payment-day triage, Liquidity contingency, and Repo/refinancing maturity-cliff packs. Each has versioned base, stress, and hard-gap books, pinned configuration/request hashes and local-service outcomes, gallery loading, focused tests, and scenario-specific analytics: hard/soft payment priority plus hash-bound intraday evidence; declared source-loss sensitivity, resilience, and reverse stress; and declared non-roll/replacement capacity, maturity-ladder, coverage, and hard-gap analysis. The liquidity companion helper/test expands the portable manifest to 197 paths. No optimizer, versioned solve contract, live source, payment instruction, facility right, collateral or inventory workflow, settlement action, or production behavior changed.
+- **Stopping point:** The three integrated packs remain fictional candidate demonstrations, not payment, funding, legal, or operational approval. Timing, maturity, source-loss, and reverse-stress inputs are supplied SIM claims. The next runnable priority is Counterparty outage. Collateral and inventory domains remain excluded.
+- **Highest priority:** Review first three funding demo-pack candidates
+- **Next pickup:** Review the integrated Payment-day triage, Liquidity contingency, and Repo/refinancing maturity-cliff packs against their pinned outcomes, failure withholding, panel analytics, and fictional-evidence limits. Then build the Counterparty-outage pack with a declared source removal and uncovered-use attribution. Keep all inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
+- **Verification:** Individual candidate branches passed focused checks before this reconciliation: Payment-day triage passed typecheck, build, 465 unit tests with 11 optional database skips, and 3 focused Chromium tests; Liquidity contingency passed typecheck, build, 7 focused unit tests, 2 focused Chromium checks, and manifest-order validation; Repo/refinancing maturity cliff passed typecheck, 9 focused unit tests, 13 gallery browser tests, and 2 maturity/resilience browser tests. This combined reconciliation passed typecheck, 12 focused unit tests, a Vite production build with existing dynamic-import/chunk-size warnings, documentation links and anchors for 120 Markdown files, and the combined 29-test local Chromium gallery/data-slices run. The staged handoff check, `git diff --check`, and full reachable handoff history passed (63 commits, 42 checkpoints, 14 transports). Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-30T03:37:13Z — Integrate first three funding analytics packs
 
@@ -418,8 +427,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "d49e91163331f79c1ab0c686cab8141ee34d116c",
+  "prior_head": "98e5d53bc9f4c56fce10e1887bfee405c553ad9a",
   "recent_commits": [
+    {
+      "sha": "98e5d53bc9f4c56fce10e1887bfee405c553ad9a",
+      "subject": "feat(sxu): add liquidity contingency demo"
+    },
     {
       "sha": "d49e91163331f79c1ab0c686cab8141ee34d116c",
       "subject": "feat(sxu): add repo maturity-cliff demo"
@@ -435,27 +448,10 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "0d94c96ef99992c064316087ea503447239e8d5d",
       "subject": "feat(sxu): add funding-only workspace guides"
-    },
-    {
-      "sha": "634a0e9aec8270069398ec3f4b57865948371b8b",
-      "subject": "Merge pull request #14 from thatquantguy44/docs/funding-only-roadmap-boundary"
     }
   ],
-  "changed_paths": [
-    "docs/SXU_DEMO_PACKS.md",
-    "scripts/sxu-port-manifest.json",
-    "src/app/sources-uses/WorkspaceAnalysis.tsx",
-    "src/app/sources-uses/WorkspaceResilience.tsx",
-    "src/app/sources-uses/WorkspaceReverseStress.tsx",
-    "src/lib/sourcesUsesDemoExpectations.json",
-    "src/lib/sourcesUsesDemoPacks.test.ts",
-    "src/lib/sourcesUsesDemoPacks.ts",
-    "src/lib/sourcesUsesLiquidityContingencyDemo.test.ts",
-    "src/lib/sourcesUsesLiquidityContingencyDemo.ts",
-    "tests/e2e/sxu-data-slices.spec.ts",
-    "tests/e2e/sxu-demo-gallery.spec.ts"
-  ],
+  "changed_paths": [],
   "project_digest": "sha256:1d18e81d409312bca94bd8a4f030a97f976bb6aaf9c7473c948c0b0118bfa1e6",
-  "reviewed_digest": "f394c4dc06943b23a68c51d1e01277000784089485dff264fed025b78d39c3d4"
+  "reviewed_digest": "a7a9a25e3e4a252d25af8892bfb77d55ce8fa0f3a9990efbb527141ef73d8591"
 }
 <!-- handoff:generated:end -->
