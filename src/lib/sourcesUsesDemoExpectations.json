@@ -82,6 +82,45 @@
       "minimum_hard_gap": 50.0
     },
     {
+      "pack_id": "counterparty-outage",
+      "variant_id": "base",
+      "configuration_hash": "9a4eb095e379df16e7fba4e873061f9f7573e0b71b879054014aa7fa32d34ee1",
+      "request_hash": "ee2778db911eb773fcad2eb6fd059ecdf51e57bfe60e5a292db460ec223280a8",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 170.0,
+      "demand": 170.0,
+      "funding_cost_annual": 1.3949999999999998,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "counterparty-outage",
+      "variant_id": "stress",
+      "configuration_hash": "1f521b458ab3ca501d3bbbdbdeaa8f52ed2a98b7f60d1a5ddb8e3537d3c06954",
+      "request_hash": "a58d83140acbb8f776a2a265a1951ee01e91faa3c12fd1c6ce0cfc04eb71e321",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 130.0,
+      "demand": 170.0,
+      "funding_cost_annual": 1.2500000000000002,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "counterparty-outage",
+      "variant_id": "failure",
+      "configuration_hash": "1fe6c30538c4abd7162016fcb12c3903d30c5c25ed9777b8d3bfecf4feb77ef2",
+      "request_hash": "ad6552e87d5cd4a3ba1bcc6c07dc95a38fc268eceb5eac50525e8723461559e5",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 19.999999999999996
+    },
+    {
       "pack_id": "repo-refinancing",
       "variant_id": "base",
       "configuration_hash": "f97004def3e254d3555c329f0cc2dc67800339f99bdf9c6cea7309f6da1eabec",

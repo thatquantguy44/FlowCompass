@@ -143,6 +143,35 @@ test("liquidity-contingency companion analytics keep declared source loss separa
   await expect(stress).toContainText("contains SIM");
 });
 
+test("counterparty-outage companion attributes a declared source removal without asserting a real event", async ({ page }) => {
+  await loadDemo(page, "Counterparty outage");
+  const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
+  const rollover = page.getByRole("region", { name: "Funding resilience and rollover" });
+  const report = rollover.getByTestId("sxu-resilience-report");
+
+  await evidence.getByRole("button", { name: "Load fictional counterparty-outage evidence" }).click();
+  const line = rollover.getByRole("checkbox", { name: "Non-roll source COUNTERPARTY_LINE" });
+  await expect(line).toBeEnabled();
+  await rollover.getByRole("button", { name: "Select fictional counterparty-line outage" }).click();
+  await expect(line).toBeChecked();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+  await expect(report).toContainText("COUNTERPARTY_LINE");
+  await expect(report).toContainText("Scenario coverage 130 / 170");
+  await expect(report).toContainText("contains SIM");
+  await expect(report).toContainText("Maturity or source evidence unqualified");
+  await expect(report.getByRole("table", { name: "Use coverage changes" })).toContainText("Fictional settlement obligation");
+  await expect(report.getByRole("table", { name: "Use coverage changes" })).toContainText("30");
+
+  await evidence.getByRole("button", { name: "Load incomplete fictional counterparty-outage evidence" }).click();
+  await expect(report).toHaveCount(0);
+  await expect(line).toBeDisabled();
+
+  await evidence.getByRole("button", { name: "Load mismatched fictional counterparty-outage evidence" }).click();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+  await expect(rollover.getByRole("alert")).toBeVisible();
+  await expect(report).toHaveCount(0);
+});
+
 test("funding-cost demo shows modeled net only with a declared movement fee", async ({ page }) => {
   await loadDemo(page, "Funding-cost review");
   const evidence = page.getByRole("region", { name: "Source evidence and current plan" });

@@ -557,6 +557,14 @@
       "baseline_blob": "e5cc07a2f6ed3c658b2a10ea4cb868bdada335c1"
     },
     {
+      "path": "src/lib/sourcesUsesCounterpartyOutageDemo.test.ts",
+      "baseline_blob": "20afe1fae243f37a78daca5e8db86503d376a64c"
+    },
+    {
+      "path": "src/lib/sourcesUsesCounterpartyOutageDemo.ts",
+      "baseline_blob": "da5f937030c01f0be14077b228f45edfb27e3edd"
+    },
+    {
       "path": "src/lib/sourcesUsesDailyFundingEvidence.test.ts",
       "baseline_blob": "eb2a51dd6f944a31e10ee200537ac974c71424e9"
     },
