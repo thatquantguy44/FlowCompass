@@ -4,15 +4,18 @@
 fictional workspace packs and a guided comparison. Later gallery updates added
 two packs and a collateral evidence walkthrough. This increment adds
 Payment-day triage, Liquidity contingency, and Repo/refinancing maturity-cliff
-packs with companion timing, resilience, and reverse-stress analysis. It does
-not change optimization rules, versioned solve contracts, or QuantMeridian
-integration. The new liquidity helper and test expand the portable manifest
-from 195 to 197 paths; the earlier 171-, 193-, and 195-path checkpoints remain
+packs with companion timing, resilience, and reverse-stress analysis.
+Counterparty outage adds a fictional declared source-removal pack with
+hash-bound context and coverage-attribution analysis. It does not change
+optimization rules, versioned solve contracts, or QuantMeridian integration.
+The counterparty companion helper and test expand the portable manifest from
+197 to 199 paths; the earlier 171-, 193-, 195-, and 197-path checkpoints remain
 historical and no new source revision has been promoted to QuantMeridian.
 
 The current gallery candidate extends the original four packs with collateral
 haircut pressure, legal-entity ring fencing, payment-day triage, liquidity
-contingency, and a funding-only repo/refinancing maturity cliff. These are
+contingency, counterparty outage, and a funding-only repo/refinancing maturity
+cliff. These are
 further fictional use cases under the same verified continuous LP and
 explicit-load boundary; they do not establish real source withdrawal,
 collateral support, legal transfer authority, payment execution, repo maturity,
@@ -33,6 +36,7 @@ create an empty book with no inferred eligibility or market data.
 | Margin-call coverage | Does the modeled book cover a larger margin obligation? | Obligation amount and any hard funding gap. | Payment deadline, source availability, cutoff, and calendar evidence before a timely-coverage claim. |
 | Funding-cost review | How do declared source rates change the verified proposed allocation and annual modeled cost? | Source-cost assumptions and verified comparison. | A comparable current plan, movement fee, dated firm terms, and qualified benchmark before a savings claim. |
 | Liquidity contingency | What coverage remains after a declared reduction of operating cash and a supplier line? | Available funding, priority coverage, source-loss sensitivity, resilience and reverse-stress results. | Dated balances, source availability, source-withdrawal terms, maturity, counterparty and disruption evidence. |
+| Counterparty outage | Which fictional uses lose modeled coverage after a declared counterparty line is removed? | Source-removal sensitivity, hard/soft coverage, uncovered uses and attribution tables. | Dated source availability, counterparty identity, terms, recovery authority and disruption evidence. |
 | Collateral haircut pressure | How does a higher declared repo haircut affect delivered coverage and facility substitution? | Nominal draw versus haircut-adjusted coverage, the facility's modeled use, and a hard gap. | Identified lots, ownership, encumbrance, existing commitments, eligibility, reuse and delivery rights, valuation and haircut evidence. |
 | Legal-entity ring fence | Can Entity B fund its hard obligation when Entity A has spare cash but transfers are denied? | Explicit within-entity eligibility and the B facility; a B hard gap despite aggregate spare cash. | Entity balances, facility commitment and draw rights, legal transfer approval, settlement timing and permission-bound lane evidence. |
 | Payment-day triage | Can declared sources cover fictional payroll, tax, margin, settlement, and supplier uses in their stated priority order? | Hard/soft coverage, uncovered soft uses, and a separately checked timing gap. | Payment authority, dated balances, facility availability, cutoffs, calendars, and settlement confirmation. |
@@ -89,6 +93,19 @@ grid applies 0%, 50%, and 100% declared losses to operating cash and the
 backup facility. These are deterministic sensitivity inputs, not a forecast,
 observation, recovery authority, or funding instruction.
 
+For the **counterparty outage** pack, the base book declares fictional
+operating cash, a fictional counterparty line, and a backup facility against
+hard payroll and tax uses plus a tier-2 soft settlement use. The stress book
+sets the counterparty-line capacity from 70 to 0 USD millions: hard uses remain
+covered while settlement has a 40 USD-million modeled shortfall. The hard-gap
+book keeps the line unavailable and reduces cash and backup capacity to 30 and
+50, so hard uses are infeasible. The companion context supplies invented
+counterparty and maturity labels only for the exact base or stress book. Its
+one-day, 0%-retained resilience preset makes the modeled source removal and
+per-use coverage changes visible after a fresh solve. It is a deterministic
+input comparison, not an observation, forecast, availability, recovery right,
+or funding instruction.
+
 The gallery uses the workspace's verified continuous LP service. The browser
 Synthetic PoC has a different objective and can return a different allocation;
 its result is not a parity target for these packs. A verified LP result checks
@@ -99,7 +116,7 @@ the model's numerical and contract rules, not the origin of supplied data.
 1. Pack and variant IDs, assumptions, changed inputs, and expected solve
    statuses are versioned. The [pinned expectations](../src/lib/sourcesUsesDemoExpectations.json)
    record every configuration/request hash and the observed service status,
-   coverage, demand, annual source cost, or hard gap for all twenty-seven books.
+   coverage, demand, annual source cost, or hard gap for all thirty books.
    Deliberate changes to an existing case's inputs require a demo-pack version
    bump and reviewed replacement expectations. New pack IDs are
    append-only; existing v1 case inputs and replay identities stay unchanged.
@@ -157,6 +174,14 @@ longer offers its canned evidence.
   load its declared operating-cash and backup-facility reverse-stress grid.
   Neither panel predicts a withdrawal, estimates its probability, or proves a
   current balance, source availability, or funding action.
+- **Counterparty outage:** The exact base and stress books can load a dated
+  fictional context that gives the counterparty line an invented maturity and
+  declared fictional dealer label. The complete base context enables a one-day,
+  0%-retained source-removal what-if in Funding resilience and rollover; its
+  source, flow, and use-coverage tables expose only the modeled capacity and
+  coverage changes. Missing maturity withholds the selection and mismatched
+  context fails the book-identity check. Neither case establishes a real
+  counterparty event, source availability, recovery, or funding action.
 - **Margin timing:** The intraday panel can load populated, missing-deadline,
   or mismatched timing. The populated case deliberately has late facility
   availability, so an optimal amount allocation can still have a timed gap.
@@ -293,7 +318,7 @@ matching baseline files and never creates a missing path.
 
 ## Acceptance checks
 
-- All twenty-one books pass configuration and request validation, are explicitly
+- All thirty books pass configuration and request validation, are explicitly
   SIM, and match the pinned hashes and expected outcomes through the local
   service. Hard-gap cases expose no stale allocation.
 - Browser checks cover opening the gallery, choosing a pack and scenario,

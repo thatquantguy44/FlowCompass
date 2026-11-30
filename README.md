@@ -86,7 +86,7 @@ The documentation library is at `/guides`, with full-page readers at
 `/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
 **Browse guides** button still opens its workspace templates.
 
-In the workspace, **Explore fictional demos** opens seven opt-in SXU use-case
+In the workspace, **Explore fictional demos** opens ten opt-in SXU use-case
 packs. Each has base, stress, and hard-gap examples and a guided comparison
 using the verified local service. Loading a pack makes a separate editable SIM
 book; workspace templates still start empty. The [demo scope and data
@@ -101,6 +101,13 @@ The payment-day triage pack covers fictional payroll, tax, margin, settlement,
 and supplier uses with explicit hard/soft priorities. Its hash-bound intraday
 examples keep modeled amount coverage separate from declared source arrival and
 payment deadlines; they do not establish payment authority or settlement.
+
+The counterparty-outage pack removes a fictional declared line under a stated
+what-if, preserves hard-use coverage where modeled capacity permits, and makes
+any uncovered soft use visible. Its companion context binds the invented line
+and counterparty labels to the exact book before the resilience panel can run
+the explicit 0%-retained source-removal comparison. It does not establish a
+real outage, counterparty condition, availability, recovery, or funding action.
 
 Matching daily-funding, repo, margin, payment-day, and funding-cost books also offer opt-in
 fictional evidence examples in their existing analysis panels. Daily funding,
