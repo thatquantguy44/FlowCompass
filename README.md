@@ -86,7 +86,7 @@ The documentation library is at `/guides`, with full-page readers at
 `/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
 **Browse guides** button still opens its workspace templates.
 
-In the workspace, **Explore fictional demos** opens seven opt-in SXU use-case
+In the workspace, **Explore fictional demos** opens ten opt-in SXU use-case
 packs. Each has base, stress, and hard-gap examples and a guided comparison
 using the verified local service. Loading a pack makes a separate editable SIM
 book; workspace templates still start empty. The [demo scope and data
@@ -101,6 +101,12 @@ The payment-day triage pack covers fictional payroll, tax, margin, settlement,
 and supplier uses with explicit hard/soft priorities. Its hash-bound intraday
 examples keep modeled amount coverage separate from declared source arrival and
 payment deadlines; they do not establish payment authority or settlement.
+
+The Cost-of-resilience pack compares a lower-cost fictional one-day line mix
+with a higher-cost fictional 30-day facility mix. Its hash-bound context can
+test the declared loss of the one-day line and show modeled coverage, capacity,
+and source-cost changes. It does not establish a market quote, commitment,
+availability, realized saving, or funding action.
 
 Matching daily-funding, repo, margin, payment-day, and funding-cost books also offer opt-in
 fictional evidence examples in their existing analysis panels. Daily funding,

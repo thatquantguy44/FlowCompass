@@ -143,6 +143,47 @@ test("liquidity-contingency companion analytics keep declared source loss separa
   await expect(stress).toContainText("contains SIM");
 });
 
+for (const variant of ["base", "stress"] as const) {
+test(`cost-of-resilience ${variant} keeps modeled cost and capacity trade-offs separate from terms or savings claims`, async ({ page }) => {
+  await loadDemo(page, "Cost of resilience", variant);
+  const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
+  const rollover = page.getByRole("region", { name: "Funding resilience and rollover" });
+  const report = rollover.getByTestId("sxu-resilience-report");
+
+  await evidence.getByRole("button", { name: "Load fictional cost-of-resilience evidence" }).click();
+  const shortTermLine = rollover.getByRole("checkbox", { name: "Non-roll source SHORT_TERM_LINE" });
+  await expect(shortTermLine).toBeEnabled();
+  await rollover.getByRole("button", { name: "Select fictional 1-day short-term-line loss" }).click();
+  await expect(shortTermLine).toBeChecked();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+
+  await expect(report).toContainText("SHORT_TERM_LINE");
+  await expect(report).toContainText("contains SIM");
+  await expect(report).toContainText("Maturity or source evidence unqualified");
+  await expect(report.getByRole("table", { name: "Source capacity and draw comparison" })).toContainText("Fictional 30-day term facility");
+  if (variant === "base") {
+    await expect(report).toContainText("No allocation · infeasible");
+    await expect(report).toContainText("hard funding gap 100");
+    await expect(report.getByRole("table", { name: "Funding allocation changes" })).toHaveCount(0);
+  } else {
+    await expect(report).toContainText("Verified scenario allocation");
+    await expect(report).toContainText("Scenario coverage 120 / 120");
+    await expect(report).toContainText("Annual source funding-cost change: 0.75");
+    await expect(report.getByRole("table", { name: "Funding allocation changes" })).toBeVisible();
+    await expect(report.getByRole("table", { name: "Use coverage changes" })).toContainText("Fictional payroll");
+  }
+
+  await evidence.getByRole("button", { name: "Load incomplete fictional cost-of-resilience evidence" }).click();
+  await expect(report).toHaveCount(0);
+  await expect(shortTermLine).toBeDisabled();
+
+  await evidence.getByRole("button", { name: "Load mismatched fictional cost-of-resilience evidence" }).click();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+  await expect(rollover.getByRole("alert")).toBeVisible();
+  await expect(report).toHaveCount(0);
+});
+}
+
 test("funding-cost demo shows modeled net only with a declared movement fee", async ({ page }) => {
   await loadDemo(page, "Funding-cost review");
   const evidence = page.getByRole("region", { name: "Source evidence and current plan" });

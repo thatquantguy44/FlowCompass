@@ -6,10 +6,10 @@ import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./source
 import expectations from "./sourcesUsesDemoExpectations.json";
 
 describe("fictional SXU demo packs", () => {
-  it("offers nine versioned use cases with base, stress and failure choices", () => {
+  it("offers ten versioned use cases with base, stress and failure choices", () => {
     expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
     expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
-      "daily-funding", "liquidity-contingency", "repo-refinancing", "repo-maturity-cliff", "margin-call",
+      "daily-funding", "liquidity-contingency", "cost-resilience", "repo-refinancing", "repo-maturity-cliff", "margin-call",
       "funding-cost", "collateral-haircut", "entity-ring-fence", "payment-day-triage",
     ]);
     for (const pack of DEMO_PACKS) {
@@ -92,6 +92,15 @@ describe("fictional SXU demo packs", () => {
     expect(liquidityStress.sources.find(source => source.id === "SUPPLIER_LINE")?.amount).toBeLessThan(liquidityBase.sources.find(source => source.id === "SUPPLIER_LINE")!.amount);
     expect(liquidityBase.uses.find(useRow => useRow.id === "SUPPLIER")?.policy).toBe("soft");
     expect(liquidityFailure.sources.filter(source => liquidityFailure.compatibility.some(rule => rule.sourceId === source.id && (rule.useId === "PAYROLL" || rule.useId === "TAX"))).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(100);
+
+    const resilienceBase = createDemoConfiguration("cost-resilience", "base");
+    const resilienceStress = createDemoConfiguration("cost-resilience", "stress");
+    const resilienceFailure = createDemoConfiguration("cost-resilience", "failure");
+    expect(resilienceStress.sources.find(source => source.id === "SHORT_TERM_LINE")?.amount).toBeLessThan(resilienceBase.sources.find(source => source.id === "SHORT_TERM_LINE")!.amount);
+    expect(resilienceStress.sources.find(source => source.id === "TERM_FACILITY")?.amount).toBeGreaterThan(resilienceBase.sources.find(source => source.id === "TERM_FACILITY")!.amount);
+    expect(resilienceStress.sources.find(source => source.id === "TERM_FACILITY")?.costBps).toBeGreaterThan(resilienceStress.sources.find(source => source.id === "SHORT_TERM_LINE")!.costBps);
+    expect(resilienceFailure.sources.reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(resilienceFailure.uses.reduce((sum, useRow) => sum + useRow.amount, 0));
+    expect(resilienceBase.uses.every(useRow => useRow.policy === "hard")).toBe(true);
 
     const repoBase = createDemoConfiguration("repo-refinancing", "base");
     const repoStress = createDemoConfiguration("repo-refinancing", "stress");
