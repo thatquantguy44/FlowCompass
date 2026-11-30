@@ -72,6 +72,77 @@ test(`repo ${variant} maturity examples keep a non-roll what-if separate from ve
 });
 }
 
+for (const variant of ["base", "stress"] as const) {
+test(`maturity-cliff ${variant} exposes declared replacement capacity without a maturity claim`, async ({ page }) => {
+  await loadDemo(page, "Repo/refinancing maturity cliff", variant);
+  const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
+  const rollover = page.getByRole("region", { name: "Funding resilience and rollover" });
+  const report = rollover.getByTestId("sxu-resilience-report");
+
+  await evidence.getByRole("button", { name: "Load fictional repo evidence", exact: true }).click();
+  await expect(evidence).toContainText("seven-day replacement-facility maturity");
+  await expect(rollover.getByRole("checkbox", { name: "Non-roll source REPO" })).toBeEnabled();
+  await expect(rollover).toContainText("Fictional replacement facility (FACILITY) · 2026-12-04");
+  await rollover.getByRole("checkbox", { name: "Non-roll source REPO" }).check();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+
+  await expect(report).toContainText("contains SIM");
+  await expect(report).toContainText("Maturity or source evidence unqualified");
+  await expect(report.getByRole("table", { name: "Funding maturity ladder" })).toContainText("NEXT DAY");
+  await expect(report.getByRole("table", { name: "Funding maturity ladder" })).toContainText("DAYS 2 7");
+  await expect(report.getByRole("table", { name: "Source capacity and draw comparison" })).toContainText("Fictional replacement facility");
+  if (variant === "base") {
+    await expect(report).toContainText("No allocation · infeasible");
+    await expect(report).toContainText("hard funding gap 20");
+    await expect(report.getByRole("table", { name: "Funding allocation changes" })).toHaveCount(0);
+  } else {
+    await expect(report).toContainText("Verified scenario allocation");
+    await expect(report).toContainText("Scenario coverage 120 / 120");
+    await expect(report.getByRole("table", { name: "Funding allocation changes" })).toBeVisible();
+    await expect(report.getByRole("table", { name: "Use coverage changes" })).toContainText("Fictional payroll obligation");
+  }
+});
+}
+
+test("liquidity-contingency companion analytics keep declared source loss separate from a forecast", async ({ page }) => {
+  await loadDemo(page, "Liquidity contingency");
+  const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
+  const rollover = page.getByRole("region", { name: "Funding resilience and rollover" });
+  const reverseStress = page.getByRole("region", { name: "Contingency funding and reverse stress" });
+
+  await evidence.getByRole("button", { name: "Load fictional liquidity-contingency evidence" }).click();
+  const supplierLine = rollover.getByRole("checkbox", { name: "Non-roll source SUPPLIER_LINE" });
+  await expect(supplierLine).toBeEnabled();
+  await rollover.getByRole("button", { name: "Select fictional 1-day supplier-line loss" }).click();
+  await expect(supplierLine).toBeChecked();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+  const resilience = rollover.getByTestId("sxu-resilience-report");
+  await expect(resilience).toContainText("SUPPLIER_LINE");
+  await expect(resilience).toContainText("Scenario coverage 170 / 180");
+  await expect(resilience).toContainText("contains SIM");
+  await expect(resilience).toContainText("Maturity or source evidence unqualified");
+
+  await evidence.getByRole("button", { name: "Load incomplete liquidity-contingency evidence" }).click();
+  await expect(resilience).toHaveCount(0);
+  await expect(supplierLine).toBeDisabled();
+
+  await evidence.getByRole("button", { name: "Load mismatched liquidity-contingency evidence" }).click();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+  await expect(rollover.getByRole("alert")).toBeVisible();
+  await expect(resilience).toHaveCount(0);
+
+  await loadDemo(page, "Liquidity contingency");
+  await reverseStress.getByRole("button", { name: "Load fictional liquidity-contingency grid" }).click();
+  await expect(reverseStress.getByRole("textbox", { name: "Reverse stress JSON" })).toHaveValue(/OPERATING_CASH/);
+  await expect(reverseStress.getByRole("textbox", { name: "Reverse stress JSON" })).toHaveValue(/BACKUP_FACILITY/);
+  await reverseStress.getByRole("button", { name: "Run reverse stress" }).click();
+  const stress = reverseStress.getByTestId("sxu-reverse-stress-report");
+  await expect(stress).toContainText("TESTED FAILURE WITH TIMING UNKNOWN");
+  await expect(stress).toContainText("severity 0.5");
+  await expect(stress).toContainText("15");
+  await expect(stress).toContainText("contains SIM");
+});
+
 test("funding-cost demo shows modeled net only with a declared movement fee", async ({ page }) => {
   await loadDemo(page, "Funding-cost review");
   const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
@@ -127,6 +198,40 @@ test(`margin ${variant} timing separates an optimal amount allocation from a lat
   await expect(report.getByRole("table", { name: "Intraday funding events" })).toHaveCount(0);
 
   await timing.getByRole("button", { name: "Load mismatched fictional margin timing" }).click();
+  await expect(report).toHaveCount(0);
+  await timing.getByRole("button", { name: "Analyze intraday timing" }).click();
+  await expect(timing.getByRole("alert")).toBeVisible();
+  await expect(report).toHaveCount(0);
+});
+}
+
+for (const variant of ["base", "stress"] as const) {
+test(`payment-day ${variant} timing preserves hard/soft triage and withholds incomplete evidence`, async ({ page }) => {
+  await loadDemo(page, "Payment-day triage", variant);
+  const timing = page.getByRole("region", { name: "Intraday funding timeline" });
+  const report = timing.getByTestId("sxu-intraday-report");
+
+  await timing.getByRole("button", { name: "Load fictional payment-day triage timing", exact: true }).click();
+  await timing.getByRole("button", { name: "Analyze intraday timing" }).click();
+  await expect(report).toContainText("Timing shortfall in supplied allocation");
+  await expect(report).toContainText("contains SIM");
+  await expect(report).toContainText("origin unverified");
+  const complete = evidenceExpectations.payment_day.find(row => row.variant_id === variant && row.kind === "complete");
+  expect(complete).toBeDefined();
+  await expect(report).toContainText(`maximum uncovered ${complete!.maximum_deficit}`);
+  await expect(report).toContainText(complete!.timing_hash);
+  await expect(report.getByRole("table", { name: "Intraday funding events" })).toBeVisible();
+
+  await timing.getByRole("button", { name: "Load incomplete fictional payment-day triage timing" }).click();
+  await expect(report).toHaveCount(0);
+  await timing.getByRole("button", { name: "Analyze intraday timing" }).click();
+  await expect(report).toContainText("Timing evidence incomplete; coverage unavailable");
+  const missing = evidenceExpectations.payment_day.find(row => row.variant_id === variant && row.kind === "missing");
+  expect(missing).toBeDefined();
+  await expect(report).toContainText(missing!.timing_hash);
+  await expect(report.getByRole("table", { name: "Intraday funding events" })).toHaveCount(0);
+
+  await timing.getByRole("button", { name: "Load mismatched fictional payment-day triage timing" }).click();
   await expect(report).toHaveCount(0);
   await timing.getByRole("button", { name: "Analyze intraday timing" }).click();
   await expect(timing.getByRole("alert")).toBeVisible();

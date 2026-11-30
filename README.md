@@ -86,7 +86,7 @@ The documentation library is at `/guides`, with full-page readers at
 `/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
 **Browse guides** button still opens its workspace templates.
 
-In the workspace, **Explore fictional demos** opens six opt-in SXU use-case
+In the workspace, **Explore fictional demos** opens seven opt-in SXU use-case
 packs. Each has base, stress, and hard-gap examples and a guided comparison
 using the verified local service. Loading a pack makes a separate editable SIM
 book; workspace templates still start empty. The [demo scope and data
@@ -97,7 +97,12 @@ explicitly denied even when another entity has spare cash. All amounts in the
 gallery are fictional USD millions. Neither case proves collateral rights,
 facility commitments or legal transfer approval.
 
-Matching daily-funding, repo, margin, and funding-cost books also offer opt-in
+The payment-day triage pack covers fictional payroll, tax, margin, settlement,
+and supplier uses with explicit hard/soft priorities. Its hash-bound intraday
+examples keep modeled amount coverage separate from declared source arrival and
+payment deadlines; they do not establish payment authority or settlement.
+
+Matching daily-funding, repo, margin, payment-day, and funding-cost books also offer opt-in
 fictional evidence examples in their existing analysis panels. Daily funding,
 repo, and margin include populated, incomplete, and mismatched cases; cost has
 declared and missing movement-fee cases. They show when a balance, rollover,

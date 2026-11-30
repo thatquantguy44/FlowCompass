@@ -6,11 +6,11 @@ import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./source
 import expectations from "./sourcesUsesDemoExpectations.json";
 
 describe("fictional SXU demo packs", () => {
-  it("offers six versioned use cases with base, stress and failure choices", () => {
+  it("offers nine versioned use cases with base, stress and failure choices", () => {
     expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
     expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
-      "daily-funding", "repo-refinancing", "margin-call", "funding-cost",
-      "collateral-haircut", "entity-ring-fence",
+      "daily-funding", "liquidity-contingency", "repo-refinancing", "repo-maturity-cliff", "margin-call",
+      "funding-cost", "collateral-haircut", "entity-ring-fence", "payment-day-triage",
     ]);
     for (const pack of DEMO_PACKS) {
       expect(pack.question).toBeTruthy();
@@ -70,7 +70,10 @@ describe("fictional SXU demo packs", () => {
           expect(entry?.funding_cost_annual).toBeNull();
           expect(entry?.minimum_hard_gap).toBeGreaterThan(0);
         } else {
-          expect(entry?.coverage).toBe(entry?.demand);
+          expect(entry?.coverage).toBeLessThanOrEqual(entry?.demand ?? Number.POSITIVE_INFINITY);
+          if (entry?.coverage !== entry?.demand) {
+            expect(createDemoConfiguration(pack.id, variant.id).uses.some(useRow => useRow.policy === "soft")).toBe(true);
+          }
           expect(entry?.funding_cost_annual).toBeGreaterThan(0);
           expect(entry?.minimum_hard_gap).toBeNull();
         }
@@ -82,10 +85,29 @@ describe("fictional SXU demo packs", () => {
     const dailyFailure = createDemoConfiguration("daily-funding", "failure");
     expect(dailyFailure.sources.filter((source) => dailyFailure.compatibility.some((rule) => rule.sourceId === source.id && rule.useId === "MARGIN")).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(70);
 
+    const liquidityBase = createDemoConfiguration("liquidity-contingency", "base");
+    const liquidityStress = createDemoConfiguration("liquidity-contingency", "stress");
+    const liquidityFailure = createDemoConfiguration("liquidity-contingency", "failure");
+    expect(liquidityStress.sources.find(source => source.id === "OPERATING_CASH")?.amount).toBeLessThan(liquidityBase.sources.find(source => source.id === "OPERATING_CASH")!.amount);
+    expect(liquidityStress.sources.find(source => source.id === "SUPPLIER_LINE")?.amount).toBeLessThan(liquidityBase.sources.find(source => source.id === "SUPPLIER_LINE")!.amount);
+    expect(liquidityBase.uses.find(useRow => useRow.id === "SUPPLIER")?.policy).toBe("soft");
+    expect(liquidityFailure.sources.filter(source => liquidityFailure.compatibility.some(rule => rule.sourceId === source.id && (rule.useId === "PAYROLL" || rule.useId === "TAX"))).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(100);
+
     const repoBase = createDemoConfiguration("repo-refinancing", "base");
     const repoStress = createDemoConfiguration("repo-refinancing", "stress");
     expect(repoStress.sources.find((source) => source.id === "REPO")?.amount).toBeLessThan(repoBase.sources.find((source) => source.id === "REPO")!.amount);
     expect(repoBase.compatibility.some((rule) => rule.sourceId === "REPO" && rule.useId === "MARGIN" && rule.status === "allowed")).toBe(false);
+
+    const cliffBase = createDemoConfiguration("repo-maturity-cliff", "base");
+    const cliffStress = createDemoConfiguration("repo-maturity-cliff", "stress");
+    const cliffFailure = createDemoConfiguration("repo-maturity-cliff", "failure");
+    expect(cliffBase.uses.map(useRow => useRow.id)).toEqual(["SETTLEMENT", "PAYROLL"]);
+    expect(cliffBase.uses.every(useRow => useRow.policy === "hard")).toBe(true);
+    expect(cliffStress.sources.find(source => source.id === "REPO")?.amount).toBeLessThan(cliffBase.sources.find(source => source.id === "REPO")!.amount);
+    expect(cliffStress.sources.find(source => source.id === "FACILITY")?.amount).toBeGreaterThan(cliffBase.sources.find(source => source.id === "FACILITY")!.amount);
+    expect(cliffFailure.sources.reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(cliffFailure.uses.reduce((sum, useRow) => sum + useRow.amount, 0));
+    expect(cliffBase.compatibility).toHaveLength(cliffBase.sources.length * cliffBase.uses.length);
+    expect(cliffBase.compatibility.every(rule => rule.status === "allowed")).toBe(true);
 
     const marginBase = createDemoConfiguration("margin-call", "base");
     const marginStress = createDemoConfiguration("margin-call", "stress");
@@ -111,6 +133,15 @@ describe("fictional SXU demo packs", () => {
     }
     expect(ringBooks.map(book => book.sources.filter(source => source.legalEntity === "Fictional Entity B").reduce((sum, source) => sum + source.amount, 0))).toEqual([120, 70, 40]);
     expect(ringBooks[2].sources.find(source => source.id === "A_CASH")!.amount - ringBooks[2].uses.find(useRow => useRow.id === "A_PAYMENT")!.amount).toBe(80);
+
+    const paymentBooks = (["base", "stress", "failure"] as const).map(variant => createDemoConfiguration("payment-day-triage", variant));
+    expect(paymentBooks.map(book => book.sources.find(source => source.id === "FACILITY")?.amount)).toEqual([100, 35, 30]);
+    expect(paymentBooks[0].uses.filter(useRow => useRow.policy === "hard").map(useRow => useRow.id)).toEqual(["PAYROLL", "TAX", "MARGIN"]);
+    expect(paymentBooks[0].uses.filter(useRow => useRow.policy === "soft").map(useRow => [useRow.id, useRow.priorityTier, useRow.shortfallPenaltyBps])).toEqual([
+      ["SETTLEMENT", 2, 700], ["SUPPLIER", 3, 400],
+    ]);
+    expect(paymentBooks[1].sources.find(source => source.id === "CASH")?.amount).toBe(95);
+    expect(paymentBooks[2].sources.filter(source => paymentBooks[2].compatibility.some(rule => rule.sourceId === source.id && rule.useId === "PAYROLL" && rule.status === "allowed")).reduce((sum, source) => sum + source.amount, 0)).toBe(70);
   });
 
   it("rejects unknown pack and variant IDs", () => {

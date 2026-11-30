@@ -71,6 +71,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
     ],
   },
   {
+    id: "liquidity-contingency",
+    title: "Liquidity contingency",
+    question: "How much declared funding coverage remains after a modeled loss or reduction of named sources?",
+    summary: "A fictional USD-million operating-cash, backup-facility and supplier-line book with prioritized uses.",
+    assumptions: [
+      "All source capacities, costs, obligations and eligibility rules are fictional SIM inputs.",
+      "Capacity reductions are declared what-ifs, not a disruption forecast or observed withdrawal.",
+      "Payroll and tax are hard uses; supplier payment is a tier-2 soft use with an explicit shortfall penalty.",
+    ],
+    decisionChecklist: {
+      supported: "Modeled available funding, prioritized coverage, residual shortfall and declared what-if allocations.",
+      unavailable: "Actual balances, source availability, a disruption forecast, or an executable funding action.",
+      nextPanel: "Funding resilience and rollover, then Contingency funding and reverse stress",
+    },
+    nextAnalysis: "Load the hash-bound fictional evidence, run the declared supplier-line non-roll and reverse-stress grids, and compare only the verified modeled outcomes.",
+    limits: ["A declared capacity loss does not prove a source will be withdrawn.", "The tested reverse-stress grid is not a probability estimate or global failure boundary."],
+    variants: [
+      base(),
+      { id: "stress", title: "Declared cash and supplier-line reduction", changeSummary: ["Operating cash capacity falls from 70 to 20.", "Supplier-line capacity falls from 80 to 60 while the backup facility is unchanged."], expectedStatus: "optimal" },
+      { id: "failure", title: "Hard-use funding gap", changeSummary: ["Operating cash, backup-facility and supplier-line capacities fall to 20, 30 and 20.", "Declared eligible funding cannot cover the hard payroll and tax uses."], expectedStatus: "infeasible" },
+    ],
+  },
+  {
     id: "repo-refinancing",
     title: "Repo refinancing",
     question: "How much of a fictional repo reduction can eligible cash and a committed facility absorb?",
@@ -91,6 +114,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
       base(),
       { id: "stress", title: "Partial repo non-roll", changeSummary: ["Repo capacity falls from 90 to 30.", "Cash and facility capacities remain fixed."], expectedStatus: "optimal" },
       { id: "failure", title: "Replacement shortfall", changeSummary: ["Repo, cash and facility capacities fall to 5, 10 and 40.", "Hard obligations exceed all eligible funding."], expectedStatus: "infeasible" },
+    ],
+  },
+  {
+    id: "repo-maturity-cliff",
+    title: "Repo/refinancing maturity cliff",
+    question: "Can declared replacement funding cover fictional hard uses if next-day repo funding does not roll?",
+    summary: "A fictional USD-million maturity-cliff book with cash, next-day repo and declared replacement-facility capacity.",
+    assumptions: [
+      "Repo and replacement capacities, maturity dates and counterparties are fictional SIM inputs.",
+      "The non-roll is a deterministic declared what-if; it does not forecast a lender decision or funding availability.",
+      "Every funding lane is explicitly eligible, and the hard uses are funding obligations rather than inventory or collateral workflows.",
+    ],
+    decisionChecklist: {
+      supported: "Declared maturity concentration, source capacity, eligible replacement funding, verified coverage and any modeled hard gap.",
+      unavailable: "Actual repo maturity, lender non-roll, committed facility draw right, settlement timing or replacement-funding availability.",
+      nextPanel: "Funding resilience and rollover",
+    },
+    nextAnalysis: "Load the matching fictional maturity evidence, inspect the maturity ladder and then explicitly run the one-day 0% repo-retention what-if.",
+    limits: ["This is a deterministic capacity scenario, not a non-roll forecast.", "No collateral, facility-right, counterparty or settlement claim is authenticated."],
+    variants: [
+      base(),
+      { id: "stress", title: "Partial non-roll with declared replacement", changeSummary: ["Next-day repo capacity falls from 90 to 30.", "Declared replacement-facility capacity rises from 60 to 90."], expectedStatus: "optimal" },
+      { id: "failure", title: "Replacement-funding gap", changeSummary: ["Cash, next-day repo and replacement-facility capacities fall to 20, 10 and 50.", "Hard obligations exceed every declared eligible funding source."], expectedStatus: "infeasible" },
     ],
   },
   {
@@ -185,6 +231,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
       { id: "failure", title: "Entity B funding gap", changeSummary: ["Entity B cash and facility capacities fall to 10 and 30.", "Entity A still has spare cash, but cross-entity lanes remain denied."], expectedStatus: "infeasible" },
     ],
   },
+  {
+    id: "payment-day-triage",
+    title: "Payment-day triage",
+    question: "Can declared funding cover fictional payroll, tax, margin, settlement, and supplier uses in their stated hard/soft priority order?",
+    summary: "A fictional USD-million payment-day book with cash, a same-day facility, and explicit payment priorities.",
+    assumptions: [
+      "All source amounts, payment obligations, costs, eligibility, and timing records are fictional SIM inputs.",
+      "Payroll, tax, and margin are hard uses; settlement is tier-2 soft and supplier is tier-3 soft.",
+      "The timing example is declared evidence only; it does not authenticate balances, payment instructions, cutoffs, or settlement completion.",
+    ],
+    decisionChecklist: {
+      supported: "Modeled hard/soft allocation, covered and uncovered uses, and a separately checked declared timing shortfall.",
+      unavailable: "Actual payment authority, balances, facility availability, cutoff acceptance, settlement completion, or source origin.",
+      nextPanel: "Intraday funding timeline",
+    },
+    nextAnalysis: "Load the matching fictional timing in the Intraday funding timeline and compare the declared source availability against payment deadlines after a fresh verified solve.",
+    limits: ["The allocation model does not establish that a payment will settle.", "Timing remains unavailable unless the exact, explicit timing snapshot is analyzed against a verified allocation."],
+    variants: [
+      base(),
+      { id: "stress", title: "Facility capacity squeeze", changeSummary: ["Same-day facility capacity falls from 100 to 35.", "All hard uses remain modeled as covered; tier-2 settlement is served before tier-3 supplier."], expectedStatus: "optimal" },
+      { id: "failure", title: "Hard payment-day gap", changeSummary: ["Cash and same-day facility capacities fall to 70 and 30.", "Eligible declared funding cannot cover payroll, tax, and margin hard uses."], expectedStatus: "infeasible" },
+    ],
+  },
 ] as const;
 
 type SourceOverrides = Partial<Pick<ConfigurableSource, "assetClass" | "haircutPct" | "internality" | "legalEntity" | "tenorDays">>;
@@ -241,6 +310,28 @@ function dailyFunding(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "i
   };
 }
 
+function liquidityContingency(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const amounts = variant === "base" ? [70, 100, 80] : variant === "stress" ? [20, 100, 60] : [20, 30, 20];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("OPERATING_CASH", "Fictional operating cash", amounts[0], 10, { internality: "internal" }),
+      source("BACKUP_FACILITY", "Fictional backup facility", amounts[1], 130, { internality: "external", tenorDays: 30 }),
+      source("SUPPLIER_LINE", "Fictional supplier line", amounts[2], 90, { internality: "external", tenorDays: 1 }),
+    ],
+    uses: [
+      use("PAYROLL", "Fictional payroll", 50),
+      use("TAX", "Fictional tax payment", 50),
+      use("SUPPLIER", "Fictional supplier payment", 80, { policy: "soft", priorityTier: 2, shortfallPenaltyBps: 300 }),
+    ],
+    compatibility: allowed([
+      ["OPERATING_CASH", "PAYROLL"], ["OPERATING_CASH", "TAX"], ["OPERATING_CASH", "SUPPLIER"],
+      ["BACKUP_FACILITY", "PAYROLL"], ["BACKUP_FACILITY", "TAX"], ["BACKUP_FACILITY", "SUPPLIER"],
+      ["SUPPLIER_LINE", "SUPPLIER"],
+    ]),
+  };
+}
+
 function repoRefinancing(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
   const amounts = variant === "base" ? [20, 90, 60] : variant === "stress" ? [20, 30, 60] : [10, 5, 40];
   return {
@@ -252,6 +343,23 @@ function repoRefinancing(variant: DemoVariantId): Omit<SourcesUsesConfiguration,
     ],
     uses: [use("INVENTORY", "Fictional inventory financing", 80), use("MARGIN", "Fictional margin obligation", 30)],
     compatibility: allowed([["CASH", "INVENTORY"], ["CASH", "MARGIN"], ["REPO", "INVENTORY"], ["FACILITY", "INVENTORY"], ["FACILITY", "MARGIN"]]),
+  };
+}
+
+function repoMaturityCliff(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const amounts = variant === "base" ? [40, 90, 60] : variant === "stress" ? [40, 30, 90] : [20, 10, 50];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("CASH", "Fictional cash reserve", amounts[0], 10, { internality: "internal", tenorDays: 1 }),
+      source("REPO", "Fictional next-day repo", amounts[1], 45, { assetClass: "Government securities", internality: "external", tenorDays: 1 }),
+      source("FACILITY", "Fictional replacement facility", amounts[2], 150, { internality: "external", tenorDays: 7 }),
+    ],
+    uses: [
+      use("SETTLEMENT", "Fictional settlement obligation", 70),
+      use("PAYROLL", "Fictional payroll obligation", 50),
+    ],
+    compatibility: allowed([["CASH", "SETTLEMENT"], ["CASH", "PAYROLL"], ["REPO", "SETTLEMENT"], ["REPO", "PAYROLL"], ["FACILITY", "SETTLEMENT"], ["FACILITY", "PAYROLL"]]),
   };
 }
 
@@ -317,6 +425,28 @@ function entityRingFence(variant: DemoVariantId): Omit<SourcesUsesConfiguration,
   };
 }
 
+function paymentDayTriage(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const [cash, facility] = variant === "base" ? [95, 100] : variant === "stress" ? [95, 35] : [70, 30];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("CASH", "Fictional payment-day cash", cash, 10, { internality: "internal" }),
+      source("FACILITY", "Fictional same-day facility", facility, 90, { internality: "external", tenorDays: 1 }),
+    ],
+    uses: [
+      use("PAYROLL", "Fictional payroll", 60),
+      use("TAX", "Fictional tax payment", 35),
+      use("MARGIN", "Fictional margin payment", 25),
+      use("SETTLEMENT", "Fictional settlement payment", 25, { policy: "soft", priorityTier: 2, shortfallPenaltyBps: 700 }),
+      use("SUPPLIER", "Fictional supplier payment", 30, { policy: "soft", priorityTier: 3, shortfallPenaltyBps: 400 }),
+    ],
+    compatibility: allowed([
+      ["CASH", "PAYROLL"], ["CASH", "TAX"], ["CASH", "MARGIN"], ["CASH", "SETTLEMENT"], ["CASH", "SUPPLIER"],
+      ["FACILITY", "MARGIN"], ["FACILITY", "SETTLEMENT"], ["FACILITY", "SUPPLIER"],
+    ]),
+  };
+}
+
 /** Creates a new, opt-in browser workspace book. No demo is loaded implicitly. */
 export function createDemoConfiguration(packId: string, variantId: string, id = newId("cfg")): SourcesUsesConfiguration {
   const pack = DEMO_PACKS.find((entry) => entry.id === packId);
@@ -324,11 +454,14 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
   if (!pack || !variant) throw new Error("Unknown fictional demo pack or variant.");
   const builders: Record<string, (id: DemoVariantId) => Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt">> = {
     "daily-funding": dailyFunding,
+    "liquidity-contingency": liquidityContingency,
     "repo-refinancing": repoRefinancing,
+    "repo-maturity-cliff": repoMaturityCliff,
     "margin-call": marginCall,
     "funding-cost": fundingCost,
     "collateral-haircut": collateralHaircut,
     "entity-ring-fence": entityRingFence,
+    "payment-day-triage": paymentDayTriage,
   };
   const build = builders[packId];
   if (!build) throw new Error("Unknown fictional demo pack or variant.");

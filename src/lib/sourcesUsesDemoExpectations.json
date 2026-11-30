@@ -43,6 +43,45 @@
       "minimum_hard_gap": 40.0
     },
     {
+      "pack_id": "liquidity-contingency",
+      "variant_id": "base",
+      "configuration_hash": "ff58650622dee4509b072a0ec629dbd29ed4f956c8d03fadd2cdc62d05d53713",
+      "request_hash": "8ca546f412b943d57a0c26f54d913f78839c8a0614310316f9b8becfcad543b2",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 180.0,
+      "demand": 180.0,
+      "funding_cost_annual": 1.18,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "liquidity-contingency",
+      "variant_id": "stress",
+      "configuration_hash": "b437b40ff7a65b8674015e16391f6c769340cda0d33a3fc1152361c419e89d77",
+      "request_hash": "33d279783a2d1a4a65b907834007bbcf0b9b02b7755e40a40d035e9618eab6af",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 180.0,
+      "demand": 180.0,
+      "funding_cost_annual": 1.86,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "liquidity-contingency",
+      "variant_id": "failure",
+      "configuration_hash": "f3876816b18c3800e18fa5963615e675b38b498e25a2c3088e93c18f5bf2ff4a",
+      "request_hash": "5783b607af9ad4a755721a9229d546b4c10977df1719bd074b516e0e8f42ac96",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 50.0
+    },
+    {
       "pack_id": "repo-refinancing",
       "variant_id": "base",
       "configuration_hash": "f97004def3e254d3555c329f0cc2dc67800339f99bdf9c6cea7309f6da1eabec",
@@ -236,6 +275,84 @@
       "demand": null,
       "funding_cost_annual": null,
       "minimum_hard_gap": 30.0
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "base",
+      "configuration_hash": "2a441b1294e82df6b53da49b8a9f5b5e7850374d3f1ba39f49c34b6432e50ad5",
+      "request_hash": "da456ce0f7270a170192e1e44a4a1b1993fd2ec3c890e4be197494be42e23976",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 175.0,
+      "demand": 175.0,
+      "funding_cost_annual": 0.815,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "stress",
+      "configuration_hash": "aab6360ef7c4072fc51d879977de7a281b67d822e6a43745ba74d2e0f221f778",
+      "request_hash": "ad94205a846d4f00b83a4f00b2e5d9c9bc0a74e43c8fa5a157b46a1da5ba5336",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 130.0,
+      "demand": 175.0,
+      "funding_cost_annual": 0.41,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "failure",
+      "configuration_hash": "2978201c5982bc0f985b61c095967793a58601e00b5af3d5912f032d7f1b7185",
+      "request_hash": "6f2aa0611ac48b66a4ebab5d863d0006da5cac57ca983d164a5a3f47de739458",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 25.0
+    },
+    {
+      "pack_id": "repo-maturity-cliff",
+      "variant_id": "base",
+      "configuration_hash": "bb393c33e03df6ad27a25b4da8e77fa36744ce1dc1126be9cbf5fe1f71cc36d2",
+      "request_hash": "f0f73b70091ed2b4d61cb3c8771e15049bef4f64ed3a7718d6ba56172fbc0ba3",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.4,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "repo-maturity-cliff",
+      "variant_id": "stress",
+      "configuration_hash": "1733dabc8a1eecdb7c1e3a245e2619b138235fc5f40f84b53bdc3563e963c5a7",
+      "request_hash": "587b9566a223008ccf1fbde376f3bf57aefb776fbbbdd2ae0a48f8f2a8cd3950",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.925,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "repo-maturity-cliff",
+      "variant_id": "failure",
+      "configuration_hash": "18f22390e8dbeb36e8f1bee2d10de7b9c38faf5d22c921e0f824e531d09399e6",
+      "request_hash": "236e06e38c75b59268f1b0b7babc0879d9a5fcd1083121ad41b82ef4294b3bad",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 40.0
     }
   ]
 }

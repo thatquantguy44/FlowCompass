@@ -108,11 +108,14 @@ test("ring-fence failure directs users to its denied cross-entity eligibility", 
 
 for (const { title: pack, id: packId } of [
   { title: "Daily funding allocation", id: "daily-funding" },
+  { title: "Liquidity contingency", id: "liquidity-contingency" },
   { title: "Repo refinancing", id: "repo-refinancing" },
+  { title: "Repo/refinancing maturity cliff", id: "repo-maturity-cliff" },
   { title: "Margin-call coverage", id: "margin-call" },
   { title: "Funding-cost review", id: "funding-cost" },
   { title: "Collateral haircut pressure", id: "collateral-haircut" },
   { title: "Legal-entity ring fence", id: "entity-ring-fence" },
+  { title: "Payment-day triage", id: "payment-day-triage" },
 ]) {
   test(`${pack} compares verified stress and withholds an infeasible failure`, async ({ page }) => {
     const solveResponses: Array<Promise<unknown>> = [];
@@ -125,6 +128,20 @@ for (const { title: pack, id: packId } of [
       await expect(checklist).toContainText("Actual non-roll, lender maturity, and 1/7/30-day rollover coverage");
       await expect(checklist).toContainText("Funding resilience and rollover");
     }
+    if (packId === "repo-maturity-cliff") {
+      const checklist = gallery.getByRole("region", { name: "Demo decision checklist" });
+      await expect(checklist).toContainText("Declared maturity concentration");
+      await expect(checklist).toContainText("Actual repo maturity, lender non-roll");
+      await expect(checklist).toContainText("Funding resilience and rollover");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("FACILITY");
+    }
+    if (packId === "liquidity-contingency") {
+      const checklist = gallery.getByRole("region", { name: "Demo decision checklist" });
+      await expect(checklist).toContainText(/resilience.*reverse stress/i);
+      await expect(checklist).toContainText("disruption forecast");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("OPERATING_CASH");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("SUPPLIER_LINE");
+    }
     if (packId === "collateral-haircut") {
       await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Actual collateral ownership");
       await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("haircutPct");
@@ -132,6 +149,13 @@ for (const { title: pack, id: packId } of [
     if (packId === "entity-ring-fence") {
       await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Legal transfer authority");
       await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("B_CASH");
+    }
+    if (packId === "payment-day-triage") {
+      const checklist = gallery.getByRole("region", { name: "Demo decision checklist" });
+      await expect(checklist).toContainText("hard/soft allocation");
+      await expect(checklist).toContainText("Actual payment authority");
+      await expect(checklist).toContainText("Intraday funding timeline");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("FACILITY");
     }
     await gallery.getByRole("radio", { name: /stress/i }).check();
     await gallery.getByRole("button", { name: "Run guided comparison" }).click();
@@ -155,8 +179,14 @@ for (const { title: pack, id: packId } of [
     await expect(gallery.getByTestId("demo-base-result")).toContainText("Verified LP allocation");
     await expect(gallery.getByTestId("demo-variant-result")).toContainText("No allocation");
     await expect(gallery.getByTestId("demo-comparison")).toContainText(/withheld|unavailable|not comparable/i);
+    if (packId === "liquidity-contingency") {
+      await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 50 USD millions");
+    }
     if (packId === "collateral-haircut" || packId === "entity-ring-fence") {
       await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 30 USD millions");
+    }
+    if (packId === "repo-maturity-cliff") {
+      await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 40 USD millions");
     }
     const solves = await Promise.all(solveResponses) as SolveRecord[];
     expect(solves).toHaveLength(4);
