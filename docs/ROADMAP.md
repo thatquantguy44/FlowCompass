@@ -32,6 +32,24 @@ The SXU-only frame/routing and shell interaction slices are implemented and
 locally verified. Their later owner decision is recorded in the slice 3 report;
 the original source audit alone did not establish visual or runtime acceptance.
 
+## Funding-only domain boundary
+
+**Owner decision (2026-11-30):** Future FlowCompass roadmap work is limited to
+Sources & Uses funding allocation. The following domains are explicitly
+excluded from future FlowCompass roadmap candidates:
+
+- collateral haircut or substitution scenarios;
+- inventory or working-capital inventory scenarios;
+- lot, pledge, encumbrance, valuation, or collateral-optimization workflows;
+- cross-repository collateral or inventory integrations.
+
+Existing documentation and UAT records that describe fictional collateral
+examples remain historical evidence; this decision neither rewrites nor
+reclassifies them. They do not authorize further expansion, promotion, or
+integration of the excluded domains. A future multi-currency funding scenario
+may be separately specified, but it must state whether it is independent
+per-currency visibility or a new cross-currency model capability.
+
 | Phase | Status at initial plan (2026-11-22) | Deliverable | Exit gate |
 |---|---|---|---|
 | R0 — Project definition | Complete | Reciprocal repository links and initial spec, plan, and roadmap | Planning documents are committed and linked from the README. |
@@ -43,7 +61,12 @@ the original source audit alone did not establish visual or runtime acceptance.
 
 ## Later candidates
 
-After the current-state port and UAT follow-up, separately specify and prioritize new model rules, additional data integrations, and measured performance improvements. No particular model change has been selected. None is part of the initial port or implied by this roadmap.
+After the current-state port and UAT follow-up, separately specify and
+prioritize funding-only model rules, fictional demo/POC scenarios, and measured
+performance improvements. No particular model change has been selected. The
+funding-only domain boundary above excludes collateral and inventory work from
+this roadmap; none of these later candidates is part of the initial port or
+implied by this roadmap.
 
 ## Decision points
 
