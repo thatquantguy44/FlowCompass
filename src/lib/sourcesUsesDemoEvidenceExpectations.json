@@ -44,6 +44,56 @@
       "minimum_hard_gap": null
     }
   ],
+  "payment_day": [
+    {
+      "variant_id": "base",
+      "kind": "complete",
+      "configuration_hash": "2a441b1294e82df6b53da49b8a9f5b5e7850374d3f1ba39f49c34b6432e50ad5",
+      "request_hash": "da456ce0f7270a170192e1e44a4a1b1993fd2ec3c890e4be197494be42e23976",
+      "timing_hash": "0105c2a1a3be754e46cdac3f25f813cec7cb91e0c3bfafa13d4377a91cb5d666",
+      "solve_status": "optimal",
+      "solve_coverage": 175,
+      "status": "COMPLETE",
+      "timely_coverage": false,
+      "maximum_deficit": 25
+    },
+    {
+      "variant_id": "base",
+      "kind": "missing",
+      "configuration_hash": "2a441b1294e82df6b53da49b8a9f5b5e7850374d3f1ba39f49c34b6432e50ad5",
+      "request_hash": "da456ce0f7270a170192e1e44a4a1b1993fd2ec3c890e4be197494be42e23976",
+      "timing_hash": "4a1cb1c58ef91277cc65103e9b7a1c8f688470792cd0651862d687039f1d8f77",
+      "solve_status": "optimal",
+      "solve_coverage": 175,
+      "status": "INCOMPLETE",
+      "timely_coverage": null,
+      "maximum_deficit": null
+    },
+    {
+      "variant_id": "stress",
+      "kind": "complete",
+      "configuration_hash": "aab6360ef7c4072fc51d879977de7a281b67d822e6a43745ba74d2e0f221f778",
+      "request_hash": "ad94205a846d4f00b83a4f00b2e5d9c9bc0a74e43c8fa5a157b46a1da5ba5336",
+      "timing_hash": "2f75cadd0d3a6b884262d7f5111da629bf462cd8ed22ab860cd512d26af30d15",
+      "solve_status": "optimal",
+      "solve_coverage": 130,
+      "status": "COMPLETE",
+      "timely_coverage": false,
+      "maximum_deficit": 45
+    },
+    {
+      "variant_id": "stress",
+      "kind": "missing",
+      "configuration_hash": "aab6360ef7c4072fc51d879977de7a281b67d822e6a43745ba74d2e0f221f778",
+      "request_hash": "ad94205a846d4f00b83a4f00b2e5d9c9bc0a74e43c8fa5a157b46a1da5ba5336",
+      "timing_hash": "79e0ae1648c62f6ca63a68fd37c76fbfc168db94ee4d7c8daa4e4129fdcbd9fb",
+      "solve_status": "optimal",
+      "solve_coverage": 130,
+      "status": "INCOMPLETE",
+      "timely_coverage": null,
+      "maximum_deficit": null
+    }
+  ],
   "margin": [
     {
       "variant_id": "base",

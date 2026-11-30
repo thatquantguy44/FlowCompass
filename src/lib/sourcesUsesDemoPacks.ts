@@ -185,6 +185,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
       { id: "failure", title: "Entity B funding gap", changeSummary: ["Entity B cash and facility capacities fall to 10 and 30.", "Entity A still has spare cash, but cross-entity lanes remain denied."], expectedStatus: "infeasible" },
     ],
   },
+  {
+    id: "payment-day-triage",
+    title: "Payment-day triage",
+    question: "Can declared funding cover fictional payroll, tax, margin, settlement, and supplier uses in their stated hard/soft priority order?",
+    summary: "A fictional USD-million payment-day book with cash, a same-day facility, and explicit payment priorities.",
+    assumptions: [
+      "All source amounts, payment obligations, costs, eligibility, and timing records are fictional SIM inputs.",
+      "Payroll, tax, and margin are hard uses; settlement is tier-2 soft and supplier is tier-3 soft.",
+      "The timing example is declared evidence only; it does not authenticate balances, payment instructions, cutoffs, or settlement completion.",
+    ],
+    decisionChecklist: {
+      supported: "Modeled hard/soft allocation, covered and uncovered uses, and a separately checked declared timing shortfall.",
+      unavailable: "Actual payment authority, balances, facility availability, cutoff acceptance, settlement completion, or source origin.",
+      nextPanel: "Intraday funding timeline",
+    },
+    nextAnalysis: "Load the matching fictional timing in the Intraday funding timeline and compare the declared source availability against payment deadlines after a fresh verified solve.",
+    limits: ["The allocation model does not establish that a payment will settle.", "Timing remains unavailable unless the exact, explicit timing snapshot is analyzed against a verified allocation."],
+    variants: [
+      base(),
+      { id: "stress", title: "Facility capacity squeeze", changeSummary: ["Same-day facility capacity falls from 100 to 35.", "All hard uses remain modeled as covered; tier-2 settlement is served before tier-3 supplier."], expectedStatus: "optimal" },
+      { id: "failure", title: "Hard payment-day gap", changeSummary: ["Cash and same-day facility capacities fall to 70 and 30.", "Eligible declared funding cannot cover payroll, tax, and margin hard uses."], expectedStatus: "infeasible" },
+    ],
+  },
 ] as const;
 
 type SourceOverrides = Partial<Pick<ConfigurableSource, "assetClass" | "haircutPct" | "internality" | "legalEntity" | "tenorDays">>;
@@ -317,6 +340,28 @@ function entityRingFence(variant: DemoVariantId): Omit<SourcesUsesConfiguration,
   };
 }
 
+function paymentDayTriage(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const [cash, facility] = variant === "base" ? [95, 100] : variant === "stress" ? [95, 35] : [70, 30];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("CASH", "Fictional payment-day cash", cash, 10, { internality: "internal" }),
+      source("FACILITY", "Fictional same-day facility", facility, 90, { internality: "external", tenorDays: 1 }),
+    ],
+    uses: [
+      use("PAYROLL", "Fictional payroll", 60),
+      use("TAX", "Fictional tax payment", 35),
+      use("MARGIN", "Fictional margin payment", 25),
+      use("SETTLEMENT", "Fictional settlement payment", 25, { policy: "soft", priorityTier: 2, shortfallPenaltyBps: 700 }),
+      use("SUPPLIER", "Fictional supplier payment", 30, { policy: "soft", priorityTier: 3, shortfallPenaltyBps: 400 }),
+    ],
+    compatibility: allowed([
+      ["CASH", "PAYROLL"], ["CASH", "TAX"], ["CASH", "MARGIN"], ["CASH", "SETTLEMENT"], ["CASH", "SUPPLIER"],
+      ["FACILITY", "MARGIN"], ["FACILITY", "SETTLEMENT"], ["FACILITY", "SUPPLIER"],
+    ]),
+  };
+}
+
 /** Creates a new, opt-in browser workspace book. No demo is loaded implicitly. */
 export function createDemoConfiguration(packId: string, variantId: string, id = newId("cfg")): SourcesUsesConfiguration {
   const pack = DEMO_PACKS.find((entry) => entry.id === packId);
@@ -329,6 +374,7 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
     "funding-cost": fundingCost,
     "collateral-haircut": collateralHaircut,
     "entity-ring-fence": entityRingFence,
+    "payment-day-triage": paymentDayTriage,
   };
   const build = builders[packId];
   if (!build) throw new Error("Unknown fictional demo pack or variant.");

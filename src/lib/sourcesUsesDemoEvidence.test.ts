@@ -5,7 +5,7 @@ import { solveRequestHash } from "./sourcesUsesContract";
 import { assertAnalysisContext, type AnalysisRequest } from "./sourcesUsesAnalysis";
 import { assertResilienceRequest, resilienceHash, type ResilienceRequest } from "./sourcesUsesResilience";
 import {
-  createMarginDemoTiming, createRepoDemoContext, DEMO_EVIDENCE_AS_OF,
+  createMarginDemoTiming, createPaymentDayDemoTiming, createRepoDemoContext, DEMO_EVIDENCE_AS_OF,
   DEMO_EVIDENCE_VERSION, identifyRepoDemoContext, matchingDemoEvidenceVariant,
 } from "./sourcesUsesDemoEvidence";
 import expectations from "./sourcesUsesDemoEvidenceExpectations.json";
@@ -89,5 +89,36 @@ describe("fictional repo and margin evidence", () => {
       expect(mismatch.request_hash).not.toBe(requestHash);
       expect(mismatch.configuration_hash).toBe(solve.configuration_hash);
     }
+  });
+
+  it("pins payment-day priority and timing examples to the unchanged SIM books", async () => {
+    for (const variant of ["base", "stress"] as const) {
+      const configuration = createDemoConfiguration("payment-day-triage", variant);
+      const solve = await workspaceRequest(configuration, true);
+      const requestHash = await solveRequestHash(solve);
+      expect(await matchingDemoEvidenceVariant(configuration, "payment-day-triage")).toBe(variant);
+      for (const kind of ["complete", "missing"] as const) {
+        const timing = await createPaymentDayDemoTiming(configuration, kind);
+        const entry = expectations.payment_day.find(row => row.variant_id === variant && row.kind === kind)!;
+        expect(timing.schema_version).toBe("sxu-intraday/1");
+        expect(timing.as_of).toBe(DEMO_EVIDENCE_AS_OF);
+        expect(timing.configuration_hash).toBe(entry.configuration_hash);
+        expect(timing.configuration_hash).toBe(solve.configuration_hash);
+        expect(timing.request_hash).toBe(entry.request_hash);
+        expect(timing.request_hash).toBe(requestHash);
+        expect(timing.sources.find(source => source.source_id === "FACILITY")?.available_at).toBe("2026-11-27T11:15:00.000Z");
+        expect(timing.uses.find(use => use.use_id === "PAYROLL")?.deadline_at).toBe("2026-11-27T10:00:00.000Z");
+        expect(timing.uses.find(use => use.use_id === "MARGIN")?.deadline_at).toBe(kind === "complete" ? "2026-11-27T10:45:00.000Z" : null);
+        expect([...timing.sources, ...timing.uses].every(row => row.evidence.provenance === "sim" && row.evidence.reconciliation === "RECONCILED")).toBe(true);
+        expect(entry.status).toBe(kind === "complete" ? "COMPLETE" : "INCOMPLETE");
+      }
+      const mismatch = await createPaymentDayDemoTiming(configuration, "stale");
+      expect(mismatch.request_hash).not.toBe(requestHash);
+      expect(mismatch.configuration_hash).toBe(solve.configuration_hash);
+    }
+    const edited = createDemoConfiguration("payment-day-triage", "base");
+    edited.sources[0].amount += 1;
+    expect(await matchingDemoEvidenceVariant(edited, "payment-day-triage")).toBeNull();
+    await expect(createPaymentDayDemoTiming(createDemoConfiguration("margin-call", "base"), "complete")).rejects.toThrow(/unchanged SIM payment-day/);
   });
 });

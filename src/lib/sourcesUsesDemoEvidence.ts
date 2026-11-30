@@ -14,7 +14,7 @@ export type DemoEvidenceKind = "complete" | "missing" | "stale";
 /** Only the pinned, unchanged SIM base/stress books can receive demo evidence. */
 export async function matchingDemoEvidenceVariant(
   configuration: SourcesUsesConfiguration,
-  packId: "daily-funding" | "repo-refinancing" | "margin-call",
+  packId: "daily-funding" | "repo-refinancing" | "margin-call" | "payment-day-triage",
 ): Promise<"base" | "stress" | null> {
   if (configuration.schemaVersion !== 1 || expectations.demo_pack_version !== DEMO_PACK_VERSION) return null;
   if ([...configuration.sources, ...configuration.uses, ...configuration.compatibility].some(row => row.provenance !== "sim")) return null;
@@ -84,6 +84,35 @@ export async function createMarginDemoTiming(configuration: SourcesUsesConfigura
     uses: request.configuration.uses.map(use => ({
       use_id: use.id,
       deadline_at: use.id === "SETTLEMENT" ? "2026-11-27T10:00:00.000Z" : "2026-11-27T10:30:00.000Z",
+      evidence: timingEvidence(),
+    })),
+  };
+  if (kind === "missing") timing.uses.find(use => use.use_id === "MARGIN")!.deadline_at = null;
+  if (kind === "stale") timing.request_hash = "0".repeat(64);
+  return timing;
+}
+
+/** Explicit fictional timing for the payment-day triage book; it does not establish an actual payment outcome. */
+export async function createPaymentDayDemoTiming(configuration: SourcesUsesConfiguration, kind: DemoEvidenceKind): Promise<IntradayInput> {
+  if (!(await matchingDemoEvidenceVariant(configuration, "payment-day-triage"))) throw new Error("Fictional payment-day timing requires an unchanged SIM payment-day triage demo book.");
+  const request = await workspaceRequest(configuration, true);
+  const timing: IntradayInput = {
+    schema_version: "sxu-intraday/1",
+    configuration_hash: request.configuration_hash,
+    request_hash: await solveRequestHash(request),
+    as_of: DEMO_EVIDENCE_AS_OF,
+    sources: request.configuration.sources.map(source => ({
+      source_id: source.id,
+      instruction_at: DEMO_EVIDENCE_AS_OF,
+      available_at: source.id === "CASH" ? "2026-11-27T09:10:00.000Z" : "2026-11-27T11:15:00.000Z",
+      cutoff_at: "2026-11-27T10:00:00.000Z",
+      time_to_cash_minutes: source.id === "CASH" ? 10 : 135,
+      calendar: "OPEN",
+      evidence: timingEvidence(),
+    })),
+    uses: request.configuration.uses.map(use => ({
+      use_id: use.id,
+      deadline_at: ({ PAYROLL: "2026-11-27T10:00:00.000Z", TAX: "2026-11-27T10:30:00.000Z", MARGIN: "2026-11-27T10:45:00.000Z", SETTLEMENT: "2026-11-27T12:00:00.000Z", SUPPLIER: "2026-11-27T13:00:00.000Z" } as Record<string, string>)[use.id] ?? null,
       evidence: timingEvidence(),
     })),
   };

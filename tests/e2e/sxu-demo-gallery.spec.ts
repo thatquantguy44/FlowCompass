@@ -113,6 +113,7 @@ for (const { title: pack, id: packId } of [
   { title: "Funding-cost review", id: "funding-cost" },
   { title: "Collateral haircut pressure", id: "collateral-haircut" },
   { title: "Legal-entity ring fence", id: "entity-ring-fence" },
+  { title: "Payment-day triage", id: "payment-day-triage" },
 ]) {
   test(`${pack} compares verified stress and withholds an infeasible failure`, async ({ page }) => {
     const solveResponses: Array<Promise<unknown>> = [];
@@ -132,6 +133,13 @@ for (const { title: pack, id: packId } of [
     if (packId === "entity-ring-fence") {
       await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Legal transfer authority");
       await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("B_CASH");
+    }
+    if (packId === "payment-day-triage") {
+      const checklist = gallery.getByRole("region", { name: "Demo decision checklist" });
+      await expect(checklist).toContainText("hard/soft allocation");
+      await expect(checklist).toContainText("Actual payment authority");
+      await expect(checklist).toContainText("Intraday funding timeline");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("FACILITY");
     }
     await gallery.getByRole("radio", { name: /stress/i }).check();
     await gallery.getByRole("button", { name: "Run guided comparison" }).click();

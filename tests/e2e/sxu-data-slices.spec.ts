@@ -134,6 +134,40 @@ test(`margin ${variant} timing separates an optimal amount allocation from a lat
 });
 }
 
+for (const variant of ["base", "stress"] as const) {
+test(`payment-day ${variant} timing preserves hard/soft triage and withholds incomplete evidence`, async ({ page }) => {
+  await loadDemo(page, "Payment-day triage", variant);
+  const timing = page.getByRole("region", { name: "Intraday funding timeline" });
+  const report = timing.getByTestId("sxu-intraday-report");
+
+  await timing.getByRole("button", { name: "Load fictional payment-day triage timing", exact: true }).click();
+  await timing.getByRole("button", { name: "Analyze intraday timing" }).click();
+  await expect(report).toContainText("Timing shortfall in supplied allocation");
+  await expect(report).toContainText("contains SIM");
+  await expect(report).toContainText("origin unverified");
+  const complete = evidenceExpectations.payment_day.find(row => row.variant_id === variant && row.kind === "complete");
+  expect(complete).toBeDefined();
+  await expect(report).toContainText(`maximum uncovered ${complete!.maximum_deficit}`);
+  await expect(report).toContainText(complete!.timing_hash);
+  await expect(report.getByRole("table", { name: "Intraday funding events" })).toBeVisible();
+
+  await timing.getByRole("button", { name: "Load incomplete fictional payment-day triage timing" }).click();
+  await expect(report).toHaveCount(0);
+  await timing.getByRole("button", { name: "Analyze intraday timing" }).click();
+  await expect(report).toContainText("Timing evidence incomplete; coverage unavailable");
+  const missing = evidenceExpectations.payment_day.find(row => row.variant_id === variant && row.kind === "missing");
+  expect(missing).toBeDefined();
+  await expect(report).toContainText(missing!.timing_hash);
+  await expect(report.getByRole("table", { name: "Intraday funding events" })).toHaveCount(0);
+
+  await timing.getByRole("button", { name: "Load mismatched fictional payment-day triage timing" }).click();
+  await expect(report).toHaveCount(0);
+  await timing.getByRole("button", { name: "Analyze intraday timing" }).click();
+  await expect(timing.getByRole("alert")).toBeVisible();
+  await expect(report).toHaveCount(0);
+});
+}
+
 test("offline preflight blocks an ambiguous file and loads only a reviewed mapped copy", async ({ page }) => {
   let solves = 0;
   page.on("request", request => { if (request.url().includes("/api/sources-uses/solve")) solves++; });

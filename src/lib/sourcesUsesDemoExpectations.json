@@ -236,6 +236,45 @@
       "demand": null,
       "funding_cost_annual": null,
       "minimum_hard_gap": 30.0
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "base",
+      "configuration_hash": "2a441b1294e82df6b53da49b8a9f5b5e7850374d3f1ba39f49c34b6432e50ad5",
+      "request_hash": "da456ce0f7270a170192e1e44a4a1b1993fd2ec3c890e4be197494be42e23976",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 175.0,
+      "demand": 175.0,
+      "funding_cost_annual": 0.815,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "stress",
+      "configuration_hash": "aab6360ef7c4072fc51d879977de7a281b67d822e6a43745ba74d2e0f221f778",
+      "request_hash": "ad94205a846d4f00b83a4f00b2e5d9c9bc0a74e43c8fa5a157b46a1da5ba5336",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 130.0,
+      "demand": 175.0,
+      "funding_cost_annual": 0.41,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "failure",
+      "configuration_hash": "2978201c5982bc0f985b61c095967793a58601e00b5af3d5912f032d7f1b7185",
+      "request_hash": "6f2aa0611ac48b66a4ebab5d863d0006da5cac57ca983d164a5a3f47de739458",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 25.0
     }
   ]
 }

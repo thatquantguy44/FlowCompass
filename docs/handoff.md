@@ -7,18 +7,18 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), and [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14) are merged at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`, `7817fa110efe7d9484acf005d614b46b067bad21`, `f398ead32619e2ee5e030260384c043964063126`, and `634a0e9aec8270069398ec3f4b57865948371b8b`. The current `feat/funding-only-workspace-guides` branch adds thirteen funding-only workspace guide templates. No live trust, legal, operational, connector, or production decision is accepted.
-- **Work performed:** Added empty workspace guides and a roadmap sequence for payment-day triage, liquidity contingency, repo/refinancing maturity cliff, counterparty outage, cost of resilience, intraday settlement timing, legal-entity ring fence, fund redemption/capital-call coverage, acquisition/close-day bridge, data-quality fire drill, historical replay/audit, allocation-change explanation, and multi-currency liquidity visibility. The owner has designated all thirteen as a high-priority implementation queue: each future runnable pack must pair its fictional, versioned decision book with the named analytics suite and failure coverage in **Next up**. Each guide still describes sources, uses, and a next analysis without loading data or granting eligibility. The multi-currency guide creates independent per-currency books only; no FX conversion, netting, hedging, or cross-currency optimization was added. No source, fixture, solver, service, mapper, terminal integration, or deployment changed.
-- **Stopping point:** The templates are guides, not runnable fictional demo packs: they have no pinned inputs, service expectations, analytics results, or operational claim. All thirteen are now explicitly high-priority implementation items; collateral and inventory domains remain excluded. Begin with the separately versioned Payment-day triage pack and its allocation, priority, coverage, and timing analytics suite.
-- **Highest priority:** Build Payment-day triage demo pack and analytics suite
-- **Next pickup:** Start the Payment-day triage implementation in a separate branch. Add only fictional, single-currency base, stress, and hard-gap inputs; pin their hashes and verified local-service expectations; prove hard/soft priority behavior, coverage changes, and timing claims in the existing intraday panel. Then implement the remaining twelve high-priority scenarios in the ordered queue, each as a versioned pack with its named analytics suite and failure coverage.
-- **Verification:** GitHub metadata confirms PRs #11 through #14 merged at the recorded commits; [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15) contains the guide-template work and its current hosted checks are unverified. This handoff-only prioritization update has not changed runtime code, fixtures, solver behavior, or service expectations. Earlier branch evidence remains: the focused workspace-guide test (2 tests), TypeScript typecheck, and Vite build passed. For this update, documentation links and anchors passed for 120 Markdown files; the staged handoff check passed; full reachable handoff history passed (59 commits, 38 checkpoints, 14 transports); and `git diff --check` passed. Runtime suites, remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), and [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14) are merged at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`, `7817fa110efe7d9484acf005d614b46b067bad21`, `f398ead32619e2ee5e030260384c043964063126`, and `634a0e9aec8270069398ec3f4b57865948371b8b`. [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15) remains the draft guide-template baseline; the local `feat/payment-day-triage-pack` branch adds its first runnable fictional pack. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Added the Payment-day triage runnable fictional demo pack with single-currency base, stress, and hard-gap books. Pinned each book's configuration/request hash and local continuous-LP outcome; the stress case covers hard payroll, tax, and margin uses before tier-2 settlement and tier-3 supplier soft uses, while the hard-gap case withholds allocation. Added hash-bound fictional intraday snapshots for exact base/stress books: the declared facility arrives after the fictional margin deadline, and incomplete or mismatched timing withholds a timely-coverage result. Updated gallery, intraday, unit, browser, and demo documentation coverage. No optimizer, versioned solve contract, live source, payment instruction, settlement action, or production behavior changed.
+- **Stopping point:** Payment-day triage is a locally verified fictional candidate on this branch, not a payment, funding, legal, or operational approval. Its timing examples are supplied SIM claims and remain separate from the amount allocation. Collateral and inventory domains remain excluded. The next runnable priority is Liquidity contingency.
+- **Highest priority:** Review Payment-day triage demo-pack candidate
+- **Next pickup:** Review and integrate the Payment-day triage branch with the guide-template baseline after checking its pinned fictional outcomes, hard/soft allocation, failure withholding, and intraday evidence limits. Then implement the Liquidity contingency pack with declared source-loss, residual-coverage, resilience, and reverse-stress analytics; keep all inputs fictional and fail closed on missing required evidence.
+- **Verification:** Local TypeScript typecheck and Vite build passed (existing dynamic-import and chunk-size warnings remain); `npm test` passed 465 tests with 11 optional database tests skipped; focused payment-day browser coverage passed 3/3 using installed Chromium and the local SXU service; documentation links and anchors passed for 120 Markdown files; the staged handoff check passed; full reachable handoff history passed (60 commits, 39 checkpoints, 14 transports); and `git diff --check` passed. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
 All thirteen entries below are **high-priority implementation work**. Every runnable pack must use fictional, versioned inputs; state its scope and declared assumptions; pin expected local-service outcomes; expose its analytics results and fail-closed cases; and retain the existing funding-only boundary. A guide cannot be called implemented merely because its empty template exists.
 
-1. **Build Payment-day triage demo pack and analytics suite** — Create versioned fictional base, stress, and hard-gap books; prove hard/soft priority allocation, covered and uncovered uses, and deadline/timing outcomes in the existing intraday panel.
+1. **Review Payment-day triage demo-pack candidate** — Check the versioned fictional base, stress, and hard-gap books; pinned continuous-LP outcomes; hard/soft priority and coverage behavior; explicit timing shortfall; and fail-closed incomplete/mismatched timing coverage before integrating it.
 2. **Build Liquidity contingency demo pack and analytics suite** — Model declared source reductions or losses; compare available funding, residual coverage, resilience, and reverse-stress results without forecasting a disruption.
 3. **Build Repo/refinancing maturity-cliff demo pack and analytics suite** — Model non-roll and declared replacement gaps; analyze maturity concentration, funding coverage, replacement capacity, and hard-gap outcomes without any collateral workflow.
 4. **Build Counterparty-outage demo pack and analytics suite** — Remove a declared fictional source; analyze uncovered uses, source-removal sensitivity, and coverage attribution without making a real counterparty assertion.
@@ -33,6 +33,15 @@ All thirteen entries below are **high-priority implementation work**. Every runn
 13. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-11-30T03:13:23Z — Add Payment-day triage demo and timing analytics
+
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), and [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14) are merged at `102b7abe38a6410eaf0dbb56a984eb78b74f3d0e`, `7817fa110efe7d9484acf005d614b46b067bad21`, `f398ead32619e2ee5e030260384c043964063126`, and `634a0e9aec8270069398ec3f4b57865948371b8b`. [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15) remains the draft guide-template baseline; the local `feat/payment-day-triage-pack` branch adds its first runnable fictional pack. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Added the Payment-day triage runnable fictional demo pack with single-currency base, stress, and hard-gap books. Pinned each book's configuration/request hash and local continuous-LP outcome; the stress case covers hard payroll, tax, and margin uses before tier-2 settlement and tier-3 supplier soft uses, while the hard-gap case withholds allocation. Added hash-bound fictional intraday snapshots for exact base/stress books: the declared facility arrives after the fictional margin deadline, and incomplete or mismatched timing withholds a timely-coverage result. Updated gallery, intraday, unit, browser, and demo documentation coverage. No optimizer, versioned solve contract, live source, payment instruction, settlement action, or production behavior changed.
+- **Stopping point:** Payment-day triage is a locally verified fictional candidate on this branch, not a payment, funding, legal, or operational approval. Its timing examples are supplied SIM claims and remain separate from the amount allocation. Collateral and inventory domains remain excluded. The next runnable priority is Liquidity contingency.
+- **Highest priority:** Review Payment-day triage demo-pack candidate
+- **Next pickup:** Review and integrate the Payment-day triage branch with the guide-template baseline after checking its pinned fictional outcomes, hard/soft allocation, failure withholding, and intraday evidence limits. Then implement the Liquidity contingency pack with declared source-loss, residual-coverage, resilience, and reverse-stress analytics; keep all inputs fictional and fail closed on missing required evidence.
+- **Verification:** Local TypeScript typecheck and Vite build passed (existing dynamic-import and chunk-size warnings remain); `npm test` passed 465 tests with 11 optional database tests skipped; focused payment-day browser coverage passed 3/3 using installed Chromium and the local SXU service; documentation links and anchors passed for 120 Markdown files; the staged handoff check passed; full reachable handoff history passed (60 commits, 39 checkpoints, 14 transports); and `git diff --check` passed. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-30T02:53:40Z — Prioritize funding analytics-suite implementation
 
@@ -393,8 +402,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "0d94c96ef99992c064316087ea503447239e8d5d",
+  "prior_head": "7ac6133124ae06dd02a173a86600744b78bbaf65",
   "recent_commits": [
+    {
+      "sha": "7ac6133124ae06dd02a173a86600744b78bbaf65",
+      "subject": "docs(handoff): prioritize funding analytics suites"
+    },
     {
       "sha": "0d94c96ef99992c064316087ea503447239e8d5d",
       "subject": "feat(sxu): add funding-only workspace guides"
@@ -410,14 +423,22 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "f398ead32619e2ee5e030260384c043964063126",
       "subject": "Merge pull request #13 from thatquantguy44/docs/owner1-decision-workbook"
-    },
-    {
-      "sha": "909da2874118ba40c3733d7cf8370763be439e55",
-      "subject": "docs(sxu): accept remaining Owner 1 decisions"
     }
   ],
-  "changed_paths": [],
-  "project_digest": "sha256:e50585a942f22484a5e894f6f084cba6c8b621fce60e7f590b1560af65f1d925",
-  "reviewed_digest": "b8f2fbfae707dbe102dbf01b4660f53ba10694be5710b159d6f5169874ac9979"
+  "changed_paths": [
+    "README.md",
+    "docs/SXU_DEMO_PACKS.md",
+    "src/app/sources-uses/WorkspaceIntraday.tsx",
+    "src/lib/sourcesUsesDemoEvidence.test.ts",
+    "src/lib/sourcesUsesDemoEvidence.ts",
+    "src/lib/sourcesUsesDemoEvidenceExpectations.json",
+    "src/lib/sourcesUsesDemoExpectations.json",
+    "src/lib/sourcesUsesDemoPacks.test.ts",
+    "src/lib/sourcesUsesDemoPacks.ts",
+    "tests/e2e/sxu-data-slices.spec.ts",
+    "tests/e2e/sxu-demo-gallery.spec.ts"
+  ],
+  "project_digest": "sha256:408516b711aa9d359c89628d250f85d184c27d2bcd4bb25c389cdbfeb53ca460",
+  "reviewed_digest": "47c1588fff4d50bf289d2911b8c1119f6d604828ed7b9de5a765936dcae17b8c"
 }
 <!-- handoff:generated:end -->
