@@ -72,6 +72,38 @@ test(`repo ${variant} maturity examples keep a non-roll what-if separate from ve
 });
 }
 
+for (const variant of ["base", "stress"] as const) {
+test(`maturity-cliff ${variant} exposes declared replacement capacity without a maturity claim`, async ({ page }) => {
+  await loadDemo(page, "Repo/refinancing maturity cliff", variant);
+  const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
+  const rollover = page.getByRole("region", { name: "Funding resilience and rollover" });
+  const report = rollover.getByTestId("sxu-resilience-report");
+
+  await evidence.getByRole("button", { name: "Load fictional repo evidence", exact: true }).click();
+  await expect(evidence).toContainText("seven-day replacement-facility maturity");
+  await expect(rollover.getByRole("checkbox", { name: "Non-roll source REPO" })).toBeEnabled();
+  await expect(rollover).toContainText("Fictional replacement facility (FACILITY) · 2026-12-04");
+  await rollover.getByRole("checkbox", { name: "Non-roll source REPO" }).check();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+
+  await expect(report).toContainText("contains SIM");
+  await expect(report).toContainText("Maturity or source evidence unqualified");
+  await expect(report.getByRole("table", { name: "Funding maturity ladder" })).toContainText("NEXT DAY");
+  await expect(report.getByRole("table", { name: "Funding maturity ladder" })).toContainText("DAYS 2 7");
+  await expect(report.getByRole("table", { name: "Source capacity and draw comparison" })).toContainText("Fictional replacement facility");
+  if (variant === "base") {
+    await expect(report).toContainText("No allocation · infeasible");
+    await expect(report).toContainText("hard funding gap 20");
+    await expect(report.getByRole("table", { name: "Funding allocation changes" })).toHaveCount(0);
+  } else {
+    await expect(report).toContainText("Verified scenario allocation");
+    await expect(report).toContainText("Scenario coverage 120 / 120");
+    await expect(report.getByRole("table", { name: "Funding allocation changes" })).toBeVisible();
+    await expect(report.getByRole("table", { name: "Use coverage changes" })).toContainText("Fictional payroll obligation");
+  }
+});
+}
+
 test("funding-cost demo shows modeled net only with a declared movement fee", async ({ page }) => {
   await loadDemo(page, "Funding-cost review");
   const evidence = page.getByRole("region", { name: "Source evidence and current plan" });

@@ -6,13 +6,13 @@ import { assertAnalysisContext, type AnalysisRequest } from "./sourcesUsesAnalys
 import { assertResilienceRequest, resilienceHash, type ResilienceRequest } from "./sourcesUsesResilience";
 import {
   createMarginDemoTiming, createPaymentDayDemoTiming, createRepoDemoContext, DEMO_EVIDENCE_AS_OF,
-  DEMO_EVIDENCE_VERSION, identifyRepoDemoContext, matchingDemoEvidenceVariant,
+  DEMO_EVIDENCE_VERSION, identifyRepoDemoContext, matchingDemoEvidenceVariant, matchingRepoDemoEvidence,
 } from "./sourcesUsesDemoEvidence";
 import expectations from "./sourcesUsesDemoEvidenceExpectations.json";
 
 describe("fictional repo and margin evidence", () => {
   it("only attaches to the pinned, unchanged SIM base and stress requests", async () => {
-    for (const packId of ["repo-refinancing", "margin-call"] as const) {
+    for (const packId of ["repo-refinancing", "repo-maturity-cliff", "margin-call"] as const) {
       for (const variant of ["base", "stress"] as const) {
         const configuration = createDemoConfiguration(packId, variant);
         expect(await matchingDemoEvidenceVariant(configuration, packId)).toBe(variant);
@@ -27,6 +27,29 @@ describe("fictional repo and margin evidence", () => {
     }
     await expect(createRepoDemoContext(createDemoConfiguration("margin-call", "base"), "complete")).rejects.toThrow(/unchanged SIM repo/);
     await expect(createMarginDemoTiming(createDemoConfiguration("repo-refinancing", "base"), "complete")).rejects.toThrow(/unchanged SIM margin/);
+  });
+
+  it("binds the maturity-cliff ladder to exact unchanged SIM books and explicit replacement capacity", async () => {
+    for (const variant of ["base", "stress"] as const) {
+      const configuration = createDemoConfiguration("repo-maturity-cliff", variant);
+      expect(await matchingRepoDemoEvidence(configuration)).toEqual({ packId: "repo-maturity-cliff", variant });
+      const context = await createRepoDemoContext(configuration, "complete");
+      expect(context.as_of).toBe(DEMO_EVIDENCE_AS_OF);
+      expect(context.sources.find(row => row.source_id === "REPO")?.maturity_date).toBe("2026-11-28");
+      expect(context.sources.find(row => row.source_id === "FACILITY")?.maturity_date).toBe("2026-12-04");
+      expect(context.sources.find(row => row.source_id === "REPO")?.counterparty).toBe("Fictional repo lender");
+      expect(context.sources.find(row => row.source_id === "FACILITY")?.counterparty).toBe("Fictional facility lender");
+      const request = await workspaceRequest(configuration, true);
+      expect(() => assertAnalysisContext(request, context)).not.toThrow();
+      expect(() => assertResilienceRequest({
+        api_schema_version: "sxu-resilience/1",
+        analysis_request: { api_schema_version: "sxu-analysis/1", solve_request: request, context },
+        horizon_days: 1,
+        retained_fraction: 0,
+        source_ids: ["REPO"],
+      })).not.toThrow();
+    }
+    await expect(createRepoDemoContext(createDemoConfiguration("repo-maturity-cliff", "failure"), "complete")).rejects.toThrow(/unchanged SIM repo/);
   });
 
   it("pins fictional repo metadata and the exact rollover request for both base books", async () => {

@@ -9,10 +9,11 @@ integration. The earlier 171-path, 193-path, and 195-path manifest checkpoints
 remain historical; no new source revision has been promoted to QuantMeridian.
 
 The current gallery candidate extends the original four packs with collateral
-haircut pressure, legal-entity ring fencing, and payment-day triage. These are
-further fictional use cases under the same verified continuous LP and
-explicit-load boundary; they do not establish real collateral support, legal
-transfer authority, or payment execution.
+haircut pressure, legal-entity ring fencing, payment-day triage, and a
+funding-only repo/refinancing maturity cliff. These are further fictional use
+cases under the same verified continuous LP and explicit-load boundary; they
+do not establish real collateral support, legal transfer authority, payment
+execution, repo maturity, or funding availability.
 
 ## Use cases
 
@@ -25,6 +26,7 @@ create an empty book with no inferred eligibility or market data.
 | --- | --- | --- | --- |
 | Daily funding allocation | Can declared funding sources cover the prioritized obligations? | Capacity, eligibility, and hard-use shortfall. | Dated source capacity, obligation, rate, and eligibility records. |
 | Repo refinancing | How does loss of a repo source change eligible funding coverage? | Source capacity and replacement funding. | Contractual maturity, renewal terms, counterparty, and available capacity. |
+| Repo/refinancing maturity cliff | Can declared replacement funding cover hard obligations if next-day repo funding does not roll? | Maturity concentration, eligible replacement capacity, coverage, and any hard gap. | Contractual maturity, renewal terms, lender non-roll, facility draw right, and settlement evidence. |
 | Margin-call coverage | Does the modeled book cover a larger margin obligation? | Obligation amount and any hard funding gap. | Payment deadline, source availability, cutoff, and calendar evidence before a timely-coverage claim. |
 | Funding-cost review | How do declared source rates change the verified proposed allocation and annual modeled cost? | Source-cost assumptions and verified comparison. | A comparable current plan, movement fee, dated firm terms, and qualified benchmark before a savings claim. |
 | Collateral haircut pressure | How does a higher declared repo haircut affect delivered coverage and facility substitution? | Nominal draw versus haircut-adjusted coverage, the facility's modeled use, and a hard gap. | Identified lots, ownership, encumbrance, existing commitments, eligibility, reuse and delivery rights, valuation and haircut evidence. |
@@ -57,6 +59,18 @@ after the fictional margin deadline; a verified amount allocation can still
 have a timing shortfall. The snapshot is a supplied SIM claim, not payment,
 cutoff, balance, calendar, or settlement evidence.
 
+For the **repo/refinancing maturity-cliff** pack, base capacity is fictional
+cash of 40, next-day repo of 90, and replacement facility of 60 against 120
+of hard fictional settlement and payroll uses. The stress book reduces repo
+capacity to 30 and declares a 90-capacity replacement facility. The hard-gap
+book has only 80 of aggregate eligible capacity. The matching fictional source
+evidence records the repo as maturing on the next calendar day and the
+replacement facility seven calendar days later. The funding-resilience panel
+can then run an explicit one-day, 0%-retained repo what-if: it reports the
+declared maturity ladder, capacity and allocation changes, or withholds an
+allocation when a hard gap is infeasible. It does not establish an actual repo
+maturity, lender decision, replacement draw right, timing, or funding action.
+
 The gallery uses the workspace's verified continuous LP service. The browser
 Synthetic PoC has a different objective and can return a different allocation;
 its result is not a parity target for these packs. A verified LP result checks
@@ -69,7 +83,7 @@ the model's numerical and contract rules, not the origin of supplied data.
    record every configuration/request hash and the observed service status,
    coverage, demand, annual source cost, or hard gap for all twenty-one books.
    Deliberate changes to an existing case's inputs require a demo-pack version
-   bump and reviewed replacement expectations. The two new pack IDs are
+   bump and reviewed replacement expectations. New pack IDs are
    append-only; existing v1 case inputs and replay identities stay unchanged.
    Loading makes a fresh editable copy; it never
    overwrites an existing book or happens automatically.
@@ -100,12 +114,15 @@ are bound to the exact pinned base or stress book, use a fixed fictional UTC
 as-of, and record checked analysis identities and outcomes. An edited book no
 longer offers its canned evidence.
 
-- **Repo rollover:** The source-evidence panel can load populated, missing-
-  maturity, or mismatched fictional context. The existing funding-resilience
-  panel can run a declared 1-day, 0%-retained repo what-if and still offers
-  1/7/30-day horizons. The populated SIM case has a modeled hard gap; SIM
-  origin remains unqualified for a real maturity or lender claim. Missing
-  maturity disables that source selection, and a mismatched context is rejected.
+- **Repo rollover and maturity cliff:** The source-evidence panel can load
+  populated, missing-maturity, or mismatched fictional context for the
+  repo-refinancing and repo/refinancing maturity-cliff books. The maturity-cliff
+  context also records the declared seven-day replacement-facility maturity.
+  The existing funding-resilience panel can run a declared 1-day, 0%-retained
+  repo what-if and still offers 1/7/30-day horizons. The populated SIM case
+  can have a modeled hard gap; SIM origin remains unqualified for a real
+  maturity, lender decision or facility claim. Missing maturity disables that
+  source selection, and a mismatched context is rejected.
 - **Daily funding:** The exact base and stress books can load dated fictional
   capacity, rate, obligation and eligibility claims. The
   [pinned daily cases](../src/lib/sourcesUsesDailyFundingExpectations.json)
@@ -262,6 +279,12 @@ matching baseline files and never creates a missing path.
   distinguish populated, incomplete and mismatched inputs through the existing
   analysis panels. Cost results never invent a missing movement fee or a
   qualified benchmark.
+- The maturity-cliff base, stress and hard-gap books remain funding-only:
+  settlement and payroll uses have explicit eligibility, the pinned local
+  service outcomes are optimal, optimal and infeasible, and the maturity
+  evidence supplies next-day repo plus seven-day replacement-facility dates.
+  The resilience panel must report a declared deterministic what-if rather
+  than a maturity, lender, facility-right or funding-availability fact.
 - Daily-funding dated cases remain bound to the exact base or stress book;
   partial or mismatched evidence cannot produce a qualified balance claim.
 - Payment-day base and stress timing examples remain hash-bound to exact

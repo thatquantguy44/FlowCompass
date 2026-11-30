@@ -109,6 +109,7 @@ test("ring-fence failure directs users to its denied cross-entity eligibility", 
 for (const { title: pack, id: packId } of [
   { title: "Daily funding allocation", id: "daily-funding" },
   { title: "Repo refinancing", id: "repo-refinancing" },
+  { title: "Repo/refinancing maturity cliff", id: "repo-maturity-cliff" },
   { title: "Margin-call coverage", id: "margin-call" },
   { title: "Funding-cost review", id: "funding-cost" },
   { title: "Collateral haircut pressure", id: "collateral-haircut" },
@@ -125,6 +126,13 @@ for (const { title: pack, id: packId } of [
       await expect(checklist).toContainText("Static eligible replacement and hard gap");
       await expect(checklist).toContainText("Actual non-roll, lender maturity, and 1/7/30-day rollover coverage");
       await expect(checklist).toContainText("Funding resilience and rollover");
+    }
+    if (packId === "repo-maturity-cliff") {
+      const checklist = gallery.getByRole("region", { name: "Demo decision checklist" });
+      await expect(checklist).toContainText("Declared maturity concentration");
+      await expect(checklist).toContainText("Actual repo maturity, lender non-roll");
+      await expect(checklist).toContainText("Funding resilience and rollover");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("FACILITY");
     }
     if (packId === "collateral-haircut") {
       await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Actual collateral ownership");
@@ -165,6 +173,9 @@ for (const { title: pack, id: packId } of [
     await expect(gallery.getByTestId("demo-comparison")).toContainText(/withheld|unavailable|not comparable/i);
     if (packId === "collateral-haircut" || packId === "entity-ring-fence") {
       await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 30 USD millions");
+    }
+    if (packId === "repo-maturity-cliff") {
+      await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 40 USD millions");
     }
     const solves = await Promise.all(solveResponses) as SolveRecord[];
     expect(solves).toHaveLength(4);

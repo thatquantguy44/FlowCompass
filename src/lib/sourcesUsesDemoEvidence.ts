@@ -10,11 +10,13 @@ import expectations from "./sourcesUsesDemoExpectations.json";
 export const DEMO_EVIDENCE_VERSION = "sxu-demo-evidence/1" as const;
 export const DEMO_EVIDENCE_AS_OF = "2026-11-27T09:00:00.000Z" as const;
 export type DemoEvidenceKind = "complete" | "missing" | "stale";
+export type RepoDemoPackId = "repo-refinancing" | "repo-maturity-cliff";
+export interface RepoDemoEvidenceMatch { packId: RepoDemoPackId; variant: "base" | "stress"; }
 
 /** Only the pinned, unchanged SIM base/stress books can receive demo evidence. */
 export async function matchingDemoEvidenceVariant(
   configuration: SourcesUsesConfiguration,
-  packId: "daily-funding" | "repo-refinancing" | "margin-call" | "payment-day-triage",
+  packId: "daily-funding" | RepoDemoPackId | "margin-call" | "payment-day-triage",
 ): Promise<"base" | "stress" | null> {
   if (configuration.schemaVersion !== 1 || expectations.demo_pack_version !== DEMO_PACK_VERSION) return null;
   if ([...configuration.sources, ...configuration.uses, ...configuration.compatibility].some(row => row.provenance !== "sim")) return null;
@@ -32,13 +34,23 @@ export async function matchingDemoEvidenceVariant(
   }
 }
 
+/** Identifies either repo-focused fictional pack without treating source labels as maturity evidence. */
+export async function matchingRepoDemoEvidence(configuration: SourcesUsesConfiguration): Promise<RepoDemoEvidenceMatch | null> {
+  for (const packId of ["repo-refinancing", "repo-maturity-cliff"] as const) {
+    const variant = await matchingDemoEvidenceVariant(configuration, packId);
+    if (variant) return { packId, variant };
+  }
+  return null;
+}
+
 export async function createRepoDemoContext(configuration: SourcesUsesConfiguration, kind: DemoEvidenceKind): Promise<AnalysisContext> {
-  if (!(await matchingDemoEvidenceVariant(configuration, "repo-refinancing"))) throw new Error("Fictional repo evidence requires an unchanged SIM repo demo book.");
+  const match = await matchingRepoDemoEvidence(configuration);
+  if (!match) throw new Error("Fictional repo evidence requires an unchanged SIM repo demo book.");
   const request = await workspaceRequest(configuration, true);
   const context = syntheticEvidenceTemplate(request, DEMO_EVIDENCE_AS_OF);
   context.sources = context.sources.map(row => ({
     ...row,
-    maturity_date: row.source_id === "REPO" ? "2026-11-28" : "2026-12-27",
+    maturity_date: row.source_id === "REPO" ? "2026-11-28" : row.source_id === "FACILITY" && match.packId === "repo-maturity-cliff" ? "2026-12-04" : "2026-12-27",
     counterparty: row.source_id === "CASH" ? "Fictional internal desk" : row.source_id === "REPO" ? "Fictional repo lender" : "Fictional facility lender",
   }));
   if (kind === "missing") context.sources.find(row => row.source_id === "REPO")!.maturity_date = null;
@@ -47,7 +59,7 @@ export async function createRepoDemoContext(configuration: SourcesUsesConfigurat
 }
 
 export async function identifyRepoDemoContext(configuration: SourcesUsesConfiguration, text: string): Promise<DemoEvidenceKind | null> {
-  if (!text || !(await matchingDemoEvidenceVariant(configuration, "repo-refinancing"))) return null;
+  if (!text || !(await matchingRepoDemoEvidence(configuration))) return null;
   try {
     const parsed: unknown = JSON.parse(text);
     for (const kind of ["complete", "missing", "stale"] as const) {

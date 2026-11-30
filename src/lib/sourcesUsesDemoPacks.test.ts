@@ -6,10 +6,10 @@ import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./source
 import expectations from "./sourcesUsesDemoExpectations.json";
 
 describe("fictional SXU demo packs", () => {
-  it("offers seven versioned use cases with base, stress and failure choices", () => {
+  it("offers eight versioned use cases with base, stress and failure choices", () => {
     expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
     expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
-      "daily-funding", "repo-refinancing", "margin-call", "funding-cost",
+      "daily-funding", "repo-refinancing", "repo-maturity-cliff", "margin-call", "funding-cost",
       "collateral-haircut", "entity-ring-fence", "payment-day-triage",
     ]);
     for (const pack of DEMO_PACKS) {
@@ -89,6 +89,17 @@ describe("fictional SXU demo packs", () => {
     const repoStress = createDemoConfiguration("repo-refinancing", "stress");
     expect(repoStress.sources.find((source) => source.id === "REPO")?.amount).toBeLessThan(repoBase.sources.find((source) => source.id === "REPO")!.amount);
     expect(repoBase.compatibility.some((rule) => rule.sourceId === "REPO" && rule.useId === "MARGIN" && rule.status === "allowed")).toBe(false);
+
+    const cliffBase = createDemoConfiguration("repo-maturity-cliff", "base");
+    const cliffStress = createDemoConfiguration("repo-maturity-cliff", "stress");
+    const cliffFailure = createDemoConfiguration("repo-maturity-cliff", "failure");
+    expect(cliffBase.uses.map(useRow => useRow.id)).toEqual(["SETTLEMENT", "PAYROLL"]);
+    expect(cliffBase.uses.every(useRow => useRow.policy === "hard")).toBe(true);
+    expect(cliffStress.sources.find(source => source.id === "REPO")?.amount).toBeLessThan(cliffBase.sources.find(source => source.id === "REPO")!.amount);
+    expect(cliffStress.sources.find(source => source.id === "FACILITY")?.amount).toBeGreaterThan(cliffBase.sources.find(source => source.id === "FACILITY")!.amount);
+    expect(cliffFailure.sources.reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(cliffFailure.uses.reduce((sum, useRow) => sum + useRow.amount, 0));
+    expect(cliffBase.compatibility).toHaveLength(cliffBase.sources.length * cliffBase.uses.length);
+    expect(cliffBase.compatibility.every(rule => rule.status === "allowed")).toBe(true);
 
     const marginBase = createDemoConfiguration("margin-call", "base");
     const marginStress = createDemoConfiguration("margin-call", "stress");

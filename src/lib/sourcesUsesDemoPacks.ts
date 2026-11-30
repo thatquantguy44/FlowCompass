@@ -94,6 +94,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
     ],
   },
   {
+    id: "repo-maturity-cliff",
+    title: "Repo/refinancing maturity cliff",
+    question: "Can declared replacement funding cover fictional hard uses if next-day repo funding does not roll?",
+    summary: "A fictional USD-million maturity-cliff book with cash, next-day repo and declared replacement-facility capacity.",
+    assumptions: [
+      "Repo and replacement capacities, maturity dates and counterparties are fictional SIM inputs.",
+      "The non-roll is a deterministic declared what-if; it does not forecast a lender decision or funding availability.",
+      "Every funding lane is explicitly eligible, and the hard uses are funding obligations rather than inventory or collateral workflows.",
+    ],
+    decisionChecklist: {
+      supported: "Declared maturity concentration, source capacity, eligible replacement funding, verified coverage and any modeled hard gap.",
+      unavailable: "Actual repo maturity, lender non-roll, committed facility draw right, settlement timing or replacement-funding availability.",
+      nextPanel: "Funding resilience and rollover",
+    },
+    nextAnalysis: "Load the matching fictional maturity evidence, inspect the maturity ladder and then explicitly run the one-day 0% repo-retention what-if.",
+    limits: ["This is a deterministic capacity scenario, not a non-roll forecast.", "No collateral, facility-right, counterparty or settlement claim is authenticated."],
+    variants: [
+      base(),
+      { id: "stress", title: "Partial non-roll with declared replacement", changeSummary: ["Next-day repo capacity falls from 90 to 30.", "Declared replacement-facility capacity rises from 60 to 90."], expectedStatus: "optimal" },
+      { id: "failure", title: "Replacement-funding gap", changeSummary: ["Cash, next-day repo and replacement-facility capacities fall to 20, 10 and 50.", "Hard obligations exceed every declared eligible funding source."], expectedStatus: "infeasible" },
+    ],
+  },
+  {
     id: "margin-call",
     title: "Margin-call coverage",
     question: "Can the declared funding cover a larger margin call and settlement obligation?",
@@ -278,6 +301,23 @@ function repoRefinancing(variant: DemoVariantId): Omit<SourcesUsesConfiguration,
   };
 }
 
+function repoMaturityCliff(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const amounts = variant === "base" ? [40, 90, 60] : variant === "stress" ? [40, 30, 90] : [20, 10, 50];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("CASH", "Fictional cash reserve", amounts[0], 10, { internality: "internal", tenorDays: 1 }),
+      source("REPO", "Fictional next-day repo", amounts[1], 45, { assetClass: "Government securities", internality: "external", tenorDays: 1 }),
+      source("FACILITY", "Fictional replacement facility", amounts[2], 150, { internality: "external", tenorDays: 7 }),
+    ],
+    uses: [
+      use("SETTLEMENT", "Fictional settlement obligation", 70),
+      use("PAYROLL", "Fictional payroll obligation", 50),
+    ],
+    compatibility: allowed([["CASH", "SETTLEMENT"], ["CASH", "PAYROLL"], ["REPO", "SETTLEMENT"], ["REPO", "PAYROLL"], ["FACILITY", "SETTLEMENT"], ["FACILITY", "PAYROLL"]]),
+  };
+}
+
 function marginCall(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
   const margin = variant === "base" ? 70 : variant === "stress" ? 100 : 160;
   return {
@@ -370,6 +410,7 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
   const builders: Record<string, (id: DemoVariantId) => Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt">> = {
     "daily-funding": dailyFunding,
     "repo-refinancing": repoRefinancing,
+    "repo-maturity-cliff": repoMaturityCliff,
     "margin-call": marginCall,
     "funding-cost": fundingCost,
     "collateral-haircut": collateralHaircut,
