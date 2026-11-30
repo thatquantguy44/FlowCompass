@@ -108,6 +108,7 @@ test("ring-fence failure directs users to its denied cross-entity eligibility", 
 
 for (const { title: pack, id: packId } of [
   { title: "Daily funding allocation", id: "daily-funding" },
+  { title: "Liquidity contingency", id: "liquidity-contingency" },
   { title: "Repo refinancing", id: "repo-refinancing" },
   { title: "Repo/refinancing maturity cliff", id: "repo-maturity-cliff" },
   { title: "Margin-call coverage", id: "margin-call" },
@@ -133,6 +134,13 @@ for (const { title: pack, id: packId } of [
       await expect(checklist).toContainText("Actual repo maturity, lender non-roll");
       await expect(checklist).toContainText("Funding resilience and rollover");
       await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("FACILITY");
+    }
+    if (packId === "liquidity-contingency") {
+      const checklist = gallery.getByRole("region", { name: "Demo decision checklist" });
+      await expect(checklist).toContainText(/resilience.*reverse stress/i);
+      await expect(checklist).toContainText("disruption forecast");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("OPERATING_CASH");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("SUPPLIER_LINE");
     }
     if (packId === "collateral-haircut") {
       await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Actual collateral ownership");
@@ -171,6 +179,9 @@ for (const { title: pack, id: packId } of [
     await expect(gallery.getByTestId("demo-base-result")).toContainText("Verified LP allocation");
     await expect(gallery.getByTestId("demo-variant-result")).toContainText("No allocation");
     await expect(gallery.getByTestId("demo-comparison")).toContainText(/withheld|unavailable|not comparable/i);
+    if (packId === "liquidity-contingency") {
+      await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 50 USD millions");
+    }
     if (packId === "collateral-haircut" || packId === "entity-ring-fence") {
       await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 30 USD millions");
     }

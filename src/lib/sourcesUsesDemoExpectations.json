@@ -43,6 +43,45 @@
       "minimum_hard_gap": 40.0
     },
     {
+      "pack_id": "liquidity-contingency",
+      "variant_id": "base",
+      "configuration_hash": "ff58650622dee4509b072a0ec629dbd29ed4f956c8d03fadd2cdc62d05d53713",
+      "request_hash": "8ca546f412b943d57a0c26f54d913f78839c8a0614310316f9b8becfcad543b2",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 180.0,
+      "demand": 180.0,
+      "funding_cost_annual": 1.18,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "liquidity-contingency",
+      "variant_id": "stress",
+      "configuration_hash": "b437b40ff7a65b8674015e16391f6c769340cda0d33a3fc1152361c419e89d77",
+      "request_hash": "33d279783a2d1a4a65b907834007bbcf0b9b02b7755e40a40d035e9618eab6af",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 180.0,
+      "demand": 180.0,
+      "funding_cost_annual": 1.86,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "liquidity-contingency",
+      "variant_id": "failure",
+      "configuration_hash": "f3876816b18c3800e18fa5963615e675b38b498e25a2c3088e93c18f5bf2ff4a",
+      "request_hash": "5783b607af9ad4a755721a9229d546b4c10977df1719bd074b516e0e8f42ac96",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 50.0
+    },
+    {
       "pack_id": "repo-refinancing",
       "variant_id": "base",
       "configuration_hash": "f97004def3e254d3555c329f0cc2dc67800339f99bdf9c6cea7309f6da1eabec",

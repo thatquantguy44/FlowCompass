@@ -71,6 +71,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
     ],
   },
   {
+    id: "liquidity-contingency",
+    title: "Liquidity contingency",
+    question: "How much declared funding coverage remains after a modeled loss or reduction of named sources?",
+    summary: "A fictional USD-million operating-cash, backup-facility and supplier-line book with prioritized uses.",
+    assumptions: [
+      "All source capacities, costs, obligations and eligibility rules are fictional SIM inputs.",
+      "Capacity reductions are declared what-ifs, not a disruption forecast or observed withdrawal.",
+      "Payroll and tax are hard uses; supplier payment is a tier-2 soft use with an explicit shortfall penalty.",
+    ],
+    decisionChecklist: {
+      supported: "Modeled available funding, prioritized coverage, residual shortfall and declared what-if allocations.",
+      unavailable: "Actual balances, source availability, a disruption forecast, or an executable funding action.",
+      nextPanel: "Funding resilience and rollover, then Contingency funding and reverse stress",
+    },
+    nextAnalysis: "Load the hash-bound fictional evidence, run the declared supplier-line non-roll and reverse-stress grids, and compare only the verified modeled outcomes.",
+    limits: ["A declared capacity loss does not prove a source will be withdrawn.", "The tested reverse-stress grid is not a probability estimate or global failure boundary."],
+    variants: [
+      base(),
+      { id: "stress", title: "Declared cash and supplier-line reduction", changeSummary: ["Operating cash capacity falls from 70 to 20.", "Supplier-line capacity falls from 80 to 60 while the backup facility is unchanged."], expectedStatus: "optimal" },
+      { id: "failure", title: "Hard-use funding gap", changeSummary: ["Operating cash, backup-facility and supplier-line capacities fall to 20, 30 and 20.", "Declared eligible funding cannot cover the hard payroll and tax uses."], expectedStatus: "infeasible" },
+    ],
+  },
+  {
     id: "repo-refinancing",
     title: "Repo refinancing",
     question: "How much of a fictional repo reduction can eligible cash and a committed facility absorb?",
@@ -287,6 +310,28 @@ function dailyFunding(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "i
   };
 }
 
+function liquidityContingency(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const amounts = variant === "base" ? [70, 100, 80] : variant === "stress" ? [20, 100, 60] : [20, 30, 20];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("OPERATING_CASH", "Fictional operating cash", amounts[0], 10, { internality: "internal" }),
+      source("BACKUP_FACILITY", "Fictional backup facility", amounts[1], 130, { internality: "external", tenorDays: 30 }),
+      source("SUPPLIER_LINE", "Fictional supplier line", amounts[2], 90, { internality: "external", tenorDays: 1 }),
+    ],
+    uses: [
+      use("PAYROLL", "Fictional payroll", 50),
+      use("TAX", "Fictional tax payment", 50),
+      use("SUPPLIER", "Fictional supplier payment", 80, { policy: "soft", priorityTier: 2, shortfallPenaltyBps: 300 }),
+    ],
+    compatibility: allowed([
+      ["OPERATING_CASH", "PAYROLL"], ["OPERATING_CASH", "TAX"], ["OPERATING_CASH", "SUPPLIER"],
+      ["BACKUP_FACILITY", "PAYROLL"], ["BACKUP_FACILITY", "TAX"], ["BACKUP_FACILITY", "SUPPLIER"],
+      ["SUPPLIER_LINE", "SUPPLIER"],
+    ]),
+  };
+}
+
 function repoRefinancing(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
   const amounts = variant === "base" ? [20, 90, 60] : variant === "stress" ? [20, 30, 60] : [10, 5, 40];
   return {
@@ -409,6 +454,7 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
   if (!pack || !variant) throw new Error("Unknown fictional demo pack or variant.");
   const builders: Record<string, (id: DemoVariantId) => Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt">> = {
     "daily-funding": dailyFunding,
+    "liquidity-contingency": liquidityContingency,
     "repo-refinancing": repoRefinancing,
     "repo-maturity-cliff": repoMaturityCliff,
     "margin-call": marginCall,

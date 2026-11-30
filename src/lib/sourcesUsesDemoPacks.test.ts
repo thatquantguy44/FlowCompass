@@ -6,11 +6,11 @@ import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./source
 import expectations from "./sourcesUsesDemoExpectations.json";
 
 describe("fictional SXU demo packs", () => {
-  it("offers eight versioned use cases with base, stress and failure choices", () => {
+  it("offers nine versioned use cases with base, stress and failure choices", () => {
     expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
     expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
-      "daily-funding", "repo-refinancing", "repo-maturity-cliff", "margin-call", "funding-cost",
-      "collateral-haircut", "entity-ring-fence", "payment-day-triage",
+      "daily-funding", "liquidity-contingency", "repo-refinancing", "repo-maturity-cliff", "margin-call",
+      "funding-cost", "collateral-haircut", "entity-ring-fence", "payment-day-triage",
     ]);
     for (const pack of DEMO_PACKS) {
       expect(pack.question).toBeTruthy();
@@ -84,6 +84,14 @@ describe("fictional SXU demo packs", () => {
   it("keeps the documented scenario changes and eligibility explicit", () => {
     const dailyFailure = createDemoConfiguration("daily-funding", "failure");
     expect(dailyFailure.sources.filter((source) => dailyFailure.compatibility.some((rule) => rule.sourceId === source.id && rule.useId === "MARGIN")).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(70);
+
+    const liquidityBase = createDemoConfiguration("liquidity-contingency", "base");
+    const liquidityStress = createDemoConfiguration("liquidity-contingency", "stress");
+    const liquidityFailure = createDemoConfiguration("liquidity-contingency", "failure");
+    expect(liquidityStress.sources.find(source => source.id === "OPERATING_CASH")?.amount).toBeLessThan(liquidityBase.sources.find(source => source.id === "OPERATING_CASH")!.amount);
+    expect(liquidityStress.sources.find(source => source.id === "SUPPLIER_LINE")?.amount).toBeLessThan(liquidityBase.sources.find(source => source.id === "SUPPLIER_LINE")!.amount);
+    expect(liquidityBase.uses.find(useRow => useRow.id === "SUPPLIER")?.policy).toBe("soft");
+    expect(liquidityFailure.sources.filter(source => liquidityFailure.compatibility.some(rule => rule.sourceId === source.id && (rule.useId === "PAYROLL" || rule.useId === "TAX"))).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(100);
 
     const repoBase = createDemoConfiguration("repo-refinancing", "base");
     const repoStress = createDemoConfiguration("repo-refinancing", "stress");

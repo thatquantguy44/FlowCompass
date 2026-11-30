@@ -104,6 +104,45 @@ test(`maturity-cliff ${variant} exposes declared replacement capacity without a 
 });
 }
 
+test("liquidity-contingency companion analytics keep declared source loss separate from a forecast", async ({ page }) => {
+  await loadDemo(page, "Liquidity contingency");
+  const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
+  const rollover = page.getByRole("region", { name: "Funding resilience and rollover" });
+  const reverseStress = page.getByRole("region", { name: "Contingency funding and reverse stress" });
+
+  await evidence.getByRole("button", { name: "Load fictional liquidity-contingency evidence" }).click();
+  const supplierLine = rollover.getByRole("checkbox", { name: "Non-roll source SUPPLIER_LINE" });
+  await expect(supplierLine).toBeEnabled();
+  await rollover.getByRole("button", { name: "Select fictional 1-day supplier-line loss" }).click();
+  await expect(supplierLine).toBeChecked();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+  const resilience = rollover.getByTestId("sxu-resilience-report");
+  await expect(resilience).toContainText("SUPPLIER_LINE");
+  await expect(resilience).toContainText("Scenario coverage 170 / 180");
+  await expect(resilience).toContainText("contains SIM");
+  await expect(resilience).toContainText("Maturity or source evidence unqualified");
+
+  await evidence.getByRole("button", { name: "Load incomplete liquidity-contingency evidence" }).click();
+  await expect(resilience).toHaveCount(0);
+  await expect(supplierLine).toBeDisabled();
+
+  await evidence.getByRole("button", { name: "Load mismatched liquidity-contingency evidence" }).click();
+  await rollover.getByRole("button", { name: "Analyze funding resilience" }).click();
+  await expect(rollover.getByRole("alert")).toBeVisible();
+  await expect(resilience).toHaveCount(0);
+
+  await loadDemo(page, "Liquidity contingency");
+  await reverseStress.getByRole("button", { name: "Load fictional liquidity-contingency grid" }).click();
+  await expect(reverseStress.getByRole("textbox", { name: "Reverse stress JSON" })).toHaveValue(/OPERATING_CASH/);
+  await expect(reverseStress.getByRole("textbox", { name: "Reverse stress JSON" })).toHaveValue(/BACKUP_FACILITY/);
+  await reverseStress.getByRole("button", { name: "Run reverse stress" }).click();
+  const stress = reverseStress.getByTestId("sxu-reverse-stress-report");
+  await expect(stress).toContainText("TESTED FAILURE WITH TIMING UNKNOWN");
+  await expect(stress).toContainText("severity 0.5");
+  await expect(stress).toContainText("15");
+  await expect(stress).toContainText("contains SIM");
+});
+
 test("funding-cost demo shows modeled net only with a declared movement fee", async ({ page }) => {
   await loadDemo(page, "Funding-cost review");
   const evidence = page.getByRole("region", { name: "Source evidence and current plan" });
