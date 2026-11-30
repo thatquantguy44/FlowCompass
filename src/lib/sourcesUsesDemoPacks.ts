@@ -117,6 +117,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
     ],
   },
   {
+    id: "cost-resilience",
+    title: "Cost of resilience",
+    question: "What modeled annual cost and declared capacity trade-off accompanies a more resilient fictional funding mix?",
+    summary: "A fictional USD-million lower-cost short-term line compared with a higher-cost 30-day facility mix.",
+    assumptions: [
+      "All source capacities, costs, maturities, obligations and eligibility rules are fictional SIM inputs.",
+      "The resilient mix shifts declared capacity from a one-day line to a higher-cost 30-day facility; it is not a rate quote, commitment, or availability claim.",
+      "Payroll and tax are hard uses, so an infeasible source-loss scenario withholds an allocation rather than presenting partial coverage.",
+    ],
+    decisionChecklist: {
+      supported: "Modeled annual funding cost, hard-use coverage, declared source capacity and deterministic one-day source-loss sensitivity.",
+      unavailable: "Realized savings, market quotes, facility commitment or draw right, source availability, or an executable funding action.",
+      nextPanel: "Funding resilience and rollover",
+    },
+    nextAnalysis: "Run the verified lower-cost versus resilient comparison, then load hash-bound fictional evidence and test the declared one-day short-term-line loss in Funding resilience and rollover.",
+    limits: ["Higher modeled cost does not measure the price of real resilience or predict future source availability.", "The declared source-loss comparison does not establish a commitment, right, funding action, or operational causality."],
+    variants: [
+      base("Lower-cost declared mix"),
+      { id: "stress", title: "More resilient declared mix", changeSummary: ["The one-day short-term line capacity falls from 100 to 50.", "The higher-cost 30-day facility capacity rises from 0 to 100, preserving coverage after the declared line loss."], expectedStatus: "optimal" },
+      { id: "failure", title: "Resilience capacity gap", changeSummary: ["Operating cash, the short-term line and the term facility capacities fall to 10, 0 and 60.", "Declared eligible funding cannot cover the hard payroll and tax uses."], expectedStatus: "infeasible" },
+    ],
+  },
+  {
     id: "repo-refinancing",
     title: "Repo refinancing",
     question: "How much of a fictional repo reduction can eligible cash and a committed facility absorb?",
@@ -377,6 +400,27 @@ function counterpartyOutage(variant: DemoVariantId): Omit<SourcesUsesConfigurati
   };
 }
 
+function costResilience(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const amounts = variant === "base" ? [20, 100, 0] : variant === "stress" ? [20, 50, 100] : [10, 0, 60];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("OPERATING_CASH", "Fictional operating cash", amounts[0], 10, { internality: "internal" }),
+      source("SHORT_TERM_LINE", "Fictional one-day short-term line", amounts[1], 30, { internality: "external", tenorDays: 1 }),
+      source("TERM_FACILITY", "Fictional 30-day term facility", amounts[2], 180, { internality: "external", tenorDays: 30 }),
+    ],
+    uses: [
+      use("PAYROLL", "Fictional payroll", 70),
+      use("TAX", "Fictional tax payment", 50),
+    ],
+    compatibility: allowed([
+      ["OPERATING_CASH", "PAYROLL"], ["OPERATING_CASH", "TAX"],
+      ["SHORT_TERM_LINE", "PAYROLL"], ["SHORT_TERM_LINE", "TAX"],
+      ["TERM_FACILITY", "PAYROLL"], ["TERM_FACILITY", "TAX"],
+    ]),
+  };
+}
+
 function repoRefinancing(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
   const amounts = variant === "base" ? [20, 90, 60] : variant === "stress" ? [20, 30, 60] : [10, 5, 40];
   return {
@@ -501,6 +545,7 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
     "daily-funding": dailyFunding,
     "liquidity-contingency": liquidityContingency,
     "counterparty-outage": counterpartyOutage,
+    "cost-resilience": costResilience,
     "repo-refinancing": repoRefinancing,
     "repo-maturity-cliff": repoMaturityCliff,
     "margin-call": marginCall,

@@ -121,6 +121,45 @@
       "minimum_hard_gap": 19.999999999999996
     },
     {
+      "pack_id": "cost-resilience",
+      "variant_id": "base",
+      "configuration_hash": "f0c2bc4ba877346eb6932bb690cf57f0ce53da05e92facbd41192c24fbad9a31",
+      "request_hash": "853a908f87bee850695d34405281b160ecb48310ea972599701c70e058eb45c9",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.31999999999999995,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "cost-resilience",
+      "variant_id": "stress",
+      "configuration_hash": "6b86453c69677b6727f7d718f1d94fde6a2f0e3cfc00e285eb140385ad287982",
+      "request_hash": "1ca3e150f1f1d77bb829f5c3bce02c3fea93d79759bf1035a4c09ee0ad435d58",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 1.07,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "cost-resilience",
+      "variant_id": "failure",
+      "configuration_hash": "1a95a98d85e353182c082452d970ee463f35115a460e6378e53c5e05444e0af8",
+      "request_hash": "306e6f2369edb9c4b1105569d44ed01bf9d92c5cc8452c1afba7384bd79398ba",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 50.0
+    },
+    {
       "pack_id": "repo-refinancing",
       "variant_id": "base",
       "configuration_hash": "f97004def3e254d3555c329f0cc2dc67800339f99bdf9c6cea7309f6da1eabec",

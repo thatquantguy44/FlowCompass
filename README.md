@@ -86,7 +86,7 @@ The documentation library is at `/guides`, with full-page readers at
 `/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
 **Browse guides** button still opens its workspace templates.
 
-In the workspace, **Explore fictional demos** opens ten opt-in SXU use-case
+In the workspace, **Explore fictional demos** opens eleven opt-in SXU use-case
 packs. Each has base, stress, and hard-gap examples and a guided comparison
 using the verified local service. Loading a pack makes a separate editable SIM
 book; workspace templates still start empty. The [demo scope and data
@@ -108,6 +108,12 @@ any uncovered soft use visible. Its companion context binds the invented line
 and counterparty labels to the exact book before the resilience panel can run
 the explicit 0%-retained source-removal comparison. It does not establish a
 real outage, counterparty condition, availability, recovery, or funding action.
+
+The Cost-of-resilience pack compares a lower-cost fictional one-day line mix
+with a higher-cost fictional 30-day facility mix. Its hash-bound context can
+test the declared loss of the one-day line and report modeled coverage,
+capacity, and source-cost changes. It does not establish a market quote,
+commitment, availability, realized saving, or funding action.
 
 Matching daily-funding, repo, margin, payment-day, and funding-cost books also offer opt-in
 fictional evidence examples in their existing analysis panels. Daily funding,

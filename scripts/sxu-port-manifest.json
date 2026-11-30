@@ -553,6 +553,14 @@
       "baseline_blob": "9a705a0fda3d647200e6973dab426b82e0066351"
     },
     {
+      "path": "src/lib/sourcesUsesCostResilienceDemo.test.ts",
+      "baseline_blob": "0a7aac4755d62673f39b4e43ac745603d1ed686b"
+    },
+    {
+      "path": "src/lib/sourcesUsesCostResilienceDemo.ts",
+      "baseline_blob": "43c77512797772792e05afaeec350dbabc6bf7f0"
+    },
+    {
       "path": "src/lib/sourcesUsesCostDemoExpectations.json",
       "baseline_blob": "e5cc07a2f6ed3c658b2a10ea4cb868bdada335c1"
     },

@@ -110,6 +110,7 @@ for (const { title: pack, id: packId } of [
   { title: "Daily funding allocation", id: "daily-funding" },
   { title: "Liquidity contingency", id: "liquidity-contingency" },
   { title: "Counterparty outage", id: "counterparty-outage" },
+  { title: "Cost of resilience", id: "cost-resilience" },
   { title: "Repo refinancing", id: "repo-refinancing" },
   { title: "Repo/refinancing maturity cliff", id: "repo-maturity-cliff" },
   { title: "Margin-call coverage", id: "margin-call" },
@@ -149,6 +150,14 @@ for (const { title: pack, id: packId } of [
       await expect(checklist).toContainText("real counterparty outage");
       await expect(checklist).toContainText("Funding resilience and rollover");
       await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("COUNTERPARTY_LINE");
+    }
+    if (packId === "cost-resilience") {
+      const checklist = gallery.getByRole("region", { name: "Demo decision checklist" });
+      await expect(checklist).toContainText("annual funding cost");
+      await expect(checklist).toContainText("Realized savings");
+      await expect(checklist).toContainText("Funding resilience and rollover");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("SHORT_TERM_LINE");
+      await expect(gallery.getByRole("region", { name: "Actual demo input changes" })).toContainText("TERM_FACILITY");
     }
     if (packId === "collateral-haircut") {
       await expect(gallery.getByRole("region", { name: "Demo decision checklist" })).toContainText("Actual collateral ownership");
@@ -192,6 +201,9 @@ for (const { title: pack, id: packId } of [
     }
     if (packId === "counterparty-outage") {
       await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 20 USD millions");
+    }
+    if (packId === "cost-resilience") {
+      await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 50 USD millions");
     }
     if (packId === "collateral-haircut" || packId === "entity-ring-fence") {
       await expect(gallery.getByTestId("demo-variant-result")).toContainText("Hard funding gap 30 USD millions");
@@ -251,6 +263,7 @@ test("keyboard navigation runs a demo and restores focus to its opener", async (
   };
   const selector = gallery.getByRole("combobox", { name: "Demo pack" });
   await tabTo(selector);
+  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");

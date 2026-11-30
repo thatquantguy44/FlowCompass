@@ -7,38 +7,46 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), and [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17) are merged; PR #17 landed the integrated first-three-pack baseline at `8b0f732a4059e0216f5e90391d654e6854010bf4`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `feat/counterparty-outage-pack` branch adds an unmerged Counterparty-outage candidate. No live trust, legal, operational, connector, or production decision is accepted.
-- **Work performed:** Added a runnable, fictional, single-currency Counterparty-outage pack with versioned base, declared-source-removal stress, and hard-gap books; pinned local-service outcomes; complete, missing, and mismatched hash-bound context; gallery loading; an explicit one-day zero-retained source-removal resilience preset; per-use coverage attribution; and focused unit, browser, and documentation coverage. No optimizer, versioned solve contract, live source, counterparty assertion, payment instruction, facility right, collateral or inventory workflow, settlement action, or production behavior changed.
-- **Stopping point:** The Counterparty-outage pack is a fictional candidate demonstration, not a counterparty, funding, payment, legal, or operational assertion. It models removal of a declared source, not an observed outage, availability, recovery, right, or action. Its fixed evidence and source maturity are supplied SIM claims. Collateral and inventory domains remain excluded.
-- **Highest priority:** Review Counterparty-outage demo-pack candidate
-- **Next pickup:** Review the Counterparty-outage candidate against its pinned outcomes, failure withholding, complete/missing/mismatched evidence, source-removal preset, per-use coverage attribution, and fictional-evidence limits. Then build the Cost-of-resilience pack, keeping inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
-- **Verification:** Typecheck and 13 focused unit tests passed; a Vite production build passed with existing dynamic-import/chunk-size warnings; documentation links and anchors passed for 120 Markdown files; and the combined 31-test local Chromium gallery/data-slices run passed. Staged handoff, diff, and reachable-history checks are rerun before publication. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17), and [PR #18](https://github.com/thatquantguy44/FlowCompass/pull/18) are merged; PR #18 landed at `97b4b6cd670b637edc9d6051ffa219a0b3c9d16d`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `feat/cost-resilience-pack` branch adds an unmerged Cost-of-resilience candidate. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Reviewed the exact main-targeted Counterparty-outage candidate with no blocking defect found; it is now merged. Added a runnable, fictional, single-currency Cost-of-resilience pack with lower-cost, more-resilient, and hard-gap books; pinned local-service outcomes; complete, missing, and mismatched hash-bound context; gallery loading; an explicit one-day zero-retained short-term-line-loss resilience preset; and focused unit, browser, and documentation coverage. The rebase preserves the original remote draft checkpoint verbatim. No optimizer, versioned solve contract, live source, counterparty assertion, payment instruction, facility right, collateral or inventory workflow, settlement action, or production behavior changed.
+- **Stopping point:** The Cost-of-resilience pack is a fictional candidate demonstration, not a quote, commitment, source-availability, savings, funding, payment, legal, or operational assertion. It compares declared capacity and modeled source cost, not real terms or a funding action. Its fixed evidence and source maturities are supplied SIM claims. Collateral and inventory domains remain excluded.
+- **Highest priority:** Review Cost-of-resilience demo-pack candidate
+- **Next pickup:** Review the Cost-of-resilience candidate against its pinned outcomes, failure withholding, complete/missing/mismatched evidence, short-term-line-loss preset, and fictional-evidence limits. Then build the Intraday-settlement-timing pack, keeping inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
+- **Verification:** Typecheck and 14 focused unit tests passed; a Vite production build passed with existing dynamic-import/chunk-size warnings; documentation links and anchors passed for 120 Markdown files; and the combined 34-test local Chromium gallery/data-slices run passed. Staged handoff, diff, and reachable-history checks are rerun before publication. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ## Next up
 
-All ten entries below are **high-priority work**. Every runnable pack must use fictional, versioned inputs; state its scope and declared assumptions; pin expected local-service outcomes; expose its analytics results and fail-closed cases; and retain the existing funding-only boundary. A guide cannot be called implemented merely because its empty template exists.
+All nine entries below are **high-priority work**. Every runnable pack must use fictional, versioned inputs; state its scope and declared assumptions; pin expected local-service outcomes; expose its analytics results and fail-closed cases; and retain the existing funding-only boundary. A guide cannot be called implemented merely because its empty template exists.
 
-1. **Review Counterparty-outage demo-pack candidate** — Check the versioned fictional books, pinned service outcomes, hard-gap withholding, complete/missing/mismatched evidence, source-removal preset, and coverage-attribution limits before review or promotion.
-2. **Build Cost-of-resilience demo pack and analytics suite** — Compare lower-cost and more resilient declared configurations; analyze modeled cost, coverage, capacity, and resilience trade-offs without claiming realized savings.
-3. **Build Intraday-settlement-timing demo pack and analytics suite** — Use explicit fictional source arrival and use deadline evidence; analyze timely coverage, late funding, and deadline misses.
-4. **Build Legal-entity-ring-fence demo pack and analytics suite** — Exercise explicitly denied cross-entity lanes; analyze compatibility, denied transfers, and entity-level uncovered uses without implying transfer permission.
-5. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
-6. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
-7. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
-8. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
-9. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
-10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
+1. **Review Cost-of-resilience demo-pack candidate** — Check the versioned fictional books, pinned service outcomes, hard-gap withholding, complete/missing/mismatched evidence, short-term-line-loss preset, and modeled-cost limits before review or promotion.
+2. **Build Intraday-settlement-timing demo pack and analytics suite** — Use explicit fictional source arrival and use deadline evidence; analyze timely coverage, late funding, and deadline misses.
+3. **Build Legal-entity-ring-fence demo pack and analytics suite** — Exercise explicitly denied cross-entity lanes; analyze compatibility, denied transfers, and entity-level uncovered uses without implying transfer permission.
+4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
+5. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
+6. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
+7. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
+8. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
+9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
 
-### 2026-11-30T11:33:24Z — Add Counterparty-outage funding analytics pack
+### 2026-11-30T12:29:02Z — Preserve rebased Cost-of-resilience handoff history
 
-- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), and [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17) are merged; PR #17 landed the integrated first-three-pack baseline at `8b0f732a4059e0216f5e90391d654e6854010bf4`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `feat/counterparty-outage-pack` branch adds an unmerged Counterparty-outage candidate. No live trust, legal, operational, connector, or production decision is accepted.
-- **Work performed:** Added a runnable, fictional, single-currency Counterparty-outage pack with versioned base, declared-source-removal stress, and hard-gap books; pinned local-service outcomes; complete, missing, and mismatched hash-bound context; gallery loading; an explicit one-day zero-retained source-removal resilience preset; per-use coverage attribution; and focused unit, browser, and documentation coverage. No optimizer, versioned solve contract, live source, counterparty assertion, payment instruction, facility right, collateral or inventory workflow, settlement action, or production behavior changed.
-- **Stopping point:** The Counterparty-outage pack is a fictional candidate demonstration, not a counterparty, funding, payment, legal, or operational assertion. It models removal of a declared source, not an observed outage, availability, recovery, right, or action. Its fixed evidence and source maturity are supplied SIM claims. Collateral and inventory domains remain excluded.
-- **Highest priority:** Review Counterparty-outage demo-pack candidate
-- **Next pickup:** Review the Counterparty-outage candidate against its pinned outcomes, failure withholding, complete/missing/mismatched evidence, source-removal preset, per-use coverage attribution, and fictional-evidence limits. Then build the Cost-of-resilience pack, keeping inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
-- **Verification:** Typecheck and 13 focused unit tests passed; a Vite production build passed with existing dynamic-import/chunk-size warnings; documentation links and anchors passed for 120 Markdown files; and the combined 31-test local Chromium gallery/data-slices run passed. Staged handoff, diff, and reachable-history checks are rerun before publication. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17), and [PR #18](https://github.com/thatquantguy44/FlowCompass/pull/18) are merged; PR #18 landed at `97b4b6cd670b637edc9d6051ffa219a0b3c9d16d`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `feat/cost-resilience-pack` branch adds an unmerged Cost-of-resilience candidate. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Reviewed the exact main-targeted Counterparty-outage candidate with no blocking defect found; it is now merged. Added a runnable, fictional, single-currency Cost-of-resilience pack with lower-cost, more-resilient, and hard-gap books; pinned local-service outcomes; complete, missing, and mismatched hash-bound context; gallery loading; an explicit one-day zero-retained short-term-line-loss resilience preset; and focused unit, browser, and documentation coverage. The rebase preserves the original remote draft checkpoint verbatim. No optimizer, versioned solve contract, live source, counterparty assertion, payment instruction, facility right, collateral or inventory workflow, settlement action, or production behavior changed.
+- **Stopping point:** The Cost-of-resilience pack is a fictional candidate demonstration, not a quote, commitment, source-availability, savings, funding, payment, legal, or operational assertion. It compares declared capacity and modeled source cost, not real terms or a funding action. Its fixed evidence and source maturities are supplied SIM claims. Collateral and inventory domains remain excluded.
+- **Highest priority:** Review Cost-of-resilience demo-pack candidate
+- **Next pickup:** Review the Cost-of-resilience candidate against its pinned outcomes, failure withholding, complete/missing/mismatched evidence, short-term-line-loss preset, and fictional-evidence limits. Then build the Intraday-settlement-timing pack, keeping inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
+- **Verification:** Typecheck and 14 focused unit tests passed; a Vite production build passed with existing dynamic-import/chunk-size warnings; documentation links and anchors passed for 120 Markdown files; and the combined 34-test local Chromium gallery/data-slices run passed. Staged handoff, diff, and reachable-history checks are rerun before publication. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+
+### 2026-11-30T12:06:45Z — Review Counterparty-outage and add Cost-of-resilience pack
+
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), and [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17) are merged; PR #17 landed the integrated first-three-pack baseline at `8b0f732a4059e0216f5e90391d654e6854010bf4`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. Draft [PR #18](https://github.com/thatquantguy44/FlowCompass/pull/18) is an independently reviewed Counterparty-outage candidate with no blocking finding in its exact main-targeted diff. The current `feat/cost-resilience-pack` branch adds an unmerged Cost-of-resilience candidate. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Reviewed the Counterparty-outage candidate's scoped diff, pinned outcomes, hard-gap withholding, complete/missing/mismatched hash-bound evidence, source-removal preset, coverage attribution, and fictional boundary; no blocking defect was found. Added a runnable, fictional, single-currency Cost-of-resilience pack with lower-cost, more resilient, and hard-gap books; pinned local-service outcomes; complete, missing, and mismatched hash-bound context; gallery loading; an explicit one-day zero-retained short-term-line-loss resilience preset; and focused unit, browser, and documentation coverage. No optimizer, versioned solve contract, live source, market quote, savings claim, payment instruction, facility right, collateral or inventory workflow, settlement action, or production behavior changed.
+- **Stopping point:** The Cost-of-resilience pack is a fictional candidate demonstration, not a funding, price, payment, legal, or operational assertion. It models declared annual source costs, capacity, and source-loss sensitivity; it does not establish real terms, savings, commitment, draw right, source availability, or action. Its fixed evidence and source maturities are supplied SIM claims. The separately reviewed Counterparty-outage PR remains unmerged. Collateral and inventory domains remain excluded.
+- **Highest priority:** Review Cost-of-resilience demo-pack candidate
+- **Next pickup:** Review the Cost-of-resilience candidate against its pinned outcomes, hard-gap withholding, complete/missing/mismatched evidence, lower-cost versus resilient configuration changes, source-loss results, and fictional-evidence limits. Then build the Intraday-settlement-timing pack, keeping inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
+- **Verification:** Typecheck and 13 focused unit tests passed; documentation links and anchors passed for 120 Markdown files; a Vite production build passed with existing dynamic-import/chunk-size warnings; and the combined 32-test local Chromium gallery/data-slices run passed. Staged handoff, diff, and reachable-history checks are rerun before publication. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
 
 ### 2026-11-30T11:02:25Z — Repair first-three-pack review route
 
@@ -444,27 +452,27 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "8b0f732a4059e0216f5e90391d654e6854010bf4",
+  "prior_head": "433b51ee8e8262b3e0bfa224485592f3108bae81",
   "recent_commits": [
+    {
+      "sha": "433b51ee8e8262b3e0bfa224485592f3108bae81",
+      "subject": "merge: transport merged main for cost resilience"
+    },
+    {
+      "sha": "d33450c1d763639e4b52f078a53b54bd937c65bc",
+      "subject": "feat(sxu): add cost resilience demo"
+    },
+    {
+      "sha": "97b4b6cd670b637edc9d6051ffa219a0b3c9d16d",
+      "subject": "Merge pull request #18 from thatquantguy44/feat/counterparty-outage-pack"
+    },
+    {
+      "sha": "ced658d949ea6b5d1cba3f28abe4fd1ccfb8e87a",
+      "subject": "feat(sxu): add counterparty outage demo"
+    },
     {
       "sha": "8b0f732a4059e0216f5e90391d654e6854010bf4",
       "subject": "Merge pull request #17 from thatquantguy44/fix/reopen-first-three-packs-merge"
-    },
-    {
-      "sha": "9b3b36ed1d7089238fcc72296ee841474bc1a9c1",
-      "subject": "docs(handoff): repair main review route"
-    },
-    {
-      "sha": "1515c024f563984d483398a76911d3061af335fd",
-      "subject": "Merge remote-tracking branch 'origin/main' into fix/reopen-first-three-packs-merge"
-    },
-    {
-      "sha": "3a1b41590e473ec8b15767e02ff402eccf51f64e",
-      "subject": "Merge pull request #15 from thatquantguy44/feat/funding-only-workspace-guides"
-    },
-    {
-      "sha": "ac97ed210c74dbdd9be5557e0eb0f56a670615e6",
-      "subject": "docs(handoff): record three-pack validation"
     }
   ],
   "changed_paths": [
@@ -481,7 +489,7 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     "tests/e2e/sxu-data-slices.spec.ts",
     "tests/e2e/sxu-demo-gallery.spec.ts"
   ],
-  "project_digest": "sha256:40d2fa36c6039e694a7124c012c0f95563d04531e68fe819809ca8dd60e1ac02",
-  "reviewed_digest": "239d56b4c910e545b08f47ec98af50abda3ca57ea7a3215c57c47bea72c5338e"
+  "project_digest": "sha256:1a6c1785364880d6f574d9300ef8ba52c55454849d8ebbd7f50009f8f5847a71",
+  "reviewed_digest": "b1e2d72cdd60b3fd6b9994d580c6da3b5a58b9d5f7362dd1eb04f0d26a7364b1"
 }
 <!-- handoff:generated:end -->
