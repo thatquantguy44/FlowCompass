@@ -51,7 +51,7 @@ the exact mapping, new local verification and publication status.
 
 **In scope:** extracting the existing SXU front end and engine; matching the QuantMeridian frontend needed for an SXU-only workbench; local development setup; synthetic fixtures; parity and UAT evidence; ongoing SXU development in FlowCompass and reviewed periodic promotion back to QuantMeridian; documentation of ownership and releases.
 
-**Out of scope for FC-001:** new optimization rules, live data ingestion, trade execution, production deployment, automatic bidirectional synchronization, and a claim that UAT approval authorizes production use. New model capabilities require their own scoped specifications.
+**Out of scope for FC-001:** new optimization rules, live data ingestion, trade execution, production deployment, automatic bidirectional synchronization, and a claim that UAT approval authorizes production use. Future collateral or inventory optimization is also out of scope, including collateral-haircut or substitution scenarios; inventory or working-capital inventory scenarios; lot, pledge, encumbrance, or valuation workflows; and cross-repository collateral or inventory integration. Existing historical fictional examples do not authorize further work in those domains. New in-scope funding capabilities, including any multi-currency capability, require their own scoped specifications.
 
 The planning-only [trusted source-adapter conformance specification](TRUSTED_SOURCE_ADAPTER_CONFORMANCE.md)
 defines the evidence and fail-closed requirements a future adapter must meet
