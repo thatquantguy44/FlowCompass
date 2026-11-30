@@ -94,6 +94,29 @@ export const DEMO_PACKS: readonly DemoPack[] = [
     ],
   },
   {
+    id: "counterparty-outage",
+    title: "Counterparty outage",
+    question: "Which fictional prioritized uses lose modeled coverage when a declared counterparty funding line is removed?",
+    summary: "A fictional USD-million cash, counterparty-line and backup-facility book with hard and soft uses.",
+    assumptions: [
+      "All source capacities, counterparty labels, costs, obligations and eligibility rules are fictional SIM inputs.",
+      "The source removal is a deterministic declared what-if, not an observation, disruption forecast, or real counterparty assertion.",
+      "Payroll and tax are hard uses; settlement is a tier-2 soft use with an explicit shortfall penalty.",
+    ],
+    decisionChecklist: {
+      supported: "Modeled source-removal sensitivity, prioritized coverage, uncovered soft use and verified coverage attribution after the declared outage.",
+      unavailable: "A real counterparty outage, source availability, funding commitment, balance, recovery right, or executable funding action.",
+      nextPanel: "Funding resilience and rollover",
+    },
+    nextAnalysis: "Load the hash-bound fictional counterparty context, select the declared counterparty-line outage and compare only the fresh verified base and scenario coverage tables.",
+    limits: ["A declared source removal does not prove an outage or predict its probability.", "The comparison attributes modeled coverage changes to stated inputs; it does not establish operational causality or recovery."],
+    variants: [
+      base(),
+      { id: "stress", title: "Declared counterparty-line outage", changeSummary: ["The fictional counterparty line capacity falls from 70 to 0.", "Hard payroll and tax remain modeled as covered; tier-2 settlement has an uncovered soft portion."], expectedStatus: "optimal" },
+      { id: "failure", title: "Hard-use outage gap", changeSummary: ["The fictional counterparty line remains unavailable while cash and backup-facility capacities fall to 30 and 50.", "Declared eligible funding cannot cover the hard payroll and tax uses."], expectedStatus: "infeasible" },
+    ],
+  },
+  {
     id: "cost-resilience",
     title: "Cost of resilience",
     question: "What modeled annual cost and declared capacity trade-off accompanies a more resilient fictional funding mix?",
@@ -355,6 +378,28 @@ function liquidityContingency(variant: DemoVariantId): Omit<SourcesUsesConfigura
   };
 }
 
+function counterpartyOutage(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  const amounts = variant === "base" ? [50, 70, 80] : variant === "stress" ? [50, 0, 80] : [30, 0, 50];
+  return {
+    schemaVersion: 1,
+    sources: [
+      source("OPERATING_CASH", "Fictional operating cash", amounts[0], 10, { internality: "internal" }),
+      source("COUNTERPARTY_LINE", "Fictional counterparty line", amounts[1], 85, { internality: "external", tenorDays: 1 }),
+      source("BACKUP_FACILITY", "Fictional backup facility", amounts[2], 150, { internality: "external", tenorDays: 30 }),
+    ],
+    uses: [
+      use("PAYROLL", "Fictional payroll", 60),
+      use("TAX", "Fictional tax payment", 40),
+      use("SETTLEMENT", "Fictional settlement obligation", 70, { policy: "soft", priorityTier: 2, shortfallPenaltyBps: 400 }),
+    ],
+    compatibility: allowed([
+      ["OPERATING_CASH", "PAYROLL"], ["OPERATING_CASH", "TAX"], ["OPERATING_CASH", "SETTLEMENT"],
+      ["COUNTERPARTY_LINE", "PAYROLL"], ["COUNTERPARTY_LINE", "TAX"], ["COUNTERPARTY_LINE", "SETTLEMENT"],
+      ["BACKUP_FACILITY", "PAYROLL"], ["BACKUP_FACILITY", "TAX"], ["BACKUP_FACILITY", "SETTLEMENT"],
+    ]),
+  };
+}
+
 function costResilience(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
   const amounts = variant === "base" ? [20, 100, 0] : variant === "stress" ? [20, 50, 100] : [10, 0, 60];
   return {
@@ -499,6 +544,7 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
   const builders: Record<string, (id: DemoVariantId) => Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt">> = {
     "daily-funding": dailyFunding,
     "liquidity-contingency": liquidityContingency,
+    "counterparty-outage": counterpartyOutage,
     "cost-resilience": costResilience,
     "repo-refinancing": repoRefinancing,
     "repo-maturity-cliff": repoMaturityCliff,

@@ -6,10 +6,10 @@ import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./source
 import expectations from "./sourcesUsesDemoExpectations.json";
 
 describe("fictional SXU demo packs", () => {
-  it("offers ten versioned use cases with base, stress and failure choices", () => {
+  it("offers eleven versioned use cases with base, stress and failure choices", () => {
     expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
     expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
-      "daily-funding", "liquidity-contingency", "cost-resilience", "repo-refinancing", "repo-maturity-cliff", "margin-call",
+      "daily-funding", "liquidity-contingency", "counterparty-outage", "cost-resilience", "repo-refinancing", "repo-maturity-cliff", "margin-call",
       "funding-cost", "collateral-haircut", "entity-ring-fence", "payment-day-triage",
     ]);
     for (const pack of DEMO_PACKS) {
@@ -92,6 +92,14 @@ describe("fictional SXU demo packs", () => {
     expect(liquidityStress.sources.find(source => source.id === "SUPPLIER_LINE")?.amount).toBeLessThan(liquidityBase.sources.find(source => source.id === "SUPPLIER_LINE")!.amount);
     expect(liquidityBase.uses.find(useRow => useRow.id === "SUPPLIER")?.policy).toBe("soft");
     expect(liquidityFailure.sources.filter(source => liquidityFailure.compatibility.some(rule => rule.sourceId === source.id && (rule.useId === "PAYROLL" || rule.useId === "TAX"))).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(100);
+
+    const outageBase = createDemoConfiguration("counterparty-outage", "base");
+    const outageStress = createDemoConfiguration("counterparty-outage", "stress");
+    const outageFailure = createDemoConfiguration("counterparty-outage", "failure");
+    expect(outageBase.sources.find(source => source.id === "COUNTERPARTY_LINE")?.amount).toBe(70);
+    expect(outageStress.sources.find(source => source.id === "COUNTERPARTY_LINE")?.amount).toBe(0);
+    expect(outageStress.uses.find(useRow => useRow.id === "SETTLEMENT")?.policy).toBe("soft");
+    expect(outageFailure.sources.filter(source => outageFailure.compatibility.some(rule => rule.sourceId === source.id && (rule.useId === "PAYROLL" || rule.useId === "TAX"))).reduce((sum, source) => sum + source.amount, 0)).toBeLessThan(100);
 
     const resilienceBase = createDemoConfiguration("cost-resilience", "base");
     const resilienceStress = createDemoConfiguration("cost-resilience", "stress");
