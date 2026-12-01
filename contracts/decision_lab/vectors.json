@@ -1,0 +1,3412 @@
+[
+  {
+    "id": "timing",
+    "request": {
+      "schema_version": "sxu-decision-lab/1",
+      "solve_request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "CHEAP",
+              "label": "Fictional cheap line",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 10,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "BACKUP",
+              "label": "Fictional timely backup",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 100,
+              "haircut_pct": 0,
+              "internality": "external"
+            }
+          ],
+          "uses": [
+            {
+              "id": "PAYMENT",
+              "label": "Fictional payment",
+              "category": "Fictional obligation",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 1000
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "BACKUP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            }
+          ]
+        },
+        "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7"
+      },
+      "as_of": "2026-11-27T09:00:00Z",
+      "timing": {
+        "schema_version": "sxu-timing-constraints/1",
+        "as_of": "2026-11-27T09:00:00Z",
+        "sources": [
+          {
+            "source_id": "CHEAP",
+            "instruction_at": "2026-11-27T09:00:00Z",
+            "available_at": "2026-11-27T13:00:00Z",
+            "cutoff_at": "2026-11-27T10:00:00Z",
+            "time_to_cash_minutes": 0,
+            "calendar": "OPEN",
+            "evidence": {
+              "origin": "Fictional decision lab",
+              "effective_at": "2026-11-27T09:00:00Z",
+              "captured_at": "2026-11-27T09:00:00Z",
+              "expires_at": "2026-11-28T00:00:00Z",
+              "provenance": "sim",
+              "reconciliation": "RECONCILED"
+            }
+          },
+          {
+            "source_id": "BACKUP",
+            "instruction_at": "2026-11-27T09:00:00Z",
+            "available_at": "2026-11-27T11:00:00Z",
+            "cutoff_at": "2026-11-27T10:00:00Z",
+            "time_to_cash_minutes": 0,
+            "calendar": "OPEN",
+            "evidence": {
+              "origin": "Fictional decision lab",
+              "effective_at": "2026-11-27T09:00:00Z",
+              "captured_at": "2026-11-27T09:00:00Z",
+              "expires_at": "2026-11-28T00:00:00Z",
+              "provenance": "sim",
+              "reconciliation": "RECONCILED"
+            }
+          }
+        ],
+        "uses": [
+          {
+            "use_id": "PAYMENT",
+            "deadline_at": "2026-11-27T12:00:00Z",
+            "evidence": {
+              "origin": "Fictional decision lab",
+              "effective_at": "2026-11-27T09:00:00Z",
+              "captured_at": "2026-11-27T09:00:00Z",
+              "expires_at": "2026-11-28T00:00:00Z",
+              "provenance": "sim",
+              "reconciliation": "RECONCILED"
+            }
+          }
+        ]
+      },
+      "permission_changes": [],
+      "frontier": null
+    },
+    "result": {
+      "schema_version": "sxu-decision-result/1",
+      "request_hash": "ebe62f8ff49420b04eada9e70ef6f9c312bddfbd986777e459e5ed27601c3509",
+      "base": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "CHEAP",
+                "label": "Fictional cheap line",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "BACKUP",
+                "label": "Fictional timely backup",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 100.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "PAYMENT",
+                "label": "Fictional payment",
+                "category": "Fictional obligation",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 1000.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "CHEAP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "BACKUP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "b784931f5bebe2522a21a52204c5bcac6467503cb355218e18638df623b8c6be",
+          "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "nominal": 100.0,
+              "coverage": 100.0
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "BACKUP",
+              "used": 0.0,
+              "idle": 100.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "CHEAP",
+              "used": 100.0,
+              "idle": 0.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "PAYMENT",
+              "coverage": 100.0,
+              "shortfall": 0.0,
+              "demand": 100.0,
+              "marginal_cost": 0.001
+            }
+          ],
+          "totals": {
+            "nominal": 100.0,
+            "coverage": 100.0,
+            "demand": 100.0,
+            "shortfall": 0.0,
+            "funding_cost_annual": 0.1,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.1,
+            "internalization_rate": 1.0,
+            "unclassified_coverage": 0.0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.004396619000090141,
+            "version": "1.18.1"
+          }
+        },
+        "entities": {
+          "verified": true,
+          "rows": [
+            {
+              "legal_entity": "Fictional Demo Co",
+              "currency": "USD",
+              "nominal_capacity": 200.0,
+              "demand": 100.0,
+              "source_draw": 100.0,
+              "coverage": 100.0,
+              "shortfall": 0,
+              "idle_nominal": 100.0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": []
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "timed": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "CHEAP",
+                "label": "Fictional cheap line",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "BACKUP",
+                "label": "Fictional timely backup",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 100.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "PAYMENT",
+                "label": "Fictional payment",
+                "category": "Fictional obligation",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 1000.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "CHEAP",
+                "use_id": "PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "BACKUP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "20f43354e28c0442bb83cffb459254b8cec2529da9ead6dbed40c00fb01a31d9"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "2fec78201640520c42ec8fba3910aa6d73abcf8eecf8555499cdad4cd0c40210",
+          "configuration_hash": "20f43354e28c0442bb83cffb459254b8cec2529da9ead6dbed40c00fb01a31d9",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "BACKUP",
+              "use_id": "PAYMENT",
+              "nominal": 100.0,
+              "coverage": 100.0
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "BACKUP",
+              "used": 100.0,
+              "idle": 0.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "CHEAP",
+              "used": 0.0,
+              "idle": 100.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "PAYMENT",
+              "coverage": 100.0,
+              "shortfall": 0.0,
+              "demand": 100.0,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 100.0,
+            "coverage": 100.0,
+            "demand": 100.0,
+            "shortfall": 0.0,
+            "funding_cost_annual": 1.0,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 1.0,
+            "internalization_rate": 0.0,
+            "unclassified_coverage": 0.0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.002130553000370128,
+            "version": "1.18.1"
+          }
+        },
+        "excluded_lanes": [
+          {
+            "source_id": "CHEAP",
+            "use_id": "PAYMENT",
+            "reason": "ARRIVES_AFTER_DEADLINE"
+          }
+        ],
+        "entities": {
+          "verified": true,
+          "rows": [
+            {
+              "legal_entity": "Fictional Demo Co",
+              "currency": "USD",
+              "nominal_capacity": 200.0,
+              "demand": 100.0,
+              "source_draw": 100.0,
+              "coverage": 100.0,
+              "shortfall": 0,
+              "idle_nominal": 100.0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": []
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "permission": null,
+      "frontier": null,
+      "origin_authenticated": false
+    }
+  },
+  {
+    "id": "timing-gap",
+    "request": {
+      "schema_version": "sxu-decision-lab/1",
+      "solve_request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "CHEAP",
+              "label": "Fictional cheap line",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 10,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "BACKUP",
+              "label": "Fictional timely backup",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 100,
+              "haircut_pct": 0,
+              "internality": "external"
+            }
+          ],
+          "uses": [
+            {
+              "id": "PAYMENT",
+              "label": "Fictional payment",
+              "category": "Fictional obligation",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 1000
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "BACKUP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            }
+          ]
+        },
+        "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7"
+      },
+      "as_of": "2026-11-27T09:00:00Z",
+      "timing": {
+        "schema_version": "sxu-timing-constraints/1",
+        "as_of": "2026-11-27T09:00:00Z",
+        "sources": [
+          {
+            "source_id": "CHEAP",
+            "instruction_at": "2026-11-27T09:00:00Z",
+            "available_at": "2026-11-27T13:00:00Z",
+            "cutoff_at": "2026-11-27T10:00:00Z",
+            "time_to_cash_minutes": 0,
+            "calendar": "OPEN",
+            "evidence": {
+              "origin": "Fictional decision lab",
+              "effective_at": "2026-11-27T09:00:00Z",
+              "captured_at": "2026-11-27T09:00:00Z",
+              "expires_at": "2026-11-28T00:00:00Z",
+              "provenance": "sim",
+              "reconciliation": "RECONCILED"
+            }
+          },
+          {
+            "source_id": "BACKUP",
+            "instruction_at": "2026-11-27T09:00:00Z",
+            "available_at": "2026-11-27T13:00:00Z",
+            "cutoff_at": "2026-11-27T10:00:00Z",
+            "time_to_cash_minutes": 0,
+            "calendar": "OPEN",
+            "evidence": {
+              "origin": "Fictional decision lab",
+              "effective_at": "2026-11-27T09:00:00Z",
+              "captured_at": "2026-11-27T09:00:00Z",
+              "expires_at": "2026-11-28T00:00:00Z",
+              "provenance": "sim",
+              "reconciliation": "RECONCILED"
+            }
+          }
+        ],
+        "uses": [
+          {
+            "use_id": "PAYMENT",
+            "deadline_at": "2026-11-27T12:00:00Z",
+            "evidence": {
+              "origin": "Fictional decision lab",
+              "effective_at": "2026-11-27T09:00:00Z",
+              "captured_at": "2026-11-27T09:00:00Z",
+              "expires_at": "2026-11-28T00:00:00Z",
+              "provenance": "sim",
+              "reconciliation": "RECONCILED"
+            }
+          }
+        ]
+      },
+      "permission_changes": [],
+      "frontier": null
+    },
+    "result": {
+      "schema_version": "sxu-decision-result/1",
+      "request_hash": "1d9ce5f1e37b6c707adbaf791969cb525add2924cba14d1f926e6990c990e382",
+      "base": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "CHEAP",
+                "label": "Fictional cheap line",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "BACKUP",
+                "label": "Fictional timely backup",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 100.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "PAYMENT",
+                "label": "Fictional payment",
+                "category": "Fictional obligation",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 1000.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "CHEAP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "BACKUP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "b784931f5bebe2522a21a52204c5bcac6467503cb355218e18638df623b8c6be",
+          "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "nominal": 100.0,
+              "coverage": 100.0
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "BACKUP",
+              "used": 0.0,
+              "idle": 100.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "CHEAP",
+              "used": 100.0,
+              "idle": 0.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "PAYMENT",
+              "coverage": 100.0,
+              "shortfall": 0.0,
+              "demand": 100.0,
+              "marginal_cost": 0.001
+            }
+          ],
+          "totals": {
+            "nominal": 100.0,
+            "coverage": 100.0,
+            "demand": 100.0,
+            "shortfall": 0.0,
+            "funding_cost_annual": 0.1,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.1,
+            "internalization_rate": 1.0,
+            "unclassified_coverage": 0.0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.001795959999981278,
+            "version": "1.18.1"
+          }
+        },
+        "entities": {
+          "verified": true,
+          "rows": [
+            {
+              "legal_entity": "Fictional Demo Co",
+              "currency": "USD",
+              "nominal_capacity": 200.0,
+              "demand": 100.0,
+              "source_draw": 100.0,
+              "coverage": 100.0,
+              "shortfall": 0,
+              "idle_nominal": 100.0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": []
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "timed": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "CHEAP",
+                "label": "Fictional cheap line",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "BACKUP",
+                "label": "Fictional timely backup",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 100.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "PAYMENT",
+                "label": "Fictional payment",
+                "category": "Fictional obligation",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 1000.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "CHEAP",
+                "use_id": "PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "BACKUP",
+                "use_id": "PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "bf4da3302b6eab69678f2aa7bfe0e58293fc0e3eef4f0137da5152d527e2c3db"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "c8c0e2a5fcc884ce4e64ded9ffc08e560299eb3ce9db16a9b195807be1238bfe",
+          "configuration_hash": "bf4da3302b6eab69678f2aa7bfe0e58293fc0e3eef4f0137da5152d527e2c3db",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "infeasible",
+          "verified": false,
+          "flows": [],
+          "sources": [],
+          "uses": [],
+          "totals": null,
+          "stages": [],
+          "diagnostic": {
+            "minimum_hard_gap": 100.0,
+            "uses": [
+              {
+                "use_id": "PAYMENT",
+                "gap": 100.0
+              }
+            ]
+          },
+          "verification": {
+            "business_passed": false,
+            "lp_primal_passed": false,
+            "lp_dual_passed": false
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.003191297000284976
+          }
+        },
+        "excluded_lanes": [
+          {
+            "source_id": "BACKUP",
+            "use_id": "PAYMENT",
+            "reason": "ARRIVES_AFTER_DEADLINE"
+          },
+          {
+            "source_id": "CHEAP",
+            "use_id": "PAYMENT",
+            "reason": "ARRIVES_AFTER_DEADLINE"
+          }
+        ],
+        "entities": {
+          "verified": false,
+          "rows": [
+            {
+              "legal_entity": "Fictional Demo Co",
+              "currency": "USD",
+              "nominal_capacity": 200.0,
+              "demand": 100.0,
+              "source_draw": null,
+              "coverage": null,
+              "shortfall": null,
+              "idle_nominal": null,
+              "inbound_coverage": null,
+              "outbound_nominal": null,
+              "denied_cross_entity_lanes": []
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "permission": null,
+      "frontier": null,
+      "origin_authenticated": false
+    }
+  },
+  {
+    "id": "entities",
+    "request": {
+      "schema_version": "sxu-decision-lab/1",
+      "solve_request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "A_CASH",
+              "label": "Fictional Entity A cash",
+              "category": "Fictional funding",
+              "amount": 120,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity A",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 10,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "B_CASH",
+              "label": "Fictional Entity B cash",
+              "category": "Fictional funding",
+              "amount": 30,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity B",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 15,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "B_FACILITY",
+              "label": "Fictional Entity B facility",
+              "category": "Fictional funding",
+              "amount": 0,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity B",
+              "asset_class": "Cash",
+              "tenor_days": 30,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 150,
+              "haircut_pct": 0,
+              "internality": "external"
+            }
+          ],
+          "uses": [
+            {
+              "id": "A_PAYMENT",
+              "label": "Fictional Entity A payment",
+              "category": "Fictional obligation",
+              "amount": 40,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity A",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 0
+            },
+            {
+              "id": "B_PAYMENT",
+              "label": "Fictional Entity B payment",
+              "category": "Fictional obligation",
+              "amount": 70,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity B",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 2,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "soft",
+              "shortfall_penalty_bps": 400
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "A_CASH",
+              "use_id": "A_PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional demo eligibility.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_CASH",
+              "use_id": "B_PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional demo eligibility.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_FACILITY",
+              "use_id": "B_PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional demo eligibility.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "A_CASH",
+              "use_id": "B_PAYMENT",
+              "status": "denied",
+              "note": "Explicit fictional cross-entity transfer prohibition.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_CASH",
+              "use_id": "A_PAYMENT",
+              "status": "denied",
+              "note": "Explicit fictional cross-entity transfer prohibition.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_FACILITY",
+              "use_id": "A_PAYMENT",
+              "status": "denied",
+              "note": "Explicit fictional cross-entity transfer prohibition.",
+              "provenance": "sim"
+            }
+          ]
+        },
+        "configuration_hash": "26b5468246ff52eed8f4640c490cbbc09d780abba47bd1f14161612b397f23c3"
+      },
+      "as_of": "2026-11-27T09:00:00Z",
+      "timing": null,
+      "permission_changes": [
+        {
+          "source_id": "A_CASH",
+          "use_id": "B_PAYMENT",
+          "status": "allowed",
+          "policy_ref": "fictional-transfer-scenario",
+          "effective_at": "2026-11-27T09:00:00Z",
+          "expires_at": "2026-11-28T00:00:00Z"
+        }
+      ],
+      "frontier": null
+    },
+    "result": {
+      "schema_version": "sxu-decision-result/1",
+      "request_hash": "741de8aa273da88deb57a09242e53b8beb1d822d8faa650907aa23a71dd85a63",
+      "base": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "A_CASH",
+                "label": "Fictional Entity A cash",
+                "category": "Fictional funding",
+                "amount": 120.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity A",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "B_CASH",
+                "label": "Fictional Entity B cash",
+                "category": "Fictional funding",
+                "amount": 30.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 15.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "B_FACILITY",
+                "label": "Fictional Entity B facility",
+                "category": "Fictional funding",
+                "amount": 0.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 30.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 150.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "A_PAYMENT",
+                "label": "Fictional Entity A payment",
+                "category": "Fictional obligation",
+                "amount": 40.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity A",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 0.0
+              },
+              {
+                "id": "B_PAYMENT",
+                "label": "Fictional Entity B payment",
+                "category": "Fictional obligation",
+                "amount": 70.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 2,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "soft",
+                "shortfall_penalty_bps": 400.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "A_CASH",
+                "use_id": "A_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_CASH",
+                "use_id": "B_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_FACILITY",
+                "use_id": "B_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "A_CASH",
+                "use_id": "B_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_CASH",
+                "use_id": "A_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_FACILITY",
+                "use_id": "A_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "26b5468246ff52eed8f4640c490cbbc09d780abba47bd1f14161612b397f23c3"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "9038349f305c3cdc2d350af0618102ae2de547b7f41ff1fe350543bc1ec00744",
+          "configuration_hash": "26b5468246ff52eed8f4640c490cbbc09d780abba47bd1f14161612b397f23c3",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "A_CASH",
+              "use_id": "A_PAYMENT",
+              "nominal": 40.0,
+              "coverage": 40.0
+            },
+            {
+              "source_id": "B_CASH",
+              "use_id": "B_PAYMENT",
+              "nominal": 30.000000000000004,
+              "coverage": 30.000000000000004
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "A_CASH",
+              "used": 40.0,
+              "idle": 80.0,
+              "capacity": 120.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "B_CASH",
+              "used": 30.000000000000004,
+              "idle": -3.552713678800501e-15,
+              "capacity": 30.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "B_FACILITY",
+              "used": 0.0,
+              "idle": 0.0,
+              "capacity": 0.0,
+              "shadow_price": 0.0
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "A_PAYMENT",
+              "coverage": 40.0,
+              "shortfall": 0.0,
+              "demand": 40.0,
+              "marginal_cost": 0.001
+            },
+            {
+              "use_id": "B_PAYMENT",
+              "coverage": 30.000000000000004,
+              "shortfall": 40.0,
+              "demand": 70.0,
+              "marginal_cost": 0.0015
+            }
+          ],
+          "totals": {
+            "nominal": 70.0,
+            "coverage": 70.0,
+            "demand": 110.0,
+            "shortfall": 40.0,
+            "funding_cost_annual": 0.085,
+            "shortfall_penalty_annual": 1.6,
+            "objective_annual": 1.685,
+            "internalization_rate": 1.0,
+            "unclassified_coverage": 0.0
+          },
+          "stages": [
+            {
+              "tier": 2,
+              "weighted_shortfall": 16000.0
+            }
+          ],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.004105561999949714,
+            "version": "1.18.1"
+          }
+        },
+        "entities": {
+          "verified": true,
+          "rows": [
+            {
+              "legal_entity": "Fictional Entity A",
+              "currency": "USD",
+              "nominal_capacity": 120.0,
+              "demand": 40.0,
+              "source_draw": 40.0,
+              "coverage": 40.0,
+              "shortfall": 0,
+              "idle_nominal": 80.0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": [
+                {
+                  "source_id": "A_CASH",
+                  "use_id": "B_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                }
+              ]
+            },
+            {
+              "legal_entity": "Fictional Entity B",
+              "currency": "USD",
+              "nominal_capacity": 30.0,
+              "demand": 70.0,
+              "source_draw": 30.000000000000004,
+              "coverage": 30.000000000000004,
+              "shortfall": 40.0,
+              "idle_nominal": 0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": [
+                {
+                  "source_id": "B_CASH",
+                  "use_id": "A_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                },
+                {
+                  "source_id": "B_FACILITY",
+                  "use_id": "A_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                }
+              ]
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "timed": null,
+      "permission": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "A_CASH",
+                "label": "Fictional Entity A cash",
+                "category": "Fictional funding",
+                "amount": 120.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity A",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "B_CASH",
+                "label": "Fictional Entity B cash",
+                "category": "Fictional funding",
+                "amount": 30.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 15.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "B_FACILITY",
+                "label": "Fictional Entity B facility",
+                "category": "Fictional funding",
+                "amount": 0.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 30.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 150.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "A_PAYMENT",
+                "label": "Fictional Entity A payment",
+                "category": "Fictional obligation",
+                "amount": 40.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity A",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 0.0
+              },
+              {
+                "id": "B_PAYMENT",
+                "label": "Fictional Entity B payment",
+                "category": "Fictional obligation",
+                "amount": 70.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 2,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "soft",
+                "shortfall_penalty_bps": 400.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "A_CASH",
+                "use_id": "A_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_CASH",
+                "use_id": "B_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_FACILITY",
+                "use_id": "B_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "A_CASH",
+                "use_id": "B_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_CASH",
+                "use_id": "A_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_FACILITY",
+                "use_id": "A_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "d76b1230dde00cfed8a712a67f6190aa57b47450e74db1d38e5a21d64163f1e9"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "51e906225850a8a95906adde0b88a6f9df2205d042e7a548db54626f0f451b2d",
+          "configuration_hash": "d76b1230dde00cfed8a712a67f6190aa57b47450e74db1d38e5a21d64163f1e9",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "A_CASH",
+              "use_id": "A_PAYMENT",
+              "nominal": 40.0,
+              "coverage": 40.0
+            },
+            {
+              "source_id": "A_CASH",
+              "use_id": "B_PAYMENT",
+              "nominal": 70.0,
+              "coverage": 70.0
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "A_CASH",
+              "used": 110.0,
+              "idle": 10.0,
+              "capacity": 120.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "B_CASH",
+              "used": 0.0,
+              "idle": 30.0,
+              "capacity": 30.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "B_FACILITY",
+              "used": 0.0,
+              "idle": 0.0,
+              "capacity": 0.0,
+              "shadow_price": 0.0
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "A_PAYMENT",
+              "coverage": 40.0,
+              "shortfall": 0.0,
+              "demand": 40.0,
+              "marginal_cost": 0.001
+            },
+            {
+              "use_id": "B_PAYMENT",
+              "coverage": 70.0,
+              "shortfall": 0.0,
+              "demand": 70.0,
+              "marginal_cost": 0.001
+            }
+          ],
+          "totals": {
+            "nominal": 110.0,
+            "coverage": 110.0,
+            "demand": 110.0,
+            "shortfall": 0.0,
+            "funding_cost_annual": 0.11000000000000001,
+            "shortfall_penalty_annual": 0.0,
+            "objective_annual": 0.11000000000000001,
+            "internalization_rate": 1.0,
+            "unclassified_coverage": 0.0
+          },
+          "stages": [
+            {
+              "tier": 2,
+              "weighted_shortfall": 0.0
+            }
+          ],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.003678178999962256,
+            "version": "1.18.1"
+          }
+        },
+        "entities": {
+          "verified": true,
+          "rows": [
+            {
+              "legal_entity": "Fictional Entity A",
+              "currency": "USD",
+              "nominal_capacity": 120.0,
+              "demand": 40.0,
+              "source_draw": 110.0,
+              "coverage": 40.0,
+              "shortfall": 0,
+              "idle_nominal": 10.0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 70.0,
+              "denied_cross_entity_lanes": []
+            },
+            {
+              "legal_entity": "Fictional Entity B",
+              "currency": "USD",
+              "nominal_capacity": 30.0,
+              "demand": 70.0,
+              "source_draw": 0.0,
+              "coverage": 70.0,
+              "shortfall": 0,
+              "idle_nominal": 30.0,
+              "inbound_coverage": 70.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": [
+                {
+                  "source_id": "B_CASH",
+                  "use_id": "A_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                },
+                {
+                  "source_id": "B_FACILITY",
+                  "use_id": "A_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                }
+              ]
+            }
+          ],
+          "permission_authenticated": false
+        },
+        "permission_authenticated": false
+      },
+      "frontier": null,
+      "origin_authenticated": false
+    }
+  },
+  {
+    "id": "hard-ring-gap",
+    "request": {
+      "schema_version": "sxu-decision-lab/1",
+      "solve_request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "A_CASH",
+              "label": "Fictional Entity A cash",
+              "category": "Fictional funding",
+              "amount": 120,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity A",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 10,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "B_CASH",
+              "label": "Fictional Entity B cash",
+              "category": "Fictional funding",
+              "amount": 10,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity B",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 15,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "B_FACILITY",
+              "label": "Fictional Entity B facility",
+              "category": "Fictional funding",
+              "amount": 30,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity B",
+              "asset_class": "Cash",
+              "tenor_days": 30,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 150,
+              "haircut_pct": 0,
+              "internality": "external"
+            }
+          ],
+          "uses": [
+            {
+              "id": "A_PAYMENT",
+              "label": "Fictional Entity A payment",
+              "category": "Fictional obligation",
+              "amount": 40,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity A",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 0
+            },
+            {
+              "id": "B_PAYMENT",
+              "label": "Fictional Entity B payment",
+              "category": "Fictional obligation",
+              "amount": 70,
+              "currency": "USD",
+              "legal_entity": "Fictional Entity B",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 0
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "A_CASH",
+              "use_id": "A_PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional demo eligibility.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_CASH",
+              "use_id": "B_PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional demo eligibility.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_FACILITY",
+              "use_id": "B_PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional demo eligibility.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "A_CASH",
+              "use_id": "B_PAYMENT",
+              "status": "denied",
+              "note": "Explicit fictional cross-entity transfer prohibition.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_CASH",
+              "use_id": "A_PAYMENT",
+              "status": "denied",
+              "note": "Explicit fictional cross-entity transfer prohibition.",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "B_FACILITY",
+              "use_id": "A_PAYMENT",
+              "status": "denied",
+              "note": "Explicit fictional cross-entity transfer prohibition.",
+              "provenance": "sim"
+            }
+          ]
+        },
+        "configuration_hash": "ad8d4f91dd26ff25f314ed3eb5a4f765eed21909d2dda77b187cec646720ccb8"
+      },
+      "as_of": "2026-11-27T09:00:00Z",
+      "timing": null,
+      "permission_changes": [],
+      "frontier": null
+    },
+    "result": {
+      "schema_version": "sxu-decision-result/1",
+      "request_hash": "0f7d34131dc515d826abe414f5c76c65d83d20c796d12fae9b3a0ac9beb30b4a",
+      "base": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "A_CASH",
+                "label": "Fictional Entity A cash",
+                "category": "Fictional funding",
+                "amount": 120.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity A",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "B_CASH",
+                "label": "Fictional Entity B cash",
+                "category": "Fictional funding",
+                "amount": 10.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 15.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "B_FACILITY",
+                "label": "Fictional Entity B facility",
+                "category": "Fictional funding",
+                "amount": 30.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 30.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 150.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "A_PAYMENT",
+                "label": "Fictional Entity A payment",
+                "category": "Fictional obligation",
+                "amount": 40.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity A",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 0.0
+              },
+              {
+                "id": "B_PAYMENT",
+                "label": "Fictional Entity B payment",
+                "category": "Fictional obligation",
+                "amount": 70.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Entity B",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 0.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "A_CASH",
+                "use_id": "A_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_CASH",
+                "use_id": "B_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_FACILITY",
+                "use_id": "B_PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional demo eligibility.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "A_CASH",
+                "use_id": "B_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_CASH",
+                "use_id": "A_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "B_FACILITY",
+                "use_id": "A_PAYMENT",
+                "status": "denied",
+                "note": "Explicit fictional cross-entity transfer prohibition.",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "ad8d4f91dd26ff25f314ed3eb5a4f765eed21909d2dda77b187cec646720ccb8"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "8d08613fe80801c6fc76e907863b2d95fe0c034b1c0d2d25d9573863fc260e9c",
+          "configuration_hash": "ad8d4f91dd26ff25f314ed3eb5a4f765eed21909d2dda77b187cec646720ccb8",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "infeasible",
+          "verified": false,
+          "flows": [],
+          "sources": [],
+          "uses": [],
+          "totals": null,
+          "stages": [],
+          "diagnostic": {
+            "minimum_hard_gap": 30.0,
+            "uses": [
+              {
+                "use_id": "A_PAYMENT",
+                "gap": 0.0
+              },
+              {
+                "use_id": "B_PAYMENT",
+                "gap": 30.0
+              }
+            ]
+          },
+          "verification": {
+            "business_passed": false,
+            "lp_primal_passed": false,
+            "lp_dual_passed": false
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.0032934719997683715
+          }
+        },
+        "entities": {
+          "verified": false,
+          "rows": [
+            {
+              "legal_entity": "Fictional Entity A",
+              "currency": "USD",
+              "nominal_capacity": 120.0,
+              "demand": 40.0,
+              "source_draw": null,
+              "coverage": null,
+              "shortfall": null,
+              "idle_nominal": null,
+              "inbound_coverage": null,
+              "outbound_nominal": null,
+              "denied_cross_entity_lanes": [
+                {
+                  "source_id": "A_CASH",
+                  "use_id": "B_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                }
+              ]
+            },
+            {
+              "legal_entity": "Fictional Entity B",
+              "currency": "USD",
+              "nominal_capacity": 40.0,
+              "demand": 70.0,
+              "source_draw": null,
+              "coverage": null,
+              "shortfall": null,
+              "idle_nominal": null,
+              "inbound_coverage": null,
+              "outbound_nominal": null,
+              "denied_cross_entity_lanes": [
+                {
+                  "source_id": "B_CASH",
+                  "use_id": "A_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                },
+                {
+                  "source_id": "B_FACILITY",
+                  "use_id": "A_PAYMENT",
+                  "allowed": false,
+                  "reason": "EXPLICIT_DENY"
+                }
+              ]
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "timed": null,
+      "permission": null,
+      "frontier": null,
+      "origin_authenticated": false
+    }
+  },
+  {
+    "id": "frontier",
+    "request": {
+      "schema_version": "sxu-decision-lab/1",
+      "solve_request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "CHEAP",
+              "label": "Fictional cheap line",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 10,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "BACKUP",
+              "label": "Fictional timely backup",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 100,
+              "haircut_pct": 0,
+              "internality": "external"
+            }
+          ],
+          "uses": [
+            {
+              "id": "PAYMENT",
+              "label": "Fictional payment",
+              "category": "Fictional obligation",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "soft",
+              "shortfall_penalty_bps": 1000
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "BACKUP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            }
+          ]
+        },
+        "configuration_hash": "ed3de5f4d9f6b63641352e899c5f29bd854023bda12bea8fbc837daeab9d5e61"
+      },
+      "as_of": "2026-11-27T09:00:00Z",
+      "timing": null,
+      "permission_changes": [],
+      "frontier": {
+        "schema_version": "sxu-reserve-frontier/1",
+        "targets_pct": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "reservation_cost_bps": {
+          "CHEAP": 10,
+          "BACKUP": 100
+        },
+        "scenarios": [
+          {
+            "id": "base",
+            "retained": {
+              "CHEAP": 1,
+              "BACKUP": 1
+            }
+          },
+          {
+            "id": "cheap-loss",
+            "retained": {
+              "CHEAP": 0,
+              "BACKUP": 1
+            }
+          }
+        ]
+      }
+    },
+    "result": {
+      "schema_version": "sxu-decision-result/1",
+      "request_hash": "93c589fab5db74de562636f8ea171ffdc0c6ca9e4234513fa8971a085591f56c",
+      "base": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "CHEAP",
+                "label": "Fictional cheap line",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "BACKUP",
+                "label": "Fictional timely backup",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 100.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "PAYMENT",
+                "label": "Fictional payment",
+                "category": "Fictional obligation",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "soft",
+                "shortfall_penalty_bps": 1000.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "CHEAP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "BACKUP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "ed3de5f4d9f6b63641352e899c5f29bd854023bda12bea8fbc837daeab9d5e61"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "e47554cf3bf99d77e720db41d3990aab7ae673a2bd78d285794e5bec5b04709f",
+          "configuration_hash": "ed3de5f4d9f6b63641352e899c5f29bd854023bda12bea8fbc837daeab9d5e61",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "nominal": 100.0,
+              "coverage": 100.0
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "BACKUP",
+              "used": 0.0,
+              "idle": 100.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "CHEAP",
+              "used": 100.0,
+              "idle": 0.0,
+              "capacity": 100.0,
+              "shadow_price": -0.009
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "PAYMENT",
+              "coverage": 100.0,
+              "shortfall": 0.0,
+              "demand": 100.0,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 100.0,
+            "coverage": 100.0,
+            "demand": 100.0,
+            "shortfall": 0.0,
+            "funding_cost_annual": 0.1,
+            "shortfall_penalty_annual": 0.0,
+            "objective_annual": 0.1,
+            "internalization_rate": 1.0,
+            "unclassified_coverage": 0.0
+          },
+          "stages": [
+            {
+              "tier": 1,
+              "weighted_shortfall": 0.0
+            }
+          ],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.0036716189997605397,
+            "version": "1.18.1"
+          }
+        },
+        "entities": {
+          "verified": true,
+          "rows": [
+            {
+              "legal_entity": "Fictional Demo Co",
+              "currency": "USD",
+              "nominal_capacity": 200.0,
+              "demand": 100.0,
+              "source_draw": 100.0,
+              "coverage": 100.0,
+              "shortfall": 0,
+              "idle_nominal": 100.0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": []
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "timed": null,
+      "permission": null,
+      "frontier": {
+        "schema_version": "sxu-reserve-frontier-result/1",
+        "base_scenario_id": "base",
+        "cost_basis": "annual_reservation_charge_plus_base_drawn_funding",
+        "points": [
+          {
+            "target_pct": 0.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 0.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [],
+                "coverage": 0.0,
+                "shortfall": 100.0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 0.1,
+            "total_cost_annual": 0.2,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 25.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 25.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 25.0,
+                    "coverage": 25.0
+                  }
+                ],
+                "coverage": 25.0,
+                "shortfall": 75.0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 0.35,
+            "total_cost_annual": 0.44999999999999996,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 50.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 50.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 50.0,
+                    "coverage": 50.0
+                  }
+                ],
+                "coverage": 50.0,
+                "shortfall": 50.0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 0.6,
+            "total_cost_annual": 0.7,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 75.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 75.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 75.0,
+                    "coverage": 75.0
+                  }
+                ],
+                "coverage": 75.0,
+                "shortfall": 25.0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 0.85,
+            "total_cost_annual": 0.95,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 100.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 100.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 1.1,
+            "total_cost_annual": 1.2000000000000002,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          }
+        ]
+      },
+      "origin_authenticated": false
+    }
+  },
+  {
+    "id": "hard-frontier",
+    "request": {
+      "schema_version": "sxu-decision-lab/1",
+      "solve_request": {
+        "api_schema_version": "1.0.0",
+        "currency": "USD",
+        "configuration": {
+          "schema_version": "1.0.0",
+          "sources": [
+            {
+              "id": "CHEAP",
+              "label": "Fictional cheap line",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 10,
+              "haircut_pct": 0,
+              "internality": "internal"
+            },
+            {
+              "id": "BACKUP",
+              "label": "Fictional timely backup",
+              "category": "Fictional funding",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "cost_bps": 100,
+              "haircut_pct": 0,
+              "internality": "external"
+            }
+          ],
+          "uses": [
+            {
+              "id": "PAYMENT",
+              "label": "Fictional payment",
+              "category": "Fictional obligation",
+              "amount": 100,
+              "currency": "USD",
+              "legal_entity": "Fictional Demo Co",
+              "asset_class": "Cash",
+              "tenor_days": 1,
+              "priority_tier": 1,
+              "minimum": null,
+              "maximum": null,
+              "lot_size": null,
+              "tags": [
+                "SIM"
+              ],
+              "provenance": "sim",
+              "bid_bps": 0,
+              "policy": "hard",
+              "shortfall_penalty_bps": 1000
+            }
+          ],
+          "compatibility": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            },
+            {
+              "source_id": "BACKUP",
+              "use_id": "PAYMENT",
+              "status": "allowed",
+              "note": "Explicit fictional eligibility",
+              "provenance": "sim"
+            }
+          ]
+        },
+        "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7"
+      },
+      "as_of": "2026-11-27T09:00:00Z",
+      "timing": null,
+      "permission_changes": [],
+      "frontier": {
+        "schema_version": "sxu-reserve-frontier/1",
+        "targets_pct": [
+          0,
+          25,
+          50,
+          75,
+          100
+        ],
+        "reservation_cost_bps": {
+          "CHEAP": 10,
+          "BACKUP": 100
+        },
+        "scenarios": [
+          {
+            "id": "base",
+            "retained": {
+              "CHEAP": 1,
+              "BACKUP": 1
+            }
+          },
+          {
+            "id": "cheap-loss",
+            "retained": {
+              "CHEAP": 0,
+              "BACKUP": 1
+            }
+          }
+        ]
+      }
+    },
+    "result": {
+      "schema_version": "sxu-decision-result/1",
+      "request_hash": "683840ae05210a54b9347a0d2f29b86c62df854c012db992665874c3554f4f24",
+      "base": {
+        "request": {
+          "api_schema_version": "1.0.0",
+          "currency": "USD",
+          "configuration": {
+            "schema_version": "1.0.0",
+            "sources": [
+              {
+                "id": "CHEAP",
+                "label": "Fictional cheap line",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 10.0,
+                "haircut_pct": 0.0,
+                "internality": "internal"
+              },
+              {
+                "id": "BACKUP",
+                "label": "Fictional timely backup",
+                "category": "Fictional funding",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "cost_bps": 100.0,
+                "haircut_pct": 0.0,
+                "internality": "external"
+              }
+            ],
+            "uses": [
+              {
+                "id": "PAYMENT",
+                "label": "Fictional payment",
+                "category": "Fictional obligation",
+                "amount": 100.0,
+                "currency": "USD",
+                "legal_entity": "Fictional Demo Co",
+                "asset_class": "Cash",
+                "tenor_days": 1.0,
+                "priority_tier": 1,
+                "minimum": null,
+                "maximum": null,
+                "lot_size": null,
+                "tags": [
+                  "SIM"
+                ],
+                "provenance": "sim",
+                "bid_bps": 0.0,
+                "policy": "hard",
+                "shortfall_penalty_bps": 1000.0
+              }
+            ],
+            "compatibility": [
+              {
+                "source_id": "CHEAP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              },
+              {
+                "source_id": "BACKUP",
+                "use_id": "PAYMENT",
+                "status": "allowed",
+                "note": "Explicit fictional eligibility",
+                "provenance": "sim"
+              }
+            ]
+          },
+          "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7"
+        },
+        "result": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "b784931f5bebe2522a21a52204c5bcac6467503cb355218e18638df623b8c6be",
+          "configuration_hash": "78854371ed646c772ccdf53442911271e45bd7c1755d9859bad1920491d98bb7",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CHEAP",
+              "use_id": "PAYMENT",
+              "nominal": 100.0,
+              "coverage": 100.0
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "BACKUP",
+              "used": 0.0,
+              "idle": 100.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            },
+            {
+              "source_id": "CHEAP",
+              "used": 100.0,
+              "idle": 0.0,
+              "capacity": 100.0,
+              "shadow_price": 0.0
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "PAYMENT",
+              "coverage": 100.0,
+              "shortfall": 0.0,
+              "demand": 100.0,
+              "marginal_cost": 0.001
+            }
+          ],
+          "totals": {
+            "nominal": 100.0,
+            "coverage": 100.0,
+            "demand": 100.0,
+            "shortfall": 0.0,
+            "funding_cost_annual": 0.1,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.1,
+            "internalization_rate": 1.0,
+            "unclassified_coverage": 0.0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.0018820899999809626,
+            "version": "1.18.1"
+          }
+        },
+        "entities": {
+          "verified": true,
+          "rows": [
+            {
+              "legal_entity": "Fictional Demo Co",
+              "currency": "USD",
+              "nominal_capacity": 200.0,
+              "demand": 100.0,
+              "source_draw": 100.0,
+              "coverage": 100.0,
+              "shortfall": 0,
+              "idle_nominal": 100.0,
+              "inbound_coverage": 0.0,
+              "outbound_nominal": 0.0,
+              "denied_cross_entity_lanes": []
+            }
+          ],
+          "permission_authenticated": false
+        }
+      },
+      "timed": null,
+      "permission": null,
+      "frontier": {
+        "schema_version": "sxu-reserve-frontier-result/1",
+        "base_scenario_id": "base",
+        "cost_basis": "annual_reservation_charge_plus_base_drawn_funding",
+        "points": [
+          {
+            "target_pct": 0.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 100.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 1.1,
+            "total_cost_annual": 1.2000000000000002,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 25.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 100.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 1.1,
+            "total_cost_annual": 1.2000000000000002,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 50.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 100.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 1.1,
+            "total_cost_annual": 1.2000000000000002,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 75.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 100.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 1.1,
+            "total_cost_annual": 1.2000000000000002,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          },
+          {
+            "target_pct": 100.0,
+            "status": "optimal",
+            "verified": true,
+            "reservations": [
+              {
+                "source_id": "BACKUP",
+                "nominal": 100.0
+              },
+              {
+                "source_id": "CHEAP",
+                "nominal": 100.0
+              }
+            ],
+            "scenarios": [
+              {
+                "id": "base",
+                "flows": [
+                  {
+                    "source_id": "CHEAP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              },
+              {
+                "id": "cheap-loss",
+                "flows": [
+                  {
+                    "source_id": "BACKUP",
+                    "use_id": "PAYMENT",
+                    "nominal": 100.0,
+                    "coverage": 100.0
+                  }
+                ],
+                "coverage": 100.0,
+                "shortfall": 0
+              }
+            ],
+            "base_funding_cost_annual": 0.1,
+            "reservation_cost_annual": 1.1,
+            "total_cost_annual": 1.2000000000000002,
+            "verification": {
+              "primal": true,
+              "dual": true,
+              "business": true
+            }
+          }
+        ]
+      },
+      "origin_authenticated": false
+    }
+  }
+]

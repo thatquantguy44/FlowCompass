@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const actions = new Set(["solve", "solve-v2", "analyze", "analyze-v2", "resilience", "resilience-v2"]);
+const actions = new Set(["decision-lab", "signed-export", "solve", "solve-v2", "analyze", "analyze-v2", "resilience", "resilience-v2"]);
 
 /** Only SXU route handlers run in this standalone development server. */
 function sxuApi(): Plugin {

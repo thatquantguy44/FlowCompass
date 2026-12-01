@@ -1,0 +1,807 @@
+{
+  "$defs": {
+    "CompatibilityRule": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unspecified",
+            "allowed",
+            "denied"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "note": {
+          "maxLength": 2000,
+          "title": "Note",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "status",
+        "note",
+        "provenance"
+      ],
+      "title": "CompatibilityRule",
+      "type": "object"
+    },
+    "ConfigurationContent": {
+      "additionalProperties": false,
+      "description": "Everything a run depends on. A configuration's name, ID and timestamps are not part of it.",
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceRecord"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "uses": {
+          "items": {
+            "$ref": "#/$defs/UseRecord"
+          },
+          "title": "Uses",
+          "type": "array"
+        },
+        "compatibility": {
+          "items": {
+            "$ref": "#/$defs/CompatibilityRule"
+          },
+          "title": "Compatibility",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "sources",
+        "uses",
+        "compatibility"
+      ],
+      "title": "ConfigurationContent",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Origin"
+        },
+        "effective_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective At"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Captured At"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expires At"
+        },
+        "reconciliation": {
+          "enum": [
+            "RECONCILED",
+            "UNRECONCILED",
+            "CONFLICT",
+            "MISSING"
+          ],
+          "title": "Reconciliation",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "warehouse",
+            "provider",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "effective_at",
+        "captured_at",
+        "expires_at",
+        "reconciliation",
+        "provenance"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "LossScenario": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "retained": {
+          "patternProperties": {
+            "^[\\x21-\\x7e]{1,128}$": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "title": "Retained",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "retained"
+      ],
+      "title": "LossScenario",
+      "type": "object"
+    },
+    "PermissionChange": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "allowed",
+            "denied"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "policy_ref": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Policy Ref",
+          "type": "string"
+        },
+        "effective_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Effective At",
+          "type": "string"
+        },
+        "expires_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "use_id",
+        "status",
+        "policy_ref",
+        "effective_at",
+        "expires_at"
+      ],
+      "title": "PermissionChange",
+      "type": "object"
+    },
+    "ReserveFrontier": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "sxu-reserve-frontier/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "targets_pct": {
+          "items": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Targets Pct",
+          "type": "array"
+        },
+        "reservation_cost_bps": {
+          "patternProperties": {
+            "^[\\x21-\\x7e]{1,128}$": {
+              "maximum": 10000000.0,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "title": "Reservation Cost Bps",
+          "type": "object"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/LossScenario"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Scenarios",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "targets_pct",
+        "reservation_cost_bps",
+        "scenarios"
+      ],
+      "title": "ReserveFrontier",
+      "type": "object"
+    },
+    "SolveRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "api_schema_version": {
+          "const": "1.0.0",
+          "title": "Api Schema Version",
+          "type": "string"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "configuration": {
+          "$ref": "#/$defs/ConfigurationContent"
+        },
+        "configuration_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Configuration Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "api_schema_version",
+        "currency",
+        "configuration",
+        "configuration_hash"
+      ],
+      "title": "SolveRequest",
+      "type": "object"
+    },
+    "SourceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Category",
+          "type": "string"
+        },
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "legal_entity": {
+          "maxLength": 256,
+          "title": "Legal Entity",
+          "type": "string"
+        },
+        "asset_class": {
+          "maxLength": 256,
+          "title": "Asset Class",
+          "type": "string"
+        },
+        "tenor_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tenor Days"
+        },
+        "priority_tier": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Priority Tier",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "lot_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lot Size"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "cost_bps": {
+          "minimum": 0,
+          "title": "Cost Bps",
+          "type": "number"
+        },
+        "haircut_pct": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Haircut Pct",
+          "type": "number"
+        },
+        "internality": {
+          "enum": [
+            "internal",
+            "external",
+            "unclassified"
+          ],
+          "title": "Internality",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "category",
+        "amount",
+        "currency",
+        "legal_entity",
+        "asset_class",
+        "tenor_days",
+        "priority_tier",
+        "minimum",
+        "maximum",
+        "lot_size",
+        "tags",
+        "provenance",
+        "cost_bps",
+        "haircut_pct",
+        "internality"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    },
+    "TimedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "instruction_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Instruction At",
+          "type": "string"
+        },
+        "available_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Available At",
+          "type": "string"
+        },
+        "cutoff_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Cutoff At",
+          "type": "string"
+        },
+        "time_to_cash_minutes": {
+          "maximum": 10080,
+          "minimum": 0,
+          "title": "Time To Cash Minutes",
+          "type": "integer"
+        },
+        "calendar": {
+          "enum": [
+            "OPEN",
+            "CLOSED"
+          ],
+          "title": "Calendar",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "source_id",
+        "instruction_at",
+        "available_at",
+        "cutoff_at",
+        "time_to_cash_minutes",
+        "calendar",
+        "evidence"
+      ],
+      "title": "TimedSource",
+      "type": "object"
+    },
+    "TimedUse": {
+      "additionalProperties": false,
+      "properties": {
+        "use_id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Use Id",
+          "type": "string"
+        },
+        "deadline_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "Deadline At",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "use_id",
+        "deadline_at",
+        "evidence"
+      ],
+      "title": "TimedUse",
+      "type": "object"
+    },
+    "TimingConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "sxu-timing-constraints/1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "as_of": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+          "title": "As Of",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/TimedSource"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "uses": {
+          "items": {
+            "$ref": "#/$defs/TimedUse"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Uses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "as_of",
+        "sources",
+        "uses"
+      ],
+      "title": "TimingConstraints",
+      "type": "object"
+    },
+    "UseRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[\\x21-\\x7e]{1,128}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Label",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 256,
+          "pattern": "\\S",
+          "title": "Category",
+          "type": "string"
+        },
+        "amount": {
+          "minimum": 0,
+          "title": "Amount",
+          "type": "number"
+        },
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "title": "Currency",
+          "type": "string"
+        },
+        "legal_entity": {
+          "maxLength": 256,
+          "title": "Legal Entity",
+          "type": "string"
+        },
+        "asset_class": {
+          "maxLength": 256,
+          "title": "Asset Class",
+          "type": "string"
+        },
+        "tenor_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Tenor Days"
+        },
+        "priority_tier": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Priority Tier",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "lot_size": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lot Size"
+        },
+        "tags": {
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "provenance": {
+          "enum": [
+            "user_input",
+            "sim"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "bid_bps": {
+          "minimum": 0,
+          "title": "Bid Bps",
+          "type": "number"
+        },
+        "policy": {
+          "enum": [
+            "hard",
+            "soft"
+          ],
+          "title": "Policy",
+          "type": "string"
+        },
+        "shortfall_penalty_bps": {
+          "minimum": 0,
+          "title": "Shortfall Penalty Bps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "category",
+        "amount",
+        "currency",
+        "legal_entity",
+        "asset_class",
+        "tenor_days",
+        "priority_tier",
+        "minimum",
+        "maximum",
+        "lot_size",
+        "tags",
+        "provenance",
+        "bid_bps",
+        "policy",
+        "shortfall_penalty_bps"
+      ],
+      "title": "UseRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "sxu-decision-lab/1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "solve_request": {
+      "$ref": "#/$defs/SolveRequest"
+    },
+    "as_of": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$",
+      "title": "As Of",
+      "type": "string"
+    },
+    "timing": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TimingConstraints"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "permission_changes": {
+      "items": {
+        "$ref": "#/$defs/PermissionChange"
+      },
+      "maxItems": 100,
+      "title": "Permission Changes",
+      "type": "array"
+    },
+    "frontier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReserveFrontier"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "solve_request",
+    "as_of",
+    "timing",
+    "permission_changes",
+    "frontier"
+  ],
+  "title": "DecisionRequest",
+  "type": "object"
+}

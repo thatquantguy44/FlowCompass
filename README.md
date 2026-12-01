@@ -97,6 +97,12 @@ explicitly denied even when another entity has spare cash. All amounts in the
 gallery are fictional USD millions. Neither case proves collateral rights,
 facility commitments or legal transfer approval.
 
+The **Funding decision lab** adds timing-constrained allocation, entity-level
+liquidity and explicit permission scenarios, and a shared-reservation
+cost–resilience frontier. Its signed-export boundary is implemented for
+conformance; a real source remains unconfigured by user choice. See the
+[decision lab walkthrough](docs/decision-lab/README.md).
+
 The **Platform showcase** entry connects a reproducible funding-ledger packet to
 verified allocation, payment triage, source outage, cost of resilience, intraday
 timing, explanation and historical replay. It includes visible adapter rejection
