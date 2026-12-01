@@ -11,6 +11,7 @@ from starlette.concurrency import run_in_threadpool
 
 from sources_uses_api.analysis_contracts import AnalysisRequest
 from sources_uses_api.contracts import LaneSolveRequest, SolveRequest
+from sources_uses_api.decision_contracts import DecisionRequest
 from sources_uses_api.isolation import WorkerFailure, isolated_operation
 from sources_uses_api.resilience import ResilienceRequest
 
@@ -54,6 +55,11 @@ def reject_duplicate_keys(pairs):
     return obj
 
 
+@app.post("/v1/decision")
+async def decision(request: Request):
+    return await handle(request, "decision")
+
+
 @app.post("/v1/solve")
 async def solve(request: Request):
     return await handle(request, "solve")
@@ -86,6 +92,10 @@ async def resilience(request: Request):
 
 async def handle(request: Request, action: str):
     if not configured() or (
+        action == "decision"
+        and os.getenv("SXU_ENV", "local") == "production"
+        and os.getenv("SXU_DECISION_ENABLED") != "true"
+    ) or (
         action in ("solve_v2", "analyze_v2", "resilience_v2")
         and os.getenv("SXU_V2_MODEL_BINDING") != "local-sxu-lp-v2"
     ):
@@ -105,6 +115,7 @@ async def handle(request: Request, action: str):
         if action not in ("solve_v2", "analyze_v2", "resilience_v2"):
             (
                 {
+                    "decision": DecisionRequest,
                     "solve": SolveRequest,
                     "solve_v2": LaneSolveRequest,
                     "analyze": AnalysisRequest,

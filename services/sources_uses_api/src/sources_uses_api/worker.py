@@ -10,6 +10,11 @@ from sources_uses_api.optimizer import solve_request
 
 
 def execute(action, payload):
+    if action == "decision":
+        from sources_uses_api.decision import decision_request
+        from sources_uses_api.decision_contracts import DecisionRequest
+
+        return decision_request(DecisionRequest.model_validate(payload))
     if action == "solve":
         return solve_request(SolveRequest.model_validate(payload))
     if action == "solve_v2":
