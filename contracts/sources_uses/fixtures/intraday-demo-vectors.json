@@ -1,0 +1,548 @@
+[
+  {
+    "variant": "base",
+    "request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "CASH",
+            "label": "Fictional morning cash",
+            "category": "Fictional funding",
+            "amount": 60,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "cost_bps": 10,
+            "haircut_pct": 0,
+            "internality": "internal"
+          },
+          {
+            "id": "SETTLEMENT_LINE",
+            "label": "Fictional settlement line",
+            "category": "Fictional funding",
+            "amount": 100,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "cost_bps": 90,
+            "haircut_pct": 0,
+            "internality": "external"
+          }
+        ],
+        "uses": [
+          {
+            "id": "PAYROLL",
+            "label": "Fictional payroll",
+            "category": "Fictional obligation",
+            "amount": 60,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "bid_bps": 0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 0
+          },
+          {
+            "id": "SETTLEMENT",
+            "label": "Fictional noon settlement",
+            "category": "Fictional obligation",
+            "amount": 80,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "bid_bps": 0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "CASH",
+            "use_id": "PAYROLL",
+            "status": "allowed",
+            "note": "Explicit fictional demo eligibility.",
+            "provenance": "sim"
+          },
+          {
+            "source_id": "SETTLEMENT_LINE",
+            "use_id": "SETTLEMENT",
+            "status": "allowed",
+            "note": "Explicit fictional demo eligibility.",
+            "provenance": "sim"
+          }
+        ]
+      },
+      "configuration_hash": "8ed842adc8d97b6878695e63b11adb4a8d48e02098c91f0aed0921fba5554aa9"
+    },
+    "result": {
+      "api_schema_version": "1.0.0",
+      "model_version": "sxu-continuous-lp/1",
+      "request_hash": "398c31695400d9e5362d1c6d33aed362c00178ad25cc660e3c9eb382c0783b53",
+      "configuration_hash": "8ed842adc8d97b6878695e63b11adb4a8d48e02098c91f0aed0921fba5554aa9",
+      "currency": "USD",
+      "source_mode": "SIM",
+      "status": "optimal",
+      "verified": true,
+      "flows": [
+        {
+          "source_id": "CASH",
+          "use_id": "PAYROLL",
+          "nominal": 60.0,
+          "coverage": 60.0
+        },
+        {
+          "source_id": "SETTLEMENT_LINE",
+          "use_id": "SETTLEMENT",
+          "nominal": 80.0,
+          "coverage": 80.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "CASH",
+          "used": 60.0,
+          "idle": 0.0,
+          "capacity": 60.0,
+          "shadow_price": 0.0
+        },
+        {
+          "source_id": "SETTLEMENT_LINE",
+          "used": 80.0,
+          "idle": 20.0,
+          "capacity": 100.0,
+          "shadow_price": 0.0
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "PAYROLL",
+          "coverage": 60.0,
+          "shortfall": 0.0,
+          "demand": 60.0,
+          "marginal_cost": 0.001
+        },
+        {
+          "use_id": "SETTLEMENT",
+          "coverage": 80.0,
+          "shortfall": 0.0,
+          "demand": 80.0,
+          "marginal_cost": 0.009
+        }
+      ],
+      "totals": {
+        "nominal": 140.0,
+        "coverage": 140.0,
+        "demand": 140.0,
+        "shortfall": 0.0,
+        "funding_cost_annual": 0.78,
+        "shortfall_penalty_annual": 0,
+        "objective_annual": 0.78,
+        "internalization_rate": 0.42857142857142855,
+        "unclassified_coverage": 0.0
+      },
+      "stages": [],
+      "diagnostic": null,
+      "verification": {
+        "business_passed": true,
+        "lp_primal_passed": true,
+        "lp_dual_passed": true
+      },
+      "solver": {
+        "backend": "scipy-highs",
+        "formulation": "LP",
+        "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+        "runtime_seconds": 0.004212713000015356,
+        "version": "1.18.1"
+      }
+    }
+  },
+  {
+    "variant": "stress",
+    "request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "CASH",
+            "label": "Fictional morning cash",
+            "category": "Fictional funding",
+            "amount": 60,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "cost_bps": 10,
+            "haircut_pct": 0,
+            "internality": "internal"
+          },
+          {
+            "id": "SETTLEMENT_LINE",
+            "label": "Fictional settlement line",
+            "category": "Fictional funding",
+            "amount": 80,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "cost_bps": 90,
+            "haircut_pct": 0,
+            "internality": "external"
+          }
+        ],
+        "uses": [
+          {
+            "id": "PAYROLL",
+            "label": "Fictional payroll",
+            "category": "Fictional obligation",
+            "amount": 60,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "bid_bps": 0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 0
+          },
+          {
+            "id": "SETTLEMENT",
+            "label": "Fictional noon settlement",
+            "category": "Fictional obligation",
+            "amount": 80,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "bid_bps": 0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "CASH",
+            "use_id": "PAYROLL",
+            "status": "allowed",
+            "note": "Explicit fictional demo eligibility.",
+            "provenance": "sim"
+          },
+          {
+            "source_id": "SETTLEMENT_LINE",
+            "use_id": "SETTLEMENT",
+            "status": "allowed",
+            "note": "Explicit fictional demo eligibility.",
+            "provenance": "sim"
+          }
+        ]
+      },
+      "configuration_hash": "5abf72cc902eae44f29792dbf6bb9406244e96e3fd4029d41414897860daef0e"
+    },
+    "result": {
+      "api_schema_version": "1.0.0",
+      "model_version": "sxu-continuous-lp/1",
+      "request_hash": "c45f81550fa5ac251fec2482fadf44a41a8e77ed77e6c3a1d72f1dbe6beb20a2",
+      "configuration_hash": "5abf72cc902eae44f29792dbf6bb9406244e96e3fd4029d41414897860daef0e",
+      "currency": "USD",
+      "source_mode": "SIM",
+      "status": "optimal",
+      "verified": true,
+      "flows": [
+        {
+          "source_id": "CASH",
+          "use_id": "PAYROLL",
+          "nominal": 60.0,
+          "coverage": 60.0
+        },
+        {
+          "source_id": "SETTLEMENT_LINE",
+          "use_id": "SETTLEMENT",
+          "nominal": 80.0,
+          "coverage": 80.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "CASH",
+          "used": 60.0,
+          "idle": 0.0,
+          "capacity": 60.0,
+          "shadow_price": 0.0
+        },
+        {
+          "source_id": "SETTLEMENT_LINE",
+          "used": 80.0,
+          "idle": 0.0,
+          "capacity": 80.0,
+          "shadow_price": 0.0
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "PAYROLL",
+          "coverage": 60.0,
+          "shortfall": 0.0,
+          "demand": 60.0,
+          "marginal_cost": 0.001
+        },
+        {
+          "use_id": "SETTLEMENT",
+          "coverage": 80.0,
+          "shortfall": 0.0,
+          "demand": 80.0,
+          "marginal_cost": 0.009
+        }
+      ],
+      "totals": {
+        "nominal": 140.0,
+        "coverage": 140.0,
+        "demand": 140.0,
+        "shortfall": 0.0,
+        "funding_cost_annual": 0.78,
+        "shortfall_penalty_annual": 0,
+        "objective_annual": 0.78,
+        "internalization_rate": 0.42857142857142855,
+        "unclassified_coverage": 0.0
+      },
+      "stages": [],
+      "diagnostic": null,
+      "verification": {
+        "business_passed": true,
+        "lp_primal_passed": true,
+        "lp_dual_passed": true
+      },
+      "solver": {
+        "backend": "scipy-highs",
+        "formulation": "LP",
+        "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+        "runtime_seconds": 0.0019289190000222334,
+        "version": "1.18.1"
+      }
+    }
+  },
+  {
+    "variant": "failure",
+    "request": {
+      "api_schema_version": "1.0.0",
+      "currency": "USD",
+      "configuration": {
+        "schema_version": "1.0.0",
+        "sources": [
+          {
+            "id": "CASH",
+            "label": "Fictional morning cash",
+            "category": "Fictional funding",
+            "amount": 60,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "cost_bps": 10,
+            "haircut_pct": 0,
+            "internality": "internal"
+          },
+          {
+            "id": "SETTLEMENT_LINE",
+            "label": "Fictional settlement line",
+            "category": "Fictional funding",
+            "amount": 50,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "cost_bps": 90,
+            "haircut_pct": 0,
+            "internality": "external"
+          }
+        ],
+        "uses": [
+          {
+            "id": "PAYROLL",
+            "label": "Fictional payroll",
+            "category": "Fictional obligation",
+            "amount": 60,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "bid_bps": 0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 0
+          },
+          {
+            "id": "SETTLEMENT",
+            "label": "Fictional noon settlement",
+            "category": "Fictional obligation",
+            "amount": 80,
+            "currency": "USD",
+            "legal_entity": "Fictional Demo Co",
+            "asset_class": "Cash",
+            "tenor_days": 1,
+            "priority_tier": 1,
+            "minimum": null,
+            "maximum": null,
+            "lot_size": null,
+            "tags": [
+              "SIM"
+            ],
+            "provenance": "sim",
+            "bid_bps": 0,
+            "policy": "hard",
+            "shortfall_penalty_bps": 0
+          }
+        ],
+        "compatibility": [
+          {
+            "source_id": "CASH",
+            "use_id": "PAYROLL",
+            "status": "allowed",
+            "note": "Explicit fictional demo eligibility.",
+            "provenance": "sim"
+          },
+          {
+            "source_id": "SETTLEMENT_LINE",
+            "use_id": "SETTLEMENT",
+            "status": "allowed",
+            "note": "Explicit fictional demo eligibility.",
+            "provenance": "sim"
+          }
+        ]
+      },
+      "configuration_hash": "41022ac67991f179b80e9b7fbfe58e63e8b9180fcfa2763628ce0c68e2522c8d"
+    },
+    "result": {
+      "api_schema_version": "1.0.0",
+      "model_version": "sxu-continuous-lp/1",
+      "request_hash": "a30e5a6da4f3f266a1a9e0bcd27391503a63500722a92b7b49db67b5627d3a3e",
+      "configuration_hash": "41022ac67991f179b80e9b7fbfe58e63e8b9180fcfa2763628ce0c68e2522c8d",
+      "currency": "USD",
+      "source_mode": "SIM",
+      "status": "infeasible",
+      "verified": false,
+      "flows": [],
+      "sources": [],
+      "uses": [],
+      "totals": null,
+      "stages": [],
+      "diagnostic": {
+        "minimum_hard_gap": 30.0,
+        "uses": [
+          {
+            "use_id": "PAYROLL",
+            "gap": -0.0
+          },
+          {
+            "use_id": "SETTLEMENT",
+            "gap": 30.0
+          }
+        ]
+      },
+      "verification": {
+        "business_passed": false,
+        "lp_primal_passed": false,
+        "lp_dual_passed": false
+      },
+      "solver": {
+        "backend": "scipy-highs",
+        "formulation": "LP",
+        "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+        "runtime_seconds": 0.0031207419999645936
+      }
+    }
+  }
+]

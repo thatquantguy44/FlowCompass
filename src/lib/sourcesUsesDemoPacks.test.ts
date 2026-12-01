@@ -6,11 +6,11 @@ import { createDemoConfiguration, DEMO_PACKS, DEMO_PACK_VERSION } from "./source
 import expectations from "./sourcesUsesDemoExpectations.json";
 
 describe("fictional SXU demo packs", () => {
-  it("offers eleven versioned use cases with base, stress and failure choices", () => {
+  it("offers twelve versioned use cases with base, stress and failure choices", () => {
     expect(DEMO_PACK_VERSION).toBe("sxu-demo-packs/1");
     expect(DEMO_PACKS.map((pack) => pack.id)).toEqual([
       "daily-funding", "liquidity-contingency", "counterparty-outage", "cost-resilience", "repo-refinancing", "repo-maturity-cliff", "margin-call",
-      "funding-cost", "collateral-haircut", "entity-ring-fence", "payment-day-triage",
+      "funding-cost", "collateral-haircut", "entity-ring-fence", "payment-day-triage", "intraday-settlement",
     ]);
     for (const pack of DEMO_PACKS) {
       expect(pack.question).toBeTruthy();

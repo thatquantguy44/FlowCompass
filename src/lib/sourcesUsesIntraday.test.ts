@@ -136,3 +136,13 @@ it("withholds a timing claim when evidence expiry is unknown",async()=>{
   const s=snapshot();s.uses[0].evidence.expires_at=null;
   const report=await evaluateIntraday(request,result,s);expect(report.status).toBe("INCOMPLETE");expect(report.timely_coverage).toBeNull();
 });
+
+it("AC-003 distinguishes unallocated soft demand from late or blocked funding", async () => {
+  const vector = vectors[1], req = vector.request as SolveRequest;
+  const timing: IntradayInput = {...snapshot(), configuration_hash:req.configuration_hash, request_hash:vector.result.request_hash,
+    sources:[{...snapshot().sources[0], available_at:"2026-11-13T11:00:00Z"}],
+    uses:[{use_id:"U1",deadline_at:"2026-11-13T12:00:00Z",evidence:evidence()}, {use_id:"U2",deadline_at:"2026-11-13T12:00:00Z",evidence:evidence()}]};
+  const report = await evaluateIntraday(req, vector.result, timing);
+  expect(report.deadlines.find(row => row.use_id === "U2")!.timely).toBeCloseTo(20);
+  expect(report.deadlines.find(row => row.use_id === "U2")).toMatchObject({late:0,blocked:0,unallocated:60,deadline_gap:60,missed:true});
+});

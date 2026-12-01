@@ -31,7 +31,8 @@
     "handoff:refresh": "node scripts/handoff.mjs refresh-context",
     "handoff:check": "node scripts/handoff.mjs check",
     "handoff:history": "node scripts/handoff.mjs check-history",
-    "handoff:hooks": "node scripts/handoff.mjs install-hooks"
+    "handoff:hooks": "node scripts/handoff.mjs install-hooks",
+    "benchmark:sxu": "node scripts/benchmark-sxu.mjs"
   },
   "dependencies": {
     "ajv": "8.20.0",

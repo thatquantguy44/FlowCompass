@@ -7,28 +7,37 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17), [PR #18](https://github.com/thatquantguy44/FlowCompass/pull/18), and [PR #19](https://github.com/thatquantguy44/FlowCompass/pull/19) are merged; PR #19 landed at `636701e5f92f890816c563e001fb02461a056e95`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `fix/handoff-history-pr19-migration` branch adds an unmerged handoff-history recovery candidate. No live trust, legal, operational, connector, or production decision is accepted.
-- **Work performed:** Added a narrowly scoped legacy-handoff migration for immutable PR #19 merge `636701e5f92f890816c563e001fb02461a056e95`. It accepts only the exact commit, ordered parents, handoff path, Git blob, and SHA-256 recorded in the audit document; every other historical and future checkpoint remains append-only. Added predicate coverage and a full-history validation result with one migration. No product, solver, source, provider, payment, legal, operational, or production behavior changed.
-- **Stopping point:** This is a recovery-policy candidate, not a history rewrite or a general exception. It cannot accept a different commit, parent order, handoff blob, path, or digest. The one-time recovery-branch upload requires the explicitly authorized `--no-verify` because the pre-existing hook failure blocks publication; CI must validate the migration-aware full history before merge.
-- **Highest priority:** Review PR #19 legacy-handoff migration candidate
-- **Next pickup:** Review the exact allowlist fingerprint, audit record, predicate regression test, and full-history result. If accepted, merge the recovery candidate, then resume normal hook-enforced publication of the Intraday-settlement-timing candidate.
-- **Verification:** `npm run test:handoff` passed 28 tests; `npm run handoff:history` passed for 74 commits with 47 checkpoints, 17 transports, and exactly one migration. Staged handoff, diff, and documentation checks are rerun before commit. Remote CI and production use remain unverified.
+- **Project status:** PR #20 merged the PR #19 history-validation migration into main at `3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b`; the historical recovery blocker is resolved. Branch `feat/intraday-optimization-framework` adds an unmerged funding-only demonstration and optimization-framework candidate based on that revision. No QuantMeridian promotion or production decision is made.
+- **Work performed:** Added the opt-in Intraday-settlement-timing pack with three pinned service outcomes, hash-bound complete/missing/mismatched schedules, per-use timely/late/blocked/unallocated coverage and deadline gaps, and desktop/mobile browser coverage. Batched HiGHS sparse inequality conversion with analytical row/marginal regression checks; added deterministic funding benchmarks and scale/permutation checks. Added requirements, acceptance mapping, walkthrough and measured benchmark documentation under `docs/intraday/`. Corrected current handoff priority after PR #20 without changing historical entries.
+- **Stopping point:** Local implementation and validation are complete and prepared for branch publication and review. Timing remains a separate assessment of an exact freshly verified allocation; it does not add time-bucket optimization or settlement authority. HiGHS through SciPy remains the funding LP engine. No source integration, collateral or inventory expansion, or QuantMeridian promotion is included.
+- **Highest priority:** Review intraday demonstration and optimization-framework candidate
+- **Next pickup:** Review the branch's pinned outcomes, deadline accounting, sparse adapter equivalence and benchmark evidence. Then resume the Legal-entity-ring-fence analytics suite. Any QuantMeridian promotion requires its own exact source pin, dependency closure, terminal checks and rollback review.
+- **Verification:** Typecheck passed; TypeScript suite passed 475 tests with 11 database-dependent tests skipped; Python suite passed 263 tests (one upstream deprecation warning), and the final targeted adapter/benchmark rerun passed 8 tests. Fixture parity, production build, 28 handoff tests, and 38 real-service Chromium gallery/data-slices/intraday checks passed, including the new phone-width report. Documentation links/anchors and diff checks passed. Deterministic 8/32/50-source-and-use benchmarks passed cost/coverage oracles; measured results are in `docs/intraday/BENCHMARK.md`. Prior reachable-history validation passed 76 commits with one migration; staged validation is run before commit. QuantMeridian dual-runtime integration, remote CI, production sources and physical-device UAT are unverified.
 
 ## Next up
 
-The recovery item below is **high priority** because it restores the repository's normal validation path. Every runnable pack that follows must use fictional, versioned inputs; state its scope and declared assumptions; pin expected local-service outcomes; expose its analytics results and fail-closed cases; and retain the existing funding-only boundary.
+Every runnable pack must retain fictional, versioned inputs, declared assumptions,
+pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review PR #19 legacy-handoff migration candidate** — Check that the migration accepts only commit `636701e5f92f890816c563e001fb02461a056e95`, its ordered parents, and the recorded handoff blob and SHA-256; confirm the audit record, predicate regression test, and full-history result before promotion.
-2. **Build Intraday-settlement-timing demo pack and analytics suite** — Use explicit fictional source arrival and use deadline evidence; analyze timely coverage, late funding, and deadline misses.
-3. **Build Legal-entity-ring-fence demo pack and analytics suite** — Exercise explicitly denied cross-entity lanes; analyze compatibility, denied transfers, and entity-level uncovered uses without implying transfer permission.
-4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
-5. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
-6. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
-7. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
-8. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
-9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
+1. **Review intraday demonstration and optimization-framework candidate** — Inspect the three service outcomes, complete/missing/mismatched timing, per-use attribution, sparse ranged-row and marginal behavior, benchmark receipts and local validation before promotion.
+2. **Build Legal-entity-ring-fence demo pack and analytics suite** — Exercise explicitly denied cross-entity lanes; analyze compatibility, denied transfers, and entity-level uncovered uses without implying transfer permission.
+3. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
+4. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
+5. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
+6. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
+7. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
+8. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-01T11:12:39Z — Add intraday demonstration and optimization framework
+
+- **Project status:** PR #20 merged the PR #19 history-validation migration into main at `3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b`; the historical recovery blocker is resolved. Branch `feat/intraday-optimization-framework` adds an unmerged funding-only demonstration and optimization-framework candidate based on that revision. No QuantMeridian promotion or production decision is made.
+- **Work performed:** Added the opt-in Intraday-settlement-timing pack with three pinned service outcomes, hash-bound complete/missing/mismatched schedules, per-use timely/late/blocked/unallocated coverage and deadline gaps, and desktop/mobile browser coverage. Batched HiGHS sparse inequality conversion with analytical row/marginal regression checks; added deterministic funding benchmarks and scale/permutation checks. Added requirements, acceptance mapping, walkthrough and measured benchmark documentation under `docs/intraday/`. Corrected current handoff priority after PR #20 without changing historical entries.
+- **Stopping point:** Local implementation and validation are complete and prepared for branch publication and review. Timing remains a separate assessment of an exact freshly verified allocation; it does not add time-bucket optimization or settlement authority. HiGHS through SciPy remains the funding LP engine. No source integration, collateral or inventory expansion, or QuantMeridian promotion is included.
+- **Highest priority:** Review intraday demonstration and optimization-framework candidate
+- **Next pickup:** Review the branch's pinned outcomes, deadline accounting, sparse adapter equivalence and benchmark evidence. Then resume the Legal-entity-ring-fence analytics suite. Any QuantMeridian promotion requires its own exact source pin, dependency closure, terminal checks and rollback review.
+- **Verification:** Typecheck passed; TypeScript suite passed 475 tests with 11 database-dependent tests skipped; Python suite passed 263 tests (one upstream deprecation warning), and the final targeted adapter/benchmark rerun passed 8 tests. Fixture parity, production build, 28 handoff tests, and 38 real-service Chromium gallery/data-slices/intraday checks passed, including the new phone-width report. Documentation links/anchors and diff checks passed. Deterministic 8/32/50-source-and-use benchmarks passed cost/coverage oracles; measured results are in `docs/intraday/BENCHMARK.md`. Prior reachable-history validation passed 76 commits with one migration; staged validation is run before commit. QuantMeridian dual-runtime integration, remote CI, production sources and physical-device UAT are unverified.
 
 ### 2026-11-30T22:06:46Z — Add audited PR #19 handoff-history migration
 
@@ -461,8 +470,16 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "636701e5f92f890816c563e001fb02461a056e95",
+  "prior_head": "3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b",
   "recent_commits": [
+    {
+      "sha": "3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b",
+      "subject": "Merge pull request #20 from thatquantguy44/fix/handoff-history-pr19-migration"
+    },
+    {
+      "sha": "001a3d9e3e96af8f6371dd65e33e0dbafcc9e684",
+      "subject": "fix(handoff): add PR19 legacy migration"
+    },
     {
       "sha": "636701e5f92f890816c563e001fb02461a056e95",
       "subject": "Merge pull request #19 from thatquantguy44/feat/cost-resilience-pack"
@@ -474,22 +491,33 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "433b51ee8e8262b3e0bfa224485592f3108bae81",
       "subject": "merge: transport merged main for cost resilience"
-    },
-    {
-      "sha": "d33450c1d763639e4b52f078a53b54bd937c65bc",
-      "subject": "feat(sxu): add cost resilience demo"
-    },
-    {
-      "sha": "97b4b6cd670b637edc9d6051ffa219a0b3c9d16d",
-      "subject": "Merge pull request #18 from thatquantguy44/feat/counterparty-outage-pack"
     }
   ],
   "changed_paths": [
-    "docs/HANDOFF_HISTORY_MIGRATION_PR19.md",
-    "scripts/handoff/git.mjs",
-    "tests/handoff-git.test.mjs"
+    "README.md",
+    "contracts/sources_uses/fixtures/intraday-demo-vectors.json",
+    "docs/SXU_DEMO_PACKS.md",
+    "docs/intraday/BENCHMARK.md",
+    "docs/intraday/README.md",
+    "docs/intraday/tasks.md",
+    "package.json",
+    "scripts/benchmark-sxu.mjs",
+    "scripts/benchmark-sxu.py",
+    "services/optimization_core/src/optimization_core/solver.py",
+    "services/sources_uses_api/tests/test_funding_benchmark.py",
+    "services/sources_uses_api/tests/test_solver_backend.py",
+    "src/app/sources-uses/WorkspaceIntraday.tsx",
+    "src/lib/sourcesUsesDemoEvidence.ts",
+    "src/lib/sourcesUsesDemoExpectations.json",
+    "src/lib/sourcesUsesDemoPacks.test.ts",
+    "src/lib/sourcesUsesDemoPacks.ts",
+    "src/lib/sourcesUsesIntraday.test.ts",
+    "src/lib/sourcesUsesIntraday.ts",
+    "src/lib/sourcesUsesIntradayDemo.test.ts",
+    "tests/e2e/sxu-demo-gallery.spec.ts",
+    "tests/e2e/sxu-intraday-demo.spec.ts"
   ],
-  "project_digest": "sha256:d53d65290443e554749c6bc1f9e48e2e7269515bd316caa9a2e2e42d15fc6ba3",
-  "reviewed_digest": "a248aa76342af779fce99e912256bc20c9ea26d79a61d59f4456251510419100"
+  "project_digest": "sha256:40635891220bf24f0687e311a076bab406bc00152626c76185ebb43d0624b326",
+  "reviewed_digest": "cbcfa01dac777ed455ade6879d2e4bd4e532958f720ae1e6ddc28cfb47b4cc97"
 }
 <!-- handoff:generated:end -->

@@ -376,3 +376,14 @@ matching baseline files and never creates a missing path.
 - Source-map preflight rejects invalid units, clocks, eligibility, identities
   and unsupported limits with field-level findings. SIM-off hides a loaded
   book that contains SIM evidence even if its book rows are user input.
+
+## Intraday settlement increment
+
+The [intraday settlement demonstration](intraday/README.md) adds an append-only
+funding pack with timely, late-but-amount-feasible, and hard-gap variants. Base
+and stress both cover 140 fictional USD millions at annual source cost 0.78;
+their explicit timing companions distinguish timely coverage from 80 late
+settlement funding. Failure has a 30 hard gap. New service vectors and expectation
+entries pin the cases; existing packs retain their input identities.
+Complete/missing/mismatched schedules and per-use deadline attribution are
+covered by the intraday unit and browser acceptance checks.

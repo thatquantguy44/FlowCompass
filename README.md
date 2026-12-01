@@ -86,7 +86,7 @@ The documentation library is at `/guides`, with full-page readers at
 `/guides/SXU/help` and `/guides/SXU/whitepaper`. The module's existing
 **Browse guides** button still opens its workspace templates.
 
-In the workspace, **Explore fictional demos** opens eleven opt-in SXU use-case
+In the workspace, **Explore fictional demos** opens twelve opt-in SXU use-case
 packs. Each has base, stress, and hard-gap examples and a guided comparison
 using the verified local service. Loading a pack makes a separate editable SIM
 book; workspace templates still start empty. The [demo scope and data
@@ -96,6 +96,12 @@ substitution; the legal-entity ring-fence case keeps cross-entity lanes
 explicitly denied even when another entity has spare cash. All amounts in the
 gallery are fictional USD millions. Neither case proves collateral rights,
 facility commitments or legal transfer approval.
+
+The [intraday settlement demonstration](docs/intraday/README.md) separates
+verified amount coverage from declared deadline coverage, with timely, late,
+and hard-gap cases. Per-use reports split timely, late, blocked and unallocated
+funding. `npm run benchmark:sxu` measures deterministic verified funding workloads
+against analytical cost expectations.
 
 The payment-day triage pack covers fictional payroll, tax, margin, settlement,
 and supplier uses with explicit hard/soft priorities. Its hash-bound intraday

@@ -6,7 +6,7 @@ import { laneRequestHash } from "@/lib/sourcesUsesLaneCost";
 import { solveWorkspace, workspaceRequest } from "@/lib/sourcesUsesClient";
 import { solveRequestHash } from "@/lib/sourcesUsesContract";
 import { evaluateIntraday, type IntradayInput } from "@/lib/sourcesUsesIntraday";
-import { createMarginDemoTiming, createPaymentDayDemoTiming, DEMO_EVIDENCE_VERSION, matchingDemoEvidenceVariant, type DemoEvidenceKind } from "@/lib/sourcesUsesDemoEvidence";
+import { createIntradaySettlementTiming, createMarginDemoTiming, createPaymentDayDemoTiming, DEMO_EVIDENCE_VERSION, matchingDemoEvidenceVariant, type DemoEvidenceKind } from "@/lib/sourcesUsesDemoEvidence";
 
 type Artifact = { request: Awaited<ReturnType<typeof workspaceRequest>> | Awaited<ReturnType<typeof laneWorkspaceRequest>>; solve: Awaited<ReturnType<typeof solveWorkspace>>["result"] | Awaited<ReturnType<typeof solveLaneWorkspace>>["result"]; timing: IntradayInput; result: Awaited<ReturnType<typeof evaluateIntraday>> };
 const evidence = () => ({ origin: null, captured_at: null, expires_at: null, provenance: "user_input" as const, reconciliation: "MISSING" as const });
@@ -15,7 +15,7 @@ const number = (value: number) => value.toLocaleString(undefined, { maximumFract
 export function WorkspaceIntraday({ configuration, allowSim }: { configuration: SourcesUsesConfiguration; allowSim: boolean }) {
   const [text, setText] = useState(""), [saved, setSaved] = useState<{configuration: SourcesUsesConfiguration; allowSim: boolean; text: string; artifact: Artifact} | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState<string | null>(null);
-  const [timingDemo, setTimingDemo] = useState<"margin-call" | "payment-day-triage" | null>(null);
+  const [timingDemo, setTimingDemo] = useState<"margin-call" | "payment-day-triage" | "intraday-settlement" | null>(null);
   const active = useRef<AbortController | null>(null), generation = useRef(0), latest = useRef({configuration, allowSim, text});
   latest.current = {configuration, allowSim, text};
   useEffect(() => { generation.current++; active.current?.abort(); active.current = null; setText(""); setSaved(null); setError(null); setBusy(false); return () => active.current?.abort(); }, [configuration, allowSim]);
@@ -25,8 +25,9 @@ export function WorkspaceIntraday({ configuration, allowSim }: { configuration: 
     if (allowSim) void Promise.all([
       matchingDemoEvidenceVariant(configuration, "margin-call"),
       matchingDemoEvidenceVariant(configuration, "payment-day-triage"),
-    ]).then(([margin, paymentDay]) => {
-      if (current) setTimingDemo(margin !== null ? "margin-call" : paymentDay !== null ? "payment-day-triage" : null);
+      matchingDemoEvidenceVariant(configuration, "intraday-settlement"),
+    ]).then(([margin, paymentDay, intraday]) => {
+      if (current) setTimingDemo(intraday !== null ? "intraday-settlement" : margin !== null ? "margin-call" : paymentDay !== null ? "payment-day-triage" : null);
     });
     return () => { current = false; };
   }, [configuration, allowSim]);
@@ -44,7 +45,9 @@ export function WorkspaceIntraday({ configuration, allowSim }: { configuration: 
     const id = ++generation.current; active.current?.abort(); active.current = null; setSaved(null); setError(null); setBusy(false);
     try {
       if (!allowSim) throw new Error("Turn SIM on before loading fictional timing.");
-      const timing = timingDemo === "payment-day-triage"
+      const timing = timingDemo === "intraday-settlement"
+        ? await createIntradaySettlementTiming(configuration, kind)
+        : timingDemo === "payment-day-triage"
         ? await createPaymentDayDemoTiming(configuration, kind)
         : await createMarginDemoTiming(configuration, kind);
       if (id === generation.current && latest.current.configuration === configuration && latest.current.allowSim === allowSim) edit(JSON.stringify(timing, null, 2));
@@ -73,8 +76,10 @@ export function WorkspaceIntraday({ configuration, allowSim }: { configuration: 
     const url = URL.createObjectURL(new Blob([JSON.stringify(artifact, null, 2)], {type:"application/json"}));
     const link = document.createElement("a"); link.href = url; link.download = "SXU_intraday_handoff.json"; link.click(); URL.revokeObjectURL(url);
   }
-  const timingLabel = timingDemo === "payment-day-triage" ? "payment-day triage" : "margin";
-  const timingDescription = timingDemo === "payment-day-triage"
+  const timingLabel = timingDemo === "intraday-settlement" ? "intraday settlement" : timingDemo === "payment-day-triage" ? "payment-day triage" : "margin";
+  const timingDescription = timingDemo === "intraday-settlement"
+    ? "Base funding arrives before deadlines; stress line funding arrives after noon despite complete amount coverage. The hard-gap book cannot produce a timing report."
+    : timingDemo === "payment-day-triage"
     ? "The complete case deliberately has late facility availability. It can show a hard margin timing shortfall and any unserved soft payment uses despite a verified amount allocation."
     : "The complete case deliberately has a late facility; it can show a timing gap despite modeled amount coverage.";
   return <section aria-label="Intraday funding timeline"><Panel title="Intraday funding timeline" code="TIME" resizable={false}><div className="space-y-3 p-3 text-xs text-term-text-dim">
@@ -89,6 +94,7 @@ export function WorkspaceIntraday({ configuration, allowSim }: { configuration: 
     {artifact && <div data-testid="sxu-intraday-report" className="space-y-2"><p className="font-semibold text-term-text">{artifact.result.status === "INCOMPLETE" ? "Timing evidence incomplete; coverage unavailable" : artifact.result.timely_coverage ? "Supplied allocation covers timed obligations" : "Timing shortfall in supplied allocation"}{artifact.result.contains_sim ? " · contains SIM" : ""}</p><p>As-of {artifact.timing.as_of} · origin unverified</p><p className="break-all text-2xs">Plan {artifact.result.plan_hash} · timing {artifact.result.timing_hash}</p>
       {artifact.result.issues.length > 0 && <ul>{artifact.result.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
       {artifact.result.blocked_sources.length > 0 && <p>Sources unavailable under the supplied cutoff/calendar: {artifact.result.blocked_sources.join(", ")}</p>}
+      {artifact.result.deadlines.length > 0 && <div className="overflow-x-auto"><p>Deadline gaps split late, blocked and unallocated coverage. Amounts retain the input book’s units; a missed deadline is not a settlement outcome.</p><table aria-label="Coverage by payment deadline" className="w-full min-w-[850px] text-left text-2xs"><thead><tr><th>Use</th><th>Deadline (UTC)</th><th>Demand</th><th>Timely</th><th>Late</th><th>Blocked</th><th>Unallocated</th><th>Deadline gap</th><th>Result</th></tr></thead><tbody>{artifact.result.deadlines.map(row => <tr key={row.use_id} className="border-t border-term-border"><td>{row.use_id}</td><td>{row.deadline_at}</td><td>{number(row.demand)}</td><td>{number(row.timely)}</td><td>{number(row.late)}</td><td>{number(row.blocked)}</td><td>{number(row.unallocated)}</td><td>{number(row.deadline_gap)}</td><td>{row.missed ? "Deadline missed" : "Covered on time"}</td></tr>)}</tbody></table></div>}
       {artifact.result.groups.map(group => <div key={group.legal_entity}><p>{group.legal_entity} · {group.currency} · maximum uncovered {number(group.maximum_deficit)}</p><div className="overflow-x-auto"><table aria-label="Intraday funding events" className="w-full min-w-[650px] text-left text-2xs"><thead><tr><th>Instant (UTC)</th><th>Allocated incoming</th><th>Demand</th><th>Net balance</th><th>Modeled gap by use</th></tr></thead><tbody>{group.events.map(row => <tr key={row.at} className="border-t border-term-border"><td>{row.at}</td><td>{number(row.incoming)}</td><td>{number(row.demand)}</td><td>{number(row.balance)}</td><td>{number(row.uncovered)}</td></tr>)}</tbody></table></div></div>)}
     </div>}
   </div></Panel></section>;
