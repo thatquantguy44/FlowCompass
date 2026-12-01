@@ -7,7 +7,6 @@ from typing import Protocol, runtime_checkable
 import numpy as np
 import scipy
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
-from scipy.sparse import csr_matrix, vstack
 
 from optimization_core.model import LinearProblem, LinearSolution
 
@@ -63,22 +62,30 @@ class HighsBackend:
         eq_matrix = matrix[eq_indices] if len(eq_indices) else None
         eq_rhs = problem.row_lower[eq_indices] if len(eq_indices) else None
 
-        ub_rows: list[csr_matrix] = []
+        # Slice and sign all ranged inequalities in one sparse operation. Avoid
+        # allocating one CSR matrix per row; preserve upper/lower origin order
+        # so reported marginals retain the caller's original RHS semantics.
+        ub_indices: list[int] = []
+        ub_signs: list[float] = []
         ub_rhs: list[float] = []
         ub_origins: list[tuple[int, str]] = []
         for row_index in inequality_indices:
-            row = matrix[row_index]
             lower = problem.row_lower[row_index]
             upper = problem.row_upper[row_index]
             if np.isfinite(upper):
-                ub_rows.append(row)
+                ub_indices.append(int(row_index))
+                ub_signs.append(1.0)
                 ub_rhs.append(float(upper))
                 ub_origins.append((int(row_index), "upper"))
             if np.isfinite(lower):
-                ub_rows.append(-row)
+                ub_indices.append(int(row_index))
+                ub_signs.append(-1.0)
                 ub_rhs.append(float(-lower))
                 ub_origins.append((int(row_index), "lower"))
-        ub_matrix = vstack(ub_rows, format="csr") if ub_rows else None
+        ub_matrix = (
+            matrix[ub_indices].multiply(np.asarray(ub_signs)[:, None]).tocsr()
+            if ub_indices else None
+        )
 
         sign = 1.0 if problem.objective_sense == "minimize" else -1.0
         result = linprog(

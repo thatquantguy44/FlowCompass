@@ -118,6 +118,7 @@ for (const { title: pack, id: packId } of [
   { title: "Collateral haircut pressure", id: "collateral-haircut" },
   { title: "Legal-entity ring fence", id: "entity-ring-fence" },
   { title: "Payment-day triage", id: "payment-day-triage" },
+  { title: "Intraday settlement timing", id: "intraday-settlement" },
 ]) {
   test(`${pack} compares verified stress and withholds an infeasible failure`, async ({ page }) => {
     const solveResponses: Array<Promise<unknown>> = [];

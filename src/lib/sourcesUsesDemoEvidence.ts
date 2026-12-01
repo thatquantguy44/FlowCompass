@@ -16,7 +16,7 @@ export interface RepoDemoEvidenceMatch { packId: RepoDemoPackId; variant: "base"
 /** Only the pinned, unchanged SIM base/stress books can receive demo evidence. */
 export async function matchingDemoEvidenceVariant(
   configuration: SourcesUsesConfiguration,
-  packId: "daily-funding" | RepoDemoPackId | "margin-call" | "payment-day-triage",
+  packId: "daily-funding" | RepoDemoPackId | "margin-call" | "payment-day-triage" | "intraday-settlement",
 ): Promise<"base" | "stress" | null> {
   if (configuration.schemaVersion !== 1 || expectations.demo_pack_version !== DEMO_PACK_VERSION) return null;
   if ([...configuration.sources, ...configuration.uses, ...configuration.compatibility].some(row => row.provenance !== "sim")) return null;
@@ -129,6 +129,27 @@ export async function createPaymentDayDemoTiming(configuration: SourcesUsesConfi
     })),
   };
   if (kind === "missing") timing.uses.find(use => use.use_id === "MARGIN")!.deadline_at = null;
+  if (kind === "stale") timing.request_hash = "0".repeat(64);
+  return timing;
+}
+
+/** Opt-in fictional schedules bound to the exact intraday demo request. */
+export async function createIntradaySettlementTiming(configuration: SourcesUsesConfiguration, kind: DemoEvidenceKind): Promise<IntradayInput> {
+  const variant = await matchingDemoEvidenceVariant(configuration, "intraday-settlement");
+  if (!variant) throw new Error("Fictional intraday timing requires an unchanged SIM intraday settlement demo book.");
+  const request = await workspaceRequest(configuration, true);
+  const timing: IntradayInput = {
+    schema_version: "sxu-intraday/1", configuration_hash: request.configuration_hash,
+    request_hash: await solveRequestHash(request), as_of: DEMO_EVIDENCE_AS_OF,
+    sources: request.configuration.sources.map(source => ({
+      source_id: source.id, instruction_at: DEMO_EVIDENCE_AS_OF,
+      available_at: source.id === "CASH" ? "2026-11-27T09:00:00Z" : variant === "base" ? "2026-11-27T11:00:00Z" : "2026-11-27T13:00:00Z",
+      cutoff_at: "2026-11-27T10:00:00Z", time_to_cash_minutes: source.id === "CASH" ? 0 : variant === "base" ? 120 : 240,
+      calendar: "OPEN", evidence: timingEvidence(),
+    })),
+    uses: request.configuration.uses.map(use => ({use_id: use.id, deadline_at: use.id === "PAYROLL" ? "2026-11-27T10:00:00Z" : "2026-11-27T12:00:00Z", evidence: timingEvidence()})),
+  };
+  if (kind === "missing") timing.uses.find(use => use.use_id === "SETTLEMENT")!.deadline_at = null;
   if (kind === "stale") timing.request_hash = "0".repeat(64);
   return timing;
 }

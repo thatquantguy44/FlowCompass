@@ -300,6 +300,21 @@ export const DEMO_PACKS: readonly DemoPack[] = [
       { id: "failure", title: "Hard payment-day gap", changeSummary: ["Cash and same-day facility capacities fall to 70 and 30.", "Eligible declared funding cannot cover payroll, tax, and margin hard uses."], expectedStatus: "infeasible" },
     ],
   },
+  {
+    id: "intraday-settlement",
+    title: "Intraday settlement timing",
+    question: "Does a verified amount allocation arrive before each fictional payment deadline?",
+    summary: "A funding-only USD-million book that separates amount feasibility from deadline coverage.",
+    assumptions: ["All capacities, rates, arrivals, and deadlines are fictional SIM inputs.", "Cash funds payroll; the declared line funds settlement. Eligibility remains explicit.", "The LP allocates amounts; timing is a separate assessment of that exact allocation."],
+    decisionChecklist: { supported: "Per-use timely, late, blocked and unallocated funding under the supplied schedule.", unavailable: "Actual source availability, payment authority, calendar acceptance or settlement completion.", nextPanel: "Intraday funding timeline" },
+    nextAnalysis: "Load fictional intraday settlement timing, then analyze the freshly verified allocation. Compare base and stress deadline reports.",
+    limits: ["Timing does not reoptimize the allocation or pool funding between uses.", "Incomplete or mismatched timing cannot support a coverage claim."],
+    variants: [
+      base("Timely funding"),
+      { id: "stress", title: "Late settlement funding", changeSummary: ["Declared line capacity falls from 100 to 80; both hard uses still have full amount coverage.", "The companion schedule moves line availability from 11:00 to 13:00, after the noon settlement deadline."], expectedStatus: "optimal" },
+      { id: "failure", title: "Hard settlement funding gap", changeSummary: ["Line capacity falls to 50 against a hard settlement use of 80.", "The amount solve is infeasible; no timing coverage is available."], expectedStatus: "infeasible" },
+    ],
+  },
 ] as const;
 
 type SourceOverrides = Partial<Pick<ConfigurableSource, "assetClass" | "haircutPct" | "internality" | "legalEntity" | "tenorDays">>;
@@ -536,6 +551,15 @@ function paymentDayTriage(variant: DemoVariantId): Omit<SourcesUsesConfiguration
   };
 }
 
+function intradaySettlement(variant: DemoVariantId): Omit<SourcesUsesConfiguration, "id" | "name" | "description" | "updatedAt"> {
+  return {
+    schemaVersion: 1,
+    sources: [source("CASH", "Fictional morning cash", 60, 10, { internality: "internal" }), source("SETTLEMENT_LINE", "Fictional settlement line", variant === "base" ? 100 : variant === "stress" ? 80 : 50, 90, { internality: "external" })],
+    uses: [use("PAYROLL", "Fictional payroll", 60), use("SETTLEMENT", "Fictional noon settlement", 80)],
+    compatibility: allowed([["CASH", "PAYROLL"], ["SETTLEMENT_LINE", "SETTLEMENT"]]),
+  };
+}
+
 /** Creates a new, opt-in browser workspace book. No demo is loaded implicitly. */
 export function createDemoConfiguration(packId: string, variantId: string, id = newId("cfg")): SourcesUsesConfiguration {
   const pack = DEMO_PACKS.find((entry) => entry.id === packId);
@@ -546,6 +570,7 @@ export function createDemoConfiguration(packId: string, variantId: string, id = 
     "liquidity-contingency": liquidityContingency,
     "counterparty-outage": counterpartyOutage,
     "cost-resilience": costResilience,
+    "intraday-settlement": intradaySettlement,
     "repo-refinancing": repoRefinancing,
     "repo-maturity-cliff": repoMaturityCliff,
     "margin-call": marginCall,

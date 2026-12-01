@@ -431,6 +431,45 @@
       "demand": null,
       "funding_cost_annual": null,
       "minimum_hard_gap": 40.0
+    },
+    {
+      "pack_id": "intraday-settlement",
+      "variant_id": "base",
+      "configuration_hash": "8ed842adc8d97b6878695e63b11adb4a8d48e02098c91f0aed0921fba5554aa9",
+      "request_hash": "398c31695400d9e5362d1c6d33aed362c00178ad25cc660e3c9eb382c0783b53",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 140.0,
+      "demand": 140.0,
+      "funding_cost_annual": 0.78,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "intraday-settlement",
+      "variant_id": "stress",
+      "configuration_hash": "5abf72cc902eae44f29792dbf6bb9406244e96e3fd4029d41414897860daef0e",
+      "request_hash": "c45f81550fa5ac251fec2482fadf44a41a8e77ed77e6c3a1d72f1dbe6beb20a2",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 140.0,
+      "demand": 140.0,
+      "funding_cost_annual": 0.78,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "intraday-settlement",
+      "variant_id": "failure",
+      "configuration_hash": "41022ac67991f179b80e9b7fbfe58e63e8b9180fcfa2763628ce0c68e2522c8d",
+      "request_hash": "a30e5a6da4f3f266a1a9e0bcd27391503a63500722a92b7b49db67b5627d3a3e",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 30.0
     }
   ]
 }

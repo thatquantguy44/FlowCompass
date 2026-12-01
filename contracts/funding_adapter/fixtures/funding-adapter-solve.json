@@ -1,0 +1,229 @@
+{
+  "request": {
+    "api_schema_version": "1.0.0",
+    "currency": "USD",
+    "configuration": {
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "id": "CASH",
+          "label": "CASH",
+          "category": "Funding",
+          "amount": 60000,
+          "currency": "USD",
+          "legal_entity": "Fictional-A",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM",
+            "FUNDING_ADAPTER"
+          ],
+          "provenance": "sim",
+          "cost_bps": 10,
+          "haircut_pct": 0,
+          "internality": "unclassified"
+        },
+        {
+          "id": "LINE",
+          "label": "LINE",
+          "category": "Funding",
+          "amount": 100000,
+          "currency": "USD",
+          "legal_entity": "Fictional-A",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM",
+            "FUNDING_ADAPTER"
+          ],
+          "provenance": "sim",
+          "cost_bps": 90,
+          "haircut_pct": 0,
+          "internality": "unclassified"
+        }
+      ],
+      "uses": [
+        {
+          "id": "PAYROLL",
+          "label": "PAYROLL",
+          "category": "Payment",
+          "amount": 60000,
+          "currency": "USD",
+          "legal_entity": "Fictional-A",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM",
+            "FUNDING_ADAPTER"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 1000
+        },
+        {
+          "id": "SETTLEMENT",
+          "label": "SETTLEMENT",
+          "category": "Payment",
+          "amount": 80000,
+          "currency": "USD",
+          "legal_entity": "Fictional-A",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM",
+            "FUNDING_ADAPTER"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 1000
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "CASH",
+          "use_id": "PAYROLL",
+          "status": "allowed",
+          "note": "Explicit fictional funding policy",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "SETTLEMENT",
+          "status": "denied",
+          "note": "Explicit fictional funding policy",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "LINE",
+          "use_id": "PAYROLL",
+          "status": "denied",
+          "note": "Explicit fictional funding policy",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "LINE",
+          "use_id": "SETTLEMENT",
+          "status": "allowed",
+          "note": "Explicit fictional funding policy",
+          "provenance": "sim"
+        }
+      ]
+    },
+    "configuration_hash": "169bfa2d4c6e01fbabb7a446cad7aca3d9c01a5d8875bbb36015a6824079093e"
+  },
+  "receipt": {
+    "adapter_version": "sxu-fictional-funding-adapter/1",
+    "packet_hash": "af2316e431981ca7e700081e82f9e294facfd4d5467d3ea6a89a18a346b25cc2",
+    "population_hash": "cb4d58e254d92a867ce94dd9e18aa5109cb714641f5a020f98ae71178b84c4ea",
+    "configuration_hash": "169bfa2d4c6e01fbabb7a446cad7aca3d9c01a5d8875bbb36015a6824079093e",
+    "context_hash": "4f01e16879c2746c2f5cb6daf8a3bd212f2712752f9192ec91c3ee5efe6bb3fe",
+    "export_id": "fictional-export-001",
+    "control_id": "fictional-control-001",
+    "comparison_ref": "fictional-comparison-001",
+    "as_of": "2026-11-27T09:00:00Z",
+    "currency": "USD",
+    "amount_unit": "USD",
+    "unit_scale": 1,
+    "origin_authenticated": false,
+    "scope": "fictional-internal-consistency"
+  },
+  "result": {
+    "api_schema_version": "1.0.0",
+    "model_version": "sxu-continuous-lp/1",
+    "request_hash": "34d5041fc7332014db89536dd7f2634e1914018835a3af57ef5cc54ce50a5dc0",
+    "configuration_hash": "169bfa2d4c6e01fbabb7a446cad7aca3d9c01a5d8875bbb36015a6824079093e",
+    "currency": "USD",
+    "source_mode": "SIM",
+    "status": "optimal",
+    "verified": true,
+    "flows": [
+      {
+        "source_id": "CASH",
+        "use_id": "PAYROLL",
+        "nominal": 60000.0,
+        "coverage": 60000.0
+      },
+      {
+        "source_id": "LINE",
+        "use_id": "SETTLEMENT",
+        "nominal": 80000.0,
+        "coverage": 80000.0
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "CASH",
+        "used": 60000.0,
+        "idle": 0.0,
+        "capacity": 60000.0,
+        "shadow_price": 0.0
+      },
+      {
+        "source_id": "LINE",
+        "used": 80000.0,
+        "idle": 20000.0,
+        "capacity": 100000.0,
+        "shadow_price": 0.0
+      }
+    ],
+    "uses": [
+      {
+        "use_id": "PAYROLL",
+        "coverage": 60000.0,
+        "shortfall": 0.0,
+        "demand": 60000.0,
+        "marginal_cost": 0.001
+      },
+      {
+        "use_id": "SETTLEMENT",
+        "coverage": 80000.0,
+        "shortfall": 0.0,
+        "demand": 80000.0,
+        "marginal_cost": 0.009
+      }
+    ],
+    "totals": {
+      "nominal": 140000.0,
+      "coverage": 140000.0,
+      "demand": 140000.0,
+      "shortfall": 0.0,
+      "funding_cost_annual": 780.0,
+      "shortfall_penalty_annual": 0,
+      "objective_annual": 780.0,
+      "internalization_rate": null,
+      "unclassified_coverage": 140000.0
+    },
+    "stages": [],
+    "diagnostic": null,
+    "verification": {
+      "business_passed": true,
+      "lp_primal_passed": true,
+      "lp_dual_passed": true
+    },
+    "solver": {
+      "backend": "scipy-highs",
+      "formulation": "LP",
+      "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+      "runtime_seconds": 0.007308806000082768,
+      "version": "1.18.1"
+    }
+  }
+}

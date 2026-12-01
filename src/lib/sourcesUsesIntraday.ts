@@ -19,6 +19,10 @@ export interface IntradayInput {
   sources: { source_id: string; instruction_at: string | null; available_at: string | null; cutoff_at: string | null; time_to_cash_minutes: number | null; calendar: "OPEN" | "CLOSED" | "UNKNOWN"; evidence: TimingEvidence }[];
   uses: { use_id: string; deadline_at: string | null; evidence: TimingEvidence }[];
 }
+export interface DeadlineCoverage {
+  use_id: string; legal_entity: string; currency: string; deadline_at: string; demand: number;
+  timely: number; late: number; blocked: number; unallocated: number; deadline_gap: number; missed: boolean;
+}
 interface TimelineEvent { at: string; incoming: number; demand: number; balance: number; uncovered: number }
 interface TimelineGroup { legal_entity: string; currency: string; events: TimelineEvent[]; maximum_deficit: number; timely_coverage: boolean }
 
@@ -92,7 +96,22 @@ export async function evaluateIntraday(request: SolveRequest | LaneSolveRequest,
   const planHash = await verifiedPlanHash(result);
   const timingHash = await canonicalHash({ plan_hash: planHash, snapshot: { ...value, sources: [...value.sources].sort((a,b) => a.source_id < b.source_id ? -1 : a.source_id > b.source_id ? 1 : 0), uses: [...value.uses].sort((a,b) => a.use_id < b.use_id ? -1 : a.use_id > b.use_id ? 1 : 0) } });
   const containsSim = result.source_mode !== "USER_INPUT" || [...value.sources, ...value.uses].some(row => row.evidence.provenance === "sim");
-  if (issues.length) return { timing_hash: timingHash, plan_hash: planHash, status: "INCOMPLETE" as const, timely_coverage: null, origin_authenticated: false, contains_sim: containsSim, issues, blocked_sources: blocked.sort(), groups: [] as TimelineGroup[] };
+  if (issues.length) return { timing_hash: timingHash, plan_hash: planHash, status: "INCOMPLETE" as const, timely_coverage: null, origin_authenticated: false, contains_sim: containsSim, issues, blocked_sources: blocked.sort(), groups: [] as TimelineGroup[], deadlines: [] as DeadlineCoverage[] };
+  const deadlineCoverage: DeadlineCoverage[] = request.configuration.uses.filter(use => use.amount > 0).map(use => {
+    const deadline = deadlines.get(use.id)!;
+    let timely = 0, late = 0, blockedAmount = 0, allocated = 0;
+    for (const flow of result.flows.filter(flow => flow.use_id === use.id)) {
+      allocated += flow.coverage;
+      const at = availability.get(flow.source_id);
+      if (at === undefined) blockedAmount += flow.coverage;
+      else if (at <= deadline) timely += flow.coverage;
+      else late += flow.coverage;
+    }
+    const deadlineGap = Math.max(0, use.amount - timely);
+    return { use_id: use.id, legal_entity: use.legal_entity, currency: request.currency, deadline_at: isoMicros(deadline), demand: use.amount,
+      timely, late, blocked: blockedAmount, unallocated: Math.max(0, use.amount - allocated), deadline_gap: deadlineGap,
+      missed: deadlineGap > 1e-9 * Math.max(use.amount, 1e-9) };
+  }).sort((a, b) => a.use_id < b.use_id ? -1 : a.use_id > b.use_id ? 1 : 0);
   const events = new Map<string, Map<bigint, Map<string, { incoming: number; demand: number }>>>();
   function event(entity: string, time: bigint, useId: string) {
     if (!events.has(entity)) events.set(entity, new Map());
@@ -125,5 +144,5 @@ export async function evaluateIntraday(request: SolveRequest | LaneSolveRequest,
     });
     return { legal_entity, currency: request.currency, events: rows, maximum_deficit, timely_coverage: timelyCoverage };
   });
-  return { timing_hash: timingHash, plan_hash: planHash, status: "COMPLETE" as const, timely_coverage: groups.every(g => g.timely_coverage), origin_authenticated: false, contains_sim: containsSim, issues, blocked_sources: blocked.sort(), groups };
+  return { timing_hash: timingHash, plan_hash: planHash, status: "COMPLETE" as const, timely_coverage: groups.every(g => g.timely_coverage), origin_authenticated: false, contains_sim: containsSim, issues, blocked_sources: blocked.sort(), groups, deadlines: deadlineCoverage };
 }

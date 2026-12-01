@@ -1,0 +1,270 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fictional",
+    "export_id",
+    "book_id",
+    "currency",
+    "amount_unit",
+    "unit_scale",
+    "as_of",
+    "effective_at",
+    "captured_at",
+    "expires_at",
+    "sources",
+    "uses",
+    "eligibility",
+    "reconciliation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "sxu-funding-ledger/1"
+    },
+    "fictional": {
+      "const": true
+    },
+    "export_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "book_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "amount_unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "unit_scale": {
+      "type": "number"
+    },
+    "as_of": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 40
+    },
+    "effective_at": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 40
+    },
+    "captured_at": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 40
+    },
+    "expires_at": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 40
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "capacity_native",
+          "cost_bps",
+          "legal_entity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "capacity_native": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000.0
+          },
+          "cost_bps": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10000000.0
+          },
+          "legal_entity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          }
+        }
+      }
+    },
+    "uses": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "obligation_native",
+          "legal_entity",
+          "policy",
+          "priority_tier",
+          "shortfall_penalty_bps"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "obligation_native": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000000.0
+          },
+          "legal_entity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "policy": {
+            "enum": [
+              "hard",
+              "soft"
+            ]
+          },
+          "priority_tier": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "shortfall_penalty_bps": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10000000.0
+          }
+        }
+      }
+    },
+    "eligibility": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "use_id",
+          "status"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "use_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "status": {
+            "enum": [
+              "allowed",
+              "denied"
+            ]
+          }
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "control_id",
+        "comparison_ref",
+        "checked_at",
+        "status",
+        "population_hash",
+        "source_count",
+        "use_count",
+        "eligibility_count",
+        "total_capacity_native",
+        "total_obligation_native"
+      ],
+      "properties": {
+        "control_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "comparison_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "checked_at": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "status": {
+          "enum": [
+            "RECONCILED",
+            "CONFLICT",
+            "MISSING"
+          ]
+        },
+        "population_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2500
+        },
+        "use_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2500
+        },
+        "eligibility_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2500
+        },
+        "total_capacity_native": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        },
+        "total_obligation_native": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000000.0
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "sxu-funding-ledger/1",
+  "fictional": true,
+  "export_id": "fictional-export-001",
+  "book_id": "fictional-funding-001",
+  "currency": "USD",
+  "amount_unit": "USD",
+  "unit_scale": 1,
+  "as_of": "2026-11-27T09:00:00Z",
+  "effective_at": "2026-11-27T08:00:00Z",
+  "captured_at": "2026-11-27T08:30:00Z",
+  "expires_at": "2026-11-28T00:00:00Z",
+  "sources": [
+    {
+      "id": "CASH",
+      "capacity_native": 60000,
+      "cost_bps": 10,
+      "legal_entity": "Fictional-A"
+    },
+    {
+      "id": "LINE",
+      "capacity_native": 100000,
+      "cost_bps": 90,
+      "legal_entity": "Fictional-A"
+    }
+  ],
+  "uses": [
+    {
+      "id": "PAYROLL",
+      "obligation_native": 60000,
+      "legal_entity": "Fictional-A",
+      "policy": "hard",
+      "priority_tier": 1,
+      "shortfall_penalty_bps": 1000
+    },
+    {
+      "id": "SETTLEMENT",
+      "obligation_native": 80000,
+      "legal_entity": "Fictional-A",
+      "policy": "hard",
+      "priority_tier": 1,
+      "shortfall_penalty_bps": 1000
+    }
+  ],
+  "eligibility": [
+    {
+      "source_id": "CASH",
+      "use_id": "PAYROLL",
+      "status": "allowed"
+    },
+    {
+      "source_id": "CASH",
+      "use_id": "SETTLEMENT",
+      "status": "denied"
+    },
+    {
+      "source_id": "LINE",
+      "use_id": "PAYROLL",
+      "status": "denied"
+    },
+    {
+      "source_id": "LINE",
+      "use_id": "SETTLEMENT",
+      "status": "allowed"
+    }
+  ],
+  "reconciliation": {
+    "control_id": "fictional-control-001",
+    "comparison_ref": "fictional-comparison-001",
+    "checked_at": "2026-11-27T08:45:00Z",
+    "status": "RECONCILED",
+    "population_hash": "cb4d58e254d92a867ce94dd9e18aa5109cb714641f5a020f98ae71178b84c4ea",
+    "source_count": 2,
+    "use_count": 2,
+    "eligibility_count": 4,
+    "total_capacity_native": 160000,
+    "total_obligation_native": 140000
+  }
+}
