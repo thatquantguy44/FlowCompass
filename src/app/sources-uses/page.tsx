@@ -27,6 +27,7 @@ import {
 import { OptionalToolsBoundary } from "./OptionalToolsBoundary";
 import { WorkspaceDemoGallery } from "./WorkspaceDemoGallery";
 import { WorkspaceDataPreflight } from "./WorkspaceDataPreflight";
+import { WorkspacePlatformShowcase } from "./WorkspacePlatformShowcase";
 import { WorkspaceCaseReplay } from "./WorkspaceCaseReplay";
 import { WorkspaceTemplates } from "./WorkspaceTemplates";
 import { WorkspacePointInTime } from "./WorkspacePointInTime";
@@ -87,6 +88,7 @@ export default function SourcesUses() {
   const [templatesOpen, setTemplatesOpen] = useState(false);
   const [demosOpen, setDemosOpen] = useState(false);
   const [preflightOpen, setPreflightOpen] = useState(false);
+  const [showcaseOpen, setShowcaseOpen] = useState(false);
   const [replayOpen, setReplayOpen] = useState(false);
   const [checkedContexts, setCheckedContexts] = useState<Record<string, { updatedAt: string; text: string; containsSim: boolean; lineage: DataPreflightLineage | null; sourceMapPacketText: string | null }>>({});
   const [simEvidenceBookIds, setSimEvidenceBookIds] = useState<string[] | null>(readSimEvidenceBookIds);
@@ -417,6 +419,7 @@ export default function SourcesUses() {
             <button type="button" onClick={() => setTemplatesOpen(true)} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-amber">Workspace templates</button>
             <button onClick={() => importRef.current?.click()} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-text-dim"><Upload size={14} /> Import</button>
             <button type="button" onClick={() => setPreflightOpen(true)} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-amber">Preflight source file</button>
+            <button type="button" onClick={() => setShowcaseOpen(true)} disabled={!simOn} className="term-btn disabled:opacity-40">Platform showcase</button>
             <button type="button" onClick={() => setReplayOpen(true)} className="flex items-center gap-1.5 rounded-md border border-term-border bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-amber">Replay case bundle</button>
             <button onClick={loadWorkspaceExample} disabled={!simOn} title={!simOn ? "Turn SIM on to load the fictional sample" : "Load a separate fictional SIM funding book"} className="flex items-center gap-1.5 rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40"><Sparkles size={14} /> Load synthetic sample</button>
             <button type="button" onClick={() => setDemosOpen(true)} disabled={!simOn} title={!simOn ? "Turn SIM on to explore fictional demos" : "Explore opt-in fictional funding demos"} className="flex items-center gap-1.5 rounded-md border border-term-cyan/40 bg-term-panel-2 px-3 py-2 text-xs text-term-text transition hover:border-term-cyan disabled:cursor-not-allowed disabled:opacity-40"><Layers3 size={14} /> Explore fictional demos</button>
@@ -527,6 +530,7 @@ export default function SourcesUses() {
       <WorkspaceTemplates open={templatesOpen} onClose={() => setTemplatesOpen(false)} onStart={startTemplate} />
       <WorkspaceDemoGallery open={demosOpen} onClose={() => setDemosOpen(false)} onLoad={loadDemoConfiguration} allowSim={simOn} />
       <WorkspaceDataPreflight open={preflightOpen} onClose={() => setPreflightOpen(false)} onLoad={loadPreflightPayload} allowSim={simOn} />
+      <WorkspacePlatformShowcase open={showcaseOpen} onClose={() => setShowcaseOpen(false)} allowSim={simOn} onReplay={payload => { loadCheckedBook(payload, "replay"); setShowcaseOpen(false); }} />
       <WorkspaceCaseReplay open={replayOpen} onClose={() => setReplayOpen(false)} onLoad={loadReplayPayload} allowSim={simOn} />
     </div>
   );

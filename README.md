@@ -97,6 +97,12 @@ explicitly denied even when another entity has spare cash. All amounts in the
 gallery are fictional USD millions. Neither case proves collateral rights,
 facility commitments or legal transfer approval.
 
+The **Platform showcase** entry connects a reproducible funding-ledger packet to
+verified allocation, payment triage, source outage, cost of resilience, intraday
+timing, explanation and historical replay. It includes visible adapter rejection
+examples and downloadable evidence. See the [short walkthrough](docs/showcase/README.md).
+The adapter checks fictional internal consistency; source origin stays unauthenticated.
+
 The [intraday settlement demonstration](docs/intraday/README.md) separates
 verified amount coverage from declared deadline coverage, with timely, late,
 and hard-gap cases. Per-use reports split timely, late, blocked and unallocated

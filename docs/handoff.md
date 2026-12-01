@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** PR #20 merged the PR #19 history-validation migration into main at `3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b`; the historical recovery blocker is resolved. Branch `feat/intraday-optimization-framework` adds an unmerged funding-only demonstration and optimization-framework candidate based on that revision. No QuantMeridian promotion or production decision is made.
-- **Work performed:** Added the opt-in Intraday-settlement-timing pack with three pinned service outcomes, hash-bound complete/missing/mismatched schedules, per-use timely/late/blocked/unallocated coverage and deadline gaps, and desktop/mobile browser coverage. Batched HiGHS sparse inequality conversion with analytical row/marginal regression checks; added deterministic funding benchmarks and scale/permutation checks. Added requirements, acceptance mapping, walkthrough and measured benchmark documentation under `docs/intraday/`. Corrected current handoff priority after PR #20 without changing historical entries.
-- **Stopping point:** Local implementation and validation are complete and prepared for branch publication and review. Timing remains a separate assessment of an exact freshly verified allocation; it does not add time-bucket optimization or settlement authority. HiGHS through SciPy remains the funding LP engine. No source integration, collateral or inventory expansion, or QuantMeridian promotion is included.
-- **Highest priority:** Review intraday demonstration and optimization-framework candidate
-- **Next pickup:** Review the branch's pinned outcomes, deadline accounting, sparse adapter equivalence and benchmark evidence. Then resume the Legal-entity-ring-fence analytics suite. Any QuantMeridian promotion requires its own exact source pin, dependency closure, terminal checks and rollback review.
-- **Verification:** Typecheck passed; TypeScript suite passed 475 tests with 11 database-dependent tests skipped; Python suite passed 263 tests (one upstream deprecation warning), and the final targeted adapter/benchmark rerun passed 8 tests. Fixture parity, production build, 28 handoff tests, and 38 real-service Chromium gallery/data-slices/intraday checks passed, including the new phone-width report. Documentation links/anchors and diff checks passed. Deterministic 8/32/50-source-and-use benchmarks passed cost/coverage oracles; measured results are in `docs/intraday/BENCHMARK.md`. Prior reachable-history validation passed 76 commits with one migration; staged validation is run before commit. QuantMeridian dual-runtime integration, remote CI, production sources and physical-device UAT are unverified.
+- **Project status:** Branch `feat/intraday-optimization-framework` is published with intraday/framework commit `c35c01b424d00c6b7354ab11c4ddfbdd58a917ab`. This follow-up adds the user-requested funding-data integration example and platform showcase on that same branch. Main's PR #20 recovery remains merged; no QuantMeridian promotion or production decision is made.
+- **Work performed:** Added a strict fictional funding-ledger schema, stable native-unit example, explicit eligibility matrix, dated evidence, reconciliation control with digest/count/decimal-total checks, deterministic adapter receipts, visible rejection examples and a pinned native-unit service vector. Added Platform showcase in the workspace: fresh verified adapter allocation, payment-day triage, source outage, cost of resilience, intraday timing, controlled capacity explanation and checked historical replay with a fresh solve. Added recommended native-unit flows, original packet/evidence export, replay-bundle export/input loading, unit separation, failure clearing, SIM gating and mobile/keyboard checks. Added the short walkthrough and requirement/test mapping under `docs/showcase/`.
+- **Stopping point:** Implementation and local validation are complete and prepared for commit/publication on the existing branch. The adapter demonstrates fictional internal consistency and never authenticates origin. A READY adapter is separate from a verified allocation. Gallery amounts remain USD millions and adapter amounts individual USD; no conversion or cross-book aggregation is performed. HiGHS and the existing solve contracts remain unchanged by this follow-up.
+- **Highest priority:** Review funding adapter and connected platform showcase
+- **Next pickup:** Review the strict input/reconciliation boundary, pinned native-unit result, rejection cases, seven-step showcase and historical-versus-fresh replay behavior. Then review the combined intraday/framework branch for a separately scoped QuantMeridian promotion or resume the Legal-entity-ring-fence analytics suite.
+- **Verification:** Typecheck, 494 TypeScript tests (11 database-dependent tests skipped), 264 Python tests (one upstream deprecation warning), fixture parity, production build, 28 handoff tests, and 12 real-service Chromium showcase/intraday/replay checks passed. The final browser run checks original-packet export, the native-unit recommendation table, a downloaded historical bundle, fresh workspace solve after replay loading, rejection-without-solver, failed rerun clearing, SIM-off gating, mobile width and keyboard focus. Documentation links/anchors passed for 127 Markdown files; diff checks passed. Existing build chunk warnings remain. Staged checkpoint validation is run before commit; remote CI, live-source authentication, production UAT and QuantMeridian integration remain unverified.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review intraday demonstration and optimization-framework candidate** — Inspect the three service outcomes, complete/missing/mismatched timing, per-use attribution, sparse ranged-row and marginal behavior, benchmark receipts and local validation before promotion.
+1. **Review funding adapter and connected platform showcase** — Check the strict funding-only adapter contract, explicit native units and clocks, reconciliation and eligibility rejection, pinned real-service result, seven-step showcase, exported evidence and fresh-solve replay. Review the existing intraday/framework changes as part of the combined candidate.
 2. **Build Legal-entity-ring-fence demo pack and analytics suite** — Exercise explicitly denied cross-entity lanes; analyze compatibility, denied transfers, and entity-level uncovered uses without implying transfer permission.
 3. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
 4. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
@@ -29,6 +29,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 8. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-01T11:29:33Z — Add funding integration example and platform showcase
+
+- **Project status:** Branch `feat/intraday-optimization-framework` is published with intraday/framework commit `c35c01b424d00c6b7354ab11c4ddfbdd58a917ab`. This follow-up adds the user-requested funding-data integration example and platform showcase on that same branch. Main's PR #20 recovery remains merged; no QuantMeridian promotion or production decision is made.
+- **Work performed:** Added a strict fictional funding-ledger schema, stable native-unit example, explicit eligibility matrix, dated evidence, reconciliation control with digest/count/decimal-total checks, deterministic adapter receipts, visible rejection examples and a pinned native-unit service vector. Added Platform showcase in the workspace: fresh verified adapter allocation, payment-day triage, source outage, cost of resilience, intraday timing, controlled capacity explanation and checked historical replay with a fresh solve. Added recommended native-unit flows, original packet/evidence export, replay-bundle export/input loading, unit separation, failure clearing, SIM gating and mobile/keyboard checks. Added the short walkthrough and requirement/test mapping under `docs/showcase/`.
+- **Stopping point:** Implementation and local validation are complete and prepared for commit/publication on the existing branch. The adapter demonstrates fictional internal consistency and never authenticates origin. A READY adapter is separate from a verified allocation. Gallery amounts remain USD millions and adapter amounts individual USD; no conversion or cross-book aggregation is performed. HiGHS and the existing solve contracts remain unchanged by this follow-up.
+- **Highest priority:** Review funding adapter and connected platform showcase
+- **Next pickup:** Review the strict input/reconciliation boundary, pinned native-unit result, rejection cases, seven-step showcase and historical-versus-fresh replay behavior. Then review the combined intraday/framework branch for a separately scoped QuantMeridian promotion or resume the Legal-entity-ring-fence analytics suite.
+- **Verification:** Typecheck, 494 TypeScript tests (11 database-dependent tests skipped), 264 Python tests (one upstream deprecation warning), fixture parity, production build, 28 handoff tests, and 12 real-service Chromium showcase/intraday/replay checks passed. The final browser run checks original-packet export, the native-unit recommendation table, a downloaded historical bundle, fresh workspace solve after replay loading, rejection-without-solver, failed rerun clearing, SIM-off gating, mobile width and keyboard focus. Documentation links/anchors passed for 127 Markdown files; diff checks passed. Existing build chunk warnings remain. Staged checkpoint validation is run before commit; remote CI, live-source authentication, production UAT and QuantMeridian integration remain unverified.
 
 ### 2026-12-01T11:12:39Z — Add intraday demonstration and optimization framework
 
@@ -470,8 +479,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b",
+  "prior_head": "c35c01b424d00c6b7354ab11c4ddfbdd58a917ab",
   "recent_commits": [
+    {
+      "sha": "c35c01b424d00c6b7354ab11c4ddfbdd58a917ab",
+      "subject": "feat(sxu): add intraday demo and strengthen optimization framework"
+    },
     {
       "sha": "3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b",
       "subject": "Merge pull request #20 from thatquantguy44/fix/handoff-history-pr19-migration"
@@ -487,37 +500,25 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "6c74ea4c6608fe36fed908022ecd22aafed36e70",
       "subject": "feat(sxu): add cost resilience demo"
-    },
-    {
-      "sha": "433b51ee8e8262b3e0bfa224485592f3108bae81",
-      "subject": "merge: transport merged main for cost resilience"
     }
   ],
   "changed_paths": [
     "README.md",
-    "contracts/sources_uses/fixtures/intraday-demo-vectors.json",
-    "docs/SXU_DEMO_PACKS.md",
-    "docs/intraday/BENCHMARK.md",
-    "docs/intraday/README.md",
-    "docs/intraday/tasks.md",
-    "package.json",
-    "scripts/benchmark-sxu.mjs",
-    "scripts/benchmark-sxu.py",
-    "services/optimization_core/src/optimization_core/solver.py",
-    "services/sources_uses_api/tests/test_funding_benchmark.py",
-    "services/sources_uses_api/tests/test_solver_backend.py",
-    "src/app/sources-uses/WorkspaceIntraday.tsx",
-    "src/lib/sourcesUsesDemoEvidence.ts",
-    "src/lib/sourcesUsesDemoExpectations.json",
-    "src/lib/sourcesUsesDemoPacks.test.ts",
-    "src/lib/sourcesUsesDemoPacks.ts",
-    "src/lib/sourcesUsesIntraday.test.ts",
-    "src/lib/sourcesUsesIntraday.ts",
-    "src/lib/sourcesUsesIntradayDemo.test.ts",
-    "tests/e2e/sxu-demo-gallery.spec.ts",
-    "tests/e2e/sxu-intraday-demo.spec.ts"
+    "contracts/funding_adapter/fixtures/funding-adapter-solve.json",
+    "contracts/funding_adapter/fixtures/funding-ledger-valid.json",
+    "contracts/funding_adapter/funding-ledger-v1.schema.json",
+    "docs/showcase/README.md",
+    "docs/showcase/tasks.md",
+    "services/sources_uses_api/tests/test_funding_adapter_vectors.py",
+    "src/app/sources-uses/WorkspacePlatformShowcase.tsx",
+    "src/app/sources-uses/page.tsx",
+    "src/lib/sourcesUsesFundingAdapter.test.ts",
+    "src/lib/sourcesUsesFundingAdapter.ts",
+    "src/lib/sourcesUsesFundingAdapterExample.ts",
+    "src/lib/sourcesUsesPlatformShowcase.ts",
+    "tests/e2e/sxu-platform-showcase.spec.ts"
   ],
-  "project_digest": "sha256:40635891220bf24f0687e311a076bab406bc00152626c76185ebb43d0624b326",
-  "reviewed_digest": "cbcfa01dac777ed455ade6879d2e4bd4e532958f720ae1e6ddc28cfb47b4cc97"
+  "project_digest": "sha256:d18a389b92e399d0f2eeca9393475489b6fca0eebd879484d00783a898a27db9",
+  "reviewed_digest": "d7f4e7b8b292a04cd8b04be3db388ef8e93b99f8693cc87ba0438590f8bad5e0"
 }
 <!-- handoff:generated:end -->
