@@ -9,6 +9,30 @@ import { extractGenerated, replaceGenerated, reviewedDigest, validateHandoff } f
 const ZERO = /^0+$/;
 const CONTEXT_VERSION = "handoff-git/1";
 
+// Published history is immutable. Each entry below is an audited, exact-object
+// migration for a legacy commit that cannot be repaired by a later checkpoint.
+// See docs/HANDOFF_HISTORY_MIGRATION_PR19.md before adding or changing one.
+export const LEGACY_HANDOFF_MIGRATIONS = Object.freeze([
+  Object.freeze({
+    sha: "636701e5f92f890816c563e001fb02461a056e95",
+    parents: Object.freeze([
+      "97b4b6cd670b637edc9d6051ffa219a0b3c9d16d",
+      "6c74ea4c6608fe36fed908022ecd22aafed36e70",
+    ]),
+    masterPath: "docs/handoff.md",
+    handoffBlob: "7d500ad0c121b4dd15443dc5093de9986a43f260",
+    handoffSha256: "31bba4849065de8a1e812bd81e99812be525f922bcb1630e4a16461be1cadd44",
+  }),
+]);
+
+export function matchesLegacyHandoffMigration({ sha, parents, masterPath, handoffBlob, handoffSha256 }) {
+  return LEGACY_HANDOFF_MIGRATIONS.some(migration => migration.sha === sha &&
+    migration.masterPath === masterPath &&
+    migration.handoffBlob === handoffBlob &&
+    migration.handoffSha256 === handoffSha256 &&
+    migration.parents.length === parents.length && migration.parents.every((parent, index) => parent === parents[index]));
+}
+
 function git(root, args, { input, missingOK = false, binary = false } = {}) {
   try {
     return execFileSync("git", args, {
@@ -35,6 +59,14 @@ function hasShallowHistory(root) { return one(root, "rev-parse", "--is-shallow-r
 function objectText(root, spec) { return git(root, ["show", spec], { missingOK: true }); }
 function stagedText(root, masterPath) { return objectText(root, `:${masterPath}`); }
 function commitText(root, sha, masterPath) { return objectText(root, `${sha}:${masterPath}`); }
+function commitBlob(root, sha, masterPath) { return one(root, "rev-parse", `${sha}:${masterPath}`); }
+function legacyHandoffMigration(root, masterPath, sha, parents, handoffText) {
+  return matchesLegacyHandoffMigration({
+    sha, parents, masterPath,
+    handoffBlob: commitBlob(root, sha, masterPath),
+    handoffSha256: createHash("sha256").update(handoffText, "utf8").digest("hex"),
+  });
+}
 function recentCommits(root, base) {
   if (!base) return [];
   const raw = one(root, "log", "-5", "--format=%H%x00%s%x00", base);
@@ -114,7 +146,7 @@ function matchingCompleteSnapshot(root, masterPath, currentText, target, cache, 
         projectDigestCommit(root, candidate, masterPath) !== wanted) continue;
     try {
       const result = validateCommit(root, masterPath, candidate, cache, visiting);
-      if (result.policy && (result.checkpoint || result.transport)) return candidate;
+      if (result.policy && (result.checkpoint || result.transport || result.migration)) return candidate;
     } catch { /* an invalid candidate is not proof of a complete snapshot */ }
   }
   return null;
@@ -191,7 +223,7 @@ function validateCommit(root, masterPath, sha, cache, visiting) {
   const first = parents[0] ?? null;
   const current = commitText(root, sha, masterPath);
   const previous = first ? commitText(root, first, masterPath) : null;
-  const outcome = { sha, policy: current !== null, checkpoint: false, transport: false };
+  const outcome = { sha, policy: current !== null, checkpoint: false, transport: false, migration: false };
   if (current === null) {
     if (parents.some(parent => commitText(root, parent, masterPath) !== null)) {
       throw new Error(`${sha} removed ${masterPath}. Restore the canonical handoff and create a new checkpoint.`);
@@ -200,7 +232,13 @@ function validateCommit(root, masterPath, sha, cache, visiting) {
     const project = projectDigestCommit(root, sha, masterPath);
     const parentProject = first ? projectDigestCommit(root, first, masterPath) : null;
     const changed = current !== previous || project !== parentProject;
-    if (changed) {
+    if (changed && legacyHandoffMigration(root, masterPath, sha, parents, current)) {
+      // The immutable object fingerprint is the approval boundary. Validate the
+      // document structure, while preserving the historical defect as an
+      // auditable migration instead of rewriting published history.
+      validateHandoff(current);
+      outcome.migration = true;
+    } else if (changed) {
       // A merge commit that reproduces a parent's complete snapshot transports
       // that parent's checkpoint without requiring a fabricated new entry.
       for (const parent of parents) {
@@ -240,6 +278,7 @@ export function checkGitHistory(root, masterPath = "docs/handoff.md", refs = ["H
   return { mode: "git", commits: commits.length,
     checkpoints: [...cache.values()].filter(x => x.checkpoint).length,
     transports: [...cache.values()].filter(x => x.transport).length,
+    migrations: [...cache.values()].filter(x => x.migration).length,
     message: "Full reachable history passed checkpoint validation." };
 }
 

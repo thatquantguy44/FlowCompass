@@ -7,18 +7,18 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17), and [PR #18](https://github.com/thatquantguy44/FlowCompass/pull/18) are merged; PR #18 landed at `97b4b6cd670b637edc9d6051ffa219a0b3c9d16d`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `feat/cost-resilience-pack` branch adds an unmerged Cost-of-resilience candidate. No live trust, legal, operational, connector, or production decision is accepted.
-- **Work performed:** Reviewed the exact main-targeted Counterparty-outage candidate with no blocking defect found; it is now merged. Added a runnable, fictional, single-currency Cost-of-resilience pack with lower-cost, more-resilient, and hard-gap books; pinned local-service outcomes; complete, missing, and mismatched hash-bound context; gallery loading; an explicit one-day zero-retained short-term-line-loss resilience preset; and focused unit, browser, and documentation coverage. The rebase preserves the original remote draft checkpoint verbatim. No optimizer, versioned solve contract, live source, counterparty assertion, payment instruction, facility right, collateral or inventory workflow, settlement action, or production behavior changed.
-- **Stopping point:** The Cost-of-resilience pack is a fictional candidate demonstration, not a quote, commitment, source-availability, savings, funding, payment, legal, or operational assertion. It compares declared capacity and modeled source cost, not real terms or a funding action. Its fixed evidence and source maturities are supplied SIM claims. Collateral and inventory domains remain excluded.
-- **Highest priority:** Review Cost-of-resilience demo-pack candidate
-- **Next pickup:** Review the Cost-of-resilience candidate against its pinned outcomes, failure withholding, complete/missing/mismatched evidence, short-term-line-loss preset, and fictional-evidence limits. Then build the Intraday-settlement-timing pack, keeping inputs fictional, single-currency, funding-only, and fail closed on missing required evidence.
-- **Verification:** Typecheck and 14 focused unit tests passed; a Vite production build passed with existing dynamic-import/chunk-size warnings; documentation links and anchors passed for 120 Markdown files; and the combined 34-test local Chromium gallery/data-slices run passed. Staged handoff, diff, and reachable-history checks are rerun before publication. Remote CI, live providers, physical-device/accessibility coverage, and production use remain unverified.
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17), [PR #18](https://github.com/thatquantguy44/FlowCompass/pull/18), and [PR #19](https://github.com/thatquantguy44/FlowCompass/pull/19) are merged; PR #19 landed at `636701e5f92f890816c563e001fb02461a056e95`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `fix/handoff-history-pr19-migration` branch adds an unmerged handoff-history recovery candidate. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Added a narrowly scoped legacy-handoff migration for immutable PR #19 merge `636701e5f92f890816c563e001fb02461a056e95`. It accepts only the exact commit, ordered parents, handoff path, Git blob, and SHA-256 recorded in the audit document; every other historical and future checkpoint remains append-only. Added predicate coverage and a full-history validation result with one migration. No product, solver, source, provider, payment, legal, operational, or production behavior changed.
+- **Stopping point:** This is a recovery-policy candidate, not a history rewrite or a general exception. It cannot accept a different commit, parent order, handoff blob, path, or digest. The one-time recovery-branch upload requires the explicitly authorized `--no-verify` because the pre-existing hook failure blocks publication; CI must validate the migration-aware full history before merge.
+- **Highest priority:** Review PR #19 legacy-handoff migration candidate
+- **Next pickup:** Review the exact allowlist fingerprint, audit record, predicate regression test, and full-history result. If accepted, merge the recovery candidate, then resume normal hook-enforced publication of the Intraday-settlement-timing candidate.
+- **Verification:** `npm run test:handoff` passed 28 tests; `npm run handoff:history` passed for 74 commits with 47 checkpoints, 17 transports, and exactly one migration. Staged handoff, diff, and documentation checks are rerun before commit. Remote CI and production use remain unverified.
 
 ## Next up
 
-All nine entries below are **high-priority work**. Every runnable pack must use fictional, versioned inputs; state its scope and declared assumptions; pin expected local-service outcomes; expose its analytics results and fail-closed cases; and retain the existing funding-only boundary. A guide cannot be called implemented merely because its empty template exists.
+The recovery item below is **high priority** because it restores the repository's normal validation path. Every runnable pack that follows must use fictional, versioned inputs; state its scope and declared assumptions; pin expected local-service outcomes; expose its analytics results and fail-closed cases; and retain the existing funding-only boundary.
 
-1. **Review Cost-of-resilience demo-pack candidate** — Check the versioned fictional books, pinned service outcomes, hard-gap withholding, complete/missing/mismatched evidence, short-term-line-loss preset, and modeled-cost limits before review or promotion.
+1. **Review PR #19 legacy-handoff migration candidate** — Check that the migration accepts only commit `636701e5f92f890816c563e001fb02461a056e95`, its ordered parents, and the recorded handoff blob and SHA-256; confirm the audit record, predicate regression test, and full-history result before promotion.
 2. **Build Intraday-settlement-timing demo pack and analytics suite** — Use explicit fictional source arrival and use deadline evidence; analyze timely coverage, late funding, and deadline misses.
 3. **Build Legal-entity-ring-fence demo pack and analytics suite** — Exercise explicitly denied cross-entity lanes; analyze compatibility, denied transfers, and entity-level uncovered uses without implying transfer permission.
 4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
@@ -29,6 +29,15 @@ All nine entries below are **high-priority work**. Every runnable pack must use 
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-11-30T22:06:46Z — Add audited PR #19 handoff-history migration
+
+- **Project status:** [PR #11](https://github.com/thatquantguy44/FlowCompass/pull/11), [PR #12](https://github.com/thatquantguy44/FlowCompass/pull/12), [PR #13](https://github.com/thatquantguy44/FlowCompass/pull/13), [PR #14](https://github.com/thatquantguy44/FlowCompass/pull/14), [PR #15](https://github.com/thatquantguy44/FlowCompass/pull/15), [PR #17](https://github.com/thatquantguy44/FlowCompass/pull/17), [PR #18](https://github.com/thatquantguy44/FlowCompass/pull/18), and [PR #19](https://github.com/thatquantguy44/FlowCompass/pull/19) are merged; PR #19 landed at `636701e5f92f890816c563e001fb02461a056e95`. GitHub closed stacked [PR #16](https://github.com/thatquantguy44/FlowCompass/pull/16) as a historical review. The current `fix/handoff-history-pr19-migration` branch adds an unmerged handoff-history recovery candidate. No live trust, legal, operational, connector, or production decision is accepted.
+- **Work performed:** Added a narrowly scoped legacy-handoff migration for immutable PR #19 merge `636701e5f92f890816c563e001fb02461a056e95`. It accepts only the exact commit, ordered parents, handoff path, Git blob, and SHA-256 recorded in the audit document; every other historical and future checkpoint remains append-only. Added predicate coverage and a full-history validation result with one migration. No product, solver, source, provider, payment, legal, operational, or production behavior changed.
+- **Stopping point:** This is a recovery-policy candidate, not a history rewrite or a general exception. It cannot accept a different commit, parent order, handoff blob, path, or digest. The one-time recovery-branch upload requires the explicitly authorized `--no-verify` because the pre-existing hook failure blocks publication; CI must validate the migration-aware full history before merge.
+- **Highest priority:** Review PR #19 legacy-handoff migration candidate
+- **Next pickup:** Review the exact allowlist fingerprint, audit record, predicate regression test, and full-history result. If accepted, merge the recovery candidate, then resume normal hook-enforced publication of the Intraday-settlement-timing candidate.
+- **Verification:** `npm run test:handoff` passed 28 tests; `npm run handoff:history` passed for 74 commits with 47 checkpoints, 17 transports, and exactly one migration. Staged handoff, diff, and documentation checks are rerun before commit. Remote CI and production use remain unverified.
 
 ### 2026-11-30T12:29:02Z — Preserve rebased Cost-of-resilience handoff history
 
@@ -452,8 +461,16 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "433b51ee8e8262b3e0bfa224485592f3108bae81",
+  "prior_head": "636701e5f92f890816c563e001fb02461a056e95",
   "recent_commits": [
+    {
+      "sha": "636701e5f92f890816c563e001fb02461a056e95",
+      "subject": "Merge pull request #19 from thatquantguy44/feat/cost-resilience-pack"
+    },
+    {
+      "sha": "6c74ea4c6608fe36fed908022ecd22aafed36e70",
+      "subject": "feat(sxu): add cost resilience demo"
+    },
     {
       "sha": "433b51ee8e8262b3e0bfa224485592f3108bae81",
       "subject": "merge: transport merged main for cost resilience"
@@ -465,31 +482,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "97b4b6cd670b637edc9d6051ffa219a0b3c9d16d",
       "subject": "Merge pull request #18 from thatquantguy44/feat/counterparty-outage-pack"
-    },
-    {
-      "sha": "ced658d949ea6b5d1cba3f28abe4fd1ccfb8e87a",
-      "subject": "feat(sxu): add counterparty outage demo"
-    },
-    {
-      "sha": "8b0f732a4059e0216f5e90391d654e6854010bf4",
-      "subject": "Merge pull request #17 from thatquantguy44/fix/reopen-first-three-packs-merge"
     }
   ],
   "changed_paths": [
-    "README.md",
-    "docs/SXU_DEMO_PACKS.md",
-    "scripts/sxu-port-manifest.json",
-    "src/app/sources-uses/WorkspaceAnalysis.tsx",
-    "src/app/sources-uses/WorkspaceResilience.tsx",
-    "src/lib/sourcesUsesCounterpartyOutageDemo.test.ts",
-    "src/lib/sourcesUsesCounterpartyOutageDemo.ts",
-    "src/lib/sourcesUsesDemoExpectations.json",
-    "src/lib/sourcesUsesDemoPacks.test.ts",
-    "src/lib/sourcesUsesDemoPacks.ts",
-    "tests/e2e/sxu-data-slices.spec.ts",
-    "tests/e2e/sxu-demo-gallery.spec.ts"
+    "docs/HANDOFF_HISTORY_MIGRATION_PR19.md",
+    "scripts/handoff/git.mjs",
+    "tests/handoff-git.test.mjs"
   ],
-  "project_digest": "sha256:1a6c1785364880d6f574d9300ef8ba52c55454849d8ebbd7f50009f8f5847a71",
-  "reviewed_digest": "b1e2d72cdd60b3fd6b9994d580c6da3b5a58b9d5f7362dd1eb04f0d26a7364b1"
+  "project_digest": "sha256:d53d65290443e554749c6bc1f9e48e2e7269515bd316caa9a2e2e42d15fc6ba3",
+  "reviewed_digest": "a248aa76342af779fce99e912256bc20c9ea26d79a61d59f4456251510419100"
 }
 <!-- handoff:generated:end -->
