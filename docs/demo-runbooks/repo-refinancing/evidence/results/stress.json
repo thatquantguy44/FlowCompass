@@ -1,0 +1,3252 @@
+{
+  "variant": "stress",
+  "solve": {
+    "api_schema_version": "1.0.0",
+    "model_version": "sxu-continuous-lp/1",
+    "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+    "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+    "currency": "USD",
+    "source_mode": "SIM",
+    "status": "optimal",
+    "verified": true,
+    "flows": [
+      {
+        "source_id": "CASH",
+        "use_id": "INVENTORY",
+        "nominal": 20,
+        "coverage": 20
+      },
+      {
+        "source_id": "FACILITY",
+        "use_id": "INVENTORY",
+        "nominal": 30,
+        "coverage": 30
+      },
+      {
+        "source_id": "FACILITY",
+        "use_id": "MARGIN",
+        "nominal": 30,
+        "coverage": 30
+      },
+      {
+        "source_id": "REPO",
+        "use_id": "INVENTORY",
+        "nominal": 30,
+        "coverage": 30
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "CASH",
+        "used": 20,
+        "idle": 0,
+        "capacity": 20,
+        "shadow_price": -0.0085
+      },
+      {
+        "source_id": "FACILITY",
+        "used": 60,
+        "idle": 0,
+        "capacity": 60,
+        "shadow_price": 0
+      },
+      {
+        "source_id": "REPO",
+        "used": 30,
+        "idle": 0,
+        "capacity": 30,
+        "shadow_price": -0.006
+      }
+    ],
+    "uses": [
+      {
+        "use_id": "INVENTORY",
+        "coverage": 80,
+        "shortfall": 0,
+        "demand": 80,
+        "marginal_cost": 0.01
+      },
+      {
+        "use_id": "MARGIN",
+        "coverage": 30,
+        "shortfall": 0,
+        "demand": 30,
+        "marginal_cost": 0.01
+      }
+    ],
+    "totals": {
+      "nominal": 110,
+      "coverage": 110,
+      "demand": 110,
+      "shortfall": 0,
+      "funding_cost_annual": 0.7499999999999999,
+      "shortfall_penalty_annual": 0,
+      "objective_annual": 0.7499999999999999,
+      "internalization_rate": 0.18181818181818182,
+      "unclassified_coverage": 0
+    },
+    "stages": [],
+    "diagnostic": null,
+    "verification": {
+      "business_passed": true,
+      "lp_primal_passed": true,
+      "lp_dual_passed": true
+    },
+    "solver": {
+      "backend": "scipy-highs",
+      "formulation": "LP",
+      "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+      "runtime_seconds": 0.0019084170053247362,
+      "version": "1.18.1"
+    }
+  },
+  "browser_verifier": "pass",
+  "resilience": {
+    "complete": {
+      "base": {
+        "solve": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "nominal": 20,
+              "coverage": 20
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "CASH",
+              "used": 20,
+              "idle": 0,
+              "capacity": 20,
+              "shadow_price": -0.0085
+            },
+            {
+              "source_id": "FACILITY",
+              "used": 60,
+              "idle": 0,
+              "capacity": 60,
+              "shadow_price": 0
+            },
+            {
+              "source_id": "REPO",
+              "used": 30,
+              "idle": 0,
+              "capacity": 30,
+              "shadow_price": -0.006
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "INVENTORY",
+              "coverage": 80,
+              "shortfall": 0,
+              "demand": 80,
+              "marginal_cost": 0.01
+            },
+            {
+              "use_id": "MARGIN",
+              "coverage": 30,
+              "shortfall": 0,
+              "demand": 30,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 110,
+            "coverage": 110,
+            "demand": 110,
+            "shortfall": 0,
+            "funding_cost_annual": 0.7499999999999999,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.7499999999999999,
+            "internalization_rate": 0.18181818181818182,
+            "unclassified_coverage": 0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.001974458005861379,
+            "version": "1.18.1"
+          }
+        },
+        "analysis": {
+          "analysis_hash": "76815db70904bbf02394b84d2c0a34213a9d49b9bea0c644b03fe896c58fcdf6",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "as_of": "2026-11-27T09:00:00.000Z",
+          "horizon_days": 1,
+          "origin_authenticated": false,
+          "contains_sim": true,
+          "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+          "evidence": [
+            {
+              "kind": "source_capacity",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            }
+          ],
+          "comparison": {
+            "status": "NO_BASELINE",
+            "reason": null,
+            "baseline_cost_annual": null,
+            "proposed_cost_annual": 0.7499999999999999,
+            "modeled_savings_horizon": null,
+            "movement_nominal": null,
+            "movement_cost": null,
+            "net_savings_horizon": null,
+            "movements": []
+          }
+        }
+      },
+      "resilience": {
+        "resilience_hash": "f7274f03739967bafe2c6a29005049c7e9e754edb7295ed346d2e81a0ee76615",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "cutoff_date": "2026-11-28",
+        "horizon_days": 1,
+        "day_basis": "CALENDAR_DATES_IN_ASOF_OFFSET",
+        "mode": "DETERMINISTIC_WHAT_IF",
+        "qualification": "INCOMPLETE",
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "totals": {
+          "source_count": 3,
+          "capacity": 110,
+          "proposed_draw": 110,
+          "current_draw": null,
+          "unknown_maturity_capacity": 0,
+          "unknown_counterparty_capacity": 0,
+          "past_due_capacity": 0
+        },
+        "sources": [
+          {
+            "source_id": "CASH",
+            "label": "Fictional cash reserve",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional internal desk",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 20
+          },
+          {
+            "source_id": "FACILITY",
+            "label": "Fictional committed facility",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional facility lender",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 60
+          },
+          {
+            "source_id": "REPO",
+            "label": "Fictional repo line",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional repo lender",
+            "maturity_date": "2026-11-28",
+            "days_to_maturity": 1,
+            "bucket": "NEXT_DAY",
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null,
+            "selected": true,
+            "expires_by_cutoff": true,
+            "capacity_after_scenario": 0
+          }
+        ],
+        "ladder": [
+          {
+            "bucket": "PAST_DUE",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "TODAY",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "NEXT_DAY",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_2_7",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_8_30",
+            "source_count": 2,
+            "capacity": 80,
+            "proposed_draw": 80,
+            "current_draw": null
+          },
+          {
+            "bucket": "AFTER_30_DAYS",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "UNKNOWN",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          }
+        ],
+        "counterparties": [
+          {
+            "counterparty": "Fictional facility lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional internal desk",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional repo lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          }
+        ],
+        "scenario": {
+          "mode": "NON_ROLL_WHAT_IF",
+          "source_ids": [
+            "REPO"
+          ],
+          "retained_fraction": 0,
+          "affected_sources": [
+            "REPO"
+          ],
+          "capacity_changes": [
+            {
+              "source_id": "REPO",
+              "original_capacity": 30,
+              "scenario_capacity": 0
+            }
+          ],
+          "result": {
+            "api_schema_version": "1.0.0",
+            "model_version": "sxu-continuous-lp/1",
+            "request_hash": "7fca70cccbf17e004c1560b62f477a331dcdefe0e2d7bbd497203e323b29828a",
+            "configuration_hash": "24013b302c1eda86d6759598b13e706c6d5c2c7ca89a89b38f84b65c858c4eb5",
+            "currency": "USD",
+            "source_mode": "SIM",
+            "status": "infeasible",
+            "verified": false,
+            "flows": [],
+            "sources": [],
+            "uses": [],
+            "totals": null,
+            "stages": [],
+            "diagnostic": {
+              "minimum_hard_gap": 30,
+              "uses": [
+                {
+                  "use_id": "INVENTORY",
+                  "gap": 0
+                },
+                {
+                  "use_id": "MARGIN",
+                  "gap": 30
+                }
+              ]
+            },
+            "verification": {
+              "business_passed": false,
+              "lp_primal_passed": false,
+              "lp_dual_passed": false
+            },
+            "solver": {
+              "backend": "scipy-highs",
+              "formulation": "LP",
+              "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+              "runtime_seconds": 0.0018486670014681295
+            }
+          },
+          "funding_cost_change_annual": null
+        },
+        "assumptions": [
+          "UNSELECTED_SOURCES_HELD_CONSTANT",
+          "RATES_HAIRCUTS_ELIGIBILITY_HELD_CONSTANT",
+          "NO_BUSINESS_CALENDAR_OR_INTRADAY_CUTOFF_MODEL",
+          "UNKNOWN_MATURITIES_AND_COUNTERPARTIES_NOT_INFERRED",
+          "CAPACITY_IS_NOT_CURRENT_BORROWING",
+          "NO_FUNDING_AVAILABILITY_FORECAST"
+        ]
+      }
+    },
+    "missing": {
+      "base": {
+        "solve": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "nominal": 20,
+              "coverage": 20
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "CASH",
+              "used": 20,
+              "idle": 0,
+              "capacity": 20,
+              "shadow_price": -0.0085
+            },
+            {
+              "source_id": "FACILITY",
+              "used": 60,
+              "idle": 0,
+              "capacity": 60,
+              "shadow_price": 0
+            },
+            {
+              "source_id": "REPO",
+              "used": 30,
+              "idle": 0,
+              "capacity": 30,
+              "shadow_price": -0.006
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "INVENTORY",
+              "coverage": 80,
+              "shortfall": 0,
+              "demand": 80,
+              "marginal_cost": 0.01
+            },
+            {
+              "use_id": "MARGIN",
+              "coverage": 30,
+              "shortfall": 0,
+              "demand": 30,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 110,
+            "coverage": 110,
+            "demand": 110,
+            "shortfall": 0,
+            "funding_cost_annual": 0.7499999999999999,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.7499999999999999,
+            "internalization_rate": 0.18181818181818182,
+            "unclassified_coverage": 0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.0019461670017335564,
+            "version": "1.18.1"
+          }
+        },
+        "analysis": {
+          "analysis_hash": "97b561865404fb7af176d43d5d41fdac0783bf4f88cd9c0c01ba8aceb663b4c5",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "as_of": "2026-11-27T09:00:00.000Z",
+          "horizon_days": 1,
+          "origin_authenticated": false,
+          "contains_sim": true,
+          "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+          "evidence": [
+            {
+              "kind": "source_capacity",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            }
+          ],
+          "comparison": {
+            "status": "NO_BASELINE",
+            "reason": null,
+            "baseline_cost_annual": null,
+            "proposed_cost_annual": 0.7499999999999999,
+            "modeled_savings_horizon": null,
+            "movement_nominal": null,
+            "movement_cost": null,
+            "net_savings_horizon": null,
+            "movements": []
+          }
+        }
+      },
+      "resilience": {
+        "resilience_hash": "1ab623066eb3c2e99a6427f545d1b3cd7bbb5e901040ac95a2113c232fd9dff2",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "cutoff_date": "2026-11-28",
+        "horizon_days": 1,
+        "day_basis": "CALENDAR_DATES_IN_ASOF_OFFSET",
+        "mode": "DETERMINISTIC_WHAT_IF",
+        "qualification": "INCOMPLETE",
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "totals": {
+          "source_count": 3,
+          "capacity": 110,
+          "proposed_draw": 110,
+          "current_draw": null,
+          "unknown_maturity_capacity": 30,
+          "unknown_counterparty_capacity": 0,
+          "past_due_capacity": 0
+        },
+        "sources": [
+          {
+            "source_id": "CASH",
+            "label": "Fictional cash reserve",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional internal desk",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 20
+          },
+          {
+            "source_id": "FACILITY",
+            "label": "Fictional committed facility",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional facility lender",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 60
+          },
+          {
+            "source_id": "REPO",
+            "label": "Fictional repo line",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional repo lender",
+            "maturity_date": null,
+            "days_to_maturity": null,
+            "bucket": "UNKNOWN",
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": null,
+            "capacity_after_scenario": 30
+          }
+        ],
+        "ladder": [
+          {
+            "bucket": "PAST_DUE",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "TODAY",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "NEXT_DAY",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_2_7",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_8_30",
+            "source_count": 2,
+            "capacity": 80,
+            "proposed_draw": 80,
+            "current_draw": null
+          },
+          {
+            "bucket": "AFTER_30_DAYS",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "UNKNOWN",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          }
+        ],
+        "counterparties": [
+          {
+            "counterparty": "Fictional facility lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional internal desk",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional repo lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          }
+        ],
+        "scenario": null,
+        "assumptions": [
+          "UNSELECTED_SOURCES_HELD_CONSTANT",
+          "RATES_HAIRCUTS_ELIGIBILITY_HELD_CONSTANT",
+          "NO_BUSINESS_CALENDAR_OR_INTRADAY_CUTOFF_MODEL",
+          "UNKNOWN_MATURITIES_AND_COUNTERPARTIES_NOT_INFERRED",
+          "CAPACITY_IS_NOT_CURRENT_BORROWING",
+          "NO_FUNDING_AVAILABILITY_FORECAST"
+        ]
+      }
+    },
+    "mismatched": {
+      "status": "rejected_before_request",
+      "message": "Evidence belongs to a different configuration.",
+      "result": null
+    },
+    "retention-50": {
+      "base": {
+        "solve": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "nominal": 20,
+              "coverage": 20
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "CASH",
+              "used": 20,
+              "idle": 0,
+              "capacity": 20,
+              "shadow_price": -0.0085
+            },
+            {
+              "source_id": "FACILITY",
+              "used": 60,
+              "idle": 0,
+              "capacity": 60,
+              "shadow_price": 0
+            },
+            {
+              "source_id": "REPO",
+              "used": 30,
+              "idle": 0,
+              "capacity": 30,
+              "shadow_price": -0.006
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "INVENTORY",
+              "coverage": 80,
+              "shortfall": 0,
+              "demand": 80,
+              "marginal_cost": 0.01
+            },
+            {
+              "use_id": "MARGIN",
+              "coverage": 30,
+              "shortfall": 0,
+              "demand": 30,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 110,
+            "coverage": 110,
+            "demand": 110,
+            "shortfall": 0,
+            "funding_cost_annual": 0.7499999999999999,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.7499999999999999,
+            "internalization_rate": 0.18181818181818182,
+            "unclassified_coverage": 0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.00175199999648612,
+            "version": "1.18.1"
+          }
+        },
+        "analysis": {
+          "analysis_hash": "76815db70904bbf02394b84d2c0a34213a9d49b9bea0c644b03fe896c58fcdf6",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "as_of": "2026-11-27T09:00:00.000Z",
+          "horizon_days": 1,
+          "origin_authenticated": false,
+          "contains_sim": true,
+          "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+          "evidence": [
+            {
+              "kind": "source_capacity",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            }
+          ],
+          "comparison": {
+            "status": "NO_BASELINE",
+            "reason": null,
+            "baseline_cost_annual": null,
+            "proposed_cost_annual": 0.7499999999999999,
+            "modeled_savings_horizon": null,
+            "movement_nominal": null,
+            "movement_cost": null,
+            "net_savings_horizon": null,
+            "movements": []
+          }
+        }
+      },
+      "resilience": {
+        "resilience_hash": "ed379dd5c80c6ac6762651e3c1ee769f0f685e365bb30153f21e3efa87b771d8",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "cutoff_date": "2026-11-28",
+        "horizon_days": 1,
+        "day_basis": "CALENDAR_DATES_IN_ASOF_OFFSET",
+        "mode": "DETERMINISTIC_WHAT_IF",
+        "qualification": "INCOMPLETE",
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "totals": {
+          "source_count": 3,
+          "capacity": 110,
+          "proposed_draw": 110,
+          "current_draw": null,
+          "unknown_maturity_capacity": 0,
+          "unknown_counterparty_capacity": 0,
+          "past_due_capacity": 0
+        },
+        "sources": [
+          {
+            "source_id": "CASH",
+            "label": "Fictional cash reserve",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional internal desk",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 20
+          },
+          {
+            "source_id": "FACILITY",
+            "label": "Fictional committed facility",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional facility lender",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 60
+          },
+          {
+            "source_id": "REPO",
+            "label": "Fictional repo line",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional repo lender",
+            "maturity_date": "2026-11-28",
+            "days_to_maturity": 1,
+            "bucket": "NEXT_DAY",
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null,
+            "selected": true,
+            "expires_by_cutoff": true,
+            "capacity_after_scenario": 15
+          }
+        ],
+        "ladder": [
+          {
+            "bucket": "PAST_DUE",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "TODAY",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "NEXT_DAY",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_2_7",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_8_30",
+            "source_count": 2,
+            "capacity": 80,
+            "proposed_draw": 80,
+            "current_draw": null
+          },
+          {
+            "bucket": "AFTER_30_DAYS",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "UNKNOWN",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          }
+        ],
+        "counterparties": [
+          {
+            "counterparty": "Fictional facility lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional internal desk",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional repo lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          }
+        ],
+        "scenario": {
+          "mode": "NON_ROLL_WHAT_IF",
+          "source_ids": [
+            "REPO"
+          ],
+          "retained_fraction": 0.5,
+          "affected_sources": [
+            "REPO"
+          ],
+          "capacity_changes": [
+            {
+              "source_id": "REPO",
+              "original_capacity": 30,
+              "scenario_capacity": 15
+            }
+          ],
+          "result": {
+            "api_schema_version": "1.0.0",
+            "model_version": "sxu-continuous-lp/1",
+            "request_hash": "b1c70a48defe2f6f83fe4fbd3c26d40c72fae7cb2b383ce1a15cc49a963d5417",
+            "configuration_hash": "f27086dd4a85e0243dcda95335d9ef7164bba1d14e899f43435d6bc66b85af38",
+            "currency": "USD",
+            "source_mode": "SIM",
+            "status": "infeasible",
+            "verified": false,
+            "flows": [],
+            "sources": [],
+            "uses": [],
+            "totals": null,
+            "stages": [],
+            "diagnostic": {
+              "minimum_hard_gap": 15,
+              "uses": [
+                {
+                  "use_id": "INVENTORY",
+                  "gap": 15
+                },
+                {
+                  "use_id": "MARGIN",
+                  "gap": 0
+                }
+              ]
+            },
+            "verification": {
+              "business_passed": false,
+              "lp_primal_passed": false,
+              "lp_dual_passed": false
+            },
+            "solver": {
+              "backend": "scipy-highs",
+              "formulation": "LP",
+              "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+              "runtime_seconds": 0.001745166999171488
+            }
+          },
+          "funding_cost_change_annual": null
+        },
+        "assumptions": [
+          "UNSELECTED_SOURCES_HELD_CONSTANT",
+          "RATES_HAIRCUTS_ELIGIBILITY_HELD_CONSTANT",
+          "NO_BUSINESS_CALENDAR_OR_INTRADAY_CUTOFF_MODEL",
+          "UNKNOWN_MATURITIES_AND_COUNTERPARTIES_NOT_INFERRED",
+          "CAPACITY_IS_NOT_CURRENT_BORROWING",
+          "NO_FUNDING_AVAILABILITY_FORECAST"
+        ]
+      }
+    },
+    "retention-100": {
+      "base": {
+        "solve": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "nominal": 20,
+              "coverage": 20
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "CASH",
+              "used": 20,
+              "idle": 0,
+              "capacity": 20,
+              "shadow_price": -0.0085
+            },
+            {
+              "source_id": "FACILITY",
+              "used": 60,
+              "idle": 0,
+              "capacity": 60,
+              "shadow_price": 0
+            },
+            {
+              "source_id": "REPO",
+              "used": 30,
+              "idle": 0,
+              "capacity": 30,
+              "shadow_price": -0.006
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "INVENTORY",
+              "coverage": 80,
+              "shortfall": 0,
+              "demand": 80,
+              "marginal_cost": 0.01
+            },
+            {
+              "use_id": "MARGIN",
+              "coverage": 30,
+              "shortfall": 0,
+              "demand": 30,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 110,
+            "coverage": 110,
+            "demand": 110,
+            "shortfall": 0,
+            "funding_cost_annual": 0.7499999999999999,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.7499999999999999,
+            "internalization_rate": 0.18181818181818182,
+            "unclassified_coverage": 0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.0019497080065775663,
+            "version": "1.18.1"
+          }
+        },
+        "analysis": {
+          "analysis_hash": "76815db70904bbf02394b84d2c0a34213a9d49b9bea0c644b03fe896c58fcdf6",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "as_of": "2026-11-27T09:00:00.000Z",
+          "horizon_days": 1,
+          "origin_authenticated": false,
+          "contains_sim": true,
+          "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+          "evidence": [
+            {
+              "kind": "source_capacity",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            }
+          ],
+          "comparison": {
+            "status": "NO_BASELINE",
+            "reason": null,
+            "baseline_cost_annual": null,
+            "proposed_cost_annual": 0.7499999999999999,
+            "modeled_savings_horizon": null,
+            "movement_nominal": null,
+            "movement_cost": null,
+            "net_savings_horizon": null,
+            "movements": []
+          }
+        }
+      },
+      "resilience": {
+        "resilience_hash": "f9bae765b6d93e6e21f054b88713716abed603f714b7134602cb6081f1a7b69c",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "cutoff_date": "2026-11-28",
+        "horizon_days": 1,
+        "day_basis": "CALENDAR_DATES_IN_ASOF_OFFSET",
+        "mode": "DETERMINISTIC_WHAT_IF",
+        "qualification": "INCOMPLETE",
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "totals": {
+          "source_count": 3,
+          "capacity": 110,
+          "proposed_draw": 110,
+          "current_draw": null,
+          "unknown_maturity_capacity": 0,
+          "unknown_counterparty_capacity": 0,
+          "past_due_capacity": 0
+        },
+        "sources": [
+          {
+            "source_id": "CASH",
+            "label": "Fictional cash reserve",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional internal desk",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 20
+          },
+          {
+            "source_id": "FACILITY",
+            "label": "Fictional committed facility",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional facility lender",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 60
+          },
+          {
+            "source_id": "REPO",
+            "label": "Fictional repo line",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional repo lender",
+            "maturity_date": "2026-11-28",
+            "days_to_maturity": 1,
+            "bucket": "NEXT_DAY",
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null,
+            "selected": true,
+            "expires_by_cutoff": true,
+            "capacity_after_scenario": 30
+          }
+        ],
+        "ladder": [
+          {
+            "bucket": "PAST_DUE",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "TODAY",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "NEXT_DAY",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_2_7",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_8_30",
+            "source_count": 2,
+            "capacity": 80,
+            "proposed_draw": 80,
+            "current_draw": null
+          },
+          {
+            "bucket": "AFTER_30_DAYS",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "UNKNOWN",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          }
+        ],
+        "counterparties": [
+          {
+            "counterparty": "Fictional facility lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional internal desk",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional repo lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          }
+        ],
+        "scenario": {
+          "mode": "NON_ROLL_WHAT_IF",
+          "source_ids": [
+            "REPO"
+          ],
+          "retained_fraction": 1,
+          "affected_sources": [],
+          "capacity_changes": [],
+          "result": {
+            "api_schema_version": "1.0.0",
+            "model_version": "sxu-continuous-lp/1",
+            "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+            "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+            "currency": "USD",
+            "source_mode": "SIM",
+            "status": "optimal",
+            "verified": true,
+            "flows": [
+              {
+                "source_id": "CASH",
+                "use_id": "INVENTORY",
+                "nominal": 20,
+                "coverage": 20
+              },
+              {
+                "source_id": "FACILITY",
+                "use_id": "INVENTORY",
+                "nominal": 30,
+                "coverage": 30
+              },
+              {
+                "source_id": "FACILITY",
+                "use_id": "MARGIN",
+                "nominal": 30,
+                "coverage": 30
+              },
+              {
+                "source_id": "REPO",
+                "use_id": "INVENTORY",
+                "nominal": 30,
+                "coverage": 30
+              }
+            ],
+            "sources": [
+              {
+                "source_id": "CASH",
+                "used": 20,
+                "idle": 0,
+                "capacity": 20,
+                "shadow_price": -0.0085
+              },
+              {
+                "source_id": "FACILITY",
+                "used": 60,
+                "idle": 0,
+                "capacity": 60,
+                "shadow_price": 0
+              },
+              {
+                "source_id": "REPO",
+                "used": 30,
+                "idle": 0,
+                "capacity": 30,
+                "shadow_price": -0.006
+              }
+            ],
+            "uses": [
+              {
+                "use_id": "INVENTORY",
+                "coverage": 80,
+                "shortfall": 0,
+                "demand": 80,
+                "marginal_cost": 0.01
+              },
+              {
+                "use_id": "MARGIN",
+                "coverage": 30,
+                "shortfall": 0,
+                "demand": 30,
+                "marginal_cost": 0.01
+              }
+            ],
+            "totals": {
+              "nominal": 110,
+              "coverage": 110,
+              "demand": 110,
+              "shortfall": 0,
+              "funding_cost_annual": 0.7499999999999999,
+              "shortfall_penalty_annual": 0,
+              "objective_annual": 0.7499999999999999,
+              "internalization_rate": 0.18181818181818182,
+              "unclassified_coverage": 0
+            },
+            "stages": [],
+            "diagnostic": null,
+            "verification": {
+              "business_passed": true,
+              "lp_primal_passed": true,
+              "lp_dual_passed": true
+            },
+            "solver": {
+              "backend": "scipy-highs",
+              "formulation": "LP",
+              "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+              "runtime_seconds": 0.0013499999913619831,
+              "version": "1.18.1"
+            }
+          },
+          "funding_cost_change_annual": 0
+        },
+        "assumptions": [
+          "UNSELECTED_SOURCES_HELD_CONSTANT",
+          "RATES_HAIRCUTS_ELIGIBILITY_HELD_CONSTANT",
+          "NO_BUSINESS_CALENDAR_OR_INTRADAY_CUTOFF_MODEL",
+          "UNKNOWN_MATURITIES_AND_COUNTERPARTIES_NOT_INFERRED",
+          "CAPACITY_IS_NOT_CURRENT_BORROWING",
+          "NO_FUNDING_AVAILABILITY_FORECAST"
+        ]
+      }
+    },
+    "horizon-7": {
+      "base": {
+        "solve": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "nominal": 20,
+              "coverage": 20
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "CASH",
+              "used": 20,
+              "idle": 0,
+              "capacity": 20,
+              "shadow_price": -0.0085
+            },
+            {
+              "source_id": "FACILITY",
+              "used": 60,
+              "idle": 0,
+              "capacity": 60,
+              "shadow_price": 0
+            },
+            {
+              "source_id": "REPO",
+              "used": 30,
+              "idle": 0,
+              "capacity": 30,
+              "shadow_price": -0.006
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "INVENTORY",
+              "coverage": 80,
+              "shortfall": 0,
+              "demand": 80,
+              "marginal_cost": 0.01
+            },
+            {
+              "use_id": "MARGIN",
+              "coverage": 30,
+              "shortfall": 0,
+              "demand": 30,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 110,
+            "coverage": 110,
+            "demand": 110,
+            "shortfall": 0,
+            "funding_cost_annual": 0.7499999999999999,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.7499999999999999,
+            "internalization_rate": 0.18181818181818182,
+            "unclassified_coverage": 0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.002079166006296873,
+            "version": "1.18.1"
+          }
+        },
+        "analysis": {
+          "analysis_hash": "76815db70904bbf02394b84d2c0a34213a9d49b9bea0c644b03fe896c58fcdf6",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "as_of": "2026-11-27T09:00:00.000Z",
+          "horizon_days": 1,
+          "origin_authenticated": false,
+          "contains_sim": true,
+          "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+          "evidence": [
+            {
+              "kind": "source_capacity",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            }
+          ],
+          "comparison": {
+            "status": "NO_BASELINE",
+            "reason": null,
+            "baseline_cost_annual": null,
+            "proposed_cost_annual": 0.7499999999999999,
+            "modeled_savings_horizon": null,
+            "movement_nominal": null,
+            "movement_cost": null,
+            "net_savings_horizon": null,
+            "movements": []
+          }
+        }
+      },
+      "resilience": {
+        "resilience_hash": "556b4e95484a50b4569d2c52354c5f3f31737df21d813d5d406da298e3a3079c",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "cutoff_date": "2026-12-04",
+        "horizon_days": 7,
+        "day_basis": "CALENDAR_DATES_IN_ASOF_OFFSET",
+        "mode": "DETERMINISTIC_WHAT_IF",
+        "qualification": "INCOMPLETE",
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "totals": {
+          "source_count": 3,
+          "capacity": 110,
+          "proposed_draw": 110,
+          "current_draw": null,
+          "unknown_maturity_capacity": 0,
+          "unknown_counterparty_capacity": 0,
+          "past_due_capacity": 0
+        },
+        "sources": [
+          {
+            "source_id": "CASH",
+            "label": "Fictional cash reserve",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional internal desk",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 20
+          },
+          {
+            "source_id": "FACILITY",
+            "label": "Fictional committed facility",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional facility lender",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": false,
+            "capacity_after_scenario": 60
+          },
+          {
+            "source_id": "REPO",
+            "label": "Fictional repo line",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional repo lender",
+            "maturity_date": "2026-11-28",
+            "days_to_maturity": 1,
+            "bucket": "NEXT_DAY",
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null,
+            "selected": true,
+            "expires_by_cutoff": true,
+            "capacity_after_scenario": 0
+          }
+        ],
+        "ladder": [
+          {
+            "bucket": "PAST_DUE",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "TODAY",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "NEXT_DAY",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_2_7",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_8_30",
+            "source_count": 2,
+            "capacity": 80,
+            "proposed_draw": 80,
+            "current_draw": null
+          },
+          {
+            "bucket": "AFTER_30_DAYS",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "UNKNOWN",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          }
+        ],
+        "counterparties": [
+          {
+            "counterparty": "Fictional facility lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional internal desk",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional repo lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          }
+        ],
+        "scenario": {
+          "mode": "NON_ROLL_WHAT_IF",
+          "source_ids": [
+            "REPO"
+          ],
+          "retained_fraction": 0,
+          "affected_sources": [
+            "REPO"
+          ],
+          "capacity_changes": [
+            {
+              "source_id": "REPO",
+              "original_capacity": 30,
+              "scenario_capacity": 0
+            }
+          ],
+          "result": {
+            "api_schema_version": "1.0.0",
+            "model_version": "sxu-continuous-lp/1",
+            "request_hash": "7fca70cccbf17e004c1560b62f477a331dcdefe0e2d7bbd497203e323b29828a",
+            "configuration_hash": "24013b302c1eda86d6759598b13e706c6d5c2c7ca89a89b38f84b65c858c4eb5",
+            "currency": "USD",
+            "source_mode": "SIM",
+            "status": "infeasible",
+            "verified": false,
+            "flows": [],
+            "sources": [],
+            "uses": [],
+            "totals": null,
+            "stages": [],
+            "diagnostic": {
+              "minimum_hard_gap": 30,
+              "uses": [
+                {
+                  "use_id": "INVENTORY",
+                  "gap": 0
+                },
+                {
+                  "use_id": "MARGIN",
+                  "gap": 30
+                }
+              ]
+            },
+            "verification": {
+              "business_passed": false,
+              "lp_primal_passed": false,
+              "lp_dual_passed": false
+            },
+            "solver": {
+              "backend": "scipy-highs",
+              "formulation": "LP",
+              "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+              "runtime_seconds": 0.0022731670032953843
+            }
+          },
+          "funding_cost_change_annual": null
+        },
+        "assumptions": [
+          "UNSELECTED_SOURCES_HELD_CONSTANT",
+          "RATES_HAIRCUTS_ELIGIBILITY_HELD_CONSTANT",
+          "NO_BUSINESS_CALENDAR_OR_INTRADAY_CUTOFF_MODEL",
+          "UNKNOWN_MATURITIES_AND_COUNTERPARTIES_NOT_INFERRED",
+          "CAPACITY_IS_NOT_CURRENT_BORROWING",
+          "NO_FUNDING_AVAILABILITY_FORECAST"
+        ]
+      }
+    },
+    "horizon-30": {
+      "base": {
+        "solve": {
+          "api_schema_version": "1.0.0",
+          "model_version": "sxu-continuous-lp/1",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "currency": "USD",
+          "source_mode": "SIM",
+          "status": "optimal",
+          "verified": true,
+          "flows": [
+            {
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "nominal": 20,
+              "coverage": 20
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "nominal": 30,
+              "coverage": 30
+            },
+            {
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "nominal": 30,
+              "coverage": 30
+            }
+          ],
+          "sources": [
+            {
+              "source_id": "CASH",
+              "used": 20,
+              "idle": 0,
+              "capacity": 20,
+              "shadow_price": -0.0085
+            },
+            {
+              "source_id": "FACILITY",
+              "used": 60,
+              "idle": 0,
+              "capacity": 60,
+              "shadow_price": 0
+            },
+            {
+              "source_id": "REPO",
+              "used": 30,
+              "idle": 0,
+              "capacity": 30,
+              "shadow_price": -0.006
+            }
+          ],
+          "uses": [
+            {
+              "use_id": "INVENTORY",
+              "coverage": 80,
+              "shortfall": 0,
+              "demand": 80,
+              "marginal_cost": 0.01
+            },
+            {
+              "use_id": "MARGIN",
+              "coverage": 30,
+              "shortfall": 0,
+              "demand": 30,
+              "marginal_cost": 0.01
+            }
+          ],
+          "totals": {
+            "nominal": 110,
+            "coverage": 110,
+            "demand": 110,
+            "shortfall": 0,
+            "funding_cost_annual": 0.7499999999999999,
+            "shortfall_penalty_annual": 0,
+            "objective_annual": 0.7499999999999999,
+            "internalization_rate": 0.18181818181818182,
+            "unclassified_coverage": 0
+          },
+          "stages": [],
+          "diagnostic": null,
+          "verification": {
+            "business_passed": true,
+            "lp_primal_passed": true,
+            "lp_dual_passed": true
+          },
+          "solver": {
+            "backend": "scipy-highs",
+            "formulation": "LP",
+            "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+            "runtime_seconds": 0.001932165992911905,
+            "version": "1.18.1"
+          }
+        },
+        "analysis": {
+          "analysis_hash": "76815db70904bbf02394b84d2c0a34213a9d49b9bea0c644b03fe896c58fcdf6",
+          "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+          "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+          "as_of": "2026-11-27T09:00:00.000Z",
+          "horizon_days": 1,
+          "origin_authenticated": false,
+          "contains_sim": true,
+          "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+          "evidence": [
+            {
+              "kind": "source_capacity",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "CASH",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "FACILITY",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_capacity",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "source_rate",
+              "source_id": "REPO",
+              "use_id": null,
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "use_obligation",
+              "source_id": null,
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "CASH",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "FACILITY",
+              "use_id": "MARGIN",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            },
+            {
+              "kind": "compatibility",
+              "source_id": "REPO",
+              "use_id": "INVENTORY",
+              "status": "SIM",
+              "evidence": {
+                "origin": "Fictional SIM example",
+                "effective_at": "2026-11-27T09:00:00.000Z",
+                "captured_at": "2026-11-27T09:00:00.000Z",
+                "expires_at": "2026-12-28T09:00:00.000Z",
+                "reconciliation": "RECONCILED",
+                "provenance": "sim"
+              }
+            }
+          ],
+          "comparison": {
+            "status": "NO_BASELINE",
+            "reason": null,
+            "baseline_cost_annual": null,
+            "proposed_cost_annual": 0.7499999999999999,
+            "modeled_savings_horizon": null,
+            "movement_nominal": null,
+            "movement_cost": null,
+            "net_savings_horizon": null,
+            "movements": []
+          }
+        }
+      },
+      "resilience": {
+        "resilience_hash": "7ef5377b3de27f21b1b88333339d8955dbd40dda810b0b6c0027703faeb9aa2f",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "cutoff_date": "2026-12-27",
+        "horizon_days": 30,
+        "day_basis": "CALENDAR_DATES_IN_ASOF_OFFSET",
+        "mode": "DETERMINISTIC_WHAT_IF",
+        "qualification": "INCOMPLETE",
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "totals": {
+          "source_count": 3,
+          "capacity": 110,
+          "proposed_draw": 110,
+          "current_draw": null,
+          "unknown_maturity_capacity": 0,
+          "unknown_counterparty_capacity": 0,
+          "past_due_capacity": 0
+        },
+        "sources": [
+          {
+            "source_id": "CASH",
+            "label": "Fictional cash reserve",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional internal desk",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": true,
+            "capacity_after_scenario": 20
+          },
+          {
+            "source_id": "FACILITY",
+            "label": "Fictional committed facility",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional facility lender",
+            "maturity_date": "2026-12-27",
+            "days_to_maturity": 30,
+            "bucket": "DAYS_8_30",
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null,
+            "selected": false,
+            "expires_by_cutoff": true,
+            "capacity_after_scenario": 60
+          },
+          {
+            "source_id": "REPO",
+            "label": "Fictional repo line",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "counterparty": "Fictional repo lender",
+            "maturity_date": "2026-11-28",
+            "days_to_maturity": 1,
+            "bucket": "NEXT_DAY",
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null,
+            "selected": true,
+            "expires_by_cutoff": true,
+            "capacity_after_scenario": 0
+          }
+        ],
+        "ladder": [
+          {
+            "bucket": "PAST_DUE",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "TODAY",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "NEXT_DAY",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_2_7",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "DAYS_8_30",
+            "source_count": 2,
+            "capacity": 80,
+            "proposed_draw": 80,
+            "current_draw": null
+          },
+          {
+            "bucket": "AFTER_30_DAYS",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          },
+          {
+            "bucket": "UNKNOWN",
+            "source_count": 0,
+            "capacity": 0,
+            "proposed_draw": 0,
+            "current_draw": null
+          }
+        ],
+        "counterparties": [
+          {
+            "counterparty": "Fictional facility lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 60,
+            "proposed_draw": 60,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional internal desk",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 20,
+            "proposed_draw": 20,
+            "current_draw": null
+          },
+          {
+            "counterparty": "Fictional repo lender",
+            "legal_entity": "Fictional Demo Co",
+            "currency": "USD",
+            "source_count": 1,
+            "capacity": 30,
+            "proposed_draw": 30,
+            "current_draw": null
+          }
+        ],
+        "scenario": {
+          "mode": "NON_ROLL_WHAT_IF",
+          "source_ids": [
+            "REPO"
+          ],
+          "retained_fraction": 0,
+          "affected_sources": [
+            "REPO"
+          ],
+          "capacity_changes": [
+            {
+              "source_id": "REPO",
+              "original_capacity": 30,
+              "scenario_capacity": 0
+            }
+          ],
+          "result": {
+            "api_schema_version": "1.0.0",
+            "model_version": "sxu-continuous-lp/1",
+            "request_hash": "7fca70cccbf17e004c1560b62f477a331dcdefe0e2d7bbd497203e323b29828a",
+            "configuration_hash": "24013b302c1eda86d6759598b13e706c6d5c2c7ca89a89b38f84b65c858c4eb5",
+            "currency": "USD",
+            "source_mode": "SIM",
+            "status": "infeasible",
+            "verified": false,
+            "flows": [],
+            "sources": [],
+            "uses": [],
+            "totals": null,
+            "stages": [],
+            "diagnostic": {
+              "minimum_hard_gap": 30,
+              "uses": [
+                {
+                  "use_id": "INVENTORY",
+                  "gap": 0
+                },
+                {
+                  "use_id": "MARGIN",
+                  "gap": 30
+                }
+              ]
+            },
+            "verification": {
+              "business_passed": false,
+              "lp_primal_passed": false,
+              "lp_dual_passed": false
+            },
+            "solver": {
+              "backend": "scipy-highs",
+              "formulation": "LP",
+              "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+              "runtime_seconds": 0.0018039160058833659
+            }
+          },
+          "funding_cost_change_annual": null
+        },
+        "assumptions": [
+          "UNSELECTED_SOURCES_HELD_CONSTANT",
+          "RATES_HAIRCUTS_ELIGIBILITY_HELD_CONSTANT",
+          "NO_BUSINESS_CALENDAR_OR_INTRADAY_CUTOFF_MODEL",
+          "UNKNOWN_MATURITIES_AND_COUNTERPARTIES_NOT_INFERRED",
+          "CAPACITY_IS_NOT_CURRENT_BORROWING",
+          "NO_FUNDING_AVAILABILITY_FORECAST"
+        ]
+      }
+    }
+  }
+}
