@@ -7,28 +7,38 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** PR #21 is merged into main at `ed5e40a`; the new `feat/funding-decision-optimization` branch implements user-selected priorities 2–5. The user explicitly chose “Build the boundary now; choose a real source later” for the authenticated read-only funding path. No QuantMeridian promotion, real source selection or production release is included.
-- **Work performed:** Added a separate `sxu-decision-lab/1` contract and bounded worker/web route; timing-derived lane constraints with verified alternative allocations; independently reconciled entity liquidity and dated permission what-ifs; shared reserved-capacity LP frontiers with scenario recourse, hard-use guarantees, base-priority locks, primal/dual/business checks and native-unit costs. Added a server-only Ed25519 signed-export conformance boundary with server-configured source/audience/retrieval/public-key binding, signature/digest/key/freshness checks, payload wall-clock freshness and fail-closed unconfigured/production paths. Added an opt-in Funding decision lab with six fictional examples, chart/tables, result clearing, exports and mobile/keyboard/SIM checks. Requirements, design, traceability and walkthrough are in `docs/decision-lab/`.
-- **Stopping point:** All four requested implementation areas are complete within the user's explicit source deferral. Timing is a single-use arrival/deadline allocation model, not cash recycling. Frontier points use one reservation plan shared by every declared loss scenario. Permission what-ifs remain unauthenticated declarations. Signed-export tests use in-memory ephemeral keys; no real funding source or trust anchor is configured, and real origin remains unapproved. Legacy v1/v2 behavior remains unchanged.
-- **Highest priority:** Review funding decision optimization and source conformance boundary
-- **Next pickup:** Review the versioned timing, entity and reservation models against the analytical/cross-language evidence, and review the signed-export boundary against its conformance-only purpose. Select an approved real funding source and trust policy later if desired. QuantMeridian integration remains a separate exact-revision, dependency, runtime and rollback review.
-- **Verification:** Typecheck passed; 530 TypeScript tests passed with 11 database-dependent tests skipped; 282 Python tests passed with one upstream deprecation warning; existing fixture parity passed; production build passed with existing chunk warnings. All 12 final real-service Chromium decision-lab/showcase checks passed, including timely alternative/infeasibility, entity permissions, shared-reservation frontier, hard-use preservation, source-unconfigured, failure clearing, exports, mobile width, keyboard focus and SIM-off. Documentation links/anchors passed for 131 Markdown files; 28 handoff tests passed; diff checks passed. Analytical frontier scaling, sparse identifier-collision, worker authentication, separate production opt-in, signature tamper/revocation/binding and fresh-signature/stale-payload checks passed. Remote CI, real-source authentication, physical-device UAT and QuantMeridian integration are unverified. Staged checkpoint and outgoing-history checks run before commit/publication.
+- **Project status:** The quant demo-runbook planning package is prepared on `demo-playbooks`, based on main `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d` after verifying and synchronizing local main with the live remote. The funding decision implementation is already included in that baseline. Runbook production and review remain pending; no model, application, source-selection, integration or release approval is added.
+- **Work performed:** Added `docs/demo-runbooks/` with a specification, source-backed catalogue, production plan, bounded task sequence and reusable chapter template, plus a root README link. The catalogue covers 12 gallery packs/36 variants, six decision-lab examples, six historical Synthetic PoC scenarios, seven showcase steps and all 17 empty workspace templates. Defined business explanations, theory, independent calculations, real screenshots, analytical figures, evidence manifests, review and maintenance requirements; separated historical-only examples and template-only future packs.
+- **Stopping point:** The requested specification and plan are complete as a proposal. No individual runbook, scenario calculation, screenshot or evidence bundle has been produced by this change. Existing functionality and deferred real-source selection remain unchanged. Earlier branch-era checkpoint statements are preserved as history; the current baseline includes the merged funding decision work.
+- **Highest priority:** Review demo-runbook proposal
+- **Next pickup:** Review `docs/demo-runbooks/spec.md`, `catalog.md`, `plan.md`, `tasks.md` and `template.md`. If runbook production is requested, start T00 baseline confirmation and the F00/G01 foundations/daily-funding pilot before expanding the collection. The prior funding-decision/source-boundary review and dedicated future demo packs remain in the ordered next-up list.
+- **Verification:** `npm run docs:check` passed for 136 Markdown files. A read-only inventory assertion matched all 12 pack IDs and 36 pinned base/stress/failure cases, all six lab and six PoC IDs, all seven showcase IDs and all 17 template labels to the catalogue; pinned gallery expectations contain 24 optimal and 12 infeasible cases. `git diff --check` passed. Pre-change `npm run handoff:history` passed for 81 reachable commits (51 checkpoints, 20 transports and one migration). `npm run handoff:check` and `git diff --cached --check` passed against the staged snapshot. Application, Python, browser, visual-capture, numerical-runbook and hosted-CI suites were not run for this planning-only change; no runtime or runbook-production pass is claimed.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
-2. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
-3. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
-4. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
-5. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
-6. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
-7. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
-8. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
+1. **Review demo-runbook proposal** — Review the source-backed documentation scope, business/theory/calculation standards, screenshot and evidence requirements, and the pilot-first task sequence in `docs/demo-runbooks/`. Production remains pending a subsequent request.
+2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
+3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
+4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
+5. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
+6. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
+7. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
+8. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
+9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T01:46:19Z — Specify the quantitative demo-runbook series
+
+- **Project status:** The quant demo-runbook planning package is prepared on `demo-playbooks`, based on main `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d` after verifying and synchronizing local main with the live remote. The funding decision implementation is already included in that baseline. Runbook production and review remain pending; no model, application, source-selection, integration or release approval is added.
+- **Work performed:** Added `docs/demo-runbooks/` with a specification, source-backed catalogue, production plan, bounded task sequence and reusable chapter template, plus a root README link. The catalogue covers 12 gallery packs/36 variants, six decision-lab examples, six historical Synthetic PoC scenarios, seven showcase steps and all 17 empty workspace templates. Defined business explanations, theory, independent calculations, real screenshots, analytical figures, evidence manifests, review and maintenance requirements; separated historical-only examples and template-only future packs.
+- **Stopping point:** The requested specification and plan are complete as a proposal. No individual runbook, scenario calculation, screenshot or evidence bundle has been produced by this change. Existing functionality and deferred real-source selection remain unchanged. Earlier branch-era checkpoint statements are preserved as history; the current baseline includes the merged funding decision work.
+- **Highest priority:** Review demo-runbook proposal
+- **Next pickup:** Review `docs/demo-runbooks/spec.md`, `catalog.md`, `plan.md`, `tasks.md` and `template.md`. If runbook production is requested, start T00 baseline confirmation and the F00/G01 foundations/daily-funding pilot before expanding the collection. The prior funding-decision/source-boundary review and dedicated future demo packs remain in the ordered next-up list.
+- **Verification:** `npm run docs:check` passed for 136 Markdown files. A read-only inventory assertion matched all 12 pack IDs and 36 pinned base/stress/failure cases, all six lab and six PoC IDs, all seven showcase IDs and all 17 template labels to the catalogue; pinned gallery expectations contain 24 optimal and 12 infeasible cases. `git diff --check` passed. Pre-change `npm run handoff:history` passed for 81 reachable commits (51 checkpoints, 20 transports and one migration). `npm run handoff:check` and `git diff --cached --check` passed against the staged snapshot. Application, Python, browser, visual-capture, numerical-runbook and hosted-CI suites were not run for this planning-only change; no runtime or runbook-production pass is claimed.
 
 ### 2026-12-01T12:05:47Z — Add funding decision optimization and signed-source boundary
 
@@ -488,8 +498,16 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "ed5e40aaeee751dc0cbf0e3b045d6a540e268780",
+  "prior_head": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
   "recent_commits": [
+    {
+      "sha": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
+      "subject": "Merge pull request #22 from thatquantguy44/feat/funding-decision-optimization"
+    },
+    {
+      "sha": "1ffa69d6c45b5524afe63336b35b96d7762a1219",
+      "subject": "feat(sxu): add funding decision optimization and signed export boundary"
+    },
     {
       "sha": "ed5e40aaeee751dc0cbf0e3b045d6a540e268780",
       "subject": "Merge pull request #21 from thatquantguy44/feat/intraday-optimization-framework"
@@ -501,48 +519,18 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "c35c01b424d00c6b7354ab11c4ddfbdd58a917ab",
       "subject": "feat(sxu): add intraday demo and strengthen optimization framework"
-    },
-    {
-      "sha": "3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b",
-      "subject": "Merge pull request #20 from thatquantguy44/fix/handoff-history-pr19-migration"
-    },
-    {
-      "sha": "001a3d9e3e96af8f6371dd65e33e0dbafcc9e684",
-      "subject": "fix(handoff): add PR19 legacy migration"
     }
   ],
   "changed_paths": [
     "README.md",
-    "contracts/decision_lab/request-v1.schema.json",
-    "contracts/decision_lab/vectors.json",
-    "docs/decision-lab/README.md",
-    "docs/decision-lab/plan.md",
-    "docs/decision-lab/spec.md",
-    "docs/decision-lab/tasks.md",
-    "services/sources_uses_api/src/sources_uses_api/app.py",
-    "services/sources_uses_api/src/sources_uses_api/decision.py",
-    "services/sources_uses_api/src/sources_uses_api/decision_contracts.py",
-    "services/sources_uses_api/src/sources_uses_api/entity_funding.py",
-    "services/sources_uses_api/src/sources_uses_api/reserve_frontier.py",
-    "services/sources_uses_api/src/sources_uses_api/timed_funding.py",
-    "services/sources_uses_api/src/sources_uses_api/worker.py",
-    "services/sources_uses_api/tests/test_decision_lab.py",
-    "src/app/api/sources-uses/decision-lab/route.test.ts",
-    "src/app/api/sources-uses/decision-lab/route.ts",
-    "src/app/api/sources-uses/signed-export/route.test.ts",
-    "src/app/api/sources-uses/signed-export/route.ts",
-    "src/app/sources-uses/WorkspaceDecisionLab.tsx",
-    "src/app/sources-uses/page.tsx",
-    "src/lib/server/decisionLabProxy.ts",
-    "src/lib/server/signedFundingExport.test.ts",
-    "src/lib/server/signedFundingExport.ts",
-    "src/lib/sourcesUsesDecisionExamples.ts",
-    "src/lib/sourcesUsesDecisionLab.test.ts",
-    "src/lib/sourcesUsesDecisionLab.ts",
-    "tests/e2e/sxu-decision-lab.spec.ts",
-    "vite.config.ts"
+    "docs/demo-runbooks/README.md",
+    "docs/demo-runbooks/catalog.md",
+    "docs/demo-runbooks/plan.md",
+    "docs/demo-runbooks/spec.md",
+    "docs/demo-runbooks/tasks.md",
+    "docs/demo-runbooks/template.md"
   ],
-  "project_digest": "sha256:883d2647d3c4e46943ab1a2830a8acc82ec9b3f7a89dc657359de22d29e8bbc1",
-  "reviewed_digest": "6548c0b05d72300d9ff618b65306f1b95830d11c0dafd2112a0b7bde95877339"
+  "project_digest": "sha256:70d62616172584318a25c96c4b07fe07bcae9be765323acd27dcac7bb3cc26c1",
+  "reviewed_digest": "a75ae3e1185b3c74f8b5d491b2f15321b9362b89fe68023cd2b9eb5a99312649"
 }
 <!-- handoff:generated:end -->
