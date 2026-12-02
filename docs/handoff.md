@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** F00/G01 pilot production is in progress on demo-playbooks. The unchanged application baseline is pinned; fresh numerical/browser evidence and chapter drafts are being checkpointed.
-- **Work performed:** Added a hash-guarded real-service capture harness and receipt for all nine pilot case paths and ten UI captures. The harness preserves shipped inputs, records actual environment versions and checks stale-result clearing.
+- **Work performed:** Preserved the exact base configuration/request, complete/partial/mismatched contexts and checked solve/analysis responses. The base covers 120 at 0.260 annual modeled source cost; all supplied evidence remains SIM.
 - **Stopping point:** This bounded checkpoint saves the named pilot artifact group. The complete walkthroughs, remaining images and manifests are being assembled; independent domain review and human presentation rehearsal remain pending.
 - **Highest priority:** Complete foundations and daily-funding pilot
 - **Next pickup:** Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:26:19Z — Save daily-funding base evidence
+
+- **Project status:** F00/G01 pilot production is in progress on demo-playbooks. The unchanged application baseline is pinned; fresh numerical/browser evidence and chapter drafts are being checkpointed.
+- **Work performed:** Preserved the exact base configuration/request, complete/partial/mismatched contexts and checked solve/analysis responses. The base covers 120 at 0.260 annual modeled source cost; all supplied evidence remains SIM.
+- **Stopping point:** This bounded checkpoint saves the named pilot artifact group. The complete walkthroughs, remaining images and manifests are being assembled; independent domain review and human presentation rehearsal remain pending.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
+- **Verification:** The full TypeScript suite passed 530 tests with 11 optional database skips. The final capture passed all nine case paths and ten screenshots; five existing daily browser regressions passed. Nine independent pilot tests, typecheck, pinned fixture parity and documentation links passed. Earlier sandbox/socket and browser-cache issues were diagnosed without changing application code. Human review and a timed rehearsal remain unrun.
 
 ### 2026-12-02T09:26:10Z — Save the real-service capture harness
 
@@ -525,8 +534,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "244d3143ccdd7bc1c12c63af63f4da2a6c920d4e",
+  "prior_head": "c4b4b3e3edec603ccf1486f524a12d8991744ecf",
   "recent_commits": [
+    {
+      "sha": "c4b4b3e3edec603ccf1486f524a12d8991744ecf",
+      "subject": "docs: add reproducible pilot browser capture"
+    },
     {
       "sha": "244d3143ccdd7bc1c12c63af63f4da2a6c920d4e",
       "subject": "docs: confirm foundations and daily-funding pilot baseline"
@@ -542,18 +555,13 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
       "subject": "Merge pull request #22 from thatquantguy44/feat/funding-decision-optimization"
-    },
-    {
-      "sha": "1ffa69d6c45b5524afe63336b35b96d7762a1219",
-      "subject": "feat(sxu): add funding decision optimization and signed export boundary"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/capture-pilot.spec.ts",
-    "docs/demo-runbooks/daily-funding/evidence/capture.json",
-    "docs/demo-runbooks/playwright.config.ts"
+    "docs/demo-runbooks/daily-funding/evidence/results/base.json",
+    "docs/demo-runbooks/daily-funding/inputs/base.json"
   ],
-  "project_digest": "sha256:066d9bb118dd7c18310e6177d48703c53e148aa5a84ee190019d06eeff96c150",
-  "reviewed_digest": "18626225b2c5f38e2689211c77102e377433ddc24f6b3b3c55ccbe724cee2f7b"
+  "project_digest": "sha256:e7c295ecc578cb64feec7d6f3d191e87f866d6ea738ccc454200c83d205ca1df",
+  "reviewed_digest": "720a95c22d2404182dd3428c1398cf5c7a68e5b8bd999df0f862ef52a065b5bd"
 }
 <!-- handoff:generated:end -->
