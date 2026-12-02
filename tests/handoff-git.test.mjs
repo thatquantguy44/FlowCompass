@@ -317,6 +317,62 @@ test("merge transports a complete checkpoint snapshot without rewriting it", t =
   good(repo, "node", ["scripts/handoff.mjs", "check-history"]);
 });
 
+test("divergent merge preserves both parent histories and admits exactly one new entry", t => {
+  const repo = fresh(t);
+  const add = (file, time, title) => {
+    writeFileSync(path.join(repo, file), title + "\n");
+    prependCheckpoint(repo, { "Work performed": title + " recorded separately." });
+    const p = path.join(repo, "docs/handoff.md");
+    writeFileSync(p, readFileSync(p, "utf8").replace(
+      "2026-11-22T18:01:00Z — Model update", `${time} — ${title}`));
+    git(repo, "add", file, "docs/handoff.md");
+    good(repo, "node", ["scripts/handoff.mjs", "refresh-context"]);
+    git(repo, "add", "docs/handoff.md");
+    git(repo, "commit", "-qm", title);
+    return git(repo, "rev-parse", "HEAD");
+  };
+  git(repo, "checkout", "-qb", "feature");
+  const feature = add("feature.txt", "2026-11-22T18:02:00Z", "Feature checkpoint");
+  git(repo, "checkout", "-q", "main");
+  const main = add("main.txt", "2026-11-22T18:01:00Z", "Main checkpoint");
+  bad(repo, "git", ["merge", "--no-commit", "--no-ff", "feature"], /CONFLICT/);
+  const mainText = git(repo, "show", `${main}:docs/handoff.md`) + "\n";
+  const featureText = git(repo, "show", `${feature}:docs/handoff.md`) + "\n";
+  const history = text => text.slice(text.indexOf("### "), text.indexOf(START));
+  const featureEntry = history(featureText).split("### 2026-11-22T18:00:00Z")[0];
+  const fields = { ...FIELDS, "Work performed": "Merged both independent changes." };
+  const merged = `# FlowCompass handoff\n\n## Current state\n${fieldsText(fields)}\n\n## Next up\n1. **${fields["Highest priority"]}** — Review the merge.\n\n## Checkpoints\n${entry(fields, "2026-11-22T18:03:00Z", "Merge checkpoint")}\n${featureEntry}${history(mainText)}${mainText.slice(mainText.indexOf(START))}`;
+  const p = path.join(repo, "docs/handoff.md");
+  const stage = text => { writeFileSync(p, text); git(repo, "add", "docs/handoff.md"); };
+
+  // The real MERGE_HEAD authorizes only inherited entries, never arbitrary history.
+  stage(merged);
+  good(repo, "node", ["scripts/handoff.mjs", "refresh-context"]);
+  for (const invalid of [
+    merged.replace(featureEntry, ""),
+    merged.replace("Feature checkpoint recorded separately.", "Rewritten prior work."),
+    merged.replace(featureEntry, featureEntry.replaceAll("\n", "\r\n")),
+    merged.replace(featureEntry, entry(fields, "2026-11-22T18:02:30Z", "Unproven entry") + "\n" + featureEntry),
+  ]) {
+    stage(invalid);
+    bad(repo, "node", ["scripts/handoff.mjs", "refresh-context"], /checkpoint|parent|verbatim|entry/i);
+  }
+  stage(merged);
+  good(repo, "node", ["scripts/handoff.mjs", "refresh-context"]);
+  git(repo, "add", "docs/handoff.md");
+  git(repo, "commit", "-qm", "merge both checked histories");
+  const tip = git(repo, "rev-parse", "HEAD");
+  good(repo, "node", ["scripts/handoff.mjs", "check-history"]);
+  for (const prior of [main, feature]) {
+    const pushed = prePush(repo, refLine("refs/heads/main", tip, "refs/heads/main", prior));
+    assert.equal(pushed.status, 0, pushed.combined);
+  }
+  // A non-merge cannot introduce the other branch's entries as invented history.
+  git(repo, "checkout", "-qb", "linear", main);
+  stage(merged);
+  bad(repo, "node", ["scripts/handoff.mjs", "refresh-context"], /prepend exactly one/);
+});
+
 test("squash transports a complete checkpoint but rejects extra unrefreshed content", t => {
   const repo = fresh(t);
   git(repo, "checkout", "-qb", "feature");

@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** T00–T03 technical production is complete on demo-playbooks. F00 foundations and G01 daily funding are written as Markdown with embedded images and 5–10 minute main walkthroughs. The application baseline remains unchanged.
-- **Work performed:** Linked the implemented pilot from the repository README, reconciled specification status and saved pilot-verification.json with actual test counts, environment repairs, source-scope proof, image inspection and explicit unrun limits. Two Markdown walkthroughs contain business rationale, theory, worked calculations and embedded screenshots/figures.
-- **Stopping point:** The complete T00–T03 technical pilot and evidence are committed on demo-playbooks and ready for owner review. Independent domain/reader review and a measured human rehearsal remain pending. Application, model, contracts, fixtures and the QuantMeridian promotion scope are unchanged.
-- **Highest priority:** Review foundations and daily-funding pilot
-- **Next pickup:** Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
-- **Verification:** 530 TypeScript tests passed with 11 optional database skips; all 282 Python service tests passed after local environment repair. Nine independent pilot tests, one nine-path real-service capture and five existing daily browser tests passed. Typecheck, pinned fixture parity, 37 checksums per chapter, visual inspection of ten captures/two figures and 139-file documentation checks passed. Two React Router warnings and one upstream Python deprecation warning remain. Independent human/timed review, hosted CI, physical-device, screen-reader and QuantMeridian integration are unrun.
+- **Project status:** Synchronization of demo-playbooks with origin/main 3d0cd52 exposed a handoff-tool limitation for independently extended branch histories. This checkpoint fixes that prerequisite while retaining ordinary-commit enforcement. The F00/G01 pilot remains complete and unchanged.
+- **Work performed:** Added genuine Git-parent-aware history union checks for staged and committed merges. Every inherited entry must retain its bytes and parent-relative order, and exactly one new merge checkpoint is required. Published-history interleaving requires ancestry proof; ordinary commits retain the exact-one-entry and unchanged-suffix checks. Added real-Git positive and tampering regression coverage and documented the merge procedure.
+- **Stopping point:** The isolated checker fix is ready; the uncommitted main merge was safely aborted after preserving its resolution and will now be reapplied with active hooks. No production model, runbook evidence, source contract or deployment state changed.
+- **Highest priority:** Synchronize demo-playbooks with remote main
+- **Next pickup:** Reapply origin/main with the corrected merge checker, preserve both checkpoint histories, verify the integrated reference and pilot artifacts, then commit and push the branch. Restore the pilot review and independent-validation review priorities after synchronization.
+- **Verification:** The new divergent-merge regression reproduced the original prepend-exactly-one failure before the fix, then passed. All 29 Git/filesystem handoff tests passed, including altered, missing, CRLF-rewritten and invented-entry rejection, linear-commit rejection and pre-push checks from both parents. Documentation links passed for 139 Markdown files and whitespace checks passed. The prior merged candidate passed 335 Python tests and eight reference cases with explicit checkout PYTHONPATH, plus nine pilot tests and both manifests. No hooks were disabled or mode changed.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review foundations and daily-funding pilot** — Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
+1. **Synchronize demo-playbooks with remote main** — Reapply origin/main with the corrected merge checker, preserve both checkpoint histories, verify the integrated reference and pilot artifacts, then commit and push the branch. Restore the pilot review and independent-validation review priorities after synchronization.
 2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:53:34Z — Support preservation of divergent checkpoint histories
+
+- **Project status:** Synchronization of demo-playbooks with origin/main 3d0cd52 exposed a handoff-tool limitation for independently extended branch histories. This checkpoint fixes that prerequisite while retaining ordinary-commit enforcement. The F00/G01 pilot remains complete and unchanged.
+- **Work performed:** Added genuine Git-parent-aware history union checks for staged and committed merges. Every inherited entry must retain its bytes and parent-relative order, and exactly one new merge checkpoint is required. Published-history interleaving requires ancestry proof; ordinary commits retain the exact-one-entry and unchanged-suffix checks. Added real-Git positive and tampering regression coverage and documented the merge procedure.
+- **Stopping point:** The isolated checker fix is ready; the uncommitted main merge was safely aborted after preserving its resolution and will now be reapplied with active hooks. No production model, runbook evidence, source contract or deployment state changed.
+- **Highest priority:** Synchronize demo-playbooks with remote main
+- **Next pickup:** Reapply origin/main with the corrected merge checker, preserve both checkpoint histories, verify the integrated reference and pilot artifacts, then commit and push the branch. Restore the pilot review and independent-validation review priorities after synchronization.
+- **Verification:** The new divergent-merge regression reproduced the original prepend-exactly-one failure before the fix, then passed. All 29 Git/filesystem handoff tests passed, including altered, missing, CRLF-rewritten and invented-entry rejection, linear-commit rejection and pre-push checks from both parents. Documentation links passed for 139 Markdown files and whitespace checks passed. The prior merged candidate passed 335 Python tests and eight reference cases with explicit checkout PYTHONPATH, plus nine pilot tests and both manifests. No hooks were disabled or mode changed.
 
 ### 2026-12-02T09:32:04Z — Record final pilot verification and navigation
 
@@ -624,8 +633,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "f660ca6e7d97f2dfe9e118e1571a29daae912b6e",
+  "prior_head": "07e35d081f62f90c0c76a306c5b57999aa762992",
   "recent_commits": [
+    {
+      "sha": "07e35d081f62f90c0c76a306c5b57999aa762992",
+      "subject": "docs: record completed pilot verification and navigation"
+    },
     {
       "sha": "f660ca6e7d97f2dfe9e118e1571a29daae912b6e",
       "subject": "docs: mark the runbook pilot ready for owner review"
@@ -641,18 +654,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "4ea23b0787b3269059653138f31c868400d5a3b8",
       "subject": "docs: add pilot source-evidence captures"
-    },
-    {
-      "sha": "808258277cd27dbb72ef09ba13fdd2b9bc692cda",
-      "subject": "docs: add pilot funding input and outcome captures"
     }
   ],
   "changed_paths": [
-    "README.md",
-    "docs/demo-runbooks/pilot-verification.json",
-    "docs/demo-runbooks/spec.md"
+    "docs/HANDOFF_WORKFLOW.md",
+    "scripts/handoff/common.mjs",
+    "scripts/handoff/git.mjs",
+    "tests/handoff-git.test.mjs"
   ],
-  "project_digest": "sha256:f304fd42f52aa6b6591a0f196de59fc3ddc89ba601263e74c4da04432d791b8f",
-  "reviewed_digest": "3b28e643501530e7bec59efba5f26c1bcc968b142619e8bea816b9ea88955c22"
+  "project_digest": "sha256:4876d324b445a5ad3c181c88bfbbe7f5cd715447ace620eed2ec2433deaa04bf",
+  "reviewed_digest": "3a92cf360ec5a1cae9a4ab8abe32247cbeb836d1249911db3d9d4191cd4aa322"
 }
 <!-- handoff:generated:end -->

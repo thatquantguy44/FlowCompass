@@ -108,6 +108,15 @@ commit: repair the branch history and rerun the check. Merge and squash
 integration can transport an unchanged complete checkpoint; changes to the
 project snapshot require refreshed context.
 
+For a genuine merge whose parents independently added checkpoints, retain the
+union of their entries in date order, preserving every parent's entry bytes
+and relative order, then prepend exactly one new merge checkpoint. The tool
+reads the actual `MERGE_HEAD` while staging and actual commit parents during
+history validation; invented, altered or missing inherited entries fail.
+Ordinary commits still require exactly one new entry and an unchanged history
+suffix. A fast-forward publication may interleave proven parent entries while
+preserving the previously published entry bytes and order.
+
 ## Filesystem mode
 
 The configured file scope is in `scripts/handoff/fs-config.json`. It includes
