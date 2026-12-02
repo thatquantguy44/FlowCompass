@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The user authorized T00–T03 on demo-playbooks. The unchanged application baseline remains 12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d; F00/G01 authoring is in progress.
-- **Work performed:** Completed T00: recorded the three pinned daily books, six base/stress evidence companions, fixed as-of, units and source checksums in pilot-baseline.json. Updated the catalogue, plan and task status. The standard local Python environment was installed because the host interpreter lacked FastAPI.
-- **Stopping point:** Baseline confirmation is complete. Real-service capture and independent arithmetic tooling are being prepared; no completed chapter or screenshot is claimed in this checkpoint.
+- **Project status:** F00/G01 pilot production is in progress on demo-playbooks. The unchanged application baseline is pinned; fresh numerical/browser evidence and chapter drafts are being checkpointed.
+- **Work performed:** Added a hash-guarded real-service capture harness and receipt for all nine pilot case paths and ten UI captures. The harness preserves shipped inputs, records actual environment versions and checks stale-result clearing.
+- **Stopping point:** This bounded checkpoint saves the named pilot artifact group. The complete walkthroughs, remaining images and manifests are being assembled; independent domain review and human presentation rehearsal remain pending.
 - **Highest priority:** Complete foundations and daily-funding pilot
-- **Next pickup:** Finish F00/G01 independent calculations, real browser captures and evidence manifests, then record numerical/visual checks and remaining human-review or timing limits.
-- **Verification:** Application/service/contracts/npm files have no diff from the pinned baseline. npm test passed 530 tests with 11 database-dependent skips after rerunning with loopback access; the initial restricted run had two socket-permission failures. The repository-standard setup:sxu completed. Documentation and staged checkpoint/history checks run for this commit; capture/runtime results are not yet claimed.
+- **Next pickup:** Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
+- **Verification:** The full TypeScript suite passed 530 tests with 11 optional database skips. The final capture passed all nine case paths and ten screenshots; five existing daily browser regressions passed. Nine independent pilot tests, typecheck, pinned fixture parity and documentation links passed. Earlier sandbox/socket and browser-cache issues were diagnosed without changing application code. Human review and a timed rehearsal remain unrun.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Complete foundations and daily-funding pilot** — Finish F00/G01 independent calculations, real browser captures and evidence manifests, then record numerical/visual checks and remaining human-review or timing limits.
+1. **Complete foundations and daily-funding pilot** — Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
 2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:26:10Z — Save the real-service capture harness
+
+- **Project status:** F00/G01 pilot production is in progress on demo-playbooks. The unchanged application baseline is pinned; fresh numerical/browser evidence and chapter drafts are being checkpointed.
+- **Work performed:** Added a hash-guarded real-service capture harness and receipt for all nine pilot case paths and ten UI captures. The harness preserves shipped inputs, records actual environment versions and checks stale-result clearing.
+- **Stopping point:** This bounded checkpoint saves the named pilot artifact group. The complete walkthroughs, remaining images and manifests are being assembled; independent domain review and human presentation rehearsal remain pending.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
+- **Verification:** The full TypeScript suite passed 530 tests with 11 optional database skips. The final capture passed all nine case paths and ten screenshots; five existing daily browser regressions passed. Nine independent pilot tests, typecheck, pinned fixture parity and documentation links passed. Earlier sandbox/socket and browser-cache issues were diagnosed without changing application code. Human review and a timed rehearsal remain unrun.
 
 ### 2026-12-02T07:24:30Z — Confirm the runbook pilot baseline
 
@@ -516,8 +525,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "8bec84e25ee165e44e655e94abab2a2967505044",
+  "prior_head": "244d3143ccdd7bc1c12c63af63f4da2a6c920d4e",
   "recent_commits": [
+    {
+      "sha": "244d3143ccdd7bc1c12c63af63f4da2a6c920d4e",
+      "subject": "docs: confirm foundations and daily-funding pilot baseline"
+    },
     {
       "sha": "8bec84e25ee165e44e655e94abab2a2967505044",
       "subject": "docs: confirm runbook format and walkthrough depth"
@@ -533,19 +546,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "1ffa69d6c45b5524afe63336b35b96d7762a1219",
       "subject": "feat(sxu): add funding decision optimization and signed export boundary"
-    },
-    {
-      "sha": "ed5e40aaeee751dc0cbf0e3b045d6a540e268780",
-      "subject": "Merge pull request #21 from thatquantguy44/feat/intraday-optimization-framework"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/catalog.md",
-    "docs/demo-runbooks/pilot-baseline.json",
-    "docs/demo-runbooks/plan.md",
-    "docs/demo-runbooks/tasks.md"
+    "docs/demo-runbooks/capture-pilot.spec.ts",
+    "docs/demo-runbooks/daily-funding/evidence/capture.json",
+    "docs/demo-runbooks/playwright.config.ts"
   ],
-  "project_digest": "sha256:2b8e5021d1687ada9f49ece6b19d17a86ae30a341561beb41fd5822622b2e0ea",
-  "reviewed_digest": "ae4f7f5190b64a165937e57713bb87004bdf4cea5d13ba4692895ddc230cda59"
+  "project_digest": "sha256:066d9bb118dd7c18310e6177d48703c53e148aa5a84ee190019d06eeff96c150",
+  "reviewed_digest": "18626225b2c5f38e2689211c77102e377433ddc24f6b3b3c55ccbe724cee2f7b"
 }
 <!-- handoff:generated:end -->
