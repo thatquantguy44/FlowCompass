@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** PR #22 is merged into main at `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`. Branch `docs/model-validation-decisions` records the user's selected independent-validation scope and approach. The funding model, source deferral and deployment status are unchanged.
-- **Work performed:** Added `docs/model-validation/DECISIONS.md` with dated conversational provenance, accepted frozen-rule and independent-formulation decisions, the precise rulebook, a separate economic-policy concerns ledger, reference independence boundaries, eight planned exact/hand-calculated cases, discrepancy classification and explicit coverage gaps. Distinguished agreed scope from provisional tolerance recommendations and open workload/performance questions. Linked the record from the README and decision-lab walkthrough.
-- **Stopping point:** Documentation is complete and prepared for commit/publication. No new reference formulation, fixture execution, model-validation result, scale qualification or operating-envelope claim is introduced. Existing HiGHS/SciPy and input contracts remain shared dependencies in the planned independent formulation; solver-engine independence is not claimed.
-- **Highest priority:** Implement independent validation against frozen rules
-- **Next pickup:** Use the recorded baseline/rulebook to implement a separate reference formulation, comparison harness and small exact-case fixtures without production formulation/compatibility/timing/verifier helpers. Compute reference priority optima independently. Keep economic-policy redesign separate and resolve the numerical comparison policy before closing borderline findings; representative workload and latency decisions remain open.
-- **Verification:** Documentation links/anchors passed for 132 Markdown files and diff checks passed. Model, TypeScript, Python, browser and scale tests were not rerun for this documentation-only change; prior results remain in their historical checkpoints. Staged handoff validation and outgoing-history checks run before commit/publication. The new independent-validation suite remains unimplemented and unrun.
+- **Project status:** Branch `feat/independent-model-validation` implements the first independent-validation milestone on top of the recorded decisions. PR #22 remains the frozen production baseline (`1ffa69d6c45b5524afe63336b35b96d7762a1219`, merged as `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`). Production solver code and package declarations are unchanged. No production or QuantMeridian promotion is included.
+- **Work performed:** Added a raw-record dense SciPy/HiGHS reference with independently computed lexicographic optima, separate timing/permission books and common-reservation frontiers; eight fictional USD fixtures with Fraction anchors and written optimality arguments; independent flow/summary/entity/priority/constraint checks; import-boundary enforcement; deliberate-fault and equivalent-optimum tests; and versioned JSON/Markdown reports with exact inputs, both outputs, identities, residuals, thresholds and classifications. Added commands, acceptance traceability and execution evidence under `docs/model-validation/`; the existing Python test entry point now includes validation tests.
+- **Stopping point:** Implementation and local validation are complete and prepared for branch publication. Eight of eight exact cases pass with no discrepancies. The tracked evidence explicitly identifies a working-tree execution and code fingerprints; full generated JSON is local ignored output. This establishes formulation independence while retaining shared SciPy/HiGHS. It does not qualify scale or change model rules, economic policy, numerical tolerances, source authentication or deployment status.
+- **Highest priority:** Review independent validation evidence and choose scale-test gates
+- **Next pickup:** Review the exact-case evidence and provisional original-unit comparisons, settle the numerical comparison policy before closing borderline findings, and choose representative workload profiles, hardware/sampling and latency gates for the scale-testing milestone. Keep MV-POL-001 through MV-POL-004 in the separate economic-policy ledger. Expand cases only against the frozen rulebook or an explicitly reviewed new baseline.
+- **Verification:** `npm run validate:sxu` passed all eight cases with zero findings; `npm run test:validation` passed 53 tests; the final `npm run test:python` passed 335 tests including those 53, with one existing upstream deprecation warning. Pinned fixture parity passed; adjacent QuantMeridian dual-runtime integration was skipped because its checkout is unavailable. Documentation links/anchors passed for 137 Markdown files and diff checks passed. Frontend, browser and benchmark checks were not rerun for this validation-only change; remote CI, operating-envelope/scale qualification, live-source authentication and production readiness remain unverified. Staged handoff and outgoing-history checks run before commit/publication.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Implement independent validation against frozen rules** — Follow the 2026-12-02 decision record: separate reference formulation using HiGHS, independently computed priority optima, exact cases and discrepancy reporting. Preserve current rules and record policy concerns separately. Workload/latency gates and a detailed numerical comparison policy remain open.
+1. **Review independent validation evidence and choose scale-test gates** — Review the eight-case reference/comparison evidence, retain the separate economic-policy ledger, resolve numerical comparison policy and agree representative workload/latency gates before scale qualification.
 2. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 3. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
 4. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
@@ -29,6 +29,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 8. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T01:59:09Z — Implement independent frozen-rule model validation
+
+- **Project status:** Branch `feat/independent-model-validation` implements the first independent-validation milestone on top of the recorded decisions. PR #22 remains the frozen production baseline (`1ffa69d6c45b5524afe63336b35b96d7762a1219`, merged as `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`). Production solver code and package declarations are unchanged. No production or QuantMeridian promotion is included.
+- **Work performed:** Added a raw-record dense SciPy/HiGHS reference with independently computed lexicographic optima, separate timing/permission books and common-reservation frontiers; eight fictional USD fixtures with Fraction anchors and written optimality arguments; independent flow/summary/entity/priority/constraint checks; import-boundary enforcement; deliberate-fault and equivalent-optimum tests; and versioned JSON/Markdown reports with exact inputs, both outputs, identities, residuals, thresholds and classifications. Added commands, acceptance traceability and execution evidence under `docs/model-validation/`; the existing Python test entry point now includes validation tests.
+- **Stopping point:** Implementation and local validation are complete and prepared for branch publication. Eight of eight exact cases pass with no discrepancies. The tracked evidence explicitly identifies a working-tree execution and code fingerprints; full generated JSON is local ignored output. This establishes formulation independence while retaining shared SciPy/HiGHS. It does not qualify scale or change model rules, economic policy, numerical tolerances, source authentication or deployment status.
+- **Highest priority:** Review independent validation evidence and choose scale-test gates
+- **Next pickup:** Review the exact-case evidence and provisional original-unit comparisons, settle the numerical comparison policy before closing borderline findings, and choose representative workload profiles, hardware/sampling and latency gates for the scale-testing milestone. Keep MV-POL-001 through MV-POL-004 in the separate economic-policy ledger. Expand cases only against the frozen rulebook or an explicitly reviewed new baseline.
+- **Verification:** `npm run validate:sxu` passed all eight cases with zero findings; `npm run test:validation` passed 53 tests; the final `npm run test:python` passed 335 tests including those 53, with one existing upstream deprecation warning. Pinned fixture parity passed; adjacent QuantMeridian dual-runtime integration was skipped because its checkout is unavailable. Documentation links/anchors passed for 137 Markdown files and diff checks passed. Frontend, browser and benchmark checks were not rerun for this validation-only change; remote CI, operating-envelope/scale qualification, live-source authentication and production readiness remain unverified. Staged handoff and outgoing-history checks run before commit/publication.
 
 ### 2026-12-02T01:24:43Z — Record independent model validation decisions
 
@@ -497,8 +506,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
+  "prior_head": "8db00874eeb4e867e3c1abf3e02dc35b0319e5a6",
   "recent_commits": [
+    {
+      "sha": "8db00874eeb4e867e3c1abf3e02dc35b0319e5a6",
+      "subject": "docs(validation): record frozen rules and independent evidence decisions"
+    },
     {
       "sha": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
       "subject": "Merge pull request #22 from thatquantguy44/feat/funding-decision-optimization"
@@ -514,18 +527,31 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "a2889b5a24efc1741cd0fbe99d206d0d3b0b7973",
       "subject": "feat(sxu): add funding adapter contract and platform showcase"
-    },
-    {
-      "sha": "c35c01b424d00c6b7354ab11c4ddfbdd58a917ab",
-      "subject": "feat(sxu): add intraday demo and strengthen optimization framework"
     }
   ],
   "changed_paths": [
     "README.md",
-    "docs/decision-lab/README.md",
-    "docs/model-validation/DECISIONS.md"
+    "docs/model-validation/DECISIONS.md",
+    "docs/model-validation/EVIDENCE.md",
+    "docs/model-validation/IMPLEMENTATION.md",
+    "docs/model-validation/PROOFS.md",
+    "docs/model-validation/README.md",
+    "package.json",
+    "scripts/test-python.mjs",
+    "scripts/validate-sxu.mjs",
+    "scripts/validate-sxu.py",
+    "validation/__init__.py",
+    "validation/sxu/__init__.py",
+    "validation/sxu/cases.json",
+    "validation/sxu/checks.py",
+    "validation/sxu/exact.py",
+    "validation/sxu/harness.py",
+    "validation/sxu/independence.py",
+    "validation/sxu/reference.py",
+    "validation/sxu/report.py",
+    "validation/tests/test_independent.py"
   ],
-  "project_digest": "sha256:f59f60bccb3f02b5c5c3ed3fa4ec49082ea590b17145e5d329afe46c284ffcaa",
-  "reviewed_digest": "6a8b4ba4feb835585e803be5771025e2a2a39ad3a7ad72e4e2752d41ebf11655"
+  "project_digest": "sha256:a26bcf67e637f54876520775c479d72f38ae05f28ba5024405586573dc281f56",
+  "reviewed_digest": "fbcf01d452fd36a9f3db14f4b85330c9c6d9cc213a6a4300e0b6a824e6da5418"
 }
 <!-- handoff:generated:end -->

@@ -14,6 +14,10 @@ scope and the concrete approach discussed. It does not report a newly executed
 validation suite or approve a model change, production use or source integration.
 The [master handoff](../handoff.md) remains the owner of current pickup order.
 
+Implementation follow-up: the [validation runner and evidence](README.md) implement
+this recorded scope. The decisions and original planning statements below retain
+their dated meaning; execution results are recorded separately.
+
 ## Baseline and decision status
 
 The implementation baseline is PR #22, implementation commit
