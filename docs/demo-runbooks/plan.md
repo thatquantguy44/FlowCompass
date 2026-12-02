@@ -17,6 +17,11 @@ and real captures together. Screenshots demonstrate application behavior;
 calculation tables and plots explain it. Do not build a publishing site or
 change the application merely to make a screenshot easier.
 
+The selected format is Markdown with embedded images, and each chapter's main
+walkthrough must fit 5–10 minutes. Place essential images and a concise worked
+calculation in that path, followed by supporting derivations and evidence.
+Review the walkthrough's timing as part of pilot acceptance.
+
 Each authoring slice finishes one chapter or a small pair of tightly related
 chapters, including its calculations, captures, source links and review. Build
 one complete pilot before expanding the collection.
@@ -70,8 +75,10 @@ before the user requests production.
 5. Capture the real UI states and generate figures from the saved checked data.
    Add captions with case, unit, assumption change and the decision takeaway.
    Open every image and inspect readability, values and warning visibility.
-6. Complete reproduction/reset steps, failure behavior and presenter narrative.
-   Populate checksums and the manifest; validate links and scenario coverage.
+6. Complete reproduction/reset steps, failure behavior and the 5–10 minute
+   walkthrough. Embed images inline, check the presentation timing, and retain
+   supporting calculations/evidence below it. Populate checksums and the
+   manifest; validate links and scenario coverage.
 7. Record domain and numerical/evidence reviews, update catalogue status and
    checkpoint the exact scope. Failed checks or missing capture capability
    leave the chapter draft, with the limitation stated.

@@ -14,6 +14,8 @@ the chapter is active funding documentation, historical-only or template-only.
 Place a visible banner declaring fictional data, currency, amount unit/scale,
 annual cost units and fixed decision/evidence as-of. State actual run time
 separately. Include links to inputs, results, calculation script and manifest.
+Deliver this chapter as Markdown with embedded screenshots and figure images
+using relative asset paths, alt text and captions.
 
 ## 1. Business decision and presenter story
 
@@ -24,6 +26,10 @@ question and the limited conclusion supported by the model.
 Give a five-to-ten-minute presenter sequence: premise → input change → predicted
 mechanism → observed checked result → interpretation → next evidence needed.
 Include audience prerequisites and a short glossary for unfamiliar terms.
+Keep this main walkthrough within 5–10 minutes, embedding the essential images
+and concise arithmetic in its reading path. Put full derivations, reproduction
+details and evidence in the supporting sections below. Record the actual timing
+check when performed; until then, mark the timing unverified.
 
 ## 2. Scenario map and assumptions
 

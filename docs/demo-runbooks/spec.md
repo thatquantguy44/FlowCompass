@@ -28,9 +28,12 @@ evidence, timing, resilience, explanation and replay workflows. All 17 workspace
 templates must be mapped, including those without runnable packs. Counts are
 baseline inventory findings, not promises that every existing demo is approved.
 
-Assumptions for this proposal are Markdown-first delivery, fictional local
-data, existing application functionality and an analyst audience. Future work
-uses the [catalogue](catalog.md) and [template](template.md). Screenshot and
+The user selected Markdown with embedded images and a 5–10 minute walkthrough
+as the presentation depth. Each chapter leads with that walkthrough; detailed
+theory, worked calculations and evidence support it below the main narrative.
+Remaining assumptions are fictional local data, existing application
+functionality and an analyst audience. Future work uses the
+[catalogue](catalog.md) and [template](template.md). Screenshot and
 calculation artifacts are future deliverables; this specification supplies
 their requirements rather than representing them as captured evidence.
 
@@ -46,7 +49,7 @@ hedging, cross-currency funding or aggregate mixed-currency amount.
 
 | Requirement | Required content | Review evidence |
 | --- | --- | --- |
-| DR-01 Business explanation | Audience, decision question, fictional desk/entity situation, why the stress matters, and a short presenter narrative. | Reviewer can state the decision and supported conclusion without reading code. |
+| DR-01 Business explanation | Audience, decision question, fictional desk/entity situation, why the stress matters, and a 5–10 minute walkthrough. | Reviewer can present the walkthrough in the selected time and state the decision and supported conclusion without reading code. |
 | DR-02 Scenario definition | Stable case IDs, base and every shipped variant, exact changed fields, unchanged assumptions, unit, currency, as-of and model family. | Coverage row and source links resolve to pinned inputs. |
 | DR-03 Theory and rationale | Variables, constraints, objective sequence, economic intuition, binding constraints and reasons for choosing the scenario. | Equations match the relevant implementation and contract. |
 | DR-04 Worked calculations | Input ledger, substituted numbers, intermediate arithmetic, final metrics, deltas and an independent reconciliation. | Executable arithmetic output agrees with raw verified results under declared tolerances. |
@@ -153,6 +156,10 @@ frontier plot or provenance/replay sequence. Use Mermaid for compact static
 process diagrams and deterministic plotting tools for quantitative figures.
 Plots read the saved checked numerical artifacts and include units, legends
 and an accessible data table. Generated artwork is not a substitute screenshot.
+Embed screenshots and figure images inline using relative Markdown image links
+to versioned assets, with alt text and captions; do not leave them as download
+links alone. The 5–10 minute path selects the essential figures and arithmetic,
+with the full derivation and evidence available as supporting sections.
 
 Capture Chromium at 1440×900 for standard desktop evidence; add 390×844 where
 the procedure or table behavior needs a mobile explanation. Record actual
@@ -247,6 +254,9 @@ UI steps or evidence rules invalidate the affected checks/captures; update the
 catalogue and manifest and rerun only the affected verification. Preserve prior
 reviewed receipts as history rather than silently relabeling old evidence.
 
-Open presentation choices are optional printable output and how much presenter
-material to extract from each chapter. Defaults are repository Markdown and
-a five-to-ten-minute walkthrough; neither blocks this planning package.
+## Confirmed presentation decisions
+
+The user confirmed Markdown with embedded images as the delivery format and a
+5–10 minute walkthrough as the presentation depth. These are selected
+requirements rather than open choices. Supporting calculations and evidence
+remain required; PDF/HTML exports are outside the agreed deliverable.

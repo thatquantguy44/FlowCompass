@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The quant demo-runbook planning package is prepared on `demo-playbooks`, based on main `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d` after verifying and synchronizing local main with the live remote. The funding decision implementation is already included in that baseline. Runbook production and review remain pending; no model, application, source-selection, integration or release approval is added.
-- **Work performed:** Added `docs/demo-runbooks/` with a specification, source-backed catalogue, production plan, bounded task sequence and reusable chapter template, plus a root README link. The catalogue covers 12 gallery packs/36 variants, six decision-lab examples, six historical Synthetic PoC scenarios, seven showcase steps and all 17 empty workspace templates. Defined business explanations, theory, independent calculations, real screenshots, analytical figures, evidence manifests, review and maintenance requirements; separated historical-only examples and template-only future packs.
-- **Stopping point:** The requested specification and plan are complete as a proposal. No individual runbook, scenario calculation, screenshot or evidence bundle has been produced by this change. Existing functionality and deferred real-source selection remain unchanged. Earlier branch-era checkpoint statements are preserved as history; the current baseline includes the merged funding decision work.
+- **Project status:** The user has confirmed Markdown with embedded images and a 5–10 minute walkthrough as the runbook delivery format and presentation depth on `demo-playbooks`. The planning package remains the current deliverable; individual runbook production and remaining scope review are pending. The application inventory baseline remains `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
+- **Work performed:** Updated the runbook README, specification, production plan and chapter template to treat both presentation choices as requirements. Required inline relative image links, a 5–10 minute main walkthrough, supporting derivations/evidence below it and an actual presentation timing check during pilot review. Removed the superseded open-format/depth wording.
+- **Stopping point:** Both presentation decisions are recorded consistently. The scenario catalogue, application, numerical contracts and fictional fixtures are unchanged. No individual runbook, screenshot, calculation or presentation timing result was produced by this clarification.
 - **Highest priority:** Review demo-runbook proposal
-- **Next pickup:** Review `docs/demo-runbooks/spec.md`, `catalog.md`, `plan.md`, `tasks.md` and `template.md`. If runbook production is requested, start T00 baseline confirmation and the F00/G01 foundations/daily-funding pilot before expanding the collection. The prior funding-decision/source-boundary review and dedicated future demo packs remain in the ordered next-up list.
-- **Verification:** `npm run docs:check` passed for 136 Markdown files. A read-only inventory assertion matched all 12 pack IDs and 36 pinned base/stress/failure cases, all six lab and six PoC IDs, all seven showcase IDs and all 17 template labels to the catalogue; pinned gallery expectations contain 24 optimal and 12 infeasible cases. `git diff --check` passed. Pre-change `npm run handoff:history` passed for 81 reachable commits (51 checkpoints, 20 transports and one migration). `npm run handoff:check` and `git diff --cached --check` passed against the staged snapshot. Application, Python, browser, visual-capture, numerical-runbook and hosted-CI suites were not run for this planning-only change; no runtime or runbook-production pass is claimed.
+- **Next pickup:** Review the remaining scope in `docs/demo-runbooks/` using the confirmed Markdown/image format and 5–10 minute walkthrough. When production is requested, confirm the pinned baseline during T00, record actual review ownership and produce the F00/G01 foundations/daily-funding pilot before expanding the collection. Prior funding-decision review and future demo-pack priorities remain in the ordered next-up list.
+- **Verification:** `npm run docs:check` passed for 136 Markdown files and `git diff --check` passed. Pre-change `npm run handoff:history` passed for 82 reachable commits (52 checkpoints, 20 transports and one migration). Reviewed the four-document diff for consistent format/depth requirements. Application, Python, browser, visual-capture and numerical suites were not run for this documentation-only clarification; presentation timing remains unverified until a real pilot exists.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review demo-runbook proposal** — Review the source-backed documentation scope, business/theory/calculation standards, screenshot and evidence requirements, and the pilot-first task sequence in `docs/demo-runbooks/`. Production remains pending a subsequent request.
+1. **Review demo-runbook proposal** — Review the remaining documentation scope and pilot-first task sequence in `docs/demo-runbooks/`. Markdown with embedded images and a 5–10 minute walkthrough are confirmed requirements. Production remains pending a subsequent request.
 2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T01:57:48Z — Record runbook format and walkthrough depth
+
+- **Project status:** The user has confirmed Markdown with embedded images and a 5–10 minute walkthrough as the runbook delivery format and presentation depth on `demo-playbooks`. The planning package remains the current deliverable; individual runbook production and remaining scope review are pending. The application inventory baseline remains `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
+- **Work performed:** Updated the runbook README, specification, production plan and chapter template to treat both presentation choices as requirements. Required inline relative image links, a 5–10 minute main walkthrough, supporting derivations/evidence below it and an actual presentation timing check during pilot review. Removed the superseded open-format/depth wording.
+- **Stopping point:** Both presentation decisions are recorded consistently. The scenario catalogue, application, numerical contracts and fictional fixtures are unchanged. No individual runbook, screenshot, calculation or presentation timing result was produced by this clarification.
+- **Highest priority:** Review demo-runbook proposal
+- **Next pickup:** Review the remaining scope in `docs/demo-runbooks/` using the confirmed Markdown/image format and 5–10 minute walkthrough. When production is requested, confirm the pinned baseline during T00, record actual review ownership and produce the F00/G01 foundations/daily-funding pilot before expanding the collection. Prior funding-decision review and future demo-pack priorities remain in the ordered next-up list.
+- **Verification:** `npm run docs:check` passed for 136 Markdown files and `git diff --check` passed. Pre-change `npm run handoff:history` passed for 82 reachable commits (52 checkpoints, 20 transports and one migration). Reviewed the four-document diff for consistent format/depth requirements. Application, Python, browser, visual-capture and numerical suites were not run for this documentation-only clarification; presentation timing remains unverified until a real pilot exists.
 
 ### 2026-12-02T01:46:19Z — Specify the quantitative demo-runbook series
 
@@ -498,8 +507,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
+  "prior_head": "0ba79c7de5e074689ab1cdc6376401ad851b5dda",
   "recent_commits": [
+    {
+      "sha": "0ba79c7de5e074689ab1cdc6376401ad851b5dda",
+      "subject": "docs: specify quantitative demo runbook series"
+    },
     {
       "sha": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
       "subject": "Merge pull request #22 from thatquantguy44/feat/funding-decision-optimization"
@@ -515,22 +528,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "a2889b5a24efc1741cd0fbe99d206d0d3b0b7973",
       "subject": "feat(sxu): add funding adapter contract and platform showcase"
-    },
-    {
-      "sha": "c35c01b424d00c6b7354ab11c4ddfbdd58a917ab",
-      "subject": "feat(sxu): add intraday demo and strengthen optimization framework"
     }
   ],
   "changed_paths": [
-    "README.md",
     "docs/demo-runbooks/README.md",
-    "docs/demo-runbooks/catalog.md",
     "docs/demo-runbooks/plan.md",
     "docs/demo-runbooks/spec.md",
-    "docs/demo-runbooks/tasks.md",
     "docs/demo-runbooks/template.md"
   ],
-  "project_digest": "sha256:70d62616172584318a25c96c4b07fe07bcae9be765323acd27dcac7bb3cc26c1",
-  "reviewed_digest": "a75ae3e1185b3c74f8b5d491b2f15321b9362b89fe68023cd2b9eb5a99312649"
+  "project_digest": "sha256:fc2fe08efd15f24a7713ed79221077dc0cf66ff5a4b4c8c9943b9b4be4d17a7b",
+  "reviewed_digest": "1e2d10b98ba045f1ae4d7cf2f4fa30df4b390c7c5696343414d4bd8edb7b4608"
 }
 <!-- handoff:generated:end -->

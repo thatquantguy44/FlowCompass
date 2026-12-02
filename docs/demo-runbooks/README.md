@@ -35,10 +35,11 @@ provided for review, with production tasks still open.
 - **Historical mechanics:** The frozen Synthetic PoC and collateral examples,
   clearly separated from the funding-only authoring roadmap.
 
-Each future chapter will have a short presenter path followed by the complete
-theory, worked example, application procedure, evidence and limitations. Shared
-foundations will avoid repeating definitions while each chapter remains usable
-on its own.
+The selected delivery format is Markdown with embedded images. Each future
+chapter will lead with a 5–10 minute walkthrough, with supporting theory,
+worked calculations, application procedure, evidence and limitations available
+below it. Shared foundations will avoid repeating definitions while each
+chapter remains usable on its own.
 
 ## Proposed delivery layout
 
@@ -55,6 +56,6 @@ docs/demo-runbooks/
 ```
 
 These subdirectories are proposed destinations, not existing deliverables.
-Markdown is the canonical format. A printable PDF or HTML collection may be
-added later if requested; no publishing system or new application UI is needed
-to author the series.
+Screenshots and supporting figures will render inline through relative Markdown
+image links to versioned assets. The agreed deliverable is the Markdown
+collection; other export formats require a separate request.
