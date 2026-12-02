@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** T06 G04 margin-call technical delivery is complete on demo-playbooks. Five authored runbooks retain pending independent domain/reader review and measured human rehearsals. No application, model, contract or dependency behavior changed.
-- **Work performed:** Delivered the G04 narrative and 5–10 minute main path, three exact shipped books and six timing companions, nine real UI captures, a checked coverage/timeline figure, independent Decimal/UTC reconstruction, fourteen numerical/coverage/tamper checks and a 39-entry evidence manifest. Updated collection navigation, tasks, specification and plan. Earlier pilot/refinancing evidence is unchanged.
-- **Stopping point:** G04 technical authoring and local verification are complete. The walkthrough estimate is 8.26 minutes; actual human timing remains unmeasured. Exact commands, capture environment and limitations are in docs/demo-runbooks/margin-call/evidence/verification.json. Ready for branch publication through active hooks and owner review.
+- **Project status:** The user authorized T07 G06 payment-day triage authoring, commit, push and PR. Work is being packaged on feat/payment-day-triage-runbook from demo-playbooks at 73d61d7. Earlier human review remains pending; application, model, contracts and dependencies are unchanged.
+- **Work performed:** docs(runbooks): pin payment-day triage capture baseline and runner. Saved only this bounded artifact group: docs/demo-runbooks/payment-baseline.json, docs/demo-runbooks/capture-payment.spec.ts, docs/demo-runbooks/playwright.payment.config.ts. Other G06 files remain authoring work until the chapter and collection index are complete.
+- **Stopping point:** G06 artifact packaging is in progress with local verification complete. Remaining bounded groups will assemble the checked inputs, results, captures and chapter. The explicit authoring request does not close independent human review.
 - **Highest priority:** Review authored runbooks and rehearse walkthroughs
-- **Next pickup:** Review F00/G01/G02/G03/G04 with a second reader, reproduce positive and failure/withheld paths, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. Next planned authoring is T07 G06 payment triage. Independent model-validation review remains the next cross-project priority below runbook review.
-- **Verification:** Real-service G04 capture passed one test covering nine paths and nine screenshots; two existing margin Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. All 35 documentation tests passed, including fourteen G04 checks. Independent Decimal/UTC reconstruction and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected. Original pilot/refinancing manifests retain 37/41 valid checksums. Links/anchors passed for 146 Markdown files and whitespace checks passed. Application/service/contract/package/lockfile diff against 6086171 is empty. Full Python service suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged checkpoint checks and active hooks run per commit; full history is checked after packaging.
+- **Next pickup:** Complete G06 packaging, push the reviewed branch and create its PR against demo-playbooks. Retain pending independent domain/reader review and measured human rehearsals. Next planned authoring after G06 is T08 G07 liquidity contingency.
+- **Verification:** Real-service G06 capture passed one test covering nine paths and nine screenshots; three existing payment-day gallery/timing Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. Documentation tests passed 54 checks, including nineteen G06 tests. Independent Decimal/UTC reconciliation and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected, with final captures matching inspected image bytes. Earlier pilot/refinancing/margin manifests retain 37/41/39 valid checksums. Links/anchors passed for 147 Markdown files; eighteen new text/data files passed a private-path/credential-marker scan; whitespace checks passed. Application/service/contract/package/lockfile diff against 73d61d7 is empty. Full Python suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged handoff and active commit hooks run per commit; full-history and outgoing-commit checks run before publication.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review authored runbooks and rehearse walkthroughs** — Review F00/G01/G02/G03/G04 with a second reader, reproduce positive and failure/withheld paths, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. Next planned authoring is T07 G06 payment triage. Independent model-validation review remains the next cross-project priority below runbook review.
+1. **Review authored runbooks and rehearse walkthroughs** — Complete G06 packaging, push the reviewed branch and create its PR against demo-playbooks. Retain pending independent domain/reader review and measured human rehearsals. Next planned authoring after G06 is T08 G07 liquidity contingency.
 2. **Review independent validation evidence and choose scale-test gates** — Review main's eight-case reference/comparison evidence, retain the separate economic-policy ledger and settle numerical comparison policy and workload/latency gates before scale qualification.
 3. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 4. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T12:28:11Z — docs(runbooks): pin payment-day triage capture baseline and runner
+
+- **Project status:** The user authorized T07 G06 payment-day triage authoring, commit, push and PR. Work is being packaged on feat/payment-day-triage-runbook from demo-playbooks at 73d61d7. Earlier human review remains pending; application, model, contracts and dependencies are unchanged.
+- **Work performed:** docs(runbooks): pin payment-day triage capture baseline and runner. Saved only this bounded artifact group: docs/demo-runbooks/payment-baseline.json, docs/demo-runbooks/capture-payment.spec.ts, docs/demo-runbooks/playwright.payment.config.ts. Other G06 files remain authoring work until the chapter and collection index are complete.
+- **Stopping point:** G06 artifact packaging is in progress with local verification complete. Remaining bounded groups will assemble the checked inputs, results, captures and chapter. The explicit authoring request does not close independent human review.
+- **Highest priority:** Review authored runbooks and rehearse walkthroughs
+- **Next pickup:** Complete G06 packaging, push the reviewed branch and create its PR against demo-playbooks. Retain pending independent domain/reader review and measured human rehearsals. Next planned authoring after G06 is T08 G07 liquidity contingency.
+- **Verification:** Real-service G06 capture passed one test covering nine paths and nine screenshots; three existing payment-day gallery/timing Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. Documentation tests passed 54 checks, including nineteen G06 tests. Independent Decimal/UTC reconciliation and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected, with final captures matching inspected image bytes. Earlier pilot/refinancing/margin manifests retain 37/41/39 valid checksums. Links/anchors passed for 147 Markdown files; eighteen new text/data files passed a private-path/credential-marker scan; whitespace checks passed. Application/service/contract/package/lockfile diff against 73d61d7 is empty. Full Python suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged handoff and active commit hooks run per commit; full-history and outgoing-commit checks run before publication.
 
 ### 2026-12-02T11:55:56Z — docs(runbooks): keep margin chapter in the collection table
 
@@ -913,8 +922,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "e0ffddccaa9f5cfb055f1e8df3fe33f16ae83823",
+  "prior_head": "73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2",
   "recent_commits": [
+    {
+      "sha": "73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2",
+      "subject": "docs(runbooks): keep margin chapter in the collection table"
+    },
     {
       "sha": "e0ffddccaa9f5cfb055f1e8df3fe33f16ae83823",
       "subject": "docs(runbooks): record completed margin-call slice verification"
@@ -930,16 +943,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "1c27717afe173b2f90aa50d513a779e0b74b17ae",
       "subject": "docs(runbooks): illustrate the margin deadline deficit"
-    },
-    {
-      "sha": "0aec1e310ac44d0cd360c12b6e14b9d57f92886e",
-      "subject": "docs(runbooks): save inspected margin incomplete and stress timing views"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/README.md"
+    "docs/demo-runbooks/capture-payment.spec.ts",
+    "docs/demo-runbooks/payment-baseline.json",
+    "docs/demo-runbooks/playwright.payment.config.ts"
   ],
-  "project_digest": "sha256:902668a30f973bfb7674a745894cd6260c780859f9955431a358d0eb7e45527b",
-  "reviewed_digest": "293529e475d3222aa09023817d8339ccaad574313c688dd2f1a968900703b269"
+  "project_digest": "sha256:edc8b7f75cab6fcfc54d9196523e20c7d3fcd08636fef8ad09a310e0f65d4855",
+  "reviewed_digest": "ab3b321ead6cccfcc70b4aa0d3af64aa8f334733f664442daf5e98132d8de73c"
 }
 <!-- handoff:generated:end -->
