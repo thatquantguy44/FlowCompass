@@ -8,8 +8,8 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** T00–T03 technical production is complete on demo-playbooks. F00 foundations and G01 daily funding are written as Markdown with embedded images and 5–10 minute main walkthroughs. The application baseline remains unchanged.
-- **Work performed:** Updated the collection index, catalogue, task list and production plan to link the delivered pilot and distinguish completed technical work from pending independent review. Main-path estimates are 7.31 and 8.58 minutes. All three books and six evidence companions have exact saved inputs/results.
-- **Stopping point:** Both runbooks, ten real screenshots, two analytical figures, independent arithmetic and two verified manifests are implemented. Human domain review, second-reader reproduction and an actual timed rehearsal remain pending in Checkpoint A.
+- **Work performed:** Linked the implemented pilot from the repository README, reconciled specification status and saved pilot-verification.json with actual test counts, environment repairs, source-scope proof, image inspection and explicit unrun limits. Two Markdown walkthroughs contain business rationale, theory, worked calculations and embedded screenshots/figures.
+- **Stopping point:** The complete T00–T03 technical pilot and evidence are committed on demo-playbooks and ready for owner review. Independent domain/reader review and a measured human rehearsal remain pending. Application, model, contracts, fixtures and the QuantMeridian promotion scope are unchanged.
 - **Highest priority:** Review foundations and daily-funding pilot
 - **Next pickup:** Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
 - **Verification:** 530 TypeScript tests passed with 11 optional database skips; all 282 Python service tests passed after local environment repair. Nine independent pilot tests, one nine-path real-service capture and five existing daily browser tests passed. Typecheck, pinned fixture parity, 37 checksums per chapter, visual inspection of ten captures/two figures and 139-file documentation checks passed. Two React Router warnings and one upstream Python deprecation warning remain. Independent human/timed review, hosted CI, physical-device, screen-reader and QuantMeridian integration are unrun.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:32:04Z — Record final pilot verification and navigation
+
+- **Project status:** T00–T03 technical production is complete on demo-playbooks. F00 foundations and G01 daily funding are written as Markdown with embedded images and 5–10 minute main walkthroughs. The application baseline remains unchanged.
+- **Work performed:** Linked the implemented pilot from the repository README, reconciled specification status and saved pilot-verification.json with actual test counts, environment repairs, source-scope proof, image inspection and explicit unrun limits. Two Markdown walkthroughs contain business rationale, theory, worked calculations and embedded screenshots/figures.
+- **Stopping point:** The complete T00–T03 technical pilot and evidence are committed on demo-playbooks and ready for owner review. Independent domain/reader review and a measured human rehearsal remain pending. Application, model, contracts, fixtures and the QuantMeridian promotion scope are unchanged.
+- **Highest priority:** Review foundations and daily-funding pilot
+- **Next pickup:** Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips; all 282 Python service tests passed after local environment repair. Nine independent pilot tests, one nine-path real-service capture and five existing daily browser tests passed. Typecheck, pinned fixture parity, 37 checksums per chapter, visual inspection of ten captures/two figures and 139-file documentation checks passed. Two React Router warnings and one upstream Python deprecation warning remain. Independent human/timed review, hosted CI, physical-device, screen-reader and QuantMeridian integration are unrun.
 
 ### 2026-12-02T09:31:12Z — Reconcile the completed pilot catalogue and task status
 
@@ -615,8 +624,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "18e15730e83e1b0554edb5d798e4204e1318f0a6",
+  "prior_head": "f660ca6e7d97f2dfe9e118e1571a29daae912b6e",
   "recent_commits": [
+    {
+      "sha": "f660ca6e7d97f2dfe9e118e1571a29daae912b6e",
+      "subject": "docs: mark the runbook pilot ready for owner review"
+    },
     {
       "sha": "18e15730e83e1b0554edb5d798e4204e1318f0a6",
       "subject": "docs: deliver foundations and daily-funding runbooks"
@@ -632,19 +645,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "808258277cd27dbb72ef09ba13fdd2b9bc692cda",
       "subject": "docs: add pilot funding input and outcome captures"
-    },
-    {
-      "sha": "859bcb881e8cbccf0d53ae426f090cf3c0862d17",
-      "subject": "docs: preserve pilot calculation and figure receipts"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/README.md",
-    "docs/demo-runbooks/catalog.md",
-    "docs/demo-runbooks/plan.md",
-    "docs/demo-runbooks/tasks.md"
+    "README.md",
+    "docs/demo-runbooks/pilot-verification.json",
+    "docs/demo-runbooks/spec.md"
   ],
-  "project_digest": "sha256:bdc945b18cfb2bf116ac2c38fce2e95420a123c4a1b336143666705eb10d3d71",
-  "reviewed_digest": "23e5cc1b3cefe7a87a85dfd304fe7567023a00f1093ec0e168448a223d40dfce"
+  "project_digest": "sha256:f304fd42f52aa6b6591a0f196de59fc3ddc89ba601263e74c4da04432d791b8f",
+  "reviewed_digest": "3b28e643501530e7bec59efba5f26c1bcc968b142619e8bea816b9ea88955c22"
 }
 <!-- handoff:generated:end -->

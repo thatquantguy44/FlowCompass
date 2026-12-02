@@ -2,7 +2,8 @@
 
 **ID:** FC-DR-001
 
-**Status:** Proposed documentation specification; runbook production pending.
+**Status:** F00/G01 pilot technically implemented; independent human review and
+timed rehearsal pending. Remaining chapters are planned.
 **Baseline:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`, inventoried 2026-12-01.
 
 ## Objective and audience
@@ -33,9 +34,9 @@ as the presentation depth. Each chapter leads with that walkthrough; detailed
 theory, worked calculations and evidence support it below the main narrative.
 Remaining assumptions are fictional local data, existing application
 functionality and an analyst audience. Future work uses the
-[catalogue](catalog.md) and [template](template.md). Screenshot and
-calculation artifacts are future deliverables; this specification supplies
-their requirements rather than representing them as captured evidence.
+[catalogue](catalog.md) and [template](template.md). F00/G01 now implement these
+requirements with actual screenshots, calculations and manifests. Other
+chapters' evidence remains a future deliverable; see the catalogue for status.
 
 Historical collateral and Synthetic PoC examples may be described as frozen
 behavior, including their existing inventory labels. They must be explicitly
