@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** T04/T05 technical delivery is complete on demo-playbooks. G02 repo refinancing and G03 maturity cliff join the F00/G01 pilot as Markdown with embedded images and 5–10 minute main walkthroughs. Independent domain/reader review and measured human rehearsals remain pending for the four chapters. Application/model/contracts remain unchanged.
-- **Work performed:** Delivered the G02/G03 business narratives, model rationale, input ledgers, worked calculations, reproduction/reset steps and explicit failure interpretation. Saved six exact shipped books and 32 evidence/retention/horizon companions, 18 real UI screenshots, two checked analytical figures, independent Decimal/date reconstruction with mutation coverage and two complete evidence manifests. Reconciled the catalogue, task list, plan, specification and repository navigation. The user explicitly requested this pair with pilot acceptance still open; no review sign-off is inferred.
-- **Stopping point:** The complete G02/G03 technical slice is committed on demo-playbooks and ready for owner review and branch publication through active hooks. Both walkthroughs are estimated at 7.98/8.15 minutes; actual human timing remains unmeasured. The original pilot evidence and all production sources are unchanged. Final verification is recorded in docs/demo-runbooks/refinancing-verification.json.
+- **Project status:** User authorized T06 G04 margin-call authoring on demo-playbooks with prior human acceptance still open. The chapter is being packaged in bounded artifact groups; no application, model, contract or dependency behavior changed.
+- **Work performed:** docs(runbooks): pin margin-call capture baseline and runner. Saved only this bounded artifact group: docs/demo-runbooks/margin-baseline.json, docs/demo-runbooks/capture-margin.spec.ts, docs/demo-runbooks/playwright.margin.config.ts. Other uncommitted G04 artifacts remain authoring work until indexed in the completed chapter.
+- **Stopping point:** G04 packaging is in progress. The user requested this chapter; no earlier pilot or new chapter acceptance is inferred. Remaining groups will index the calculations, captures and chapter.
 - **Highest priority:** Review authored runbooks and rehearse walkthroughs
-- **Next pickup:** Review F00/G01/G02/G03, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T06 G04 margin call, followed by payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
-- **Verification:** 530 TypeScript tests passed with 11 optional database skips; two real-service Chromium capture tests passed for 38 saved paths and four existing repo/maturity-cliff browser regressions passed. All 21 documentation tests passed (12 new plus nine pilot), with independent closed-form/Decimal cost, draw, gap and calendar-gate checks. Each new manifest validates 41 file/source checksums; both original pilot manifests retain 37 valid checksums. All 18 new screenshots and both figures were opened and inspected. Links/anchors pass for 146 Markdown files, 35 changed runbook text/data files passed the private-path/credential-marker scan, and whitespace checks passed. The application/service/contract/package/lockfile diff against 5d8312c is empty. Earlier environment/capture failures and final successful commands are recorded in the verification receipt. Full Python service suite, production build/typecheck, hosted CI, human/timing, physical-device, screen-reader and QuantMeridian checks were not rerun for this documentation slice.
+- **Next pickup:** Finish G04 artifact packaging and collection navigation; retain pending independent domain/reader review and measured 5–10 minute human rehearsals. Next planned authoring after this chapter is T07 G06 payment triage.
+- **Verification:** Real-service G04 capture passed one test covering nine paths and nine screenshots; two existing margin Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. All 35 documentation tests passed, including fourteen G04 checks. Independent Decimal/UTC reconstruction and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected. Original pilot/refinancing manifests retain 37/41 valid checksums. Links/anchors passed for 146 Markdown files and whitespace checks passed. Application/service/contract/package/lockfile diff against 6086171 is empty. Full Python service suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged checkpoint checks and active hooks run per commit; full history is checked after packaging.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review authored runbooks and rehearse walkthroughs** — Review F00/G01/G02/G03, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T06 G04 margin call, followed by payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
+1. **Review authored runbooks and rehearse walkthroughs** — Review F00/G01/G02/G03/G04, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T07 G06 payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
 2. **Review independent validation evidence and choose scale-test gates** — Review main's eight-case reference/comparison evidence, retain the separate economic-policy ledger and settle numerical comparison policy and workload/latency gates before scale qualification.
 3. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 4. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T11:54:45Z — docs(runbooks): pin margin-call capture baseline and runner
+
+- **Project status:** User authorized T06 G04 margin-call authoring on demo-playbooks with prior human acceptance still open. The chapter is being packaged in bounded artifact groups; no application, model, contract or dependency behavior changed.
+- **Work performed:** docs(runbooks): pin margin-call capture baseline and runner. Saved only this bounded artifact group: docs/demo-runbooks/margin-baseline.json, docs/demo-runbooks/capture-margin.spec.ts, docs/demo-runbooks/playwright.margin.config.ts. Other uncommitted G04 artifacts remain authoring work until indexed in the completed chapter.
+- **Stopping point:** G04 packaging is in progress. The user requested this chapter; no earlier pilot or new chapter acceptance is inferred. Remaining groups will index the calculations, captures and chapter.
+- **Highest priority:** Review authored runbooks and rehearse walkthroughs
+- **Next pickup:** Finish G04 artifact packaging and collection navigation; retain pending independent domain/reader review and measured 5–10 minute human rehearsals. Next planned authoring after this chapter is T07 G06 payment triage.
+- **Verification:** Real-service G04 capture passed one test covering nine paths and nine screenshots; two existing margin Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. All 35 documentation tests passed, including fourteen G04 checks. Independent Decimal/UTC reconstruction and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected. Original pilot/refinancing manifests retain 37/41 valid checksums. Links/anchors passed for 146 Markdown files and whitespace checks passed. Application/service/contract/package/lockfile diff against 6086171 is empty. Full Python service suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged checkpoint checks and active hooks run per commit; full history is checked after packaging.
 
 ### 2026-12-02T10:26:42Z — Complete the refinancing runbook slice and record final verification
 
@@ -814,8 +823,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "dc81614e120e6c7fd32f60ee6f400eebaaf43942",
+  "prior_head": "6086171bccf19c4806b1c736144538791d0dfcae",
   "recent_commits": [
+    {
+      "sha": "6086171bccf19c4806b1c736144538791d0dfcae",
+      "subject": "docs: record completed refinancing runbook verification"
+    },
     {
       "sha": "dc81614e120e6c7fd32f60ee6f400eebaaf43942",
       "subject": "docs: reconcile runbook delivery and tooling"
@@ -831,16 +844,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "6d89e0203bf248016f72d72f579407a9cd65dacc",
       "subject": "docs: verify G02 and G03 evidence coverage"
-    },
-    {
-      "sha": "e43f6ff79b6ae2a8e9e6eac30a169bfe04637706",
-      "subject": "docs: illustrate maturity-cliff replacement funding"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/refinancing-verification.json"
+    "docs/demo-runbooks/capture-margin.spec.ts",
+    "docs/demo-runbooks/margin-baseline.json",
+    "docs/demo-runbooks/playwright.margin.config.ts"
   ],
-  "project_digest": "sha256:4e50640087c0f16a0b0cb880250b2a1fb85bb13e28a9e6b9bc3e57cf132b638a",
-  "reviewed_digest": "a2f4693d107145971583cc5a1eb3bcff9d58bb88db91ec68661480102ae5fdae"
+  "project_digest": "sha256:353498c0291e0dbe8fbc85cc58e3d019fcd013092258bb82f8110354d93f3988",
+  "reviewed_digest": "bfd52814f8bacf7cc5f3b48fd3567ebecc98fc3dbae7310d88d57037efbecf98"
 }
 <!-- handoff:generated:end -->

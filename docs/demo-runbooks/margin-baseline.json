@@ -1,0 +1,102 @@
+{
+  "schema_version": "sxu-runbook-baseline/1",
+  "application_revision": "6086171bccf19c4806b1c736144538791d0dfcae",
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "chapters": [
+    "margin-call"
+  ],
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year",
+    "rates": "annual basis points"
+  },
+  "authorization": "User requested T06 G04 margin-call runbook; prior human review remains open. No model change or sign-off is inferred.",
+  "cases": [
+    {
+      "pack_id": "margin-call",
+      "variant_id": "base",
+      "configuration_hash": "f6621095504ddc092debb60b2b4a78d093a7d52cb477972afaaf5b7308e7813d",
+      "request_hash": "24d45dba8382f91a4b417a6f82a61df5c9d30ba1c11cebdb40b6dd38331b1436",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 110.0,
+      "demand": 110.0,
+      "funding_cost_annual": 0.42,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "margin-call",
+      "variant_id": "stress",
+      "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76",
+      "request_hash": "9b243654619cb4e4e581e8c754359e692386b984d26d02ee44c1172987d6fafb",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 140.0,
+      "demand": 140.0,
+      "funding_cost_annual": 0.72,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "margin-call",
+      "variant_id": "failure",
+      "configuration_hash": "8c45edd9d59dac12921e17837cae3f9ac74ea46aa6197ca5185c00f12b556f1c",
+      "request_hash": "2f2c2dc9d8b62f3059d7e6a72737b10d06144fde63552ef35592d5bf7dc82cff",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 60.0
+    }
+  ],
+  "source_files": [
+    {
+      "path": "src/lib/sourcesUsesDemoPacks.ts",
+      "sha256": "98d482dbf346775f06418b83efa183a38dbb97e191f1c2c0bc61f9dd8ac801cb"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoExpectations.json",
+      "sha256": "f5f5d5322450a2227b6bdb21269f2333c42e36e2f36109df5c32c8f46e7a0bdf"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidence.ts",
+      "sha256": "b735b476009a5787cb3c9fff75e56d54486c4dd2d3200ac357f28301db749935"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidenceExpectations.json",
+      "sha256": "8d3adb91f0457a0c4347da2a595092b9f8aa13713c1da1b7efeebc5468de641e"
+    },
+    {
+      "path": "src/lib/sourcesUsesIntraday.ts",
+      "sha256": "5338f83179c59f407f4a2163e19019eeeb4b077b27d01d7b87c04d10438c7649"
+    },
+    {
+      "path": "src/lib/sourcesUsesSolver.ts",
+      "sha256": "24d09df28b68bf996cdd89ef00e522601752a1152f32c0caf8cc30aa10101f6d"
+    },
+    {
+      "path": "src/lib/sourcesUsesContract.ts",
+      "sha256": "2c16eb035e854d52c7d61f42d805e3ee6c510ef3901212d8a9f029dfbfc01ba1"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceIntraday.tsx",
+      "sha256": "29657049eec7a4b09545fed1855f0d643a3c74f143a731b042defeda9d114429"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/optimizer.py",
+      "sha256": "57f1b19514ea124b2c06bfccdc2c8b5b3978947ebbc13d9a525eec7243aaaee3"
+    },
+    {
+      "path": "package.json",
+      "sha256": "22e8c13ae797024c76c7e4d99054c948b862dd4f285e08157f041e09b6806b19"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "57ea704b68e806accb7823188f98a0157cf59f3070a780bcf65d45780e74c49b"
+    }
+  ]
+}
