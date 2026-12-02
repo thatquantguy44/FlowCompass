@@ -1,0 +1,102 @@
+{
+  "schema_version": "sxu-runbook-baseline/1",
+  "application_revision": "73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2",
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "chapters": [
+    "payment-day-triage"
+  ],
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year",
+    "rates": "annual basis points"
+  },
+  "authorization": "User requested T07 G06 payment-day triage, commit, push and PR. Prior human review remains pending; no model change or sign-off is inferred.",
+  "cases": [
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "base",
+      "configuration_hash": "2a441b1294e82df6b53da49b8a9f5b5e7850374d3f1ba39f49c34b6432e50ad5",
+      "request_hash": "da456ce0f7270a170192e1e44a4a1b1993fd2ec3c890e4be197494be42e23976",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 175.0,
+      "demand": 175.0,
+      "funding_cost_annual": 0.815,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "stress",
+      "configuration_hash": "aab6360ef7c4072fc51d879977de7a281b67d822e6a43745ba74d2e0f221f778",
+      "request_hash": "ad94205a846d4f00b83a4f00b2e5d9c9bc0a74e43c8fa5a157b46a1da5ba5336",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 130.0,
+      "demand": 175.0,
+      "funding_cost_annual": 0.41,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "payment-day-triage",
+      "variant_id": "failure",
+      "configuration_hash": "2978201c5982bc0f985b61c095967793a58601e00b5af3d5912f032d7f1b7185",
+      "request_hash": "6f2aa0611ac48b66a4ebab5d863d0006da5cac57ca983d164a5a3f47de739458",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 25.0
+    }
+  ],
+  "source_files": [
+    {
+      "path": "src/lib/sourcesUsesDemoPacks.ts",
+      "sha256": "98d482dbf346775f06418b83efa183a38dbb97e191f1c2c0bc61f9dd8ac801cb"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoExpectations.json",
+      "sha256": "f5f5d5322450a2227b6bdb21269f2333c42e36e2f36109df5c32c8f46e7a0bdf"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidence.ts",
+      "sha256": "b735b476009a5787cb3c9fff75e56d54486c4dd2d3200ac357f28301db749935"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidenceExpectations.json",
+      "sha256": "8d3adb91f0457a0c4347da2a595092b9f8aa13713c1da1b7efeebc5468de641e"
+    },
+    {
+      "path": "src/lib/sourcesUsesIntraday.ts",
+      "sha256": "5338f83179c59f407f4a2163e19019eeeb4b077b27d01d7b87c04d10438c7649"
+    },
+    {
+      "path": "src/lib/sourcesUsesSolver.ts",
+      "sha256": "24d09df28b68bf996cdd89ef00e522601752a1152f32c0caf8cc30aa10101f6d"
+    },
+    {
+      "path": "src/lib/sourcesUsesContract.ts",
+      "sha256": "2c16eb035e854d52c7d61f42d805e3ee6c510ef3901212d8a9f029dfbfc01ba1"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceIntraday.tsx",
+      "sha256": "29657049eec7a4b09545fed1855f0d643a3c74f143a731b042defeda9d114429"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/optimizer.py",
+      "sha256": "57f1b19514ea124b2c06bfccdc2c8b5b3978947ebbc13d9a525eec7243aaaee3"
+    },
+    {
+      "path": "package.json",
+      "sha256": "22e8c13ae797024c76c7e4d99054c948b862dd4f285e08157f041e09b6806b19"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "57ea704b68e806accb7823188f98a0157cf59f3070a780bcf65d45780e74c49b"
+    }
+  ]
+}

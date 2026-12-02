@@ -1,7 +1,7 @@
 # Production plan: quant demo runbooks
 
-**Status:** T00–T06 technical production is complete. F00/G01 and the explicitly
-requested G02/G03 pair and G04 are ready for owner/domain review, second-reader
+**Status:** T00–T07 technical production is complete. F00/G01 and the explicitly
+requested G02/G03 pair, G04 and G06 are ready for owner/domain review, second-reader
 reproduction and measured human rehearsals. Pilot acceptance remains open;
 the later authoring request does not count as sign-off. Later chapters are planned. [tasks.md](tasks.md) is the task-list target for this work, overriding
 the generic `tasks/todo.md` convention to keep the requested package here.
@@ -29,8 +29,9 @@ chapters, including its calculations, captures, source links and review. Build
 one complete pilot before expanding the collection. The user subsequently
 requested G02/G03 production while independent pilot acceptance remained pending;
 that explicit instruction authorizes this pair without inventing review results.
-The later request for G04 similarly authorizes that chapter without closing
-the independent review checkpoints.
+The later requests for G04 and G06 similarly authorize those chapters without
+closing the independent review checkpoints. The G06 request also explicitly
+authorizes committing, pushing and creating its PR.
 
 ## Dependencies and delivery order
 
@@ -63,8 +64,8 @@ Waves 2–4 can be authored independently after the pilot establishes notation,
 units and evidence conventions. The platform narrative follows its component
 chapters. Shared catalogue/manifest changes are coordinated sequentially. This
 is a dependency plan; authoring authorization covered F00/G01 and subsequently
-G02/G03 and later T06 G04. All retain pending human acceptance. The next planned
-authoring task is T07 G06 payment triage, after incorporating review feedback.
+G02/G03 and later T06 G04 and T07 G06. All retain pending human acceptance. The next planned
+authoring task is T08 G07 liquidity contingency, after incorporating review feedback.
 
 ## Procedure for each chapter
 

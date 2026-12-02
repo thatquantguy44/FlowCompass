@@ -1,0 +1,290 @@
+{
+  "variant": "base",
+  "solve": {
+    "api_schema_version": "1.0.0",
+    "model_version": "sxu-continuous-lp/1",
+    "request_hash": "da456ce0f7270a170192e1e44a4a1b1993fd2ec3c890e4be197494be42e23976",
+    "configuration_hash": "2a441b1294e82df6b53da49b8a9f5b5e7850374d3f1ba39f49c34b6432e50ad5",
+    "currency": "USD",
+    "source_mode": "SIM",
+    "status": "optimal",
+    "verified": true,
+    "flows": [
+      {
+        "source_id": "CASH",
+        "use_id": "PAYROLL",
+        "nominal": 60,
+        "coverage": 60
+      },
+      {
+        "source_id": "CASH",
+        "use_id": "TAX",
+        "nominal": 35,
+        "coverage": 35
+      },
+      {
+        "source_id": "FACILITY",
+        "use_id": "MARGIN",
+        "nominal": 25,
+        "coverage": 25
+      },
+      {
+        "source_id": "FACILITY",
+        "use_id": "SETTLEMENT",
+        "nominal": 25,
+        "coverage": 25
+      },
+      {
+        "source_id": "FACILITY",
+        "use_id": "SUPPLIER",
+        "nominal": 30,
+        "coverage": 30
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "CASH",
+        "used": 95,
+        "idle": 0,
+        "capacity": 95,
+        "shadow_price": -0.008
+      },
+      {
+        "source_id": "FACILITY",
+        "used": 80,
+        "idle": 20,
+        "capacity": 100,
+        "shadow_price": 0
+      }
+    ],
+    "uses": [
+      {
+        "use_id": "MARGIN",
+        "coverage": 25,
+        "shortfall": 0,
+        "demand": 25,
+        "marginal_cost": 0.009
+      },
+      {
+        "use_id": "PAYROLL",
+        "coverage": 60,
+        "shortfall": 0,
+        "demand": 60,
+        "marginal_cost": 0.009
+      },
+      {
+        "use_id": "SETTLEMENT",
+        "coverage": 25,
+        "shortfall": 0,
+        "demand": 25,
+        "marginal_cost": 0.009
+      },
+      {
+        "use_id": "SUPPLIER",
+        "coverage": 30,
+        "shortfall": 0,
+        "demand": 30,
+        "marginal_cost": 0.009
+      },
+      {
+        "use_id": "TAX",
+        "coverage": 35,
+        "shortfall": 0,
+        "demand": 35,
+        "marginal_cost": 0.009
+      }
+    ],
+    "totals": {
+      "nominal": 175,
+      "coverage": 175,
+      "demand": 175,
+      "shortfall": 0,
+      "funding_cost_annual": 0.8150000000000001,
+      "shortfall_penalty_annual": 0,
+      "objective_annual": 0.8150000000000001,
+      "internalization_rate": 0.5428571428571428,
+      "unclassified_coverage": 0
+    },
+    "stages": [
+      {
+        "tier": 2,
+        "weighted_shortfall": 0
+      },
+      {
+        "tier": 3,
+        "weighted_shortfall": 0
+      }
+    ],
+    "diagnostic": null,
+    "verification": {
+      "business_passed": true,
+      "lp_primal_passed": true,
+      "lp_dual_passed": true
+    },
+    "solver": {
+      "backend": "scipy-highs",
+      "formulation": "LP",
+      "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+      "runtime_seconds": 0.011378189999959432,
+      "version": "1.18.1"
+    }
+  },
+  "browser_verifier": "pass",
+  "timing": {
+    "complete": {
+      "timing_hash": "0105c2a1a3be754e46cdac3f25f813cec7cb91e0c3bfafa13d4377a91cb5d666",
+      "plan_hash": "617a9ea0b291def44d8875e4fbfa5ddc117dbb1df88a9fd8d8a0b60afb11dcbd",
+      "status": "COMPLETE",
+      "timely_coverage": false,
+      "origin_authenticated": false,
+      "contains_sim": true,
+      "issues": [],
+      "blocked_sources": [],
+      "groups": [
+        {
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "events": [
+            {
+              "at": "2026-11-27T09:10:00.000000Z",
+              "incoming": 95,
+              "demand": 0,
+              "balance": 95,
+              "uncovered": 0
+            },
+            {
+              "at": "2026-11-27T10:00:00.000000Z",
+              "incoming": 0,
+              "demand": 60,
+              "balance": 35,
+              "uncovered": 0
+            },
+            {
+              "at": "2026-11-27T10:30:00.000000Z",
+              "incoming": 0,
+              "demand": 35,
+              "balance": 0,
+              "uncovered": 0
+            },
+            {
+              "at": "2026-11-27T10:45:00.000000Z",
+              "incoming": 0,
+              "demand": 25,
+              "balance": -25,
+              "uncovered": 25
+            },
+            {
+              "at": "2026-11-27T11:15:00.000000Z",
+              "incoming": 80,
+              "demand": 0,
+              "balance": 55,
+              "uncovered": 0
+            },
+            {
+              "at": "2026-11-27T12:00:00.000000Z",
+              "incoming": 0,
+              "demand": 25,
+              "balance": 30,
+              "uncovered": 0
+            },
+            {
+              "at": "2026-11-27T13:00:00.000000Z",
+              "incoming": 0,
+              "demand": 30,
+              "balance": 0,
+              "uncovered": 0
+            }
+          ],
+          "maximum_deficit": 25,
+          "timely_coverage": false
+        }
+      ],
+      "deadlines": [
+        {
+          "use_id": "MARGIN",
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "deadline_at": "2026-11-27T10:45:00.000000Z",
+          "demand": 25,
+          "timely": 0,
+          "late": 25,
+          "blocked": 0,
+          "unallocated": 0,
+          "deadline_gap": 25,
+          "missed": true
+        },
+        {
+          "use_id": "PAYROLL",
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "deadline_at": "2026-11-27T10:00:00.000000Z",
+          "demand": 60,
+          "timely": 60,
+          "late": 0,
+          "blocked": 0,
+          "unallocated": 0,
+          "deadline_gap": 0,
+          "missed": false
+        },
+        {
+          "use_id": "SETTLEMENT",
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "deadline_at": "2026-11-27T12:00:00.000000Z",
+          "demand": 25,
+          "timely": 25,
+          "late": 0,
+          "blocked": 0,
+          "unallocated": 0,
+          "deadline_gap": 0,
+          "missed": false
+        },
+        {
+          "use_id": "SUPPLIER",
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "deadline_at": "2026-11-27T13:00:00.000000Z",
+          "demand": 30,
+          "timely": 30,
+          "late": 0,
+          "blocked": 0,
+          "unallocated": 0,
+          "deadline_gap": 0,
+          "missed": false
+        },
+        {
+          "use_id": "TAX",
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "deadline_at": "2026-11-27T10:30:00.000000Z",
+          "demand": 35,
+          "timely": 35,
+          "late": 0,
+          "blocked": 0,
+          "unallocated": 0,
+          "deadline_gap": 0,
+          "missed": false
+        }
+      ]
+    },
+    "missing": {
+      "timing_hash": "4a1cb1c58ef91277cc65103e9b7a1c8f688470792cd0651862d687039f1d8f77",
+      "plan_hash": "617a9ea0b291def44d8875e4fbfa5ddc117dbb1df88a9fd8d8a0b60afb11dcbd",
+      "status": "INCOMPLETE",
+      "timely_coverage": null,
+      "origin_authenticated": false,
+      "contains_sim": true,
+      "issues": [
+        "Use MARGIN: deadline missing"
+      ],
+      "blocked_sources": [],
+      "groups": [],
+      "deadlines": []
+    },
+    "mismatched": {
+      "status": "rejected",
+      "message": "Timing snapshot does not match this solve.",
+      "result": null
+    }
+  }
+}
