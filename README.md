@@ -18,6 +18,8 @@ QuantMeridian integration gate.
 
 ## Planning documents
 
+- [Independent model validation](docs/model-validation/README.md): frozen rules, separate dense reference, eight exact cases and reproducible discrepancy reports.
+
 - [Canonical handoff](docs/handoff.md): current status, newest checkpoint,
   stopping point, ordered priorities, verification, and next pickup. Read it
   first.
