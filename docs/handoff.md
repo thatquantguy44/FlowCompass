@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** F00/G01 have complete local draft walkthroughs, independently checked numerical evidence, ten real UI captures and two inspected analytical figures on demo-playbooks. Packaging and collection status reconciliation are in progress.
-- **Work performed:** Saved the named bounded artifact group: daily-funding/evidence/results/calculations.json, daily-funding/evidence/figures.json, funding-model-foundations/assets/funding-network.png, daily-funding/assets/funding-cost-bridge.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
+- **Work performed:** Saved the named bounded artifact group: daily-funding/assets/01-inputs.png, daily-funding/assets/02-comparison.png, daily-funding/assets/03-hard-gap.png, daily-funding/assets/04-allocation.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
 - **Stopping point:** The pilot is numerically and visually checked by the authoring agent. Independent human domain review, second-reader reproduction and a measured presentation rehearsal remain pending; no such sign-off is claimed.
 - **Highest priority:** Complete foundations and daily-funding pilot
 - **Next pickup:** Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:28:37Z — Save funding input and outcome screenshots
+
+- **Project status:** F00/G01 have complete local draft walkthroughs, independently checked numerical evidence, ten real UI captures and two inspected analytical figures on demo-playbooks. Packaging and collection status reconciliation are in progress.
+- **Work performed:** Saved the named bounded artifact group: daily-funding/assets/01-inputs.png, daily-funding/assets/02-comparison.png, daily-funding/assets/03-hard-gap.png, daily-funding/assets/04-allocation.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
+- **Stopping point:** The pilot is numerically and visually checked by the authoring agent. Independent human domain review, second-reader reproduction and a measured presentation rehearsal remain pending; no such sign-off is claimed.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
+- **Verification:** Nine independent pilot tests passed, including arithmetic and manifest mutations. The real-service capture passed all nine case paths; five existing daily browser checks passed. Typecheck, pinned fixture parity and documentation links passed. All ten captures and two plots were opened and inspected; two existing React Router warnings remain recorded. Manifest checksums pass; human review/timing and hosted CI are unrun.
 
 ### 2026-12-02T09:28:28Z — Save pilot calculation and figure receipts
 
@@ -570,8 +579,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "68238603edc5c08131fe8fdcf4e60cb27e0872b6",
+  "prior_head": "859bcb881e8cbccf0d53ae426f090cf3c0862d17",
   "recent_commits": [
+    {
+      "sha": "859bcb881e8cbccf0d53ae426f090cf3c0862d17",
+      "subject": "docs: preserve pilot calculation and figure receipts"
+    },
     {
       "sha": "68238603edc5c08131fe8fdcf4e60cb27e0872b6",
       "subject": "docs: add independent pilot arithmetic and artifact checks"
@@ -587,19 +600,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "cc07e298106cf51373580dc7b76256fd856e36a1",
       "subject": "docs: preserve daily-funding base inputs and checked results"
-    },
-    {
-      "sha": "c4b4b3e3edec603ccf1486f524a12d8991744ecf",
-      "subject": "docs: add reproducible pilot browser capture"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/daily-funding/assets/funding-cost-bridge.png",
-    "docs/demo-runbooks/daily-funding/evidence/figures.json",
-    "docs/demo-runbooks/daily-funding/evidence/results/calculations.json",
-    "docs/demo-runbooks/funding-model-foundations/assets/funding-network.png"
+    "docs/demo-runbooks/daily-funding/assets/01-inputs.png",
+    "docs/demo-runbooks/daily-funding/assets/02-comparison.png",
+    "docs/demo-runbooks/daily-funding/assets/03-hard-gap.png",
+    "docs/demo-runbooks/daily-funding/assets/04-allocation.png"
   ],
-  "project_digest": "sha256:8a937219d21cf56cf7c634afe852d3bf710a08db8a58cc10ae9eeec22a4b8a8d",
-  "reviewed_digest": "34b88d71c5865908720082c6caf0de2444efafd9656bb1c21e54b093eac83922"
+  "project_digest": "sha256:7954e66c1e599a56519481e7ca57b6f55e5f9102794858666703c0c21b45aba4",
+  "reviewed_digest": "dd59503c1a470a8ef503e698c18808bb9745e574495d3037dd9b23fe369c1178"
 }
 <!-- handoff:generated:end -->
