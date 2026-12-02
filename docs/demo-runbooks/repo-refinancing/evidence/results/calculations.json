@@ -1,0 +1,787 @@
+{
+  "books": {
+    "base": {
+      "status": "optimal",
+      "capacity": {
+        "CASH": 20.0,
+        "REPO": 90.0,
+        "FACILITY": 60.0
+      },
+      "demand": 110.0,
+      "source_draw": {
+        "CASH": 20.0,
+        "REPO": 80.0,
+        "FACILITY": 10.0
+      },
+      "source_idle": {
+        "CASH": 0.0,
+        "REPO": 10.0,
+        "FACILITY": 50.0
+      },
+      "cost_components": {
+        "CASH": 0.03,
+        "REPO": 0.32,
+        "FACILITY": 0.1
+      },
+      "funding_cost_annual": 0.45,
+      "coverage": 110.0,
+      "minimum_hard_gap": null
+    },
+    "stress": {
+      "status": "optimal",
+      "capacity": {
+        "CASH": 20.0,
+        "REPO": 30.0,
+        "FACILITY": 60.0
+      },
+      "demand": 110.0,
+      "source_draw": {
+        "CASH": 20.0,
+        "REPO": 30.0,
+        "FACILITY": 60.0
+      },
+      "source_idle": {
+        "CASH": 0.0,
+        "REPO": 0.0,
+        "FACILITY": 0.0
+      },
+      "cost_components": {
+        "CASH": 0.03,
+        "REPO": 0.12,
+        "FACILITY": 0.6
+      },
+      "funding_cost_annual": 0.75,
+      "coverage": 110.0,
+      "minimum_hard_gap": null
+    },
+    "failure": {
+      "status": "infeasible",
+      "capacity": {
+        "CASH": 10.0,
+        "REPO": 5.0,
+        "FACILITY": 40.0
+      },
+      "demand": 110.0,
+      "minimum_hard_gap": 55.0,
+      "funding_cost_annual": null,
+      "coverage": null
+    }
+  },
+  "companions": {
+    "base": {
+      "complete": {
+        "status": "infeasible",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "minimum_hard_gap": 30.0,
+        "funding_cost_annual": null,
+        "coverage": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": null,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 90.0,
+            "proposed_draw": 80.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 30.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "missing": {
+        "status": "ladder_only",
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 90.0,
+          "FACILITY": 60.0
+        },
+        "unknown_maturity_capacity": 90.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 30.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 90.0,
+            "proposed_draw": 80.0,
+            "source_count": 1
+          }
+        }
+      },
+      "mismatched": {
+        "status": "rejected_before_request",
+        "message": "Evidence belongs to a different configuration.",
+        "result": null
+      },
+      "retention-50": {
+        "status": "optimal",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 45.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "source_draw": {
+          "CASH": 20.0,
+          "REPO": 45.0,
+          "FACILITY": 45.0
+        },
+        "source_idle": {
+          "CASH": 0.0,
+          "REPO": 0.0,
+          "FACILITY": 15.0
+        },
+        "cost_components": {
+          "CASH": 0.03,
+          "REPO": 0.18,
+          "FACILITY": 0.45
+        },
+        "funding_cost_annual": 0.66,
+        "coverage": 110.0,
+        "minimum_hard_gap": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 45.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": 0.21,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 90.0,
+            "proposed_draw": 80.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 30.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "retention-100": {
+        "status": "optimal",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 90.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "source_draw": {
+          "CASH": 20.0,
+          "REPO": 80.0,
+          "FACILITY": 10.0
+        },
+        "source_idle": {
+          "CASH": 0.0,
+          "REPO": 10.0,
+          "FACILITY": 50.0
+        },
+        "cost_components": {
+          "CASH": 0.03,
+          "REPO": 0.32,
+          "FACILITY": 0.1
+        },
+        "funding_cost_annual": 0.45,
+        "coverage": 110.0,
+        "minimum_hard_gap": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 90.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": 0.0,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 90.0,
+            "proposed_draw": 80.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 30.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "horizon-7": {
+        "status": "infeasible",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "minimum_hard_gap": 30.0,
+        "funding_cost_annual": null,
+        "coverage": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": null,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 90.0,
+            "proposed_draw": 80.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 30.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "horizon-30": {
+        "status": "infeasible",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "minimum_hard_gap": 30.0,
+        "funding_cost_annual": null,
+        "coverage": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": null,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 90.0,
+            "proposed_draw": 80.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 30.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      }
+    },
+    "stress": {
+      "complete": {
+        "status": "infeasible",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "minimum_hard_gap": 30.0,
+        "funding_cost_annual": null,
+        "coverage": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": null,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 30.0,
+            "proposed_draw": 30.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 80.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "missing": {
+        "status": "ladder_only",
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 30.0,
+          "FACILITY": 60.0
+        },
+        "unknown_maturity_capacity": 30.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 80.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 30.0,
+            "proposed_draw": 30.0,
+            "source_count": 1
+          }
+        }
+      },
+      "mismatched": {
+        "status": "rejected_before_request",
+        "message": "Evidence belongs to a different configuration.",
+        "result": null
+      },
+      "retention-50": {
+        "status": "infeasible",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 15.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "minimum_hard_gap": 15.0,
+        "funding_cost_annual": null,
+        "coverage": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 15.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": null,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 30.0,
+            "proposed_draw": 30.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 80.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "retention-100": {
+        "status": "optimal",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 30.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "source_draw": {
+          "CASH": 20.0,
+          "REPO": 30.0,
+          "FACILITY": 60.0
+        },
+        "source_idle": {
+          "CASH": 0.0,
+          "REPO": 0.0,
+          "FACILITY": 0.0
+        },
+        "cost_components": {
+          "CASH": 0.03,
+          "REPO": 0.12,
+          "FACILITY": 0.6
+        },
+        "funding_cost_annual": 0.75,
+        "coverage": 110.0,
+        "minimum_hard_gap": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 30.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": 0.0,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 30.0,
+            "proposed_draw": 30.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 80.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "horizon-7": {
+        "status": "infeasible",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "minimum_hard_gap": 30.0,
+        "funding_cost_annual": null,
+        "coverage": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": null,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 30.0,
+            "proposed_draw": 30.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 80.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      },
+      "horizon-30": {
+        "status": "infeasible",
+        "capacity": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "demand": 110.0,
+        "minimum_hard_gap": 30.0,
+        "funding_cost_annual": null,
+        "coverage": null,
+        "capacity_after": {
+          "CASH": 20.0,
+          "REPO": 0.0,
+          "FACILITY": 60.0
+        },
+        "cost_change_annual": null,
+        "unknown_maturity_capacity": 0.0,
+        "ladder": {
+          "PAST_DUE": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "TODAY": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "NEXT_DAY": {
+            "capacity": 30.0,
+            "proposed_draw": 30.0,
+            "source_count": 1
+          },
+          "DAYS_2_7": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "DAYS_8_30": {
+            "capacity": 80.0,
+            "proposed_draw": 80.0,
+            "source_count": 2
+          },
+          "AFTER_30_DAYS": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          },
+          "UNKNOWN": {
+            "capacity": 0.0,
+            "proposed_draw": 0.0,
+            "source_count": 0
+          }
+        }
+      }
+    },
+    "failure": {}
+  },
+  "absolute_tolerance": "1E-7",
+  "relative_tolerance": 0,
+  "method": "Independent closed-form source totals, Decimal flow/cost checks and calendar-date ladder; no solver or production calculation imports."
+}

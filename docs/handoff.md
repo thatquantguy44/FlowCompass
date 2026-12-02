@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
-- **Work performed:** Save the exact failure refinancing books and companion evidence. Saved only the named bounded artifact group: docs/demo-runbooks/repo-refinancing/inputs/failure.json, docs/demo-runbooks/repo-refinancing/evidence/results/failure.json, docs/demo-runbooks/repo-maturity-cliff/inputs/failure.json, docs/demo-runbooks/repo-maturity-cliff/evidence/results/failure.json. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Work performed:** Independently reconcile refinancing costs gaps and maturity gates. Saved only the named bounded artifact group: docs/demo-runbooks/refinancing_calculations.py, docs/demo-runbooks/test_refinancing.py, docs/demo-runbooks/repo-refinancing/evidence/results/calculations.json, docs/demo-runbooks/repo-maturity-cliff/evidence/results/calculations.json. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
 - **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
 - **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
 - **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T10:14:03Z — Independently reconcile refinancing costs gaps and maturity gates
+
+- **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
+- **Work performed:** Independently reconcile refinancing costs gaps and maturity gates. Saved only the named bounded artifact group: docs/demo-runbooks/refinancing_calculations.py, docs/demo-runbooks/test_refinancing.py, docs/demo-runbooks/repo-refinancing/evidence/results/calculations.json, docs/demo-runbooks/repo-maturity-cliff/evidence/results/calculations.json. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
+- **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
+- **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips after enabling localhost for protocol tests. Both real-service headless Chromium 149 capture tests passed, covering six shipped books and 32 evidence/retention/horizon companions; browser response verification and source-scope guards passed. Independent Decimal reconstruction reconciled all saved cases in the ignored capture directory. Earlier capture attempts used an incorrect UI assertion, stalled system Chrome, and an incomplete old Chromium cache; the final run passed using the installed headless Chromium. Numerical mutation tests and final image/manifest review are pending until artifacts are assembled. No production, hosted CI, human/timing or QuantMeridian result is claimed.
 
 ### 2026-12-02T10:13:33Z — Save the exact failure refinancing books and companion evidence
 
@@ -697,8 +706,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "19034c0d05dec84e6a553e892a15a3e1a636609e",
+  "prior_head": "5de9abfbdfd663122bc8f5f014efe049d10cc1b7",
   "recent_commits": [
+    {
+      "sha": "5de9abfbdfd663122bc8f5f014efe049d10cc1b7",
+      "subject": "docs: save G02 and G03 failure evidence"
+    },
     {
       "sha": "19034c0d05dec84e6a553e892a15a3e1a636609e",
       "subject": "docs: save G02 and G03 stress evidence"
@@ -714,19 +727,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
       "subject": "merge: synchronize demo-playbooks with remote main"
-    },
-    {
-      "sha": "d9ceade0934e02ab2e1a87c831ce066e984ef13d",
-      "subject": "fix(handoff): validate genuine merges of checkpoint histories"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/repo-maturity-cliff/evidence/results/failure.json",
-    "docs/demo-runbooks/repo-maturity-cliff/inputs/failure.json",
-    "docs/demo-runbooks/repo-refinancing/evidence/results/failure.json",
-    "docs/demo-runbooks/repo-refinancing/inputs/failure.json"
+    "docs/demo-runbooks/refinancing_calculations.py",
+    "docs/demo-runbooks/repo-maturity-cliff/evidence/results/calculations.json",
+    "docs/demo-runbooks/repo-refinancing/evidence/results/calculations.json",
+    "docs/demo-runbooks/test_refinancing.py"
   ],
-  "project_digest": "sha256:052abccd8b13748f25503d0ea8e4a05921bdf108b6f023315be3ecfedaecafc0",
-  "reviewed_digest": "4719c31abc8d3389811e96b823ef1bdd751324fa3a86b9927ef66a90a235098e"
+  "project_digest": "sha256:0534e662a6c93d870dd2e8213c2dd85fb585ea2a265c28b497fd3611c0be09f4",
+  "reviewed_digest": "7999c7e0f8519bca80163d2bde62d972d72f29eab6277def54f28109b4ac20f4"
 }
 <!-- handoff:generated:end -->
