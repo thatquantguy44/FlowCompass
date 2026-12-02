@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** F00/G01 pilot production is in progress on demo-playbooks. The unchanged application baseline is pinned; fresh numerical/browser evidence and chapter drafts are being checkpointed.
-- **Work performed:** Added solver-independent Decimal arithmetic, data-backed figure generation, manifest validation and nine regression checks. Mutations cover costs, coverage, eligibility, unit scale, infeasible allocation, checksums, missing assets, omitted cases and optimized-Python rejection.
-- **Stopping point:** This bounded checkpoint saves the named pilot artifact group. The complete walkthroughs, remaining images and manifests are being assembled; independent domain review and human presentation rehearsal remain pending.
+- **Project status:** F00/G01 have complete local draft walkthroughs, independently checked numerical evidence, ten real UI captures and two inspected analytical figures on demo-playbooks. Packaging and collection status reconciliation are in progress.
+- **Work performed:** Saved the named bounded artifact group: daily-funding/evidence/results/calculations.json, daily-funding/evidence/figures.json, funding-model-foundations/assets/funding-network.png, daily-funding/assets/funding-cost-bridge.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
+- **Stopping point:** The pilot is numerically and visually checked by the authoring agent. Independent human domain review, second-reader reproduction and a measured presentation rehearsal remain pending; no such sign-off is claimed.
 - **Highest priority:** Complete foundations and daily-funding pilot
-- **Next pickup:** Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
-- **Verification:** The full TypeScript suite passed 530 tests with 11 optional database skips. The final capture passed all nine case paths and ten screenshots; five existing daily browser regressions passed. Nine independent pilot tests, typecheck, pinned fixture parity and documentation links passed. Earlier sandbox/socket and browser-cache issues were diagnosed without changing application code. Human review and a timed rehearsal remain unrun.
+- **Next pickup:** Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
+- **Verification:** Nine independent pilot tests passed, including arithmetic and manifest mutations. The real-service capture passed all nine case paths; five existing daily browser checks passed. Typecheck, pinned fixture parity and documentation links passed. All ten captures and two plots were opened and inspected; two existing React Router warnings remain recorded. Manifest checksums pass; human review/timing and hosted CI are unrun.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Complete foundations and daily-funding pilot** — Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
+1. **Complete foundations and daily-funding pilot** — Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
 2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:28:28Z — Save pilot calculation and figure receipts
+
+- **Project status:** F00/G01 have complete local draft walkthroughs, independently checked numerical evidence, ten real UI captures and two inspected analytical figures on demo-playbooks. Packaging and collection status reconciliation are in progress.
+- **Work performed:** Saved the named bounded artifact group: daily-funding/evidence/results/calculations.json, daily-funding/evidence/figures.json, funding-model-foundations/assets/funding-network.png, daily-funding/assets/funding-cost-bridge.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
+- **Stopping point:** The pilot is numerically and visually checked by the authoring agent. Independent human domain review, second-reader reproduction and a measured presentation rehearsal remain pending; no such sign-off is claimed.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
+- **Verification:** Nine independent pilot tests passed, including arithmetic and manifest mutations. The real-service capture passed all nine case paths; five existing daily browser checks passed. Typecheck, pinned fixture parity and documentation links passed. All ten captures and two plots were opened and inspected; two existing React Router warnings remain recorded. Manifest checksums pass; human review/timing and hosted CI are unrun.
 
 ### 2026-12-02T09:26:51Z — Add independent pilot arithmetic and integrity checks
 
@@ -561,8 +570,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "45d5699b2d9c7367cd1ed27153c4ef3780afcb89",
+  "prior_head": "68238603edc5c08131fe8fdcf4e60cb27e0872b6",
   "recent_commits": [
+    {
+      "sha": "68238603edc5c08131fe8fdcf4e60cb27e0872b6",
+      "subject": "docs: add independent pilot arithmetic and artifact checks"
+    },
     {
       "sha": "45d5699b2d9c7367cd1ed27153c4ef3780afcb89",
       "subject": "docs: preserve the daily-funding hard-gap diagnostic"
@@ -578,19 +591,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "c4b4b3e3edec603ccf1486f524a12d8991744ecf",
       "subject": "docs: add reproducible pilot browser capture"
-    },
-    {
-      "sha": "244d3143ccdd7bc1c12c63af63f4da2a6c920d4e",
-      "subject": "docs: confirm foundations and daily-funding pilot baseline"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/pilot_calculations.py",
-    "docs/demo-runbooks/plot_pilot.py",
-    "docs/demo-runbooks/test_pilot.py",
-    "docs/demo-runbooks/verify_pilot.py"
+    "docs/demo-runbooks/daily-funding/assets/funding-cost-bridge.png",
+    "docs/demo-runbooks/daily-funding/evidence/figures.json",
+    "docs/demo-runbooks/daily-funding/evidence/results/calculations.json",
+    "docs/demo-runbooks/funding-model-foundations/assets/funding-network.png"
   ],
-  "project_digest": "sha256:b41007844c7d35b49c64f112cc3ab961d51821c75c8dac0c0e26424463ba2a11",
-  "reviewed_digest": "7a9031a119e7dd5e2e0236c38a3e2c5bc5f9002f678d4a12499542bbfc8d3ced"
+  "project_digest": "sha256:8a937219d21cf56cf7c634afe852d3bf710a08db8a58cc10ae9eeec22a4b8a8d",
+  "reviewed_digest": "34b88d71c5865908720082c6caf0de2444efafd9656bb1c21e54b093eac83922"
 }
 <!-- handoff:generated:end -->
