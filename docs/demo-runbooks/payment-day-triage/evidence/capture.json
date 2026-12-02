@@ -1,0 +1,305 @@
+{
+  "schema_version": "sxu-runbook-capture/1",
+  "started_at": "2026-12-02T12:26:33.984Z",
+  "finished_at": "2026-12-02T12:26:56.485Z",
+  "source_revision": "73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2",
+  "application_revision": "73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2",
+  "dirty_tree": true,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.0"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.3"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "quantmeridian-optimization-core",
+        "version": "0.1.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "sources-uses-api",
+        "version": "0.1.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.55.0"
+      }
+    ],
+    "node": "v24.22.3",
+    "browser": "141.0.7390.37",
+    "playwright": "1.56.1"
+  },
+  "command": "npx playwright test --config docs/demo-runbooks/playwright.payment.config.ts",
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "model_version": "sxu-continuous-lp/1",
+  "cases": [
+    "base",
+    "base:complete",
+    "base:missing",
+    "base:mismatched",
+    "stress",
+    "stress:complete",
+    "stress:missing",
+    "stress:mismatched",
+    "failure"
+  ],
+  "screenshots": [
+    {
+      "id": "01-inputs",
+      "path": "assets/01-inputs.png",
+      "state": "Facility falls 100 to 35; demands unchanged",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T12:26:41.691Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByRole('region', { name: 'Actual demo input changes' })",
+      "sha256": "9709ddc79cc0dcb1450287bc12dc6a3582557d1cb41bb5cda06ae634d7b74684"
+    },
+    {
+      "id": "02-comparison",
+      "path": "assets/02-comparison.png",
+      "state": "Fresh verified amount comparison",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T12:26:43.820Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-comparison')",
+      "sha256": "29e721d954c8d6556616a431975d2960dd8bb61553acf564443482e21c028515"
+    },
+    {
+      "id": "03-failure",
+      "path": "assets/03-failure.png",
+      "state": "Eligible hard gap 25; no allocation",
+      "cases": [
+        "failure"
+      ],
+      "captured_at": "2026-12-02T12:26:46.078Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-variant-result')",
+      "sha256": "8e9d1907ad8c792a8b94eaf0185c5f34d4182d81afd6c2ba650b6eb8d547f315"
+    },
+    {
+      "id": "base-complete",
+      "path": "assets/base-complete.png",
+      "state": "Assigned-flow timing assessed; per-use late and unallocated coverage shown",
+      "cases": [
+        "base:complete"
+      ],
+      "captured_at": "2026-12-02T12:26:47.714Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "2ee4dce0d7812c9068a003b84225149adad0e4bee13c5a85c8129418a5c1e5c3"
+    },
+    {
+      "id": "base-missing",
+      "path": "assets/base-missing.png",
+      "state": "Missing margin deadline; timing withheld",
+      "cases": [
+        "base:missing"
+      ],
+      "captured_at": "2026-12-02T12:26:48.928Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "f65b0d779a8def61ec41a845de594956e3426a5e2f8fd31c7407066e3a2ce446"
+    },
+    {
+      "id": "base-mismatched",
+      "path": "assets/base-mismatched.png",
+      "state": "Mismatched identity rejected; prior report cleared",
+      "cases": [
+        "base:mismatched"
+      ],
+      "captured_at": "2026-12-02T12:26:51.156Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByRole('alert')",
+      "sha256": "f3a0e4efb8670e17a0da40208c0ce6c7ab8119fdedb445962607f25fe3721bbb"
+    },
+    {
+      "id": "stress-complete",
+      "path": "assets/stress-complete.png",
+      "state": "Assigned-flow timing assessed; per-use late and unallocated coverage shown",
+      "cases": [
+        "stress:complete"
+      ],
+      "captured_at": "2026-12-02T12:26:53.987Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "9d51d54b2a6e3e8c88c3a9f9e8877d68d81d2ce6c16815e9dbf0d4fc17a01744"
+    },
+    {
+      "id": "stress-missing",
+      "path": "assets/stress-missing.png",
+      "state": "Missing margin deadline; timing withheld",
+      "cases": [
+        "stress:missing"
+      ],
+      "captured_at": "2026-12-02T12:26:55.160Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "a70558df9ce2e0e2641d12d99a8511de2821476b65dba08389cc73ad198bdd19"
+    },
+    {
+      "id": "stress-mismatched",
+      "path": "assets/stress-mismatched.png",
+      "state": "Mismatched identity rejected; prior report cleared",
+      "cases": [
+        "stress:mismatched"
+      ],
+      "captured_at": "2026-12-02T12:26:56.287Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByRole('alert')",
+      "sha256": "f3a0e4efb8670e17a0da40208c0ce6c7ab8119fdedb445962607f25fe3721bbb"
+    }
+  ],
+  "console_errors": [],
+  "console_warnings": [
+    "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+    "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath."
+  ],
+  "checks": {
+    "source_scope": "pass",
+    "pinned_books": "pass",
+    "browser_verifier": "pass",
+    "timing_pins": "pass",
+    "report_clearing": "pass"
+  },
+  "limitations": [
+    "Fictional SIM and origin unverified.",
+    "Static assessment of a verified amount allocation, no timing reoptimization.",
+    "Domain/second-reader/human timing review pending."
+  ]
+}

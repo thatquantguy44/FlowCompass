@@ -1,0 +1,443 @@
+{
+  "variant": "failure",
+  "configuration": {
+    "schemaVersion": 1,
+    "sources": [
+      {
+        "id": "CASH",
+        "label": "Fictional payment-day cash",
+        "category": "Fictional funding",
+        "amount": 70,
+        "costBps": 10,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "haircutPct": 0,
+        "internality": "internal",
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "FACILITY",
+        "label": "Fictional same-day facility",
+        "category": "Fictional funding",
+        "amount": 30,
+        "costBps": 90,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "haircutPct": 0,
+        "internality": "external",
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      }
+    ],
+    "uses": [
+      {
+        "id": "PAYROLL",
+        "label": "Fictional payroll",
+        "category": "Fictional obligation",
+        "amount": 60,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "hard",
+        "shortfallPenaltyBps": 0,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "TAX",
+        "label": "Fictional tax payment",
+        "category": "Fictional obligation",
+        "amount": 35,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "hard",
+        "shortfallPenaltyBps": 0,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "MARGIN",
+        "label": "Fictional margin payment",
+        "category": "Fictional obligation",
+        "amount": 25,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "hard",
+        "shortfallPenaltyBps": 0,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "SETTLEMENT",
+        "label": "Fictional settlement payment",
+        "category": "Fictional obligation",
+        "amount": 25,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 2,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "soft",
+        "shortfallPenaltyBps": 700,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "SUPPLIER",
+        "label": "Fictional supplier payment",
+        "category": "Fictional obligation",
+        "amount": 30,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 3,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "soft",
+        "shortfallPenaltyBps": 400,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      }
+    ],
+    "compatibility": [
+      {
+        "sourceId": "CASH",
+        "useId": "PAYROLL",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "CASH",
+        "useId": "TAX",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "CASH",
+        "useId": "MARGIN",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "CASH",
+        "useId": "SETTLEMENT",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "CASH",
+        "useId": "SUPPLIER",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "FACILITY",
+        "useId": "MARGIN",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "FACILITY",
+        "useId": "SETTLEMENT",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "FACILITY",
+        "useId": "SUPPLIER",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      }
+    ],
+    "id": "runbook-payment-day-triage-failure",
+    "name": "SIM · Payment-day triage — Hard payment-day gap",
+    "description": "sxu-demo-packs/1. Fictional USD millions. A fictional USD-million payment-day book with cash, a same-day facility, and explicit payment priorities. No authenticated origin or funding action.",
+    "updatedAt": "2026-11-27T09:00:00.000Z"
+  },
+  "solve_request": {
+    "api_schema_version": "1.0.0",
+    "currency": "USD",
+    "configuration": {
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "id": "CASH",
+          "label": "Fictional payment-day cash",
+          "category": "Fictional funding",
+          "amount": 70,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "cost_bps": 10,
+          "haircut_pct": 0,
+          "internality": "internal"
+        },
+        {
+          "id": "FACILITY",
+          "label": "Fictional same-day facility",
+          "category": "Fictional funding",
+          "amount": 30,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "cost_bps": 90,
+          "haircut_pct": 0,
+          "internality": "external"
+        }
+      ],
+      "uses": [
+        {
+          "id": "PAYROLL",
+          "label": "Fictional payroll",
+          "category": "Fictional obligation",
+          "amount": 60,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 0
+        },
+        {
+          "id": "TAX",
+          "label": "Fictional tax payment",
+          "category": "Fictional obligation",
+          "amount": 35,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 0
+        },
+        {
+          "id": "MARGIN",
+          "label": "Fictional margin payment",
+          "category": "Fictional obligation",
+          "amount": 25,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 0
+        },
+        {
+          "id": "SETTLEMENT",
+          "label": "Fictional settlement payment",
+          "category": "Fictional obligation",
+          "amount": 25,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 2,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "soft",
+          "shortfall_penalty_bps": 700
+        },
+        {
+          "id": "SUPPLIER",
+          "label": "Fictional supplier payment",
+          "category": "Fictional obligation",
+          "amount": 30,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 3,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "soft",
+          "shortfall_penalty_bps": 400
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "CASH",
+          "use_id": "PAYROLL",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "TAX",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "MARGIN",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "SETTLEMENT",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "SUPPLIER",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "FACILITY",
+          "use_id": "MARGIN",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "FACILITY",
+          "use_id": "SETTLEMENT",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "FACILITY",
+          "use_id": "SUPPLIER",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        }
+      ]
+    },
+    "configuration_hash": "2978201c5982bc0f985b61c095967793a58601e00b5af3d5912f032d7f1b7185"
+  },
+  "timings": {},
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year",
+    "rates": "annual basis points"
+  }
+}

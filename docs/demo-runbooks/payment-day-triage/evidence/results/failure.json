@@ -1,0 +1,48 @@
+{
+  "variant": "failure",
+  "solve": {
+    "api_schema_version": "1.0.0",
+    "model_version": "sxu-continuous-lp/1",
+    "request_hash": "6f2aa0611ac48b66a4ebab5d863d0006da5cac57ca983d164a5a3f47de739458",
+    "configuration_hash": "2978201c5982bc0f985b61c095967793a58601e00b5af3d5912f032d7f1b7185",
+    "currency": "USD",
+    "source_mode": "SIM",
+    "status": "infeasible",
+    "verified": false,
+    "flows": [],
+    "sources": [],
+    "uses": [],
+    "totals": null,
+    "stages": [],
+    "diagnostic": {
+      "minimum_hard_gap": 24.999999999999996,
+      "uses": [
+        {
+          "use_id": "PAYROLL",
+          "gap": 24.999999999999996
+        },
+        {
+          "use_id": "TAX",
+          "gap": 0
+        },
+        {
+          "use_id": "MARGIN",
+          "gap": 0
+        }
+      ]
+    },
+    "verification": {
+      "business_passed": false,
+      "lp_primal_passed": false,
+      "lp_dual_passed": false
+    },
+    "solver": {
+      "backend": "scipy-highs",
+      "formulation": "LP",
+      "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+      "runtime_seconds": 0.009230314999513212
+    }
+  },
+  "browser_verifier": "pass",
+  "timing": {}
+}
