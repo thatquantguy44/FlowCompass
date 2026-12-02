@@ -2,13 +2,14 @@
 
 **ID:** FC-DR-001
 
-**Status:** F00/G01 pilot, G02/G03 refinancing pair and G04 margin-call chapter technically implemented;
+**Status:** F00/G01 pilot, G02/G03 refinancing pair, G04 margin-call and G06 payment-day chapters technically implemented;
 independent human review, second-reader reproduction and measured rehearsals
 remain pending. Remaining chapters are planned.
 **Inventory baseline:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`, inventoried 2026-12-01.
 G02/G03 use capture baseline `5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58`;
 see the [baseline receipt](refinancing-baseline.json). G04 uses
-`6086171bccf19c4806b1c736144538791d0dfcae`; see [margin baseline](margin-baseline.json).
+`6086171bccf19c4806b1c736144538791d0dfcae`; see [margin baseline](margin-baseline.json). G06 uses
+`73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2`; see [payment baseline](payment-baseline.json).
 
 ## Objective and audience
 
