@@ -1,0 +1,106 @@
+{
+  "schema_version": "sxu-runbook-verification/1",
+  "chapter": "G06",
+  "date": "2026-12-02T12:26:54.891851+00:00",
+  "application_revision": "73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2",
+  "status": "local technical checks pass; independent human review pending",
+  "checks": [
+    {
+      "command": "npx playwright test --config docs/demo-runbooks/playwright.payment.config.ts",
+      "environment_overrides": {
+        "PLAYWRIGHT_BROWSERS_PATH": "workspace-owned browser cache",
+        "RUNBOOK_CAPTURE_OUTPUT": ".data/demo-runbooks/payment-capture"
+      },
+      "outcome": "pass",
+      "tests": 1,
+      "case_paths": 9,
+      "real_screenshots": 9,
+      "mocked_results": false
+    },
+    {
+      "command": "python3 -m unittest discover -s docs/demo-runbooks -p test_*.py",
+      "outcome": "pass",
+      "tests": 54,
+      "payment_tests": 19,
+      "prior_chapter_tests": 35
+    },
+    {
+      "command": "npm test -- src/lib/sourcesUsesDemoPacks.test.ts src/lib/sourcesUsesDemoEvidence.test.ts src/lib/sourcesUsesIntraday.test.ts",
+      "outcome": "pass",
+      "passed": 530,
+      "optional_database_skips": 11,
+      "note": "Existing npm script includes src, so all source tests ran."
+    },
+    {
+      "command": "npm run test:e2e -- tests/e2e/sxu-data-slices.spec.ts tests/e2e/sxu-demo-gallery.spec.ts --grep 'payment-day|Payment-day'",
+      "outcome": "pass",
+      "passed": 3
+    },
+    {
+      "command": "python3 docs/demo-runbooks/payment_calculations.py --write",
+      "outcome": "pass",
+      "description": "Independent priority optima, cash-only eligible gap, Decimal flows/cost and UTC deadline/event reconstruction; no production imports."
+    },
+    {
+      "command": "python3 docs/demo-runbooks/plot_payment.py",
+      "outcome": "pass",
+      "figures": 1,
+      "image_review": "All nine UI captures and the figure opened and visually inspected."
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_pilot.py",
+      "outcome": "pass",
+      "checksums_per_manifest": 37
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_refinancing.py",
+      "outcome": "pass",
+      "checksums_per_manifest": 41
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_margin.py",
+      "outcome": "pass",
+      "artifact_source_checksums": 39
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_payment.py",
+      "outcome": "pass",
+      "artifact_source_checksums": 39
+    },
+    {
+      "command": "npm run docs:check",
+      "outcome": "pass",
+      "markdown_files": 147
+    },
+    {
+      "command": "git diff --check",
+      "outcome": "pass"
+    },
+    {
+      "command": "Targeted private-path/credential-marker scan of new chapter and tooling text/data",
+      "outcome": "pass",
+      "files": 18
+    }
+  ],
+  "resolved_authoring_findings": [
+    "Initial diagnostic reconciliation required exact Decimal equality against a floating-point sum; changed that assertion to the existing declared residual comparison, preserving raw outputs and exact analytical gap 25.",
+    "Corrected the copied capture command metadata and base timing caption; reran the capture with the corrected payment-specific runner."
+  ],
+  "pending": [
+    "Independent domain review",
+    "Second-reader positive/failure reproduction",
+    "Measured human 5\u201310 minute rehearsal"
+  ],
+  "unrun": [
+    "Hosted CI",
+    "Full Python service suite",
+    "Production build/typecheck",
+    "Physical device and screen reader UAT",
+    "QuantMeridian integration"
+  ],
+  "boundaries": [
+    "No application, model, contract, package or lockfile changes.",
+    "Fictional data and fixed historical clocks; origin remains unverified.",
+    "No source selection, payment authority, deployment or review sign-off."
+  ]
+}
