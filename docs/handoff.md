@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** F00/G01 have complete local draft walkthroughs, independently checked numerical evidence, ten real UI captures and two inspected analytical figures on demo-playbooks. Packaging and collection status reconciliation are in progress.
-- **Work performed:** Saved the named bounded artifact group: daily-funding/assets/05-complete-evidence.png, daily-funding/assets/06-partial-evidence.png, daily-funding/assets/07-mismatched.png, daily-funding/assets/08-stress-complete.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
+- **Work performed:** Saved the named bounded artifact group: daily-funding/assets/09-stress-partial.png, daily-funding/assets/10-stress-mismatched.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
 - **Stopping point:** The pilot is numerically and visually checked by the authoring agent. Independent human domain review, second-reader reproduction and a measured presentation rehearsal remain pending; no such sign-off is claimed.
 - **Highest priority:** Complete foundations and daily-funding pilot
 - **Next pickup:** Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:28:54Z — Save remaining stress evidence screenshots
+
+- **Project status:** F00/G01 have complete local draft walkthroughs, independently checked numerical evidence, ten real UI captures and two inspected analytical figures on demo-playbooks. Packaging and collection status reconciliation are in progress.
+- **Work performed:** Saved the named bounded artifact group: daily-funding/assets/09-stress-partial.png, daily-funding/assets/10-stress-mismatched.png. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
+- **Stopping point:** The pilot is numerically and visually checked by the authoring agent. Independent human domain review, second-reader reproduction and a measured presentation rehearsal remain pending; no such sign-off is claimed.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
+- **Verification:** Nine independent pilot tests passed, including arithmetic and manifest mutations. The real-service capture passed all nine case paths; five existing daily browser checks passed. Typecheck, pinned fixture parity and documentation links passed. All ten captures and two plots were opened and inspected; two existing React Router warnings remain recorded. Manifest checksums pass; human review/timing and hosted CI are unrun.
 
 ### 2026-12-02T09:28:46Z — Save base and complete-stress evidence screenshots
 
@@ -588,8 +597,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "808258277cd27dbb72ef09ba13fdd2b9bc692cda",
+  "prior_head": "4ea23b0787b3269059653138f31c868400d5a3b8",
   "recent_commits": [
+    {
+      "sha": "4ea23b0787b3269059653138f31c868400d5a3b8",
+      "subject": "docs: add pilot source-evidence captures"
+    },
     {
       "sha": "808258277cd27dbb72ef09ba13fdd2b9bc692cda",
       "subject": "docs: add pilot funding input and outcome captures"
@@ -605,19 +618,13 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "45d5699b2d9c7367cd1ed27153c4ef3780afcb89",
       "subject": "docs: preserve the daily-funding hard-gap diagnostic"
-    },
-    {
-      "sha": "8ea1221b8fa44d7e4bcd3be03ae720974a2ac181",
-      "subject": "docs: preserve daily-funding stress inputs and checked results"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/daily-funding/assets/05-complete-evidence.png",
-    "docs/demo-runbooks/daily-funding/assets/06-partial-evidence.png",
-    "docs/demo-runbooks/daily-funding/assets/07-mismatched.png",
-    "docs/demo-runbooks/daily-funding/assets/08-stress-complete.png"
+    "docs/demo-runbooks/daily-funding/assets/09-stress-partial.png",
+    "docs/demo-runbooks/daily-funding/assets/10-stress-mismatched.png"
   ],
-  "project_digest": "sha256:aaac6c9f018a06e17c17d2fb5e53159df6a308d82bc00212e73fee3893d7b6c7",
-  "reviewed_digest": "47cef08c68e4b7d4fcf127e04a7a64f572cd3e8346f2f8ad434079bd45e2b979"
+  "project_digest": "sha256:b2983faa0ae041dd4cb25c939e4ae49012c9b7ef434f657b00d8a52816532dc2",
+  "reviewed_digest": "e8bab57be2aa8be84908eb7db0465129910ab56ebda7dcb846f31020f6914bb8"
 }
 <!-- handoff:generated:end -->
