@@ -1,8 +1,9 @@
 # Production plan: quant demo runbooks
 
-**Status:** T00–T03 technical production is complete; the F00/G01 pilot is ready
-for owner/domain review, second-reader reproduction and human timing rehearsal.
-Later waves remain planned. [tasks.md](tasks.md) is the task-list target for this work, overriding
+**Status:** T00–T05 technical production is complete. F00/G01 and the explicitly
+requested G02/G03 pair are ready for owner/domain review, second-reader
+reproduction and measured human rehearsals. Pilot acceptance remains open;
+the later authoring request does not count as sign-off. Later chapters are planned. [tasks.md](tasks.md) is the task-list target for this work, overriding
 the generic `tasks/todo.md` convention to keep the requested package here.
 The [master handoff](../handoff.md) owns cross-project priority.
 
@@ -25,7 +26,9 @@ Review the walkthrough's timing as part of pilot acceptance.
 
 Each authoring slice finishes one chapter or a small pair of tightly related
 chapters, including its calculations, captures, source links and review. Build
-one complete pilot before expanding the collection.
+one complete pilot before expanding the collection. The user subsequently
+requested G02/G03 production while independent pilot acceptance remained pending;
+that explicit instruction authorizes this pair without inventing review results.
 
 ## Dependencies and delivery order
 
@@ -57,7 +60,9 @@ flowchart TD
 Waves 2–4 can be authored independently after the pilot establishes notation,
 units and evidence conventions. The platform narrative follows its component
 chapters. Shared catalogue/manifest changes are coordinated sequentially. This
-is a dependency plan; the current authorization covers the F00/G01 pilot.
+is a dependency plan; authoring authorization covered F00/G01 and subsequently
+G02/G03. Both groups retain pending human acceptance. The next planned authoring
+task is T06 G04 margin call, after incorporating review feedback.
 
 ## Procedure for each chapter
 

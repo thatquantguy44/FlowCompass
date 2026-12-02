@@ -1,9 +1,10 @@
 # Runbook production tasks
 
-**Status:** T00–T03 technical production is complete. The two walkthroughs,
-calculations, ten real captures, two figures and manifests are implemented.
-Checkpoint A remains open for independent domain/reader review and a human
-timed rehearsal. Later chapter tasks remain open.
+**Status:** T00–T05 technical production is complete: four walkthroughs,
+independent calculations, 28 real captures, four figures and manifests. The user
+explicitly requested G02/G03 production while Checkpoint A remained open.
+Independent domain/reader review and measured human rehearsals remain pending
+for the pilot and new pair. Later chapter tasks remain open.
 This documentation slice adds no new model behavior, fixture packs, source
 selection or publication authority.
 
@@ -38,18 +39,19 @@ appropriate focused regressions, image inspection and the handoff workflow.
 - [ ] A second reader reproduces the pilot's positive and failure paths.
 - [x] Authoring-agent numerical and visual review confirms unit consistency and checked evidence; independent review remains pending.
 - [ ] A human timed rehearsal confirms the selected 5–10 minute presentation depth; current estimates are 7.31 and 8.58 minutes.
-- [ ] Incorporate feedback into the template before producing later chapters.
+- [ ] Record independent feedback and apply it to the pilot/template and authored chapters. The user explicitly authorized G02/G03 before closing this checkpoint; that authoring request does not imply acceptance.
 
 ## Gallery chapter tasks
 
-Each row is its own task. All depend on T03 and Checkpoint A. Save chapter,
+Each row is its own task. T04/T05 were explicitly requested by the user with
+Checkpoint A still open; other rows retain that review dependency. Save chapter,
 calculation, exact case artifacts, manifest and assets under the catalogue slug;
 split a row into dependent arithmetic/capture tasks if it exceeds one session.
 
 | Task | Acceptance | Focused verification |
 | --- | --- | --- |
-| [ ] T04 G02 Repo refinancing | Three books plus complete/missing/mismatched source evidence and declared retention what-if; reconcile replacement coverage. | Demo/evidence tests; gallery and data-slices browser cases. |
-| [ ] T05 G03 Maturity cliff | Reconcile next-day repo and seven-day replacement ladder, selected horizon and zero-retention hard gap. | Pack expectations and relevant gallery/data-slices cases. |
+| [x] T04 G02 Repo refinancing | Three books plus complete/missing/mismatched source evidence and declared retention what-if; reconcile replacement coverage. | [G02](repo-refinancing/README.md): 17 paths, nine real views, independent Decimal calculations and 41 checksums; human review pending. |
+| [x] T05 G03 Maturity cliff | Reconcile next-day repo and seven-day replacement ladder, selected horizon and zero-retention hard gap. | [G03](repo-maturity-cliff/README.md): 21 paths, nine real views, independent Decimal/date checks and 41 checksums; human review pending. |
 | [ ] T06 G04 Margin call | Reconcile hard-demand growth and eligibility; explain amount versus late/withheld timing. | Gallery and data-slices tests plus independent deadline arithmetic. |
 | [ ] T07 G06 Payment triage | Explain hard-use preservation and tier-2 before tier-3 coverage; independently reconcile deadline gaps. | Gallery and timing checks; priority and deadline tables. |
 | [ ] T08 G07 Liquidity contingency | Reproduce declared source reduction, companion maturity gates and every shipped reverse-stress-grid cell. | Contingency helper tests and relevant data-slices cases; grid reconciliation. |
@@ -62,6 +64,8 @@ split a row into dependent arithmetic/capture tasks if it exceeds one session.
 ## Checkpoint B: gallery groups
 
 After each two or three chapter tasks, review those chapters before continuing.
+G02/G03 technical authoring is complete; independent domain/reader review and
+measured 5–10 minute rehearsals remain open. Their estimates are 7.98/8.15 minutes.
 
 - [ ] Each completed pack includes all three variants and every shipped companion.
 - [ ] No cost comparison uses an infeasible result; plots use checked saved data.

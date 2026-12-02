@@ -1,9 +1,9 @@
 # Runbook coverage catalogue
 
 **Inventory revision:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
-**Runbook status:** F00 and G01 are authored, numerically checked and visually
-checked by the authoring agent, with owner/domain review and human rehearsal
-pending. All other chapter destinations remain proposed.
+**Runbook status:** F00, G01, G02 and G03 are authored, numerically and visually
+checked by the authoring agent. Owner/domain review, second-reader reproduction
+and measured human rehearsals remain pending. Other destinations are proposed.
 
 IDs identify chapters; source IDs identify application cases. A chapter may
 explain multiple related cases, but each case retains its own inputs, outcome
@@ -19,6 +19,16 @@ mismatched evidence companions; the failure book has no canned context.
 F00/G01 technical production is complete and ready for owner review. Reviewers remain
 unassigned; no independent human sign-off is claimed.
 
+## Refinancing baseline confirmation
+
+The owner explicitly requested G02/G03 authoring with pilot human acceptance
+still open. Their [baseline](refinancing-baseline.json) pins application revision
+`5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58`, after the main synchronization.
+No application, model or contract behavior changed. Six gallery books and 32
+evidence/retention/horizon companions have exact requests, checked results,
+independent arithmetic and 18 real UI captures. See [verification](refinancing-verification.json).
+The two chapter manifests each validate 41 artifact/source checksums.
+
 ## Foundations and workspace gallery
 
 [Gallery definitions](../../src/lib/sourcesUsesDemoPacks.ts) and the
@@ -32,8 +42,8 @@ Gallery numbers are fictional USD millions, with annual costs in USD millions/ye
 | --- | --- | --- |
 | [F00 `funding-model-foundations`](funding-model-foundations/README.md) | Shared service v1; explain explicit v2 differences separately | Implemented pilot: nominal versus delivered coverage, eligibility, priorities, annual bps arithmetic and verification; network and constraint ledger. |
 | [G01 `daily-funding`](daily-funding/README.md) | `daily-funding` | Implemented pilot: all three books, complete/partial/mismatched base and stress evidence, exact results, embedded screenshots and cost bridge. |
-| G02 `repo-refinancing` | `repo-refinancing` | Declared source replacement and non-roll what-if; maturity ladder and retained-capacity bridge. Include populated/missing-maturity/mismatched contexts. |
-| G03 `repo-maturity-cliff` | `repo-maturity-cliff` | Next-day maturity concentration and declared replacement facility; horizon ladder, hard-gap calculation and 0%-retention comparison. |
+| [G02 `repo-refinancing`](repo-refinancing/README.md) | `repo-refinancing` | Implemented: all three books; complete/missing/mismatched contexts, 0/50/100% retention and 1/7/30-day gates; independent cost/gap arithmetic and retained-capacity bridge. |
+| [G03 `repo-maturity-cliff`](repo-maturity-cliff/README.md) | `repo-maturity-cliff` | Implemented: all three books; next-day repo/seven-day facility ladder, complete/missing/mismatched contexts, retention and selected-facility horizon gates; hard-gap and replacement arithmetic. |
 | G04 `margin-call` | `margin-call` | Hard demand increase versus funding availability; capacity/coverage bars, eligible-lane constraint and late/missing/mismatched timing companions. |
 | G05 `funding-cost` | `funding-cost` | Rate shock, proposed allocation, comparable current plan, movement fee and withheld net savings; cost bridge and gross-lane-movement ledger. |
 | G06 `payment-day-triage` | `payment-day-triage` | Hard payroll/tax/margin versus tier-2 settlement and tier-3 supplier; priority waterfall and per-use deadline table. |

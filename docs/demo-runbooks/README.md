@@ -1,25 +1,28 @@
 # Quant demo runbooks
 
-This directory contains the foundations/daily-funding pilot and specifies the
-remaining business and quantitative runbooks for FlowCompass's demonstrations.
+This directory contains foundations, daily-funding, repo-refinancing and
+maturity-cliff runbooks and plans the remaining FlowCompass demonstrations.
 A reader should be able to explain the
 funding decision, work through the numbers, reproduce the application result,
 and identify the assumptions that limit its use.
 
-**Status:** T00–T03 technical delivery is complete on `demo-playbooks`: two
-Markdown walkthroughs, ten real screenshots, two analytical figures, independent
+**Status:** T00–T05 technical delivery is complete on `demo-playbooks`: four
+Markdown walkthroughs, 28 real screenshots, four analytical figures, independent
 calculations and evidence manifests. Owner/domain review, second-reader
-reproduction and a timed human rehearsal remain pending. The inventory baseline is
-`12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
+reproduction and measured human rehearsals remain pending for all four.
+The original inventory baseline is `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`;
+G02/G03 capture baseline is `5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58`.
 
-| Available pilot | Main path | Evidence |
+| Available chapter | Main path | Evidence |
 | --- | --- | --- |
 | [F00 · Funding model foundations](funding-model-foundations/README.md) | Eligibility, coverage, priorities and cost; estimated 7.31 minutes. | Shared real daily-funding inputs/results, network figure and manifest. |
 | [G01 · Daily funding allocation](daily-funding/README.md) | Base/stress/failure and evidence quality; estimated 8.58 minutes. | All nine case paths, embedded UI captures, cost bridge and manifest. |
+| [G02 · Repo refinancing](repo-refinancing/README.md) | Eligible replacement, annual cost and retained-capacity gaps; estimated 7.98 minutes. | Three books and 14 companions, nine real captures, checked bridge and manifest. |
+| [G03 · Repo maturity cliff](repo-maturity-cliff/README.md) | Maturity ladder, declared replacement and selected-horizon gates; estimated 8.15 minutes. | Three books and 18 companions, nine real captures, checked ladder/bridge and manifest. |
 
 Timing estimates assume 130 words/minute plus two minutes for figures/navigation;
 they are not measured rehearsals. See [pilot verification](pilot-verification.json)
-for actual checks and limits.
+and [refinancing verification](refinancing-verification.json) for actual checks and limits.
 
 | Document | Purpose |
 | --- | --- |
@@ -33,7 +36,8 @@ The [master handoff](../handoff.md) continues to own project priorities and
 status; [SPEC.md](../SPEC.md) owns application scope. This series explains
 existing behavior and does not introduce model capabilities or supersede those
 documents. The user authorized the F00/G01 pilot after selecting the presentation
-format and depth; later chapters remain planned.
+format and depth and later explicitly requested G02/G03. Pilot human acceptance
+remains open; later chapters remain planned.
 
 ## Intended reading paths
 
@@ -66,7 +70,10 @@ docs/demo-runbooks/
     assets/                    # real UI captures and reproducible diagrams/plots
 ```
 
-The F00/G01 subdirectories are implemented; other catalogue destinations remain planned.
+F00/G01/G02/G03 are implemented. G02/G03 share the focused
+`refinancing_calculations.py`, `plot_refinancing.py` and `verify_refinancing.py`
+tools at collection level; the pilot retains its own tools and frozen evidence.
+Other catalogue destinations remain planned.
 Screenshots and supporting figures will render inline through relative Markdown
 image links to versioned assets. The agreed deliverable is the Markdown
 collection; other export formats require a separate request.
