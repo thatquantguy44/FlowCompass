@@ -1,0 +1,307 @@
+{
+  "command": "python3 docs/demo-runbooks/plot_payment.py",
+  "environment": {
+    "python": "3.12.14",
+    "matplotlib": "3.10.8"
+  },
+  "figure": "assets/priority-deadlines.png",
+  "sha256": "372209d68c40727af79dc493f59eef1dd50daba13e44d7c8db740e324d6da9f5",
+  "data": {
+    "base": {
+      "demand": 175,
+      "hard_demand": 120,
+      "capacity": {
+        "CASH": 95.0,
+        "FACILITY": 100.0
+      },
+      "minimum_hard_gap": 0.0,
+      "timing": {
+        "complete": {
+          "status": "COMPLETE",
+          "maximum_deficit": 25.0,
+          "sum_deadline_gaps": 25.0,
+          "deadlines": {
+            "PAYROLL": {
+              "demand": 60.0,
+              "timely": 60.0,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 0.0
+            },
+            "TAX": {
+              "demand": 35.0,
+              "timely": 35.0,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 0.0
+            },
+            "MARGIN": {
+              "demand": 25.0,
+              "timely": 0.0,
+              "late": 25.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 25.0
+            },
+            "SETTLEMENT": {
+              "demand": 25.0,
+              "timely": 25.0,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 0.0
+            },
+            "SUPPLIER": {
+              "demand": 30.0,
+              "timely": 30.0,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 0.0
+            }
+          },
+          "events": [
+            {
+              "at": "2026-11-27T09:10:00+00:00",
+              "incoming": 95.0,
+              "demand": 0.0,
+              "balance": 95.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T10:00:00+00:00",
+              "incoming": 0.0,
+              "demand": 60.0,
+              "balance": 35.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T10:30:00+00:00",
+              "incoming": 0.0,
+              "demand": 35.0,
+              "balance": 0.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T10:45:00+00:00",
+              "incoming": 0.0,
+              "demand": 25.0,
+              "balance": -25.0,
+              "uncovered": 25.0
+            },
+            {
+              "at": "2026-11-27T11:15:00+00:00",
+              "incoming": 80.0,
+              "demand": 0.0,
+              "balance": 55.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T12:00:00+00:00",
+              "incoming": 0.0,
+              "demand": 25.0,
+              "balance": 30.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T13:00:00+00:00",
+              "incoming": 0.0,
+              "demand": 30.0,
+              "balance": 0.0,
+              "uncovered": 0.0
+            }
+          ]
+        },
+        "missing": {
+          "status": "INCOMPLETE",
+          "maximum_deficit": null
+        },
+        "mismatched": {
+          "status": "rejected",
+          "maximum_deficit": null
+        }
+      },
+      "coverage": 175.0,
+      "annual_cost": 0.815,
+      "draw": {
+        "CASH": 95.0,
+        "FACILITY": 80.0
+      },
+      "idle": {
+        "CASH": 0.0,
+        "FACILITY": 20.0
+      },
+      "covered": {
+        "PAYROLL": 60.0,
+        "TAX": 35.0,
+        "MARGIN": 25.0,
+        "SETTLEMENT": 25.0,
+        "SUPPLIER": 30.0
+      },
+      "soft_shortfall": {
+        "SETTLEMENT": 0.0,
+        "SUPPLIER": 0.0
+      },
+      "shortfall_penalty_annual": 0.0,
+      "objective_annual": 0.815
+    },
+    "stress": {
+      "demand": 175,
+      "hard_demand": 120,
+      "capacity": {
+        "CASH": 95.0,
+        "FACILITY": 35.0
+      },
+      "minimum_hard_gap": 0.0,
+      "timing": {
+        "complete": {
+          "status": "COMPLETE",
+          "maximum_deficit": 45.0,
+          "sum_deadline_gaps": 70.0,
+          "deadlines": {
+            "PAYROLL": {
+              "demand": 60.0,
+              "timely": 60.0,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 0.0
+            },
+            "TAX": {
+              "demand": 35.0,
+              "timely": 35.0,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 0.0
+            },
+            "MARGIN": {
+              "demand": 25.0,
+              "timely": 0.0,
+              "late": 25.0,
+              "blocked": 0.0,
+              "unallocated": 0.0,
+              "deadline_gap": 25.0
+            },
+            "SETTLEMENT": {
+              "demand": 25.0,
+              "timely": 10.000000000000002,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 14.999999999999998,
+              "deadline_gap": 14.999999999999998
+            },
+            "SUPPLIER": {
+              "demand": 30.0,
+              "timely": 0.0,
+              "late": 0.0,
+              "blocked": 0.0,
+              "unallocated": 30.0,
+              "deadline_gap": 30.0
+            }
+          },
+          "events": [
+            {
+              "at": "2026-11-27T09:10:00+00:00",
+              "incoming": 95.0,
+              "demand": 0.0,
+              "balance": 95.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T10:00:00+00:00",
+              "incoming": 0.0,
+              "demand": 60.0,
+              "balance": 35.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T10:30:00+00:00",
+              "incoming": 0.0,
+              "demand": 35.0,
+              "balance": 0.0,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T10:45:00+00:00",
+              "incoming": 0.0,
+              "demand": 25.0,
+              "balance": -25.0,
+              "uncovered": 25.0
+            },
+            {
+              "at": "2026-11-27T11:15:00+00:00",
+              "incoming": 35.0,
+              "demand": 0.0,
+              "balance": 10.000000000000002,
+              "uncovered": 0.0
+            },
+            {
+              "at": "2026-11-27T12:00:00+00:00",
+              "incoming": 0.0,
+              "demand": 25.0,
+              "balance": -14.999999999999998,
+              "uncovered": 14.999999999999998
+            },
+            {
+              "at": "2026-11-27T13:00:00+00:00",
+              "incoming": 0.0,
+              "demand": 30.0,
+              "balance": -45.0,
+              "uncovered": 45.0
+            }
+          ]
+        },
+        "missing": {
+          "status": "INCOMPLETE",
+          "maximum_deficit": null
+        },
+        "mismatched": {
+          "status": "rejected",
+          "maximum_deficit": null
+        }
+      },
+      "coverage": 130.0,
+      "annual_cost": 0.41000000000000003,
+      "draw": {
+        "CASH": 95.0,
+        "FACILITY": 35.0
+      },
+      "idle": {
+        "CASH": 0.0,
+        "FACILITY": -2e-15
+      },
+      "covered": {
+        "PAYROLL": 60.0,
+        "TAX": 35.0,
+        "MARGIN": 25.0,
+        "SETTLEMENT": 10.000000000000002,
+        "SUPPLIER": 0.0
+      },
+      "soft_shortfall": {
+        "SETTLEMENT": 14.999999999999998,
+        "SUPPLIER": 30.0
+      },
+      "shortfall_penalty_annual": 2.25,
+      "objective_annual": 2.6599999999999997
+    },
+    "failure": {
+      "demand": 175,
+      "hard_demand": 120,
+      "capacity": {
+        "CASH": 70.0,
+        "FACILITY": 30.0
+      },
+      "minimum_hard_gap": 25.0,
+      "timing": {},
+      "coverage": null,
+      "annual_cost": null,
+      "draw": null,
+      "covered": null,
+      "soft_shortfall": null
+    }
+  },
+  "source": "evidence/results/calculations.json"
+}
