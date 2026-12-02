@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** F00/G01 pilot production is in progress on demo-playbooks. The unchanged application baseline is pinned; fresh numerical/browser evidence and chapter drafts are being checkpointed.
-- **Work performed:** Preserved the exact base configuration/request, complete/partial/mismatched contexts and checked solve/analysis responses. The base covers 120 at 0.260 annual modeled source cost; all supplied evidence remains SIM.
+- **Work performed:** Preserved the exact stress configuration/request, three evidence contexts and checked responses. The stress covers 120 at 0.735 annual modeled source cost and rejects mismatched evidence.
 - **Stopping point:** This bounded checkpoint saves the named pilot artifact group. The complete walkthroughs, remaining images and manifests are being assembled; independent domain review and human presentation rehearsal remain pending.
 - **Highest priority:** Complete foundations and daily-funding pilot
 - **Next pickup:** Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:26:28Z — Save daily-funding stress evidence
+
+- **Project status:** F00/G01 pilot production is in progress on demo-playbooks. The unchanged application baseline is pinned; fresh numerical/browser evidence and chapter drafts are being checkpointed.
+- **Work performed:** Preserved the exact stress configuration/request, three evidence contexts and checked responses. The stress covers 120 at 0.735 annual modeled source cost and rejects mismatched evidence.
+- **Stopping point:** This bounded checkpoint saves the named pilot artifact group. The complete walkthroughs, remaining images and manifests are being assembled; independent domain review and human presentation rehearsal remain pending.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish packaging F00/G01 walkthroughs, all inspected screenshots and analytical figures, verify manifests and links, then present the pilot for owner review.
+- **Verification:** The full TypeScript suite passed 530 tests with 11 optional database skips. The final capture passed all nine case paths and ten screenshots; five existing daily browser regressions passed. Nine independent pilot tests, typecheck, pinned fixture parity and documentation links passed. Earlier sandbox/socket and browser-cache issues were diagnosed without changing application code. Human review and a timed rehearsal remain unrun.
 
 ### 2026-12-02T09:26:19Z — Save daily-funding base evidence
 
@@ -534,8 +543,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "c4b4b3e3edec603ccf1486f524a12d8991744ecf",
+  "prior_head": "cc07e298106cf51373580dc7b76256fd856e36a1",
   "recent_commits": [
+    {
+      "sha": "cc07e298106cf51373580dc7b76256fd856e36a1",
+      "subject": "docs: preserve daily-funding base inputs and checked results"
+    },
     {
       "sha": "c4b4b3e3edec603ccf1486f524a12d8991744ecf",
       "subject": "docs: add reproducible pilot browser capture"
@@ -551,17 +564,13 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "0ba79c7de5e074689ab1cdc6376401ad851b5dda",
       "subject": "docs: specify quantitative demo runbook series"
-    },
-    {
-      "sha": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
-      "subject": "Merge pull request #22 from thatquantguy44/feat/funding-decision-optimization"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/daily-funding/evidence/results/base.json",
-    "docs/demo-runbooks/daily-funding/inputs/base.json"
+    "docs/demo-runbooks/daily-funding/evidence/results/stress.json",
+    "docs/demo-runbooks/daily-funding/inputs/stress.json"
   ],
-  "project_digest": "sha256:e7c295ecc578cb64feec7d6f3d191e87f866d6ea738ccc454200c83d205ca1df",
-  "reviewed_digest": "720a95c22d2404182dd3428c1398cf5c7a68e5b8bd999df0f862ef52a065b5bd"
+  "project_digest": "sha256:ac486743dc164b951f9f9f72251dfc242e645a8eeac047918a243b285de5ee20",
+  "reviewed_digest": "537b4c721a16de92d2eb4291ebef8395ab5e7a093ebcc34c8daf63f55b4f2bde"
 }
 <!-- handoff:generated:end -->
