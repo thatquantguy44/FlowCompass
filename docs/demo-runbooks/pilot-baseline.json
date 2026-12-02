@@ -1,0 +1,109 @@
+{
+  "schema_version": "sxu-runbook-baseline/1",
+  "application_revision": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
+  "confirmation_revision": "8bec84e25ee165e44e655e94abab2a2967505044",
+  "application_diff_empty": true,
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year"
+  },
+  "gallery_case_count": 36,
+  "daily_cases": [
+    {
+      "pack_id": "daily-funding",
+      "variant_id": "base",
+      "configuration_hash": "bdb534b939fd6dcbf9741c50acf5b4a230fbf66698b1e08c2e5efa6f51847c9e",
+      "request_hash": "d70d5b1f1282837d27cd24bf87b3f6d528dc4f6222626053b059570bfe733257",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.26,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "daily-funding",
+      "variant_id": "stress",
+      "configuration_hash": "6356d5869a55347639744ea083e7613c1cd490be6cee8ccb938a07e0b2f1b1e6",
+      "request_hash": "d30a5302797358157335f27104dce7145464f77c870b3896631cdbeb4ac8da19",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.735,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "daily-funding",
+      "variant_id": "failure",
+      "configuration_hash": "a5ea0873d09a6f80db8a474151ae2128bfcc1ec4cb5ae4281071f73c48192885",
+      "request_hash": "aaf90e099a8823761532404a2454cb004114f536409aa29f1690a0eb9055d648",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 40.0
+    }
+  ],
+  "evidence_as_of": "2026-11-27T09:00:00.000Z",
+  "daily_context_cases": [
+    {
+      "variant_id": "base",
+      "kinds": [
+        "complete",
+        "partial",
+        "mismatched"
+      ],
+      "mismatched_expected": "rejected before analysis request"
+    },
+    {
+      "variant_id": "stress",
+      "kinds": [
+        "complete",
+        "partial",
+        "mismatched"
+      ],
+      "mismatched_expected": "rejected before analysis request"
+    }
+  ],
+  "failure_context": "not supplied by shipped helper",
+  "source_files": [
+    {
+      "path": "src/lib/sourcesUsesDemoPacks.ts",
+      "sha256": "98d482dbf346775f06418b83efa183a38dbb97e191f1c2c0bc61f9dd8ac801cb"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoExpectations.json",
+      "sha256": "f5f5d5322450a2227b6bdb21269f2333c42e36e2f36109df5c32c8f46e7a0bdf"
+    },
+    {
+      "path": "src/lib/sourcesUsesDailyFundingEvidence.ts",
+      "sha256": "539d9356c57d9dba014f01db4de931be578b54e104da6adcb66a4c128e8e52d1"
+    },
+    {
+      "path": "src/lib/sourcesUsesDailyFundingExpectations.json",
+      "sha256": "473d329ff29c834ad986db420b3c685f4ecfa5e5727741e65c491219072eb7f9"
+    },
+    {
+      "path": "src/lib/sourcesUsesContract.ts",
+      "sha256": "2c16eb035e854d52c7d61f42d805e3ee6c510ef3901212d8a9f029dfbfc01ba1"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/problem.py",
+      "sha256": "fced33f6c039003918dd03b409ee9fe4c0652f89e64aaabc4ba3cfb7e3cfbc74"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/optimizer.py",
+      "sha256": "57f1b19514ea124b2c06bfccdc2c8b5b3978947ebbc13d9a525eec7243aaaee3"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "57ea704b68e806accb7823188f98a0157cf59f3070a780bcf65d45780e74c49b"
+    }
+  ]
+}

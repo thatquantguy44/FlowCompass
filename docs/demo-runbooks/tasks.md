@@ -1,8 +1,9 @@
 # Runbook production tasks
 
-**Status:** All production tasks below are open. The current deliverable is
-the specification, catalogue, plan and template. These tasks do not authorize
-new model behavior, fixture packs, source selection or publication.
+**Status:** The user authorized T00–T03, the foundations/daily-funding pilot.
+T00 is complete and T01–T03 are in progress. Later chapter tasks remain open.
+This documentation slice adds no new model behavior, fixture packs, source
+selection or publication authority.
 
 Each chapter uses [template.md](template.md) and DR-01–DR-09. A chapter objective
 includes its narrative, independent calculation, input/result evidence and
@@ -24,7 +25,7 @@ appropriate focused regressions, image inspection and the handoff workflow.
 
 | Task | Depends on | Acceptance | Verification / expected files |
 | --- | --- | --- | --- |
-| [ ] T00 Confirm production baseline | None | Recheck all IDs/counts and companion cases at the selected full SHA; resolve review feedback on this proposal. | Compare definitions, expectations, template array and tests; update `catalog.md` and planning status only. |
+| [x] T00 Confirm production baseline | None | Recheck all IDs/counts and companion cases at the selected full SHA; resolve review feedback on this proposal. | Confirmed unchanged application scope and pinned daily identities/companions in `pilot-baseline.json`; format/depth choices are recorded in the spec. |
 | [ ] T01 Write foundations F00 | T00 | Explain units, eligibility, coverage, priorities, objectives and model-family differences with a hand-checkable example. | Independently reconcile equations to service source; chapter, calculation and illustrative constraint/flow figure. |
 | [ ] T02 Produce daily-funding arithmetic G01 | T01 | Base/stress/failure and complete/partial/mismatched evidence are enumerated; exact requests/results and independent arithmetic reconcile. | Gallery and evidence focused tests; G01 chapter/calculation, inputs and checked results. |
 | [ ] T03 Capture/review pilot | T02 | G01 has input, comparison and withheld screenshots, a numerical visual, complete manifest and repeat/reset steps. | Run documented UI paths, inspect assets, reproduce arithmetic; assets/manifest and catalogue status. |

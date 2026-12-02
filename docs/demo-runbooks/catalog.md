@@ -8,6 +8,16 @@ IDs identify chapters; source IDs identify application cases. A chapter may
 explain multiple related cases, but each case retains its own inputs, outcome
 and evidence row. Destinations below are plain text until created.
 
+## Pilot baseline confirmation
+
+T00 confirmed that application, service, contract and npm dependency files
+still match the inventory revision. The [baseline receipt](pilot-baseline.json)
+pins the three daily-funding requests and expected outcomes, source checksums,
+units and fixed analysis time. Base and stress each have complete, partial and
+mismatched evidence companions; the failure book has no canned context.
+Authoring of F00/G01 is now authorized and in progress. Reviewers remain
+unassigned; no independent human sign-off is claimed.
+
 ## Foundations and workspace gallery
 
 [Gallery definitions](../../src/lib/sourcesUsesDemoPacks.ts) and the

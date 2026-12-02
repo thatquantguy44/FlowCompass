@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The user has confirmed Markdown with embedded images and a 5–10 minute walkthrough as the runbook delivery format and presentation depth on `demo-playbooks`. The planning package remains the current deliverable; individual runbook production and remaining scope review are pending. The application inventory baseline remains `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
-- **Work performed:** Updated the runbook README, specification, production plan and chapter template to treat both presentation choices as requirements. Required inline relative image links, a 5–10 minute main walkthrough, supporting derivations/evidence below it and an actual presentation timing check during pilot review. Removed the superseded open-format/depth wording.
-- **Stopping point:** Both presentation decisions are recorded consistently. The scenario catalogue, application, numerical contracts and fictional fixtures are unchanged. No individual runbook, screenshot, calculation or presentation timing result was produced by this clarification.
-- **Highest priority:** Review demo-runbook proposal
-- **Next pickup:** Review the remaining scope in `docs/demo-runbooks/` using the confirmed Markdown/image format and 5–10 minute walkthrough. When production is requested, confirm the pinned baseline during T00, record actual review ownership and produce the F00/G01 foundations/daily-funding pilot before expanding the collection. Prior funding-decision review and future demo-pack priorities remain in the ordered next-up list.
-- **Verification:** `npm run docs:check` passed for 136 Markdown files and `git diff --check` passed. Pre-change `npm run handoff:history` passed for 82 reachable commits (52 checkpoints, 20 transports and one migration). Reviewed the four-document diff for consistent format/depth requirements. Application, Python, browser, visual-capture and numerical suites were not run for this documentation-only clarification; presentation timing remains unverified until a real pilot exists.
+- **Project status:** The user authorized T00–T03 on demo-playbooks. The unchanged application baseline remains 12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d; F00/G01 authoring is in progress.
+- **Work performed:** Completed T00: recorded the three pinned daily books, six base/stress evidence companions, fixed as-of, units and source checksums in pilot-baseline.json. Updated the catalogue, plan and task status. The standard local Python environment was installed because the host interpreter lacked FastAPI.
+- **Stopping point:** Baseline confirmation is complete. Real-service capture and independent arithmetic tooling are being prepared; no completed chapter or screenshot is claimed in this checkpoint.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish F00/G01 independent calculations, real browser captures and evidence manifests, then record numerical/visual checks and remaining human-review or timing limits.
+- **Verification:** Application/service/contracts/npm files have no diff from the pinned baseline. npm test passed 530 tests with 11 database-dependent skips after rerunning with loopback access; the initial restricted run had two socket-permission failures. The repository-standard setup:sxu completed. Documentation and staged checkpoint/history checks run for this commit; capture/runtime results are not yet claimed.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review demo-runbook proposal** — Review the remaining documentation scope and pilot-first task sequence in `docs/demo-runbooks/`. Markdown with embedded images and a 5–10 minute walkthrough are confirmed requirements. Production remains pending a subsequent request.
+1. **Complete foundations and daily-funding pilot** — Finish F00/G01 independent calculations, real browser captures and evidence manifests, then record numerical/visual checks and remaining human-review or timing limits.
 2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T07:24:30Z — Confirm the runbook pilot baseline
+
+- **Project status:** The user authorized T00–T03 on demo-playbooks. The unchanged application baseline remains 12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d; F00/G01 authoring is in progress.
+- **Work performed:** Completed T00: recorded the three pinned daily books, six base/stress evidence companions, fixed as-of, units and source checksums in pilot-baseline.json. Updated the catalogue, plan and task status. The standard local Python environment was installed because the host interpreter lacked FastAPI.
+- **Stopping point:** Baseline confirmation is complete. Real-service capture and independent arithmetic tooling are being prepared; no completed chapter or screenshot is claimed in this checkpoint.
+- **Highest priority:** Complete foundations and daily-funding pilot
+- **Next pickup:** Finish F00/G01 independent calculations, real browser captures and evidence manifests, then record numerical/visual checks and remaining human-review or timing limits.
+- **Verification:** Application/service/contracts/npm files have no diff from the pinned baseline. npm test passed 530 tests with 11 database-dependent skips after rerunning with loopback access; the initial restricted run had two socket-permission failures. The repository-standard setup:sxu completed. Documentation and staged checkpoint/history checks run for this commit; capture/runtime results are not yet claimed.
 
 ### 2026-12-02T01:57:48Z — Record runbook format and walkthrough depth
 
@@ -507,8 +516,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "0ba79c7de5e074689ab1cdc6376401ad851b5dda",
+  "prior_head": "8bec84e25ee165e44e655e94abab2a2967505044",
   "recent_commits": [
+    {
+      "sha": "8bec84e25ee165e44e655e94abab2a2967505044",
+      "subject": "docs: confirm runbook format and walkthrough depth"
+    },
     {
       "sha": "0ba79c7de5e074689ab1cdc6376401ad851b5dda",
       "subject": "docs: specify quantitative demo runbook series"
@@ -524,19 +537,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "ed5e40aaeee751dc0cbf0e3b045d6a540e268780",
       "subject": "Merge pull request #21 from thatquantguy44/feat/intraday-optimization-framework"
-    },
-    {
-      "sha": "a2889b5a24efc1741cd0fbe99d206d0d3b0b7973",
-      "subject": "feat(sxu): add funding adapter contract and platform showcase"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/README.md",
+    "docs/demo-runbooks/catalog.md",
+    "docs/demo-runbooks/pilot-baseline.json",
     "docs/demo-runbooks/plan.md",
-    "docs/demo-runbooks/spec.md",
-    "docs/demo-runbooks/template.md"
+    "docs/demo-runbooks/tasks.md"
   ],
-  "project_digest": "sha256:fc2fe08efd15f24a7713ed79221077dc0cf66ff5a4b4c8c9943b9b4be4d17a7b",
-  "reviewed_digest": "1e2d10b98ba045f1ae4d7cf2f4fa30df4b390c7c5696343414d4bd8edb7b4608"
+  "project_digest": "sha256:2b8e5021d1687ada9f49ece6b19d17a86ae30a341561beb41fd5822622b2e0ea",
+  "reviewed_digest": "ae4f7f5190b64a165937e57713bb87004bdf4cea5d13ba4692895ddc230cda59"
 }
 <!-- handoff:generated:end -->

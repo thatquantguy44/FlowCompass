@@ -1,7 +1,7 @@
 # Production plan: quant demo runbooks
 
-**Status:** Proposed execution plan. This change prepares planning documents
-only. [tasks.md](tasks.md) is the task-list target for this work, overriding
+**Status:** T00–T03 pilot production is authorized and underway; later waves
+remain planned. [tasks.md](tasks.md) is the task-list target for this work, overriding
 the generic `tasks/todo.md` convention to keep the requested package here.
 The [master handoff](../handoff.md) owns cross-project priority.
 
@@ -56,8 +56,7 @@ flowchart TD
 Waves 2–4 can be authored independently after the pilot establishes notation,
 units and evidence conventions. The platform narrative follows its component
 chapters. Shared catalogue/manifest changes are coordinated sequentially. This
-is a dependency plan, not a request to start parallel agents or author chapters
-before the user requests production.
+is a dependency plan; the current authorization covers the F00/G01 pilot.
 
 ## Procedure for each chapter
 
