@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
-- **Work performed:** Save inspected refinancing capture artifact group 1. Saved only the named bounded artifact group: docs/demo-runbooks/repo-refinancing/assets/01-inputs.png, docs/demo-runbooks/repo-refinancing/assets/02-comparison.png, docs/demo-runbooks/repo-refinancing/assets/03-failure.png, docs/demo-runbooks/repo-refinancing/assets/base-complete.png. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Work performed:** Save inspected refinancing capture artifact group 2. Saved only the named bounded artifact group: docs/demo-runbooks/repo-refinancing/assets/base-mismatched.png, docs/demo-runbooks/repo-refinancing/assets/base-missing.png, docs/demo-runbooks/repo-refinancing/assets/stress-complete.png, docs/demo-runbooks/repo-refinancing/assets/stress-mismatched.png. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
 - **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
 - **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
 - **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T10:14:55Z — Save inspected refinancing capture artifact group 2
+
+- **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
+- **Work performed:** Save inspected refinancing capture artifact group 2. Saved only the named bounded artifact group: docs/demo-runbooks/repo-refinancing/assets/base-mismatched.png, docs/demo-runbooks/repo-refinancing/assets/base-missing.png, docs/demo-runbooks/repo-refinancing/assets/stress-complete.png, docs/demo-runbooks/repo-refinancing/assets/stress-mismatched.png. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
+- **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
+- **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips after enabling localhost for protocol tests. Both real-service headless Chromium 149 capture tests passed, covering six shipped books and 32 evidence/retention/horizon companions; browser response verification and source-scope guards passed. Independent Decimal reconstruction reconciled all saved cases in the ignored capture directory. Earlier capture attempts used an incorrect UI assertion, stalled system Chrome, and an incomplete old Chromium cache; the final run passed using the installed headless Chromium. Ten independent numerical tests pass, including wrong cost/gap/lane/ladder, unselected-source loss and missing-case mutations. All 18 final screenshots were opened and inspected; plot and manifest review are pending until assembly. No production, hosted CI, human/timing or QuantMeridian result is claimed.
 
 ### 2026-12-02T10:14:44Z — Save inspected refinancing capture artifact group 1
 
@@ -715,8 +724,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "7ac25127742758cfbc4359040856cfdd618b3425",
+  "prior_head": "eaf3757aa76b1e653720199dd5842d9363e45953",
   "recent_commits": [
+    {
+      "sha": "eaf3757aa76b1e653720199dd5842d9363e45953",
+      "subject": "docs: save refinancing capture group 1"
+    },
     {
       "sha": "7ac25127742758cfbc4359040856cfdd618b3425",
       "subject": "docs: add independent refinancing calculations"
@@ -732,19 +745,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "9977d39a6f6c8bd65a48398e950867b2068c415c",
       "subject": "docs: save G02 and G03 base evidence"
-    },
-    {
-      "sha": "021dce9551e7fdeb3935bead20e206916c97ad7e",
-      "subject": "docs: pin G02 and G03 capture baseline"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/repo-refinancing/assets/01-inputs.png",
-    "docs/demo-runbooks/repo-refinancing/assets/02-comparison.png",
-    "docs/demo-runbooks/repo-refinancing/assets/03-failure.png",
-    "docs/demo-runbooks/repo-refinancing/assets/base-complete.png"
+    "docs/demo-runbooks/repo-refinancing/assets/base-mismatched.png",
+    "docs/demo-runbooks/repo-refinancing/assets/base-missing.png",
+    "docs/demo-runbooks/repo-refinancing/assets/stress-complete.png",
+    "docs/demo-runbooks/repo-refinancing/assets/stress-mismatched.png"
   ],
-  "project_digest": "sha256:487a9a25f945647c241f4f6caec4b5bc195a07fa4a80980176eb2224f8576040",
-  "reviewed_digest": "e4d23bb95e4dafc16d4f7138fd3d6d4f5905e1d2c01fa751f569e6539a0cff15"
+  "project_digest": "sha256:92c40f344f591388837ad138b2b49f701f42665f0e655411fd179612f4b0b46b",
+  "reviewed_digest": "73797bbef0c9e19dc1d9f820df612e926f39d440843c562030b68b59a35f45bf"
 }
 <!-- handoff:generated:end -->
