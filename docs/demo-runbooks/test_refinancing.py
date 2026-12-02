@@ -1,5 +1,4 @@
 """Independent documentation checks: numerical errors, maturity gates and missing evidence."""
-import copy
 import json
 from pathlib import Path
 import unittest
@@ -56,6 +55,22 @@ class RefinancingTests(unittest.TestCase):
         self.assertEqual(rows['facility-day-1']['funding_cost_annual'], .925)
         self.assertEqual(rows['facility-day-7']['minimum_hard_gap'], 50)
         self.assertEqual(rows['horizon-7']['capacity_after']['FACILITY'], 90)
+
+    def test_capture_cannot_omit_a_sensitivity_case(self):
+        from verify_refinancing import verify_capture
+        c = json.loads((HERE / 'repo-refinancing/evidence/capture.json').read_text())
+        c['cases'].remove('base:retention-50')
+        with self.assertRaises(AssertionError): verify_capture('repo-refinancing', c)
+
+    def test_manifest_detects_changed_asset(self):
+        from verify_pilot import validate_files
+        import tempfile
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp); f = p / 'image.png'; f.write_bytes(b'checked')
+            entries = [{'path':'image.png','sha256':hashlib.sha256(f.read_bytes()).hexdigest()}]
+            f.write_bytes(b'changed')
+            with self.assertRaises(AssertionError): validate_files(p, entries, p)
 
     def test_missing_or_extra_companion_rejected(self):
         from refinancing_calculations import require_cases

@@ -1,0 +1,102 @@
+{
+  "schema_version": "sxu-runbook-verification/1",
+  "date": "2026-12-02",
+  "recorded_at": "2026-12-02T10:22:18.448706+00:00",
+  "status": "G02/G03 numerical and visual evidence complete; chapter and manifest assembly in progress.",
+  "application_revision": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+  "authorization": "User requested the G02/G03 slice after the next-slice explanation. F00/G01 Checkpoint A is still open; no independent pilot acceptance is inferred.",
+  "scope": [
+    "G02 repo-refinancing",
+    "G03 repo-maturity-cliff"
+  ],
+  "checks": {
+    "typescript": {
+      "command": "npm test",
+      "passed": 530,
+      "skipped": 11,
+      "result": "pass after allowing localhost for existing database protocol tests"
+    },
+    "capture": {
+      "command": "npx playwright test --config docs/demo-runbooks/playwright.refinancing.config.ts",
+      "passed": 2,
+      "gallery_books": 6,
+      "companions": 32,
+      "saved_case_paths": 38,
+      "result": "pass",
+      "overrides": {
+        "RUNBOOK_CAPTURE_OUTPUT": ".data/demo-runbooks/refinancing",
+        "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH": "Installed headless Chromium 149.0.7827.55 (local path intentionally omitted)"
+      }
+    },
+    "existing_browser": {
+      "command": "npx playwright test tests/e2e/sxu-data-slices.spec.ts --grep 'repo (base|stress) maturity|maturity-cliff'",
+      "passed": 4,
+      "result": "pass"
+    },
+    "independent_calculations": {
+      "command": "python3 -m unittest discover -s docs/demo-runbooks -p test_refinancing.py",
+      "passed": 12,
+      "result": "pass",
+      "method": "Closed-form source totals, independent Decimal accounting and calendar-date ladder; no production formulation/resilience imports."
+    },
+    "existing_pilot": {
+      "passed": 9,
+      "result": "pass; both original manifests retain 37 valid checksums"
+    },
+    "source_scope": {
+      "command": "git diff 5d8312c --exit-code -- src services contracts package.json package-lock.json",
+      "result": "pass; empty diff"
+    },
+    "visual": {
+      "result": "pass: authoring agent opened and inspected all 18 final screenshots and both calculation figures; independent review pending"
+    },
+    "manifests": {
+      "result": "pending final assembly"
+    },
+    "documentation": {
+      "result": "pending final chapter link check"
+    }
+  },
+  "presentation": {
+    "F00": {
+      "estimate_minutes": 7.31,
+      "human_rehearsal": "pending"
+    },
+    "G01": {
+      "estimate_minutes": 8.58,
+      "human_rehearsal": "pending"
+    },
+    "G02": {
+      "estimate_minutes": 7.98,
+      "human_rehearsal": "pending"
+    },
+    "G03": {
+      "estimate_minutes": 8.15,
+      "human_rehearsal": "pending"
+    }
+  },
+  "review": {
+    "authoring_agent": "Numerical, visual and source-scope checks performed; not an independent domain reviewer.",
+    "domain_reviewer": null,
+    "second_reader": null,
+    "human_signoff": "pending"
+  },
+  "environment_findings": [
+    "The initial restricted TypeScript run blocked two existing localhost protocol tests. The permitted rerun passed all 530 tests.",
+    "The first capture assertion used a label absent from the UI; it was corrected to the actual No allocation \u00b7 infeasible label.",
+    "System Chrome 158 stalled after screenshots, and the old Chromium 141 install was incomplete. Final capture and existing browser regressions passed using the intact installed headless Chromium 149.",
+    "The final captures have zero console errors and two existing React Router warnings each.",
+    "Capture receipts record a documentation-dirty tree at the parent application revision. The harness was then committed and its bytes are pinned by the manifests.",
+    "Python package versions are recorded; no Python lockfile is present."
+  ],
+  "unrun": [
+    "Independent human domain review",
+    "Second-reader reproduction",
+    "Measured 5\u201310 minute human rehearsal",
+    "Hosted CI",
+    "Full Python service suite rerun for this documentation slice",
+    "Production build/typecheck rerun (application and contracts unchanged)",
+    "Physical-device and screen-reader UAT",
+    "Live funding-source verification and QuantMeridian integration"
+  ]
+}
