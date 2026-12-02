@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** This checkpoint merges remote main `3d0cd52d57269ab56c5778c63be7674ca7bb5db2` (PR #23 independent model validation) into `demo-playbooks`. The F00/G01 pilot and published branch history are preserved. The production model and historical runbook evidence remain pinned to their recorded baseline.
-- **Work performed:** Integrated main's three new commits and independent-validation commands/reference/tests. Resolved the canonical handoff by retaining both parent histories verbatim and reconciling current review priorities. A separately tested handoff-tool fix now validates genuine divergent merges without dropping inherited entries. Added a frozen browser-replay revision note and refreshed only its document checksum; numerical results and captures are unchanged.
-- **Stopping point:** The resolved merge is prepared for final checkpoint validation and publication with active Git hooks. Both the pilot and main's independent-validation milestone remain ready for owner review. Historical browser evidence is unchanged; no new browser capture, human sign-off or production approval is claimed.
-- **Highest priority:** Review foundations and daily-funding pilot
-- **Next pickup:** Review F00/G01 and record owner/domain feedback, independent reproduction and a timed 5–10 minute rehearsal. Also review main's independent-validation evidence and numerical/scale-test policies. Expand the runbook series after incorporating pilot feedback.
-- **Verification:** The initial comparison was 15 branch-only commits and three main-only commits; a fresh fetch reconfirmed main at 3d0cd52. The integrated candidate passed 335 Python tests (one upstream warning) and all eight independent-validation cases with zero findings using PYTHONPATH=services/optimization_core/src:services/sources_uses_api/src. Explicit checkout paths avoid the local installed-copy/source-origin mismatch. All 29 handoff tests, nine pilot tests, 37 checksums per chapter, 144-file documentation links and whitespace checks passed. Incoming production sources/contracts/dependency lockfile are unchanged. Every unique old parent checkpoint is retained byte-for-byte. TypeScript, browser, hosted CI, physical-device, screen-reader, human/timing and QuantMeridian checks were not rerun.
+- **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
+- **Work performed:** Pin and capture the refinancing runbook baseline. Saved only the named bounded artifact group: docs/demo-runbooks/refinancing-baseline.json, docs/demo-runbooks/capture-refinancing.spec.ts, docs/demo-runbooks/playwright.refinancing.config.ts. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
+- **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
+- **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips after enabling localhost for protocol tests. Both real-service headless Chromium 149 capture tests passed, covering six shipped books and 32 evidence/retention/horizon companions; browser response verification and source-scope guards passed. Independent Decimal reconstruction reconciled all saved cases in the ignored capture directory. Earlier capture attempts used an incorrect UI assertion, stalled system Chrome, and an incomplete old Chromium cache; the final run passed using the installed headless Chromium. Numerical mutation tests and final image/manifest review are pending until artifacts are assembled. No production, hosted CI, human/timing or QuantMeridian result is claimed.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review foundations and daily-funding pilot** — Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
+1. **Complete repo refinancing and maturity-cliff runbooks** — Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
 2. **Review independent validation evidence and choose scale-test gates** — Review main's eight-case reference/comparison evidence, retain the separate economic-policy ledger and settle numerical comparison policy and workload/latency gates before scale qualification.
 3. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 4. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T10:12:29Z — Pin and capture the refinancing runbook baseline
+
+- **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
+- **Work performed:** Pin and capture the refinancing runbook baseline. Saved only the named bounded artifact group: docs/demo-runbooks/refinancing-baseline.json, docs/demo-runbooks/capture-refinancing.spec.ts, docs/demo-runbooks/playwright.refinancing.config.ts. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
+- **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
+- **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips after enabling localhost for protocol tests. Both real-service headless Chromium 149 capture tests passed, covering six shipped books and 32 evidence/retention/horizon companions; browser response verification and source-scope guards passed. Independent Decimal reconstruction reconciled all saved cases in the ignored capture directory. Earlier capture attempts used an incorrect UI assertion, stalled system Chrome, and an incomplete old Chromium cache; the final run passed using the installed headless Chromium. Numerical mutation tests and final image/manifest review are pending until artifacts are assembled. No production, hosted CI, human/timing or QuantMeridian result is claimed.
 
 ### 2026-12-02T09:54:22Z — Synchronize demo-playbooks with latest remote main
 
@@ -661,8 +670,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "d9ceade0934e02ab2e1a87c831ce066e984ef13d",
+  "prior_head": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
   "recent_commits": [
+    {
+      "sha": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+      "subject": "merge: synchronize demo-playbooks with remote main"
+    },
     {
       "sha": "d9ceade0934e02ab2e1a87c831ce066e984ef13d",
       "subject": "fix(handoff): validate genuine merges of checkpoint histories"
@@ -678,38 +691,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "18e15730e83e1b0554edb5d798e4204e1318f0a6",
       "subject": "docs: deliver foundations and daily-funding runbooks"
-    },
-    {
-      "sha": "fbf2cc505be630dfee6c6c9a40a315d9783c3af5",
-      "subject": "docs: add pilot partial and rejected stress captures"
     }
   ],
   "changed_paths": [
-    "README.md",
-    "docs/decision-lab/README.md",
-    "docs/demo-runbooks/daily-funding/README.md",
-    "docs/demo-runbooks/daily-funding/evidence/manifest.json",
-    "docs/model-validation/DECISIONS.md",
-    "docs/model-validation/EVIDENCE.md",
-    "docs/model-validation/IMPLEMENTATION.md",
-    "docs/model-validation/PROOFS.md",
-    "docs/model-validation/README.md",
-    "package.json",
-    "scripts/test-python.mjs",
-    "scripts/validate-sxu.mjs",
-    "scripts/validate-sxu.py",
-    "validation/__init__.py",
-    "validation/sxu/__init__.py",
-    "validation/sxu/cases.json",
-    "validation/sxu/checks.py",
-    "validation/sxu/exact.py",
-    "validation/sxu/harness.py",
-    "validation/sxu/independence.py",
-    "validation/sxu/reference.py",
-    "validation/sxu/report.py",
-    "validation/tests/test_independent.py"
+    "docs/demo-runbooks/capture-refinancing.spec.ts",
+    "docs/demo-runbooks/playwright.refinancing.config.ts",
+    "docs/demo-runbooks/refinancing-baseline.json"
   ],
-  "project_digest": "sha256:29a472156ef5ca841acba69f38f805066509f1dacd7fac8326dae2b4a6d70f2d",
-  "reviewed_digest": "df9c2dfd6d687340fd75ccb1c867d9df183b14867ded8a0a91619b8b7832a0c3"
+  "project_digest": "sha256:c6e4196cf33540e5aab331fda6876c8e18d7859dd68194dc83837862f050efb8",
+  "reviewed_digest": "7710ff53808a79b44397e6620e693a832ac1bbd6c5991a82474499cf323b500c"
 }
 <!-- handoff:generated:end -->

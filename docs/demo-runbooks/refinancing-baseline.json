@@ -1,0 +1,150 @@
+{
+  "schema_version": "sxu-runbook-baseline/1",
+  "application_revision": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year",
+    "rates": "annual basis points"
+  },
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "chapters": [
+    "repo-refinancing",
+    "repo-maturity-cliff"
+  ],
+  "authorization": "User requested G02/G03 after the next-slice explanation; pilot human/domain/reader/timing review remains pending and is not treated as accepted.",
+  "cases": [
+    {
+      "pack_id": "repo-refinancing",
+      "variant_id": "base",
+      "configuration_hash": "f97004def3e254d3555c329f0cc2dc67800339f99bdf9c6cea7309f6da1eabec",
+      "request_hash": "d25e56762325e06d3c66bc6c5e171db7ae807f096dd2434f96c7dbe281b5fb54",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 110.0,
+      "demand": 110.0,
+      "funding_cost_annual": 0.45,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "repo-refinancing",
+      "variant_id": "stress",
+      "configuration_hash": "860e2073902205aae94b938749400686b628c083a823f9c4e83e09502aea66d4",
+      "request_hash": "f624156f32e47974b6d004374e2dd0be406d4abb7aeaa6ed64337d7051997fb8",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 110.0,
+      "demand": 110.0,
+      "funding_cost_annual": 0.75,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "repo-refinancing",
+      "variant_id": "failure",
+      "configuration_hash": "9ea6770d465ac0069ec750e82966cf0efd4a715c213203679c7aeebd0e133f02",
+      "request_hash": "901a696dff452308e0ea6fa1577a677ce67f222b00ac27d422935506138e0da9",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 55.0
+    },
+    {
+      "pack_id": "repo-maturity-cliff",
+      "variant_id": "base",
+      "configuration_hash": "bb393c33e03df6ad27a25b4da8e77fa36744ce1dc1126be9cbf5fe1f71cc36d2",
+      "request_hash": "f0f73b70091ed2b4d61cb3c8771e15049bef4f64ed3a7718d6ba56172fbc0ba3",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.4,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "repo-maturity-cliff",
+      "variant_id": "stress",
+      "configuration_hash": "1733dabc8a1eecdb7c1e3a245e2619b138235fc5f40f84b53bdc3563e963c5a7",
+      "request_hash": "587b9566a223008ccf1fbde376f3bf57aefb776fbbbdd2ae0a48f8f2a8cd3950",
+      "status": "optimal",
+      "verified": true,
+      "source_mode": "SIM",
+      "coverage": 120.0,
+      "demand": 120.0,
+      "funding_cost_annual": 0.925,
+      "minimum_hard_gap": null
+    },
+    {
+      "pack_id": "repo-maturity-cliff",
+      "variant_id": "failure",
+      "configuration_hash": "18f22390e8dbeb36e8f1bee2d10de7b9c38faf5d22c921e0f824e531d09399e6",
+      "request_hash": "236e06e38c75b59268f1b0b7babc0879d9a5fcd1083121ad41b82ef4294b3bad",
+      "status": "infeasible",
+      "verified": false,
+      "source_mode": "SIM",
+      "coverage": null,
+      "demand": null,
+      "funding_cost_annual": null,
+      "minimum_hard_gap": 40.0
+    }
+  ],
+  "source_files": [
+    {
+      "path": "src/lib/sourcesUsesDemoPacks.ts",
+      "sha256": "98d482dbf346775f06418b83efa183a38dbb97e191f1c2c0bc61f9dd8ac801cb"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoExpectations.json",
+      "sha256": "f5f5d5322450a2227b6bdb21269f2333c42e36e2f36109df5c32c8f46e7a0bdf"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidence.ts",
+      "sha256": "b735b476009a5787cb3c9fff75e56d54486c4dd2d3200ac357f28301db749935"
+    },
+    {
+      "path": "src/lib/sourcesUsesDemoEvidenceExpectations.json",
+      "sha256": "8d3adb91f0457a0c4347da2a595092b9f8aa13713c1da1b7efeebc5468de641e"
+    },
+    {
+      "path": "src/lib/sourcesUsesResilience.ts",
+      "sha256": "be3b828d4506f9693920eb51103ca9184ec6415f70476721327fae4fc70cf0c4"
+    },
+    {
+      "path": "src/lib/sourcesUsesAnalysis.ts",
+      "sha256": "b947e17bb9082d870d91f5d16a862f230425e5d4244151fc8b3fbebed09d09ca"
+    },
+    {
+      "path": "src/lib/sourcesUsesContract.ts",
+      "sha256": "2c16eb035e854d52c7d61f42d805e3ee6c510ef3901212d8a9f029dfbfc01ba1"
+    },
+    {
+      "path": "src/app/sources-uses/WorkspaceResilience.tsx",
+      "sha256": "09d150554058d2b2c052cbed2566a10def3fd55682d587fc17f1dfa8f2313c8c"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/resilience.py",
+      "sha256": "99f071f4342b5bac4ac67b072296ba832a551a975e089c2dc99cd97832745ac6"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/optimizer.py",
+      "sha256": "57f1b19514ea124b2c06bfccdc2c8b5b3978947ebbc13d9a525eec7243aaaee3"
+    },
+    {
+      "path": "services/sources_uses_api/src/sources_uses_api/problem.py",
+      "sha256": "fced33f6c039003918dd03b409ee9fe4c0652f89e64aaabc4ba3cfb7e3cfbc74"
+    },
+    {
+      "path": "package.json",
+      "sha256": "22e8c13ae797024c76c7e4d99054c948b862dd4f285e08157f041e09b6806b19"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "57ea704b68e806accb7823188f98a0157cf59f3070a780bcf65d45780e74c49b"
+    }
+  ]
+}
