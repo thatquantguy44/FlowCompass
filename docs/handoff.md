@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
-- **Work performed:** Pin and capture the refinancing runbook baseline. Saved only the named bounded artifact group: docs/demo-runbooks/refinancing-baseline.json, docs/demo-runbooks/capture-refinancing.spec.ts, docs/demo-runbooks/playwright.refinancing.config.ts. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Work performed:** Save the exact base refinancing books and companion evidence. Saved only the named bounded artifact group: docs/demo-runbooks/repo-refinancing/inputs/base.json, docs/demo-runbooks/repo-refinancing/evidence/results/base.json, docs/demo-runbooks/repo-maturity-cliff/inputs/base.json, docs/demo-runbooks/repo-maturity-cliff/evidence/results/base.json. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
 - **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
 - **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
 - **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T10:13:09Z — Save the exact base refinancing books and companion evidence
+
+- **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
+- **Work performed:** Save the exact base refinancing books and companion evidence. Saved only the named bounded artifact group: docs/demo-runbooks/repo-refinancing/inputs/base.json, docs/demo-runbooks/repo-refinancing/evidence/results/base.json, docs/demo-runbooks/repo-maturity-cliff/inputs/base.json, docs/demo-runbooks/repo-maturity-cliff/evidence/results/base.json. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
+- **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
+- **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips after enabling localhost for protocol tests. Both real-service headless Chromium 149 capture tests passed, covering six shipped books and 32 evidence/retention/horizon companions; browser response verification and source-scope guards passed. Independent Decimal reconstruction reconciled all saved cases in the ignored capture directory. Earlier capture attempts used an incorrect UI assertion, stalled system Chrome, and an incomplete old Chromium cache; the final run passed using the installed headless Chromium. Numerical mutation tests and final image/manifest review are pending until artifacts are assembled. No production, hosted CI, human/timing or QuantMeridian result is claimed.
 
 ### 2026-12-02T10:12:29Z — Pin and capture the refinancing runbook baseline
 
@@ -670,8 +679,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+  "prior_head": "021dce9551e7fdeb3935bead20e206916c97ad7e",
   "recent_commits": [
+    {
+      "sha": "021dce9551e7fdeb3935bead20e206916c97ad7e",
+      "subject": "docs: pin G02 and G03 capture baseline"
+    },
     {
       "sha": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
       "subject": "merge: synchronize demo-playbooks with remote main"
@@ -687,18 +700,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "f660ca6e7d97f2dfe9e118e1571a29daae912b6e",
       "subject": "docs: mark the runbook pilot ready for owner review"
-    },
-    {
-      "sha": "18e15730e83e1b0554edb5d798e4204e1318f0a6",
-      "subject": "docs: deliver foundations and daily-funding runbooks"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/capture-refinancing.spec.ts",
-    "docs/demo-runbooks/playwright.refinancing.config.ts",
-    "docs/demo-runbooks/refinancing-baseline.json"
+    "docs/demo-runbooks/repo-maturity-cliff/evidence/results/base.json",
+    "docs/demo-runbooks/repo-maturity-cliff/inputs/base.json",
+    "docs/demo-runbooks/repo-refinancing/evidence/results/base.json",
+    "docs/demo-runbooks/repo-refinancing/inputs/base.json"
   ],
-  "project_digest": "sha256:c6e4196cf33540e5aab331fda6876c8e18d7859dd68194dc83837862f050efb8",
-  "reviewed_digest": "7710ff53808a79b44397e6620e693a832ac1bbd6c5991a82474499cf323b500c"
+  "project_digest": "sha256:3b209f3b944fc47cb32775f19c478464671eac73a1ed8fc50193660462605170",
+  "reviewed_digest": "47b6b17da7edda093772af8ff063128318cb0fa0941e1bc779888b7ae6c0c46a"
 }
 <!-- handoff:generated:end -->
