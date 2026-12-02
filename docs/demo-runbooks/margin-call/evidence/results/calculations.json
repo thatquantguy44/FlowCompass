@@ -1,0 +1,162 @@
+{
+  "base": {
+    "demand": 110.0,
+    "minimum_hard_gap": 0.0,
+    "timing": {
+      "complete": {
+        "status": "COMPLETE",
+        "maximum_deficit": 30.0,
+        "deadlines": {
+          "MARGIN": {
+            "demand": 70.0,
+            "timely": 40.0,
+            "late": 30.0,
+            "blocked": 0,
+            "unallocated": 0,
+            "deadline_gap": 30.000000000000004
+          },
+          "SETTLEMENT": {
+            "demand": 40.0,
+            "timely": 40.0,
+            "late": 0.0,
+            "blocked": 0,
+            "unallocated": 0,
+            "deadline_gap": 0.0
+          }
+        },
+        "events": [
+          {
+            "at": "2026-11-27T09:30:00+00:00",
+            "incoming": 80.0,
+            "demand": 0.0,
+            "balance": 80.0,
+            "uncovered": 0.0
+          },
+          {
+            "at": "2026-11-27T10:00:00+00:00",
+            "incoming": 0.0,
+            "demand": 40.0,
+            "balance": 40.0,
+            "uncovered": 0.0
+          },
+          {
+            "at": "2026-11-27T10:30:00+00:00",
+            "incoming": 0.0,
+            "demand": 70.0,
+            "balance": -30.0,
+            "uncovered": 30.0
+          },
+          {
+            "at": "2026-11-27T11:00:00+00:00",
+            "incoming": 30.0,
+            "demand": 0.0,
+            "balance": 0.0,
+            "uncovered": 0.0
+          }
+        ]
+      },
+      "missing": {
+        "status": "INCOMPLETE",
+        "maximum_deficit": null
+      },
+      "mismatched": {
+        "status": "rejected",
+        "maximum_deficit": null
+      }
+    },
+    "coverage": 110.0,
+    "annual_cost": 0.42000000000000004,
+    "draw": {
+      "CASH": 80.0,
+      "FACILITY": 30.000000000000004
+    },
+    "idle": {
+      "CASH": 0.0,
+      "FACILITY": 29.999999999999996
+    }
+  },
+  "stress": {
+    "demand": 140.0,
+    "minimum_hard_gap": 0.0,
+    "timing": {
+      "complete": {
+        "status": "COMPLETE",
+        "maximum_deficit": 60.0,
+        "deadlines": {
+          "MARGIN": {
+            "demand": 100.0,
+            "timely": 40.0,
+            "late": 60.0,
+            "blocked": 0,
+            "unallocated": 0,
+            "deadline_gap": 60.0
+          },
+          "SETTLEMENT": {
+            "demand": 40.0,
+            "timely": 40.0,
+            "late": 0.0,
+            "blocked": 0,
+            "unallocated": 0,
+            "deadline_gap": 0.0
+          }
+        },
+        "events": [
+          {
+            "at": "2026-11-27T09:30:00+00:00",
+            "incoming": 80.0,
+            "demand": 0.0,
+            "balance": 80.0,
+            "uncovered": 0.0
+          },
+          {
+            "at": "2026-11-27T10:00:00+00:00",
+            "incoming": 0.0,
+            "demand": 40.0,
+            "balance": 40.0,
+            "uncovered": 0.0
+          },
+          {
+            "at": "2026-11-27T10:30:00+00:00",
+            "incoming": 0.0,
+            "demand": 100.0,
+            "balance": -60.0,
+            "uncovered": 60.0
+          },
+          {
+            "at": "2026-11-27T11:00:00+00:00",
+            "incoming": 60.0,
+            "demand": 0.0,
+            "balance": 0.0,
+            "uncovered": 0.0
+          }
+        ]
+      },
+      "missing": {
+        "status": "INCOMPLETE",
+        "maximum_deficit": null
+      },
+      "mismatched": {
+        "status": "rejected",
+        "maximum_deficit": null
+      }
+    },
+    "coverage": 140.0,
+    "annual_cost": 0.72,
+    "draw": {
+      "CASH": 80.0,
+      "FACILITY": 60.0
+    },
+    "idle": {
+      "CASH": 0.0,
+      "FACILITY": 0.0
+    }
+  },
+  "failure": {
+    "demand": 200.0,
+    "minimum_hard_gap": 60.0,
+    "timing": {},
+    "coverage": null,
+    "annual_cost": null,
+    "draw": null
+  }
+}
