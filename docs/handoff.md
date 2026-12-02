@@ -7,29 +7,39 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** Synchronization of demo-playbooks with origin/main 3d0cd52 exposed a handoff-tool limitation for independently extended branch histories. This checkpoint fixes that prerequisite while retaining ordinary-commit enforcement. The F00/G01 pilot remains complete and unchanged.
-- **Work performed:** Added genuine Git-parent-aware history union checks for staged and committed merges. Every inherited entry must retain its bytes and parent-relative order, and exactly one new merge checkpoint is required. Published-history interleaving requires ancestry proof; ordinary commits retain the exact-one-entry and unchanged-suffix checks. Added real-Git positive and tampering regression coverage and documented the merge procedure.
-- **Stopping point:** The isolated checker fix is ready; the uncommitted main merge was safely aborted after preserving its resolution and will now be reapplied with active hooks. No production model, runbook evidence, source contract or deployment state changed.
-- **Highest priority:** Synchronize demo-playbooks with remote main
-- **Next pickup:** Reapply origin/main with the corrected merge checker, preserve both checkpoint histories, verify the integrated reference and pilot artifacts, then commit and push the branch. Restore the pilot review and independent-validation review priorities after synchronization.
-- **Verification:** The new divergent-merge regression reproduced the original prepend-exactly-one failure before the fix, then passed. All 29 Git/filesystem handoff tests passed, including altered, missing, CRLF-rewritten and invented-entry rejection, linear-commit rejection and pre-push checks from both parents. Documentation links passed for 139 Markdown files and whitespace checks passed. The prior merged candidate passed 335 Python tests and eight reference cases with explicit checkout PYTHONPATH, plus nine pilot tests and both manifests. No hooks were disabled or mode changed.
+- **Project status:** This checkpoint merges remote main `3d0cd52d57269ab56c5778c63be7674ca7bb5db2` (PR #23 independent model validation) into `demo-playbooks`. The F00/G01 pilot and published branch history are preserved. The production model and historical runbook evidence remain pinned to their recorded baseline.
+- **Work performed:** Integrated main's three new commits and independent-validation commands/reference/tests. Resolved the canonical handoff by retaining both parent histories verbatim and reconciling current review priorities. A separately tested handoff-tool fix now validates genuine divergent merges without dropping inherited entries. Added a frozen browser-replay revision note and refreshed only its document checksum; numerical results and captures are unchanged.
+- **Stopping point:** The resolved merge is prepared for final checkpoint validation and publication with active Git hooks. Both the pilot and main's independent-validation milestone remain ready for owner review. Historical browser evidence is unchanged; no new browser capture, human sign-off or production approval is claimed.
+- **Highest priority:** Review foundations and daily-funding pilot
+- **Next pickup:** Review F00/G01 and record owner/domain feedback, independent reproduction and a timed 5–10 minute rehearsal. Also review main's independent-validation evidence and numerical/scale-test policies. Expand the runbook series after incorporating pilot feedback.
+- **Verification:** The initial comparison was 15 branch-only commits and three main-only commits; a fresh fetch reconfirmed main at 3d0cd52. The integrated candidate passed 335 Python tests (one upstream warning) and all eight independent-validation cases with zero findings using PYTHONPATH=services/optimization_core/src:services/sources_uses_api/src. Explicit checkout paths avoid the local installed-copy/source-origin mismatch. All 29 handoff tests, nine pilot tests, 37 checksums per chapter, 144-file documentation links and whitespace checks passed. Incoming production sources/contracts/dependency lockfile are unchanged. Every unique old parent checkpoint is retained byte-for-byte. TypeScript, browser, hosted CI, physical-device, screen-reader, human/timing and QuantMeridian checks were not rerun.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Synchronize demo-playbooks with remote main** — Reapply origin/main with the corrected merge checker, preserve both checkpoint histories, verify the integrated reference and pilot artifacts, then commit and push the branch. Restore the pilot review and independent-validation review priorities after synchronization.
-2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
-3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
-4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
-5. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
-6. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
-7. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
-8. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
-9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
+1. **Review foundations and daily-funding pilot** — Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
+2. **Review independent validation evidence and choose scale-test gates** — Review main's eight-case reference/comparison evidence, retain the separate economic-policy ledger and settle numerical comparison policy and workload/latency gates before scale qualification.
+3. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
+4. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
+5. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
+6. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
+7. **Build Data-quality-fire-drill demo pack and analytics suite** — Submit stale, future-dated, mismatched, and unsupported fictional packets; analyze preflight findings and visible fail-closed rejections with no allocation result.
+8. **Build Historical-replay-and-audit demo pack and analytics suite** — Reproduce a prior fictional case; analyze point-in-time inputs, hashes, replay consistency, and audit evidence while requiring a fresh solve before current use.
+9. **Build Allocation-change-explanation demo pack and analytics suite** — Compare controlled capacity, rate, eligibility, timing, and demand shocks; produce change attribution and explanatory evidence without inferring causality beyond declared differences.
+10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:54:22Z — Synchronize demo-playbooks with latest remote main
+
+- **Project status:** This checkpoint merges remote main `3d0cd52d57269ab56c5778c63be7674ca7bb5db2` (PR #23 independent model validation) into `demo-playbooks`. The F00/G01 pilot and published branch history are preserved. The production model and historical runbook evidence remain pinned to their recorded baseline.
+- **Work performed:** Integrated main's three new commits and independent-validation commands/reference/tests. Resolved the canonical handoff by retaining both parent histories verbatim and reconciling current review priorities. A separately tested handoff-tool fix now validates genuine divergent merges without dropping inherited entries. Added a frozen browser-replay revision note and refreshed only its document checksum; numerical results and captures are unchanged.
+- **Stopping point:** The resolved merge is prepared for final checkpoint validation and publication with active Git hooks. Both the pilot and main's independent-validation milestone remain ready for owner review. Historical browser evidence is unchanged; no new browser capture, human sign-off or production approval is claimed.
+- **Highest priority:** Review foundations and daily-funding pilot
+- **Next pickup:** Review F00/G01 and record owner/domain feedback, independent reproduction and a timed 5–10 minute rehearsal. Also review main's independent-validation evidence and numerical/scale-test policies. Expand the runbook series after incorporating pilot feedback.
+- **Verification:** The initial comparison was 15 branch-only commits and three main-only commits; a fresh fetch reconfirmed main at 3d0cd52. The integrated candidate passed 335 Python tests (one upstream warning) and all eight independent-validation cases with zero findings using PYTHONPATH=services/optimization_core/src:services/sources_uses_api/src. Explicit checkout paths avoid the local installed-copy/source-origin mismatch. All 29 handoff tests, nine pilot tests, 37 checksums per chapter, 144-file documentation links and whitespace checks passed. Incoming production sources/contracts/dependency lockfile are unchanged. Every unique old parent checkpoint is retained byte-for-byte. TypeScript, browser, hosted CI, physical-device, screen-reader, human/timing and QuantMeridian checks were not rerun.
 
 ### 2026-12-02T09:53:34Z — Support preservation of divergent checkpoint histories
 
@@ -157,6 +167,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 - **Next pickup:** Finish F00/G01 independent calculations, real browser captures and evidence manifests, then record numerical/visual checks and remaining human-review or timing limits.
 - **Verification:** Application/service/contracts/npm files have no diff from the pinned baseline. npm test passed 530 tests with 11 database-dependent skips after rerunning with loopback access; the initial restricted run had two socket-permission failures. The repository-standard setup:sxu completed. Documentation and staged checkpoint/history checks run for this commit; capture/runtime results are not yet claimed.
 
+### 2026-12-02T01:59:09Z — Implement independent frozen-rule model validation
+
+- **Project status:** Branch `feat/independent-model-validation` implements the first independent-validation milestone on top of the recorded decisions. PR #22 remains the frozen production baseline (`1ffa69d6c45b5524afe63336b35b96d7762a1219`, merged as `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`). Production solver code and package declarations are unchanged. No production or QuantMeridian promotion is included.
+- **Work performed:** Added a raw-record dense SciPy/HiGHS reference with independently computed lexicographic optima, separate timing/permission books and common-reservation frontiers; eight fictional USD fixtures with Fraction anchors and written optimality arguments; independent flow/summary/entity/priority/constraint checks; import-boundary enforcement; deliberate-fault and equivalent-optimum tests; and versioned JSON/Markdown reports with exact inputs, both outputs, identities, residuals, thresholds and classifications. Added commands, acceptance traceability and execution evidence under `docs/model-validation/`; the existing Python test entry point now includes validation tests.
+- **Stopping point:** Implementation and local validation are complete and prepared for branch publication. Eight of eight exact cases pass with no discrepancies. The tracked evidence explicitly identifies a working-tree execution and code fingerprints; full generated JSON is local ignored output. This establishes formulation independence while retaining shared SciPy/HiGHS. It does not qualify scale or change model rules, economic policy, numerical tolerances, source authentication or deployment status.
+- **Highest priority:** Review independent validation evidence and choose scale-test gates
+- **Next pickup:** Review the exact-case evidence and provisional original-unit comparisons, settle the numerical comparison policy before closing borderline findings, and choose representative workload profiles, hardware/sampling and latency gates for the scale-testing milestone. Keep MV-POL-001 through MV-POL-004 in the separate economic-policy ledger. Expand cases only against the frozen rulebook or an explicitly reviewed new baseline.
+- **Verification:** `npm run validate:sxu` passed all eight cases with zero findings; `npm run test:validation` passed 53 tests; the final `npm run test:python` passed 335 tests including those 53, with one existing upstream deprecation warning. Pinned fixture parity passed; adjacent QuantMeridian dual-runtime integration was skipped because its checkout is unavailable. Documentation links/anchors passed for 137 Markdown files and diff checks passed. Frontend, browser and benchmark checks were not rerun for this validation-only change; remote CI, operating-envelope/scale qualification, live-source authentication and production readiness remain unverified. Staged handoff and outgoing-history checks run before commit/publication.
+
 ### 2026-12-02T01:57:48Z — Record runbook format and walkthrough depth
 
 - **Project status:** The user has confirmed Markdown with embedded images and a 5–10 minute walkthrough as the runbook delivery format and presentation depth on `demo-playbooks`. The planning package remains the current deliverable; individual runbook production and remaining scope review are pending. The application inventory baseline remains `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
@@ -174,6 +193,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 - **Highest priority:** Review demo-runbook proposal
 - **Next pickup:** Review `docs/demo-runbooks/spec.md`, `catalog.md`, `plan.md`, `tasks.md` and `template.md`. If runbook production is requested, start T00 baseline confirmation and the F00/G01 foundations/daily-funding pilot before expanding the collection. The prior funding-decision/source-boundary review and dedicated future demo packs remain in the ordered next-up list.
 - **Verification:** `npm run docs:check` passed for 136 Markdown files. A read-only inventory assertion matched all 12 pack IDs and 36 pinned base/stress/failure cases, all six lab and six PoC IDs, all seven showcase IDs and all 17 template labels to the catalogue; pinned gallery expectations contain 24 optimal and 12 infeasible cases. `git diff --check` passed. Pre-change `npm run handoff:history` passed for 81 reachable commits (51 checkpoints, 20 transports and one migration). `npm run handoff:check` and `git diff --cached --check` passed against the staged snapshot. Application, Python, browser, visual-capture, numerical-runbook and hosted-CI suites were not run for this planning-only change; no runtime or runbook-production pass is claimed.
+
+### 2026-12-02T01:24:43Z — Record independent model validation decisions
+
+- **Project status:** PR #22 is merged into main at `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`. Branch `docs/model-validation-decisions` records the user's selected independent-validation scope and approach. The funding model, source deferral and deployment status are unchanged.
+- **Work performed:** Added `docs/model-validation/DECISIONS.md` with dated conversational provenance, accepted frozen-rule and independent-formulation decisions, the precise rulebook, a separate economic-policy concerns ledger, reference independence boundaries, eight planned exact/hand-calculated cases, discrepancy classification and explicit coverage gaps. Distinguished agreed scope from provisional tolerance recommendations and open workload/performance questions. Linked the record from the README and decision-lab walkthrough.
+- **Stopping point:** Documentation is complete and prepared for commit/publication. No new reference formulation, fixture execution, model-validation result, scale qualification or operating-envelope claim is introduced. Existing HiGHS/SciPy and input contracts remain shared dependencies in the planned independent formulation; solver-engine independence is not claimed.
+- **Highest priority:** Implement independent validation against frozen rules
+- **Next pickup:** Use the recorded baseline/rulebook to implement a separate reference formulation, comparison harness and small exact-case fixtures without production formulation/compatibility/timing/verifier helpers. Compute reference priority optima independently. Keep economic-policy redesign separate and resolve the numerical comparison policy before closing borderline findings; representative workload and latency decisions remain open.
+- **Verification:** Documentation links/anchors passed for 132 Markdown files and diff checks passed. Model, TypeScript, Python, browser and scale tests were not rerun for this documentation-only change; prior results remain in their historical checkpoints. Staged handoff validation and outgoing-history checks run before commit/publication. The new independent-validation suite remains unimplemented and unrun.
 
 ### 2026-12-01T12:05:47Z — Add funding decision optimization and signed-source boundary
 
@@ -633,8 +661,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "07e35d081f62f90c0c76a306c5b57999aa762992",
+  "prior_head": "d9ceade0934e02ab2e1a87c831ce066e984ef13d",
   "recent_commits": [
+    {
+      "sha": "d9ceade0934e02ab2e1a87c831ce066e984ef13d",
+      "subject": "fix(handoff): validate genuine merges of checkpoint histories"
+    },
     {
       "sha": "07e35d081f62f90c0c76a306c5b57999aa762992",
       "subject": "docs: record completed pilot verification and navigation"
@@ -650,19 +682,34 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "fbf2cc505be630dfee6c6c9a40a315d9783c3af5",
       "subject": "docs: add pilot partial and rejected stress captures"
-    },
-    {
-      "sha": "4ea23b0787b3269059653138f31c868400d5a3b8",
-      "subject": "docs: add pilot source-evidence captures"
     }
   ],
   "changed_paths": [
-    "docs/HANDOFF_WORKFLOW.md",
-    "scripts/handoff/common.mjs",
-    "scripts/handoff/git.mjs",
-    "tests/handoff-git.test.mjs"
+    "README.md",
+    "docs/decision-lab/README.md",
+    "docs/demo-runbooks/daily-funding/README.md",
+    "docs/demo-runbooks/daily-funding/evidence/manifest.json",
+    "docs/model-validation/DECISIONS.md",
+    "docs/model-validation/EVIDENCE.md",
+    "docs/model-validation/IMPLEMENTATION.md",
+    "docs/model-validation/PROOFS.md",
+    "docs/model-validation/README.md",
+    "package.json",
+    "scripts/test-python.mjs",
+    "scripts/validate-sxu.mjs",
+    "scripts/validate-sxu.py",
+    "validation/__init__.py",
+    "validation/sxu/__init__.py",
+    "validation/sxu/cases.json",
+    "validation/sxu/checks.py",
+    "validation/sxu/exact.py",
+    "validation/sxu/harness.py",
+    "validation/sxu/independence.py",
+    "validation/sxu/reference.py",
+    "validation/sxu/report.py",
+    "validation/tests/test_independent.py"
   ],
-  "project_digest": "sha256:4876d324b445a5ad3c181c88bfbbe7f5cd715447ace620eed2ec2433deaa04bf",
-  "reviewed_digest": "3a92cf360ec5a1cae9a4ab8abe32247cbeb836d1249911db3d9d4191cd4aa322"
+  "project_digest": "sha256:29a472156ef5ca841acba69f38f805066509f1dacd7fac8326dae2b4a6d70f2d",
+  "reviewed_digest": "df9c2dfd6d687340fd75ccb1c867d9df183b14867ded8a0a91619b8b7832a0c3"
 }
 <!-- handoff:generated:end -->

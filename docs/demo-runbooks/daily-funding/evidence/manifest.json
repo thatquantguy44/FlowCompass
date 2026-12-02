@@ -362,7 +362,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "c90ba19e73c4c190f7a721cc7037380809fd25e7ed4c3b282925c098cacf789f"
+      "sha256": "df6482231f989f8fdc85492be90655cfe86e640726b28f7a0f5e0cd983074a9e"
     },
     {
       "path": "assets/01-inputs.png",
@@ -504,5 +504,10 @@
       "path": "../../../src/lib/sourcesUsesDemoPacks.ts",
       "sha256": "98d482dbf346775f06418b83efa183a38dbb97e191f1c2c0bc61f9dd8ac801cb"
     }
-  ]
+  ],
+  "documentation_update": {
+    "updated_at": "2026-12-02T09:44:46.087028+00:00",
+    "reason": "Document frozen browser replay at pre-merge runbook revision after main added validation package commands. Capture and numerical evidence are unchanged.",
+    "pre_merge_runbook_revision": "07e35d0"
+  }
 }

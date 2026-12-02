@@ -32,7 +32,11 @@
     "handoff:check": "node scripts/handoff.mjs check",
     "handoff:history": "node scripts/handoff.mjs check-history",
     "handoff:hooks": "node scripts/handoff.mjs install-hooks",
-    "benchmark:sxu": "node scripts/benchmark-sxu.mjs"
+    "benchmark:sxu": "node scripts/benchmark-sxu.mjs",
+    "validate:sxu": "node scripts/validate-sxu.mjs",
+    "prevalidate:sxu": "node scripts/handoff.mjs check-local",
+    "test:validation": "node scripts/validate-sxu.mjs --tests",
+    "pretest:validation": "node scripts/handoff.mjs check-local"
   },
   "dependencies": {
     "ajv": "8.20.0",

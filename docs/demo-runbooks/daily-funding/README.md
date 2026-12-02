@@ -265,6 +265,11 @@ If the default browser cache is unavailable, set `SXU_E2E_CHROMIUM_PATH` to an
 installed Chromium executable, as supported by the existing root configuration.
 The recorded run used Chromium 149.0.7827.55; the old 141 cache was incomplete.
 The capture command checks pinned source hashes before regenerating results.
+For a frozen browser rerun, use the pre-merge runbook revision `07e35d0` in a
+separate checkout. The harness also pins `package.json`; main's later validation
+command additions make that strict guard stop on the merged branch until a new
+capture baseline is explicitly reviewed. The saved arithmetic and checksum
+commands above remain usable on the merged branch.
 Regeneration updates runtime/capture metadata and images: refresh the manifest
 with `python3 docs/demo-runbooks/verify_pilot.py --refresh` after regenerating
 calculation/figure receipts. Refresh resets visual review to pending; inspect

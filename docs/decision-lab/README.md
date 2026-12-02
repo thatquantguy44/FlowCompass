@@ -164,3 +164,10 @@ Published vectors pin requests and stable results; runtime/dependency metadata
 can vary. Existing v1/v2 parity remains the compatibility gate. The user deferred
 a real source, trust-anchor selection, production refresh SLA, key lifecycle and
 QuantMeridian promotion; no live authentication is claimed.
+
+## Independent validation follow-up
+
+The [2026-12-02 validation decision record](../model-validation/DECISIONS.md)
+freezes the current rules, separates economic-policy concerns, and defines the
+independent-formulation and small exact-case approach using HiGHS initially.
+It records planned validation work; it does not assert new validation results.
