@@ -1,8 +1,8 @@
 {
   "schema_version": "sxu-runbook-verification/1",
   "date": "2026-12-02",
-  "recorded_at": "2026-12-02T10:22:18.448706+00:00",
-  "status": "G02/G03 numerical and visual evidence complete; chapter and manifest assembly in progress.",
+  "recorded_at": "2026-12-02T10:26:42.727309+00:00",
+  "status": "T04/T05 technical delivery complete: G02/G03 Markdown walkthroughs, exact evidence, independent calculations, 18 real screenshots, two checked figures and manifests. Human acceptance remains pending.",
   "application_revision": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
   "authorization": "User requested the G02/G03 slice after the next-slice explanation. F00/G01 Checkpoint A is still open; no independent pilot acceptance is inferred.",
   "scope": [
@@ -51,10 +51,25 @@
       "result": "pass: authoring agent opened and inspected all 18 final screenshots and both calculation figures; independent review pending"
     },
     "manifests": {
-      "result": "pending final assembly"
+      "result": "pass",
+      "checksums_per_chapter": 41,
+      "original_pilot_checksums_per_chapter": 37
     },
     "documentation": {
-      "result": "pending final chapter link check"
+      "command": "npm run docs:check",
+      "result": "pass",
+      "markdown_files": 146
+    },
+    "combined_documentation_tests": {
+      "command": "python3 -m unittest discover -s docs/demo-runbooks -p 'test_*.py'",
+      "passed": 21,
+      "result": "pass"
+    },
+    "privacy": {
+      "result": "pass: 35 changed runbook text/data files scanned for private home paths and credential markers; all 20 images visually inspected for fictional labels and readable values"
+    },
+    "review": {
+      "result": "Authoring-agent review completed: scenario coverage, equations, unit/clock consistency, failure withholding, reproduction, source scope, privacy and document/tool consistency. No material authoring findings remain; independent human/domain review is pending."
     }
   },
   "presentation": {

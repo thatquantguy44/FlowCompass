@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
-- **Work performed:** Reconcile the runbook specification tooling and repository navigation. Saved only the named bounded artifact group: docs/demo-runbooks/spec.md, docs/demo-runbooks/plan.md, README.md. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
-- **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
-- **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
-- **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
-- **Verification:** 530 TypeScript tests passed with 11 optional database skips after enabling localhost for protocol tests. Both real-service headless Chromium 149 capture tests passed, covering six shipped books and 32 evidence/retention/horizon companions; browser response verification and source-scope guards passed. Independent Decimal reconstruction reconciled all saved cases in the ignored capture directory. Earlier capture attempts used an incorrect UI assertion, stalled system Chrome, and an incomplete old Chromium cache; the final run passed using the installed headless Chromium. Twelve independent numerical/evidence tests pass, including wrong cost/gap/lane/ladder, unselected-source loss and missing-case mutations. All 18 final screenshots were opened and inspected; both analytical plots were inspected and all 41 file/source checksums per chapter pass. Reading/navigation estimates are 7.98 and 8.15 minutes; a human rehearsal is pending. Four existing repo/maturity-cliff browser tests also passed. No production, hosted CI, human/timing or QuantMeridian result is claimed.
+- **Project status:** T04/T05 technical delivery is complete on demo-playbooks. G02 repo refinancing and G03 maturity cliff join the F00/G01 pilot as Markdown with embedded images and 5–10 minute main walkthroughs. Independent domain/reader review and measured human rehearsals remain pending for the four chapters. Application/model/contracts remain unchanged.
+- **Work performed:** Delivered the G02/G03 business narratives, model rationale, input ledgers, worked calculations, reproduction/reset steps and explicit failure interpretation. Saved six exact shipped books and 32 evidence/retention/horizon companions, 18 real UI screenshots, two checked analytical figures, independent Decimal/date reconstruction with mutation coverage and two complete evidence manifests. Reconciled the catalogue, task list, plan, specification and repository navigation. The user explicitly requested this pair with pilot acceptance still open; no review sign-off is inferred.
+- **Stopping point:** The complete G02/G03 technical slice is committed on demo-playbooks and ready for owner review and branch publication through active hooks. Both walkthroughs are estimated at 7.98/8.15 minutes; actual human timing remains unmeasured. The original pilot evidence and all production sources are unchanged. Final verification is recorded in docs/demo-runbooks/refinancing-verification.json.
+- **Highest priority:** Review authored runbooks and rehearse walkthroughs
+- **Next pickup:** Review F00/G01/G02/G03, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T06 G04 margin call, followed by payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips; two real-service Chromium capture tests passed for 38 saved paths and four existing repo/maturity-cliff browser regressions passed. All 21 documentation tests passed (12 new plus nine pilot), with independent closed-form/Decimal cost, draw, gap and calendar-gate checks. Each new manifest validates 41 file/source checksums; both original pilot manifests retain 37 valid checksums. All 18 new screenshots and both figures were opened and inspected. Links/anchors pass for 146 Markdown files, 35 changed runbook text/data files passed the private-path/credential-marker scan, and whitespace checks passed. The application/service/contract/package/lockfile diff against 5d8312c is empty. Earlier environment/capture failures and final successful commands are recorded in the verification receipt. Full Python service suite, production build/typecheck, hosted CI, human/timing, physical-device, screen-reader and QuantMeridian checks were not rerun for this documentation slice.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Complete repo refinancing and maturity-cliff runbooks** — Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
+1. **Review authored runbooks and rehearse walkthroughs** — Review F00/G01/G02/G03, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T06 G04 margin call, followed by payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
 2. **Review independent validation evidence and choose scale-test gates** — Review main's eight-case reference/comparison evidence, retain the separate economic-policy ledger and settle numerical comparison policy and workload/latency gates before scale qualification.
 3. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 4. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T10:26:42Z — Complete the refinancing runbook slice and record final verification
+
+- **Project status:** T04/T05 technical delivery is complete on demo-playbooks. G02 repo refinancing and G03 maturity cliff join the F00/G01 pilot as Markdown with embedded images and 5–10 minute main walkthroughs. Independent domain/reader review and measured human rehearsals remain pending for the four chapters. Application/model/contracts remain unchanged.
+- **Work performed:** Delivered the G02/G03 business narratives, model rationale, input ledgers, worked calculations, reproduction/reset steps and explicit failure interpretation. Saved six exact shipped books and 32 evidence/retention/horizon companions, 18 real UI screenshots, two checked analytical figures, independent Decimal/date reconstruction with mutation coverage and two complete evidence manifests. Reconciled the catalogue, task list, plan, specification and repository navigation. The user explicitly requested this pair with pilot acceptance still open; no review sign-off is inferred.
+- **Stopping point:** The complete G02/G03 technical slice is committed on demo-playbooks and ready for owner review and branch publication through active hooks. Both walkthroughs are estimated at 7.98/8.15 minutes; actual human timing remains unmeasured. The original pilot evidence and all production sources are unchanged. Final verification is recorded in docs/demo-runbooks/refinancing-verification.json.
+- **Highest priority:** Review authored runbooks and rehearse walkthroughs
+- **Next pickup:** Review F00/G01/G02/G03, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T06 G04 margin call, followed by payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips; two real-service Chromium capture tests passed for 38 saved paths and four existing repo/maturity-cliff browser regressions passed. All 21 documentation tests passed (12 new plus nine pilot), with independent closed-form/Decimal cost, draw, gap and calendar-gate checks. Each new manifest validates 41 file/source checksums; both original pilot manifests retain 37 valid checksums. All 18 new screenshots and both figures were opened and inspected. Links/anchors pass for 146 Markdown files, 35 changed runbook text/data files passed the private-path/credential-marker scan, and whitespace checks passed. The application/service/contract/package/lockfile diff against 5d8312c is empty. Earlier environment/capture failures and final successful commands are recorded in the verification receipt. Full Python service suite, production build/typecheck, hosted CI, human/timing, physical-device, screen-reader and QuantMeridian checks were not rerun for this documentation slice.
 
 ### 2026-12-02T10:25:11Z — Reconcile the runbook specification tooling and repository navigation
 
@@ -805,8 +814,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "ce556ea0f6f81732015bcba7a7ad64dae4e26013",
+  "prior_head": "dc81614e120e6c7fd32f60ee6f400eebaaf43942",
   "recent_commits": [
+    {
+      "sha": "dc81614e120e6c7fd32f60ee6f400eebaaf43942",
+      "subject": "docs: reconcile runbook delivery and tooling"
+    },
     {
       "sha": "ce556ea0f6f81732015bcba7a7ad64dae4e26013",
       "subject": "docs: index the completed refinancing runbooks"
@@ -822,18 +835,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "e43f6ff79b6ae2a8e9e6eac30a169bfe04637706",
       "subject": "docs: illustrate maturity-cliff replacement funding"
-    },
-    {
-      "sha": "0ac3c6a26845933f5a340b5c7ac6d976c45ee353",
-      "subject": "docs: illustrate refinancing replacement capacity"
     }
   ],
   "changed_paths": [
-    "README.md",
-    "docs/demo-runbooks/plan.md",
-    "docs/demo-runbooks/spec.md"
+    "docs/demo-runbooks/refinancing-verification.json"
   ],
-  "project_digest": "sha256:73dab442d78f25a137a36c04bafc9b874698cd0d929c25ad2d55ba52f0edf187",
-  "reviewed_digest": "5bcbdff1110cd9af16072f1d4e7c4af87dcc60435fa75643c5905e1d41c385c5"
+  "project_digest": "sha256:4e50640087c0f16a0b0cb880250b2a1fb85bb13e28a9e6b9bc3e57cf132b638a",
+  "reviewed_digest": "a2f4693d107145971583cc5a1eb3bcff9d58bb88db91ec68661480102ae5fdae"
 }
 <!-- handoff:generated:end -->
