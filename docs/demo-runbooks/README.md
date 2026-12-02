@@ -1,6 +1,6 @@
 # Quant demo runbooks
 
-This directory contains foundations, daily-funding, repo-refinancing and
+This directory contains foundations, daily-funding, repo-refinancing,
 maturity-cliff and margin-call runbooks and plans the remaining FlowCompass demonstrations.
 A reader should be able to explain the
 funding decision, work through the numbers, reproduce the application result,
@@ -19,7 +19,6 @@ G02/G03 capture baseline is `5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58`.
 | [G01 · Daily funding allocation](daily-funding/README.md) | Base/stress/failure and evidence quality; estimated 8.58 minutes. | All nine case paths, embedded UI captures, cost bridge and manifest. |
 | [G02 · Repo refinancing](repo-refinancing/README.md) | Eligible replacement, annual cost and retained-capacity gaps; estimated 7.98 minutes. | Three books and 14 companions, nine real captures, checked bridge and manifest. |
 | [G03 · Repo maturity cliff](repo-maturity-cliff/README.md) | Maturity ladder, declared replacement and selected-horizon gates; estimated 8.15 minutes. | Three books and 18 companions, nine real captures, checked ladder/bridge and manifest. |
-
 | [G04 · Margin-call coverage](margin-call/README.md) | Amount feasibility versus late margin funding; estimated 8.26 minutes. | Three books/six timing companions, nine real captures, independent deadline arithmetic and manifest. |
 
 Timing estimates assume 130 words/minute plus two minutes for figures/navigation;

@@ -32,6 +32,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 
 ## Checkpoints
 
+### 2026-12-02T11:55:56Z — docs(runbooks): keep margin chapter in the collection table
+
+- **Project status:** T06 G04 margin-call technical delivery is complete on demo-playbooks. Five authored runbooks retain pending independent domain/reader review and measured human rehearsals. No application, model, contract or dependency behavior changed.
+- **Work performed:** Delivered the G04 narrative and 5–10 minute main path, three exact shipped books and six timing companions, nine real UI captures, a checked coverage/timeline figure, independent Decimal/UTC reconstruction, fourteen numerical/coverage/tamper checks and a 39-entry evidence manifest. Updated collection navigation, tasks, specification and plan. Earlier pilot/refinancing evidence is unchanged.
+- **Stopping point:** G04 technical authoring and local verification are complete. The walkthrough estimate is 8.26 minutes; actual human timing remains unmeasured. Exact commands, capture environment and limitations are in docs/demo-runbooks/margin-call/evidence/verification.json. Ready for branch publication through active hooks and owner review.
+- **Highest priority:** Review authored runbooks and rehearse walkthroughs
+- **Next pickup:** Review F00/G01/G02/G03/G04 with a second reader, reproduce positive and failure/withheld paths, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. Next planned authoring is T07 G06 payment triage. Independent model-validation review remains the next cross-project priority below runbook review.
+- **Verification:** Real-service G04 capture passed one test covering nine paths and nine screenshots; two existing margin Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. All 35 documentation tests passed, including fourteen G04 checks. Independent Decimal/UTC reconstruction and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected. Original pilot/refinancing manifests retain 37/41 valid checksums. Links/anchors passed for 146 Markdown files and whitespace checks passed. Application/service/contract/package/lockfile diff against 6086171 is empty. Full Python service suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged checkpoint checks and active hooks run per commit; full history is checked after packaging.
+
 ### 2026-12-02T11:55:30Z — docs(runbooks): record completed margin-call slice verification
 
 - **Project status:** T06 G04 margin-call technical delivery is complete on demo-playbooks. Five authored runbooks retain pending independent domain/reader review and measured human rehearsals. No application, model, contract or dependency behavior changed.
@@ -904,8 +913,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "095f0b1138dccdf84b263903a25073ffeef3f70a",
+  "prior_head": "e0ffddccaa9f5cfb055f1e8df3fe33f16ae83823",
   "recent_commits": [
+    {
+      "sha": "e0ffddccaa9f5cfb055f1e8df3fe33f16ae83823",
+      "subject": "docs(runbooks): record completed margin-call slice verification"
+    },
     {
       "sha": "095f0b1138dccdf84b263903a25073ffeef3f70a",
       "subject": "docs(runbooks): index the completed margin-call chapter"
@@ -921,16 +934,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "0aec1e310ac44d0cd360c12b6e14b9d57f92886e",
       "subject": "docs(runbooks): save inspected margin incomplete and stress timing views"
-    },
-    {
-      "sha": "1c56637d24abccac486a904bf1ac83e096897c6a",
-      "subject": "docs(runbooks): save inspected margin amount and base timing views"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/spec.md"
+    "docs/demo-runbooks/README.md"
   ],
-  "project_digest": "sha256:bb7b7430a4d24091a544905ce05d378eb85659966640af3c63aa7d3d495f1601",
-  "reviewed_digest": "4d2eb260fe4126c01d4b7326849fac66e4a03bca3e00d8ba174e935f2eb02acc"
+  "project_digest": "sha256:902668a30f973bfb7674a745894cd6260c780859f9955431a358d0eb7e45527b",
+  "reviewed_digest": "293529e475d3222aa09023817d8339ccaad574313c688dd2f1a968900703b269"
 }
 <!-- handoff:generated:end -->
