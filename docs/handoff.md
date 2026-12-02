@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** PR #21 is merged into main at `ed5e40a`; the new `feat/funding-decision-optimization` branch implements user-selected priorities 2–5. The user explicitly chose “Build the boundary now; choose a real source later” for the authenticated read-only funding path. No QuantMeridian promotion, real source selection or production release is included.
-- **Work performed:** Added a separate `sxu-decision-lab/1` contract and bounded worker/web route; timing-derived lane constraints with verified alternative allocations; independently reconciled entity liquidity and dated permission what-ifs; shared reserved-capacity LP frontiers with scenario recourse, hard-use guarantees, base-priority locks, primal/dual/business checks and native-unit costs. Added a server-only Ed25519 signed-export conformance boundary with server-configured source/audience/retrieval/public-key binding, signature/digest/key/freshness checks, payload wall-clock freshness and fail-closed unconfigured/production paths. Added an opt-in Funding decision lab with six fictional examples, chart/tables, result clearing, exports and mobile/keyboard/SIM checks. Requirements, design, traceability and walkthrough are in `docs/decision-lab/`.
-- **Stopping point:** All four requested implementation areas are complete within the user's explicit source deferral. Timing is a single-use arrival/deadline allocation model, not cash recycling. Frontier points use one reservation plan shared by every declared loss scenario. Permission what-ifs remain unauthenticated declarations. Signed-export tests use in-memory ephemeral keys; no real funding source or trust anchor is configured, and real origin remains unapproved. Legacy v1/v2 behavior remains unchanged.
-- **Highest priority:** Review funding decision optimization and source conformance boundary
-- **Next pickup:** Review the versioned timing, entity and reservation models against the analytical/cross-language evidence, and review the signed-export boundary against its conformance-only purpose. Select an approved real funding source and trust policy later if desired. QuantMeridian integration remains a separate exact-revision, dependency, runtime and rollback review.
-- **Verification:** Typecheck passed; 530 TypeScript tests passed with 11 database-dependent tests skipped; 282 Python tests passed with one upstream deprecation warning; existing fixture parity passed; production build passed with existing chunk warnings. All 12 final real-service Chromium decision-lab/showcase checks passed, including timely alternative/infeasibility, entity permissions, shared-reservation frontier, hard-use preservation, source-unconfigured, failure clearing, exports, mobile width, keyboard focus and SIM-off. Documentation links/anchors passed for 131 Markdown files; 28 handoff tests passed; diff checks passed. Analytical frontier scaling, sparse identifier-collision, worker authentication, separate production opt-in, signature tamper/revocation/binding and fresh-signature/stale-payload checks passed. Remote CI, real-source authentication, physical-device UAT and QuantMeridian integration are unverified. Staged checkpoint and outgoing-history checks run before commit/publication.
+- **Project status:** PR #22 is merged into main at `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`. Branch `docs/model-validation-decisions` records the user's selected independent-validation scope and approach. The funding model, source deferral and deployment status are unchanged.
+- **Work performed:** Added `docs/model-validation/DECISIONS.md` with dated conversational provenance, accepted frozen-rule and independent-formulation decisions, the precise rulebook, a separate economic-policy concerns ledger, reference independence boundaries, eight planned exact/hand-calculated cases, discrepancy classification and explicit coverage gaps. Distinguished agreed scope from provisional tolerance recommendations and open workload/performance questions. Linked the record from the README and decision-lab walkthrough.
+- **Stopping point:** Documentation is complete and prepared for commit/publication. No new reference formulation, fixture execution, model-validation result, scale qualification or operating-envelope claim is introduced. Existing HiGHS/SciPy and input contracts remain shared dependencies in the planned independent formulation; solver-engine independence is not claimed.
+- **Highest priority:** Implement independent validation against frozen rules
+- **Next pickup:** Use the recorded baseline/rulebook to implement a separate reference formulation, comparison harness and small exact-case fixtures without production formulation/compatibility/timing/verifier helpers. Compute reference priority optima independently. Keep economic-policy redesign separate and resolve the numerical comparison policy before closing borderline findings; representative workload and latency decisions remain open.
+- **Verification:** Documentation links/anchors passed for 132 Markdown files and diff checks passed. Model, TypeScript, Python, browser and scale tests were not rerun for this documentation-only change; prior results remain in their historical checkpoints. Staged handoff validation and outgoing-history checks run before commit/publication. The new independent-validation suite remains unimplemented and unrun.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
+1. **Implement independent validation against frozen rules** — Follow the 2026-12-02 decision record: separate reference formulation using HiGHS, independently computed priority optima, exact cases and discrepancy reporting. Preserve current rules and record policy concerns separately. Workload/latency gates and a detailed numerical comparison policy remain open.
 2. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 3. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
 4. **Build Acquisition/close-day-bridge demo pack and analytics suite** — Test declared funding against fictional hard closing obligations; analyze hard-use coverage, timing, residual gap, and modeled cost without closing authority, conditions, or execution claims.
@@ -29,6 +29,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 8. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T01:24:43Z — Record independent model validation decisions
+
+- **Project status:** PR #22 is merged into main at `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`. Branch `docs/model-validation-decisions` records the user's selected independent-validation scope and approach. The funding model, source deferral and deployment status are unchanged.
+- **Work performed:** Added `docs/model-validation/DECISIONS.md` with dated conversational provenance, accepted frozen-rule and independent-formulation decisions, the precise rulebook, a separate economic-policy concerns ledger, reference independence boundaries, eight planned exact/hand-calculated cases, discrepancy classification and explicit coverage gaps. Distinguished agreed scope from provisional tolerance recommendations and open workload/performance questions. Linked the record from the README and decision-lab walkthrough.
+- **Stopping point:** Documentation is complete and prepared for commit/publication. No new reference formulation, fixture execution, model-validation result, scale qualification or operating-envelope claim is introduced. Existing HiGHS/SciPy and input contracts remain shared dependencies in the planned independent formulation; solver-engine independence is not claimed.
+- **Highest priority:** Implement independent validation against frozen rules
+- **Next pickup:** Use the recorded baseline/rulebook to implement a separate reference formulation, comparison harness and small exact-case fixtures without production formulation/compatibility/timing/verifier helpers. Compute reference priority optima independently. Keep economic-policy redesign separate and resolve the numerical comparison policy before closing borderline findings; representative workload and latency decisions remain open.
+- **Verification:** Documentation links/anchors passed for 132 Markdown files and diff checks passed. Model, TypeScript, Python, browser and scale tests were not rerun for this documentation-only change; prior results remain in their historical checkpoints. Staged handoff validation and outgoing-history checks run before commit/publication. The new independent-validation suite remains unimplemented and unrun.
 
 ### 2026-12-01T12:05:47Z — Add funding decision optimization and signed-source boundary
 
@@ -488,8 +497,16 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "ed5e40aaeee751dc0cbf0e3b045d6a540e268780",
+  "prior_head": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
   "recent_commits": [
+    {
+      "sha": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
+      "subject": "Merge pull request #22 from thatquantguy44/feat/funding-decision-optimization"
+    },
+    {
+      "sha": "1ffa69d6c45b5524afe63336b35b96d7762a1219",
+      "subject": "feat(sxu): add funding decision optimization and signed export boundary"
+    },
     {
       "sha": "ed5e40aaeee751dc0cbf0e3b045d6a540e268780",
       "subject": "Merge pull request #21 from thatquantguy44/feat/intraday-optimization-framework"
@@ -501,48 +518,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "c35c01b424d00c6b7354ab11c4ddfbdd58a917ab",
       "subject": "feat(sxu): add intraday demo and strengthen optimization framework"
-    },
-    {
-      "sha": "3422fb30ba684bbd1bf43ed9afa79fcc5e8edf6b",
-      "subject": "Merge pull request #20 from thatquantguy44/fix/handoff-history-pr19-migration"
-    },
-    {
-      "sha": "001a3d9e3e96af8f6371dd65e33e0dbafcc9e684",
-      "subject": "fix(handoff): add PR19 legacy migration"
     }
   ],
   "changed_paths": [
     "README.md",
-    "contracts/decision_lab/request-v1.schema.json",
-    "contracts/decision_lab/vectors.json",
     "docs/decision-lab/README.md",
-    "docs/decision-lab/plan.md",
-    "docs/decision-lab/spec.md",
-    "docs/decision-lab/tasks.md",
-    "services/sources_uses_api/src/sources_uses_api/app.py",
-    "services/sources_uses_api/src/sources_uses_api/decision.py",
-    "services/sources_uses_api/src/sources_uses_api/decision_contracts.py",
-    "services/sources_uses_api/src/sources_uses_api/entity_funding.py",
-    "services/sources_uses_api/src/sources_uses_api/reserve_frontier.py",
-    "services/sources_uses_api/src/sources_uses_api/timed_funding.py",
-    "services/sources_uses_api/src/sources_uses_api/worker.py",
-    "services/sources_uses_api/tests/test_decision_lab.py",
-    "src/app/api/sources-uses/decision-lab/route.test.ts",
-    "src/app/api/sources-uses/decision-lab/route.ts",
-    "src/app/api/sources-uses/signed-export/route.test.ts",
-    "src/app/api/sources-uses/signed-export/route.ts",
-    "src/app/sources-uses/WorkspaceDecisionLab.tsx",
-    "src/app/sources-uses/page.tsx",
-    "src/lib/server/decisionLabProxy.ts",
-    "src/lib/server/signedFundingExport.test.ts",
-    "src/lib/server/signedFundingExport.ts",
-    "src/lib/sourcesUsesDecisionExamples.ts",
-    "src/lib/sourcesUsesDecisionLab.test.ts",
-    "src/lib/sourcesUsesDecisionLab.ts",
-    "tests/e2e/sxu-decision-lab.spec.ts",
-    "vite.config.ts"
+    "docs/model-validation/DECISIONS.md"
   ],
-  "project_digest": "sha256:883d2647d3c4e46943ab1a2830a8acc82ec9b3f7a89dc657359de22d29e8bbc1",
-  "reviewed_digest": "6548c0b05d72300d9ff618b65306f1b95830d11c0dafd2112a0b7bde95877339"
+  "project_digest": "sha256:f59f60bccb3f02b5c5c3ed3fa4ec49082ea590b17145e5d329afe46c284ffcaa",
+  "reviewed_digest": "6a8b4ba4feb835585e803be5771025e2a2a39ad3a7ad72e4e2752d41ebf11655"
 }
 <!-- handoff:generated:end -->
