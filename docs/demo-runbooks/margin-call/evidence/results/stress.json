@@ -1,0 +1,188 @@
+{
+  "variant": "stress",
+  "solve": {
+    "api_schema_version": "1.0.0",
+    "model_version": "sxu-continuous-lp/1",
+    "request_hash": "9b243654619cb4e4e581e8c754359e692386b984d26d02ee44c1172987d6fafb",
+    "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76",
+    "currency": "USD",
+    "source_mode": "SIM",
+    "status": "optimal",
+    "verified": true,
+    "flows": [
+      {
+        "source_id": "CASH",
+        "use_id": "MARGIN",
+        "nominal": 40,
+        "coverage": 40
+      },
+      {
+        "source_id": "CASH",
+        "use_id": "SETTLEMENT",
+        "nominal": 40,
+        "coverage": 40
+      },
+      {
+        "source_id": "FACILITY",
+        "use_id": "MARGIN",
+        "nominal": 60,
+        "coverage": 60
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "CASH",
+        "used": 80,
+        "idle": 0,
+        "capacity": 80,
+        "shadow_price": -0.0085
+      },
+      {
+        "source_id": "FACILITY",
+        "used": 60,
+        "idle": 0,
+        "capacity": 60,
+        "shadow_price": 0
+      }
+    ],
+    "uses": [
+      {
+        "use_id": "MARGIN",
+        "coverage": 100,
+        "shortfall": 0,
+        "demand": 100,
+        "marginal_cost": 0.01
+      },
+      {
+        "use_id": "SETTLEMENT",
+        "coverage": 40,
+        "shortfall": 0,
+        "demand": 40,
+        "marginal_cost": 0.01
+      }
+    ],
+    "totals": {
+      "nominal": 140,
+      "coverage": 140,
+      "demand": 140,
+      "shortfall": 0,
+      "funding_cost_annual": 0.72,
+      "shortfall_penalty_annual": 0,
+      "objective_annual": 0.72,
+      "internalization_rate": 0.5714285714285714,
+      "unclassified_coverage": 0
+    },
+    "stages": [],
+    "diagnostic": null,
+    "verification": {
+      "business_passed": true,
+      "lp_primal_passed": true,
+      "lp_dual_passed": true
+    },
+    "solver": {
+      "backend": "scipy-highs",
+      "formulation": "LP",
+      "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+      "runtime_seconds": 0.004766759999938586,
+      "version": "1.18.1"
+    }
+  },
+  "browser_verifier": "pass",
+  "timing": {
+    "complete": {
+      "timing_hash": "732c0a058547707e4192a4498c8f31b245beda6af4f9fc55d4d482ef5b9cb7df",
+      "plan_hash": "13ac03ef7286ca2cbfd534a8422310d4bf427c5a3e4109a12713fc5b76344413",
+      "status": "COMPLETE",
+      "timely_coverage": false,
+      "origin_authenticated": false,
+      "contains_sim": true,
+      "issues": [],
+      "blocked_sources": [],
+      "groups": [
+        {
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "events": [
+            {
+              "at": "2026-11-27T09:30:00.000000Z",
+              "incoming": 80,
+              "demand": 0,
+              "balance": 80,
+              "uncovered": 0
+            },
+            {
+              "at": "2026-11-27T10:00:00.000000Z",
+              "incoming": 0,
+              "demand": 40,
+              "balance": 40,
+              "uncovered": 0
+            },
+            {
+              "at": "2026-11-27T10:30:00.000000Z",
+              "incoming": 0,
+              "demand": 100,
+              "balance": -60,
+              "uncovered": 60
+            },
+            {
+              "at": "2026-11-27T11:00:00.000000Z",
+              "incoming": 60,
+              "demand": 0,
+              "balance": 0,
+              "uncovered": 0
+            }
+          ],
+          "maximum_deficit": 60,
+          "timely_coverage": false
+        }
+      ],
+      "deadlines": [
+        {
+          "use_id": "MARGIN",
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "deadline_at": "2026-11-27T10:30:00.000000Z",
+          "demand": 100,
+          "timely": 40,
+          "late": 60,
+          "blocked": 0,
+          "unallocated": 0,
+          "deadline_gap": 60,
+          "missed": true
+        },
+        {
+          "use_id": "SETTLEMENT",
+          "legal_entity": "Fictional Demo Co",
+          "currency": "USD",
+          "deadline_at": "2026-11-27T10:00:00.000000Z",
+          "demand": 40,
+          "timely": 40,
+          "late": 0,
+          "blocked": 0,
+          "unallocated": 0,
+          "deadline_gap": 0,
+          "missed": false
+        }
+      ]
+    },
+    "missing": {
+      "timing_hash": "7fd9189ced7e7be8db004148fe63ae8427f6c1b60279bbc7f5d96068305ffc4f",
+      "plan_hash": "13ac03ef7286ca2cbfd534a8422310d4bf427c5a3e4109a12713fc5b76344413",
+      "status": "INCOMPLETE",
+      "timely_coverage": null,
+      "origin_authenticated": false,
+      "contains_sim": true,
+      "issues": [
+        "Use MARGIN: deadline missing"
+      ],
+      "blocked_sources": [],
+      "groups": [],
+      "deadlines": []
+    },
+    "mismatched": {
+      "status": "rejected",
+      "message": "Timing snapshot does not match this solve.",
+      "result": null
+    }
+  }
+}
