@@ -111,9 +111,10 @@ During production, use focused existing regressions appropriate to the chapter:
 
 These commands supplement the independent chapter calculations and visual
 inspection. Passing existing tests alone does not validate prose, screenshot
-currency or all companion cases. Proposed capture/manifest helpers need a
-separate small task; no new command is claimed to exist today. If implementation
-code changes become necessary, follow the normal project checks for that code.
+currency or all companion cases. The pilot and refinancing pair
+have their own focused capture/calculation/plot/manifest tools and commands in
+the chapters. Collection-wide generalization remains deferred under T25. If
+implementation code changes become necessary, follow normal project checks.
 
 For every nonempty commit, update the current handoff fields and prepend a
 checkpoint, preserve old entries, stage intended files, run

@@ -24,8 +24,9 @@ QuantMeridian integration gate.
   stopping point, ordered priorities, verification, and next pickup. Read it
   first.
 - [Initial specification](docs/SPEC.md): scope, requirements, and acceptance criteria.
-- [Quant demo runbooks](docs/demo-runbooks/README.md): foundations and daily-funding
-  walkthroughs with screenshots, worked calculations and a plan for remaining scenarios.
+- [Quant demo runbooks](docs/demo-runbooks/README.md): foundations, daily funding,
+  repo refinancing and maturity-cliff walkthroughs with embedded screenshots,
+  independent calculations, evidence manifests and a plan for remaining scenarios.
 - [Migration plan](docs/PLAN.md): extraction, parity, UAT, and integration gates;
   the handoff owns current project order.
 - [Roadmap](docs/ROADMAP.md): milestone background and decision points; the

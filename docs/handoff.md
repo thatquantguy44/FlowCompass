@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
-- **Work performed:** Index the completed refinancing pair and reconcile authoring status. Saved only the named bounded artifact group: docs/demo-runbooks/README.md, docs/demo-runbooks/catalog.md, docs/demo-runbooks/tasks.md, docs/demo-runbooks/plan.md. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Work performed:** Reconcile the runbook specification tooling and repository navigation. Saved only the named bounded artifact group: docs/demo-runbooks/spec.md, docs/demo-runbooks/plan.md, README.md. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
 - **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
 - **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
 - **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T10:25:11Z — Reconcile the runbook specification tooling and repository navigation
+
+- **Project status:** The user authorized G02 repo refinancing and G03 maturity-cliff runbooks on demo-playbooks. Technical authoring is in progress; prior F00/G01 human/domain/reader/timing review remains pending. Application and production model behavior are unchanged.
+- **Work performed:** Reconcile the runbook specification tooling and repository navigation. Saved only the named bounded artifact group: docs/demo-runbooks/spec.md, docs/demo-runbooks/plan.md, README.md. The new chapters use the shipped fictional books at application baseline 5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58.
+- **Stopping point:** G02/G03 evidence production is in progress. The user requested expansion after the next-slice explanation; no pilot acceptance or independent human sign-off is inferred. Artifacts not yet indexed in finished chapters remain intermediate authoring evidence.
+- **Highest priority:** Complete repo refinancing and maturity-cliff runbooks
+- **Next pickup:** Finish the G02/G03 calculations, embedded real captures, narrative, manifests and collection status; verify the two chapter walkthroughs and retain pending independent domain/reader review and a measured 5–10 minute human rehearsal.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips after enabling localhost for protocol tests. Both real-service headless Chromium 149 capture tests passed, covering six shipped books and 32 evidence/retention/horizon companions; browser response verification and source-scope guards passed. Independent Decimal reconstruction reconciled all saved cases in the ignored capture directory. Earlier capture attempts used an incorrect UI assertion, stalled system Chrome, and an incomplete old Chromium cache; the final run passed using the installed headless Chromium. Twelve independent numerical/evidence tests pass, including wrong cost/gap/lane/ladder, unselected-source loss and missing-case mutations. All 18 final screenshots were opened and inspected; both analytical plots were inspected and all 41 file/source checksums per chapter pass. Reading/navigation estimates are 7.98 and 8.15 minutes; a human rehearsal is pending. Four existing repo/maturity-cliff browser tests also passed. No production, hosted CI, human/timing or QuantMeridian result is claimed.
 
 ### 2026-12-02T10:24:07Z — Index the completed refinancing pair and reconcile authoring status
 
@@ -796,8 +805,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "837c4a16344cd973de8f401970c4297611c9a1e4",
+  "prior_head": "ce556ea0f6f81732015bcba7a7ad64dae4e26013",
   "recent_commits": [
+    {
+      "sha": "ce556ea0f6f81732015bcba7a7ad64dae4e26013",
+      "subject": "docs: index the completed refinancing runbooks"
+    },
     {
       "sha": "837c4a16344cd973de8f401970c4297611c9a1e4",
       "subject": "docs: complete G02 and G03 runbook walkthroughs"
@@ -813,19 +826,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "0ac3c6a26845933f5a340b5c7ac6d976c45ee353",
       "subject": "docs: illustrate refinancing replacement capacity"
-    },
-    {
-      "sha": "3e044950f380724741d0cb03f96834fc099dd812",
-      "subject": "docs: save refinancing capture group 5"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/README.md",
-    "docs/demo-runbooks/catalog.md",
+    "README.md",
     "docs/demo-runbooks/plan.md",
-    "docs/demo-runbooks/tasks.md"
+    "docs/demo-runbooks/spec.md"
   ],
-  "project_digest": "sha256:3a24d87b232b66e30392a50f60f30b5856a1eba7ed89f262e73803e5027d7bd3",
-  "reviewed_digest": "83d6517693531bd18a4506273a6ed9f3d0296823ebd1b5ffe87e26764fa0025c"
+  "project_digest": "sha256:73dab442d78f25a137a36c04bafc9b874698cd0d929c25ad2d55ba52f0edf187",
+  "reviewed_digest": "5bcbdff1110cd9af16072f1d4e7c4af87dcc60435fa75643c5905e1d41c385c5"
 }
 <!-- handoff:generated:end -->

@@ -2,9 +2,12 @@
 
 **ID:** FC-DR-001
 
-**Status:** F00/G01 pilot technically implemented; independent human review and
-timed rehearsal pending. Remaining chapters are planned.
-**Baseline:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`, inventoried 2026-12-01.
+**Status:** F00/G01 pilot and G02/G03 refinancing pair technically implemented;
+independent human review, second-reader reproduction and measured rehearsals
+remain pending. Remaining chapters are planned.
+**Inventory baseline:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`, inventoried 2026-12-01.
+G02/G03 use capture baseline `5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58`;
+see the [baseline receipt](refinancing-baseline.json).
 
 ## Objective and audience
 
@@ -34,9 +37,10 @@ as the presentation depth. Each chapter leads with that walkthrough; detailed
 theory, worked calculations and evidence support it below the main narrative.
 Remaining assumptions are fictional local data, existing application
 functionality and an analyst audience. Future work uses the
-[catalogue](catalog.md) and [template](template.md). F00/G01 now implement these
-requirements with actual screenshots, calculations and manifests. Other
-chapters' evidence remains a future deliverable; see the catalogue for status.
+[catalogue](catalog.md) and [template](template.md). F00/G01 and the explicitly
+requested G02/G03 pair implement these requirements with actual screenshots,
+calculations and manifests. Human acceptance remains pending. Other chapters'
+evidence remains a future deliverable; see the catalogue for status.
 
 Historical collateral and Synthetic PoC examples may be described as frozen
 behavior, including their existing inventory labels. They must be explicitly
@@ -199,10 +203,12 @@ their evidence. Link local sources relatively; include the inspected full
 revision so later readers can retrieve the historical version.
 
 Existing tooling is sufficient: Markdown/Mermaid, Python or Node for arithmetic,
-Playwright 1.56.1 for browser evidence, and the locked application/service
-dependencies. A screenshot helper, evidence validator or plotting dependency
-is a proposed implementation task, not an existing command. Prefer existing
-installed tools; justify a new dependency if an actual need emerges.
+Playwright 1.56.1 for browser evidence and locked npm dependencies. Python
+package versions are recorded in each capture; there is no Python lockfile.
+The implemented pilot and refinancing pair have focused capture, arithmetic,
+plotting and checksum tools listed in their chapters. Collection-wide tooling
+generalization remains deferred under T25. Prefer installed tools; justify a
+new dependency if an actual need emerges.
 
 Existing commands from the repository root are:
 
