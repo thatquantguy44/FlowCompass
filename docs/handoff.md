@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** The user authorized T07 G06 payment-day triage authoring, commit, push and PR. Work is being packaged on feat/payment-day-triage-runbook from demo-playbooks at 73d61d7. Earlier human review remains pending; application, model, contracts and dependencies are unchanged.
-- **Work performed:** docs(runbooks): complete the payment-day triage walkthrough and manifest. Saved only this bounded artifact group: docs/demo-runbooks/payment-day-triage/README.md, docs/demo-runbooks/payment-day-triage/evidence/manifest.json, docs/demo-runbooks/payment-day-triage/evidence/verification.json. Other G06 files remain authoring work until the chapter and collection index are complete.
+- **Work performed:** docs(runbooks): index the completed payment-day triage chapter. Saved only this bounded artifact group: docs/demo-runbooks/README.md, docs/demo-runbooks/catalog.md, docs/demo-runbooks/tasks.md, docs/demo-runbooks/plan.md. Other G06 files remain authoring work until the chapter and collection index are complete.
 - **Stopping point:** G06 artifact packaging is in progress with local verification complete. Remaining bounded groups will assemble the checked inputs, results, captures and chapter. The explicit authoring request does not close independent human review.
 - **Highest priority:** Review authored runbooks and rehearse walkthroughs
 - **Next pickup:** Complete G06 packaging, push the reviewed branch and create its PR against demo-playbooks. Retain pending independent domain/reader review and measured human rehearsals. Next planned authoring after G06 is T08 G07 liquidity contingency.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T12:28:25Z — docs(runbooks): index the completed payment-day triage chapter
+
+- **Project status:** The user authorized T07 G06 payment-day triage authoring, commit, push and PR. Work is being packaged on feat/payment-day-triage-runbook from demo-playbooks at 73d61d7. Earlier human review remains pending; application, model, contracts and dependencies are unchanged.
+- **Work performed:** docs(runbooks): index the completed payment-day triage chapter. Saved only this bounded artifact group: docs/demo-runbooks/README.md, docs/demo-runbooks/catalog.md, docs/demo-runbooks/tasks.md, docs/demo-runbooks/plan.md. Other G06 files remain authoring work until the chapter and collection index are complete.
+- **Stopping point:** G06 artifact packaging is in progress with local verification complete. Remaining bounded groups will assemble the checked inputs, results, captures and chapter. The explicit authoring request does not close independent human review.
+- **Highest priority:** Review authored runbooks and rehearse walkthroughs
+- **Next pickup:** Complete G06 packaging, push the reviewed branch and create its PR against demo-playbooks. Retain pending independent domain/reader review and measured human rehearsals. Next planned authoring after G06 is T08 G07 liquidity contingency.
+- **Verification:** Real-service G06 capture passed one test covering nine paths and nine screenshots; three existing payment-day gallery/timing Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. Documentation tests passed 54 checks, including nineteen G06 tests. Independent Decimal/UTC reconciliation and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected, with final captures matching inspected image bytes. Earlier pilot/refinancing/margin manifests retain 37/41/39 valid checksums. Links/anchors passed for 147 Markdown files; eighteen new text/data files passed a private-path/credential-marker scan; whitespace checks passed. Application/service/contract/package/lockfile diff against 73d61d7 is empty. Full Python suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged handoff and active commit hooks run per commit; full-history and outgoing-commit checks run before publication.
 
 ### 2026-12-02T12:28:23Z — docs(runbooks): complete the payment-day triage walkthrough and manifest
 
@@ -985,8 +994,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "7ef309f113aa4269de8ae737fbc73942a2d15b53",
+  "prior_head": "8849802de24f7b035394df099713d0bb45aeabf8",
   "recent_commits": [
+    {
+      "sha": "8849802de24f7b035394df099713d0bb45aeabf8",
+      "subject": "docs(runbooks): complete the payment-day triage walkthrough and manifest"
+    },
     {
       "sha": "7ef309f113aa4269de8ae737fbc73942a2d15b53",
       "subject": "docs(runbooks): illustrate payment priorities and deadline-gap decomposition"
@@ -1002,18 +1015,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "bb7ba3ae7fc6374cb6567eb6f6c5f9a4c60c4cf3",
       "subject": "docs(runbooks): save eligible payment-day hard gap and execution receipt"
-    },
-    {
-      "sha": "541c46c125dd3ad040362802158dfda94e7c6ec0",
-      "subject": "docs(runbooks): save checked payment-day base and stress books"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/payment-day-triage/README.md",
-    "docs/demo-runbooks/payment-day-triage/evidence/manifest.json",
-    "docs/demo-runbooks/payment-day-triage/evidence/verification.json"
+    "docs/demo-runbooks/README.md",
+    "docs/demo-runbooks/catalog.md",
+    "docs/demo-runbooks/plan.md",
+    "docs/demo-runbooks/tasks.md"
   ],
-  "project_digest": "sha256:bedf280d14c7973085b73e7c98c812de9d653381f596885ff59ee5de3a974e77",
-  "reviewed_digest": "a9b0aabadb37a4d760cd9506592c2529e3d30b36af89b55c388f8706077f0e01"
+  "project_digest": "sha256:87fa7cf783e2afd9603ecaf17818646bdf2521ce5bbbb12c627590e550b59baa",
+  "reviewed_digest": "1f2d523a00bd0819deb8d427092bc21b4074ea1cba16df577f071920f4cda910"
 }
 <!-- handoff:generated:end -->

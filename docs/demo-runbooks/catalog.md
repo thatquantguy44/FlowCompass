@@ -1,7 +1,7 @@
 # Runbook coverage catalogue
 
 **Inventory revision:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
-**Runbook status:** F00, G01, G02, G03 and G04 are authored, numerically and visually
+**Runbook status:** F00, G01, G02, G03, G04 and G06 are authored, numerically and visually
 checked by the authoring agent. Owner/domain review, second-reader reproduction
 and measured human rehearsals remain pending. Other destinations are proposed.
 
@@ -38,6 +38,15 @@ base/stress timing companions have fresh checked results, independent
 Decimal/UTC reconstruction and nine real UI captures. No model or contract
 changed. See [G04 verification](margin-call/evidence/verification.json).
 
+## Payment-day baseline confirmation
+
+The user requested T07 G06 authoring, commit, push and PR with earlier human
+review still open. The [baseline](payment-baseline.json) pins application
+revision `73d61d7b899cb9f60ea1ecff8dbbba4bea2194c2`. All three books and six
+timing companions have checked results, independent Decimal/UTC reconstruction
+and nine real captures. No application behavior changed. See
+[payment-day verification](payment-day-triage/evidence/verification.json).
+
 ## Foundations and workspace gallery
 
 [Gallery definitions](../../src/lib/sourcesUsesDemoPacks.ts) and the
@@ -55,7 +64,7 @@ Gallery numbers are fictional USD millions, with annual costs in USD millions/ye
 | [G03 `repo-maturity-cliff`](repo-maturity-cliff/README.md) | `repo-maturity-cliff` | Implemented: all three books; next-day repo/seven-day facility ladder, complete/missing/mismatched contexts, retention and selected-facility horizon gates; hard-gap and replacement arithmetic. |
 | [G04 `margin-call`](margin-call/README.md) | `margin-call` | Implemented: three books and six complete/missing/mismatched timing companions; exact checked results, nine real captures, independent amount/deadline arithmetic and coverage/timeline figure. Human review pending. |
 | G05 `funding-cost` | `funding-cost` | Rate shock, proposed allocation, comparable current plan, movement fee and withheld net savings; cost bridge and gross-lane-movement ledger. |
-| G06 `payment-day-triage` | `payment-day-triage` | Hard payroll/tax/margin versus tier-2 settlement and tier-3 supplier; priority waterfall and per-use deadline table. |
+| [G06 `payment-day-triage`](payment-day-triage/README.md) | `payment-day-triage` | Implemented: hard-use preservation, tier-2 before tier-3, independent eligible hard-gap bound and deadline/peak-gap arithmetic; nine paths/captures, priority figure and manifest. Human review pending. |
 | G07 `liquidity-contingency` | `liquidity-contingency` | Declared cash/source reduction, retention what-if and base-only reverse-stress grid; capacity-loss heatmap with explicit infeasible cells. |
 | G08 `counterparty-outage` | `counterparty-outage` | Declared line removal, hard coverage and soft displacement; per-use coverage attribution and source-removal bridge. No inferred counterparty event. |
 | G09 `cost-of-resilience` | `cost-resilience` | Compare declared mixes and one-day source-loss sensitivity; cost/capacity/coverage table. This is not the optimized reservation frontier. |
