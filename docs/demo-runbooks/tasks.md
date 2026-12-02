@@ -1,7 +1,9 @@
 # Runbook production tasks
 
-**Status:** The user authorized T00–T03, the foundations/daily-funding pilot.
-T00 is complete and T01–T03 are in progress. Later chapter tasks remain open.
+**Status:** T00–T03 technical production is complete. The two walkthroughs,
+calculations, ten real captures, two figures and manifests are implemented.
+Checkpoint A remains open for independent domain/reader review and a human
+timed rehearsal. Later chapter tasks remain open.
 This documentation slice adds no new model behavior, fixture packs, source
 selection or publication authority.
 
@@ -26,15 +28,16 @@ appropriate focused regressions, image inspection and the handoff workflow.
 | Task | Depends on | Acceptance | Verification / expected files |
 | --- | --- | --- | --- |
 | [x] T00 Confirm production baseline | None | Recheck all IDs/counts and companion cases at the selected full SHA; resolve review feedback on this proposal. | Confirmed unchanged application scope and pinned daily identities/companions in `pilot-baseline.json`; format/depth choices are recorded in the spec. |
-| [ ] T01 Write foundations F00 | T00 | Explain units, eligibility, coverage, priorities, objectives and model-family differences with a hand-checkable example. | Independently reconcile equations to service source; chapter, calculation and illustrative constraint/flow figure. |
-| [ ] T02 Produce daily-funding arithmetic G01 | T01 | Base/stress/failure and complete/partial/mismatched evidence are enumerated; exact requests/results and independent arithmetic reconcile. | Gallery and evidence focused tests; G01 chapter/calculation, inputs and checked results. |
-| [ ] T03 Capture/review pilot | T02 | G01 has input, comparison and withheld screenshots, a numerical visual, complete manifest and repeat/reset steps. | Run documented UI paths, inspect assets, reproduce arithmetic; assets/manifest and catalogue status. |
+| [x] T01 Write foundations F00 | T00 | Explain units, eligibility, coverage, priorities, objectives and model-family differences with a hand-checkable example. | [F00](funding-model-foundations/README.md), shared independent calculations and inspected network figure. |
+| [x] T02 Produce daily-funding arithmetic G01 | T01 | Base/stress/failure and complete/partial/mismatched evidence are enumerated; exact requests/results and independent arithmetic reconcile. | [G01](daily-funding/README.md), exact inputs/results for all three books and six companions; nine pilot regression checks pass. |
+| [x] T03 Capture/review pilot | T02 | G01 has input, comparison and withheld screenshots, a numerical visual, complete manifest and repeat/reset steps. | Ten real captures/two figures inspected by the authoring agent; 37 file/source checksums per manifest pass. Independent human review remains in Checkpoint A. |
 
 ## Checkpoint A: pilot
 
 - [ ] Domain review confirms the decision, rationale, assumptions and conclusion.
 - [ ] A second reader reproduces the pilot's positive and failure paths.
-- [ ] Numerical and visual review confirms unit consistency and checked evidence.
+- [x] Authoring-agent numerical and visual review confirms unit consistency and checked evidence; independent review remains pending.
+- [ ] A human timed rehearsal confirms the selected 5–10 minute presentation depth; current estimates are 7.31 and 8.58 minutes.
 - [ ] Incorporate feedback into the template before producing later chapters.
 
 ## Gallery chapter tasks
@@ -95,7 +98,7 @@ Review after each two or three completed tasks.
 | [ ] T22 H01 Frozen collateral example | Checkpoint A | Document existing three books and existing complete/incomplete evidence only; retain historical-only boundary. | Existing collateral tests and captured behavior; H01 chapter/artifacts. |
 | [ ] T23 H02 Frozen PoC | T01, T03 | All six scenarios in both priority modes, neutral knobs and default penalty terms are traceable; no workspace-parity assertion. | Synthetic tests and independent objective/decomposition checks; split arithmetic/captures by scenario if needed. |
 | [ ] T24 Template coverage notes | T00 | All 17 templates remain mapped; P01–P06 explicitly identify missing dedicated packs and separate future prerequisites. | Compare template labels and master priorities; catalogue/index only, no fabricated numerical examples. |
-| [ ] T25 Evidence tooling decision | T03 | Identify any remaining manifest/coverage gaps; implement a small helper only if repeated manual checks justify it. | If added, demonstrate detection of a changed checksum, missing asset and omitted case; helper plus focused tests. Otherwise document manual checks. |
+| [ ] T25 Collection evidence tooling decision | T03 | Review collection-wide needs after the pilot. The pilot already uses `verify_pilot.py` because two manifests share evidence and repeat checksum/case-coverage checks. | Pilot tests detect changed checksum, missing asset and omitted case. Wider generalization remains deferred. |
 | [ ] T26 Collection review | Completed chapter tasks | DR-AC-01–07 have an explicit outcome; incomplete chapters stay pending and all published-in-repository claims are supported. | Documentation/link and evidence checks, rerun affected calculations, open all figures, sample reader walkthrough; index/review receipt. |
 
 Optional PDF/HTML exports, dedicated template-only demo packs, live-source

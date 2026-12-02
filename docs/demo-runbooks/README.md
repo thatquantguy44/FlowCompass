@@ -1,14 +1,25 @@
 # Quant demo runbooks
 
-This directory specifies a series of business and quantitative runbooks for
-FlowCompass's existing demonstrations. A reader should be able to explain the
+This directory contains the foundations/daily-funding pilot and specifies the
+remaining business and quantitative runbooks for FlowCompass's demonstrations.
+A reader should be able to explain the
 funding decision, work through the numbers, reproduce the application result,
 and identify the assumptions that limit its use.
 
-**Status:** Planning package, prepared on 2026-12-01 on `demo-playbooks`.
-The runbooks, calculations, screenshots and evidence bundles described here
-have not been produced by this change. The inventory baseline is commit
+**Status:** T00–T03 technical delivery is complete on `demo-playbooks`: two
+Markdown walkthroughs, ten real screenshots, two analytical figures, independent
+calculations and evidence manifests. Owner/domain review, second-reader
+reproduction and a timed human rehearsal remain pending. The inventory baseline is
 `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
+
+| Available pilot | Main path | Evidence |
+| --- | --- | --- |
+| [F00 · Funding model foundations](funding-model-foundations/README.md) | Eligibility, coverage, priorities and cost; estimated 7.31 minutes. | Shared real daily-funding inputs/results, network figure and manifest. |
+| [G01 · Daily funding allocation](daily-funding/README.md) | Base/stress/failure and evidence quality; estimated 8.58 minutes. | All nine case paths, embedded UI captures, cost bridge and manifest. |
+
+Timing estimates assume 130 words/minute plus two minutes for figures/navigation;
+they are not measured rehearsals. See [pilot verification](pilot-verification.json)
+for actual checks and limits.
 
 | Document | Purpose |
 | --- | --- |
@@ -21,8 +32,8 @@ have not been produced by this change. The inventory baseline is commit
 The [master handoff](../handoff.md) continues to own project priorities and
 status; [SPEC.md](../SPEC.md) owns application scope. This series explains
 existing behavior and does not introduce model capabilities or supersede those
-documents. The user requested the specification and plan together; both are
-provided for review, with production tasks still open.
+documents. The user authorized the F00/G01 pilot after selecting the presentation
+format and depth; later chapters remain planned.
 
 ## Intended reading paths
 
@@ -41,7 +52,7 @@ worked calculations, application procedure, evidence and limitations available
 below it. Shared foundations will avoid repeating definitions while each
 chapter remains usable on its own.
 
-## Proposed delivery layout
+## Delivery layout
 
 ```text
 docs/demo-runbooks/
@@ -55,7 +66,7 @@ docs/demo-runbooks/
     assets/                    # real UI captures and reproducible diagrams/plots
 ```
 
-These subdirectories are proposed destinations, not existing deliverables.
+The F00/G01 subdirectories are implemented; other catalogue destinations remain planned.
 Screenshots and supporting figures will render inline through relative Markdown
 image links to versioned assets. The agreed deliverable is the Markdown
 collection; other export formats require a separate request.

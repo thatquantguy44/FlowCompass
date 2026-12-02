@@ -7,19 +7,19 @@ checkpoint context and does not replace human review.
 
 ## Current state
 
-- **Project status:** F00/G01 have complete local draft walkthroughs, independently checked numerical evidence, ten real UI captures and two inspected analytical figures on demo-playbooks. Packaging and collection status reconciliation are in progress.
-- **Work performed:** Saved the named bounded artifact group: funding-model-foundations/README.md, funding-model-foundations/evidence/manifest.json, daily-funding/README.md, daily-funding/evidence/manifest.json. The main walkthroughs use Markdown with embedded images; timing estimates are 7.31 and 8.58 minutes, with detailed theory and evidence in supporting sections.
-- **Stopping point:** The pilot is numerically and visually checked by the authoring agent. Independent human domain review, second-reader reproduction and a measured presentation rehearsal remain pending; no such sign-off is claimed.
-- **Highest priority:** Complete foundations and daily-funding pilot
-- **Next pickup:** Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
-- **Verification:** Nine independent pilot tests passed, including arithmetic and manifest mutations. The real-service capture passed all nine case paths; five existing daily browser checks passed. Typecheck, pinned fixture parity and documentation links passed. All ten captures and two plots were opened and inspected; two existing React Router warnings remain recorded. Manifest checksums pass; human review/timing and hosted CI are unrun.
+- **Project status:** T00–T03 technical production is complete on demo-playbooks. F00 foundations and G01 daily funding are written as Markdown with embedded images and 5–10 minute main walkthroughs. The application baseline remains unchanged.
+- **Work performed:** Updated the collection index, catalogue, task list and production plan to link the delivered pilot and distinguish completed technical work from pending independent review. Main-path estimates are 7.31 and 8.58 minutes. All three books and six evidence companions have exact saved inputs/results.
+- **Stopping point:** Both runbooks, ten real screenshots, two analytical figures, independent arithmetic and two verified manifests are implemented. Human domain review, second-reader reproduction and an actual timed rehearsal remain pending in Checkpoint A.
+- **Highest priority:** Review foundations and daily-funding pilot
+- **Next pickup:** Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips; all 282 Python service tests passed after local environment repair. Nine independent pilot tests, one nine-path real-service capture and five existing daily browser tests passed. Typecheck, pinned fixture parity, 37 checksums per chapter, visual inspection of ten captures/two figures and 139-file documentation checks passed. Two React Router warnings and one upstream Python deprecation warning remain. Independent human/timed review, hosted CI, physical-device, screen-reader and QuantMeridian integration are unrun.
 
 ## Next up
 
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Complete foundations and daily-funding pilot** — Finish recording the pilot catalogue/task status and final verification, then present the completed F00/G01 technical deliverables for owner review.
+1. **Review foundations and daily-funding pilot** — Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
 2. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 3. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
 4. **Build Fund-redemption/capital-call demo pack and analytics suite** — Cover fictional prioritized outflows with declared cash, facility, and repo sources; analyze priority coverage, residual gaps, and funding mix without facility-right, payment, or execution claims.
@@ -30,6 +30,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 9. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T09:31:12Z — Reconcile the completed pilot catalogue and task status
+
+- **Project status:** T00–T03 technical production is complete on demo-playbooks. F00 foundations and G01 daily funding are written as Markdown with embedded images and 5–10 minute main walkthroughs. The application baseline remains unchanged.
+- **Work performed:** Updated the collection index, catalogue, task list and production plan to link the delivered pilot and distinguish completed technical work from pending independent review. Main-path estimates are 7.31 and 8.58 minutes. All three books and six evidence companions have exact saved inputs/results.
+- **Stopping point:** Both runbooks, ten real screenshots, two analytical figures, independent arithmetic and two verified manifests are implemented. Human domain review, second-reader reproduction and an actual timed rehearsal remain pending in Checkpoint A.
+- **Highest priority:** Review foundations and daily-funding pilot
+- **Next pickup:** Read F00 and G01 in docs/demo-runbooks, reproduce a positive and failure path, and record owner/domain feedback plus a timed 5–10 minute rehearsal. Expand to G02/G03 only after incorporating pilot feedback. Existing funding-decision and future-pack priorities remain below this pilot review.
+- **Verification:** 530 TypeScript tests passed with 11 optional database skips; all 282 Python service tests passed after local environment repair. Nine independent pilot tests, one nine-path real-service capture and five existing daily browser tests passed. Typecheck, pinned fixture parity, 37 checksums per chapter, visual inspection of ten captures/two figures and 139-file documentation checks passed. Two React Router warnings and one upstream Python deprecation warning remain. Independent human/timed review, hosted CI, physical-device, screen-reader and QuantMeridian integration are unrun.
 
 ### 2026-12-02T09:29:02Z — Complete the foundations and daily-funding walkthroughs
 
@@ -606,8 +615,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "fbf2cc505be630dfee6c6c9a40a315d9783c3af5",
+  "prior_head": "18e15730e83e1b0554edb5d798e4204e1318f0a6",
   "recent_commits": [
+    {
+      "sha": "18e15730e83e1b0554edb5d798e4204e1318f0a6",
+      "subject": "docs: deliver foundations and daily-funding runbooks"
+    },
     {
       "sha": "fbf2cc505be630dfee6c6c9a40a315d9783c3af5",
       "subject": "docs: add pilot partial and rejected stress captures"
@@ -623,19 +636,15 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "859bcb881e8cbccf0d53ae426f090cf3c0862d17",
       "subject": "docs: preserve pilot calculation and figure receipts"
-    },
-    {
-      "sha": "68238603edc5c08131fe8fdcf4e60cb27e0872b6",
-      "subject": "docs: add independent pilot arithmetic and artifact checks"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/daily-funding/README.md",
-    "docs/demo-runbooks/daily-funding/evidence/manifest.json",
-    "docs/demo-runbooks/funding-model-foundations/README.md",
-    "docs/demo-runbooks/funding-model-foundations/evidence/manifest.json"
+    "docs/demo-runbooks/README.md",
+    "docs/demo-runbooks/catalog.md",
+    "docs/demo-runbooks/plan.md",
+    "docs/demo-runbooks/tasks.md"
   ],
-  "project_digest": "sha256:4f24aa7ea99d0d7061bfbe3060f754c4e6bf790c1f1dc5847a29f71c44b90a2c",
-  "reviewed_digest": "187f7a6e1261f75c08ec712b94ef1a3f54ea1a02dd320d90e6c27dfc826d12fc"
+  "project_digest": "sha256:bdc945b18cfb2bf116ac2c38fce2e95420a123c4a1b336143666705eb10d3d71",
+  "reviewed_digest": "23e5cc1b3cefe7a87a85dfd304fe7567023a00f1093ec0e168448a223d40dfce"
 }
 <!-- handoff:generated:end -->

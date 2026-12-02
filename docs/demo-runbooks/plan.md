@@ -1,7 +1,8 @@
 # Production plan: quant demo runbooks
 
-**Status:** T00–T03 pilot production is authorized and underway; later waves
-remain planned. [tasks.md](tasks.md) is the task-list target for this work, overriding
+**Status:** T00–T03 technical production is complete; the F00/G01 pilot is ready
+for owner/domain review, second-reader reproduction and human timing rehearsal.
+Later waves remain planned. [tasks.md](tasks.md) is the task-list target for this work, overriding
 the generic `tasks/todo.md` convention to keep the requested package here.
 The [master handoff](../handoff.md) owns cross-project priority.
 

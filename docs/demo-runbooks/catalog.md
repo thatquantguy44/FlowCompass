@@ -1,12 +1,13 @@
 # Runbook coverage catalogue
 
 **Inventory revision:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
-**Runbook status:** Every destination below is proposed; no chapter is authored
-or numerically/visually checked by this planning change.
+**Runbook status:** F00 and G01 are authored, numerically checked and visually
+checked by the authoring agent, with owner/domain review and human rehearsal
+pending. All other chapter destinations remain proposed.
 
 IDs identify chapters; source IDs identify application cases. A chapter may
 explain multiple related cases, but each case retains its own inputs, outcome
-and evidence row. Destinations below are plain text until created.
+and evidence row. Implemented destinations are linked; planned ones remain plain text.
 
 ## Pilot baseline confirmation
 
@@ -15,7 +16,7 @@ still match the inventory revision. The [baseline receipt](pilot-baseline.json)
 pins the three daily-funding requests and expected outcomes, source checksums,
 units and fixed analysis time. Base and stress each have complete, partial and
 mismatched evidence companions; the failure book has no canned context.
-Authoring of F00/G01 is now authorized and in progress. Reviewers remain
+F00/G01 technical production is complete and ready for owner review. Reviewers remain
 unassigned; no independent human sign-off is claimed.
 
 ## Foundations and workspace gallery
@@ -29,8 +30,8 @@ Gallery numbers are fictional USD millions, with annual costs in USD millions/ye
 
 | Chapter ID / proposed slug | Source pack | Business/theory focus and supporting visual |
 | --- | --- | --- |
-| F00 `funding-model-foundations` | Shared service v1; explain explicit v2 differences separately | Nominal versus delivered coverage, eligibility, hard/soft priorities, annual bps arithmetic, verification and alternative optima; small network and constraint ledger. |
-| G01 `daily-funding` | `daily-funding` | Capacity squeeze and priority coverage; source/use ledger, funding-flow diagram and coverage bridge. Include complete/partial/mismatched dated evidence. |
+| [F00 `funding-model-foundations`](funding-model-foundations/README.md) | Shared service v1; explain explicit v2 differences separately | Implemented pilot: nominal versus delivered coverage, eligibility, priorities, annual bps arithmetic and verification; network and constraint ledger. |
+| [G01 `daily-funding`](daily-funding/README.md) | `daily-funding` | Implemented pilot: all three books, complete/partial/mismatched base and stress evidence, exact results, embedded screenshots and cost bridge. |
 | G02 `repo-refinancing` | `repo-refinancing` | Declared source replacement and non-roll what-if; maturity ladder and retained-capacity bridge. Include populated/missing-maturity/mismatched contexts. |
 | G03 `repo-maturity-cliff` | `repo-maturity-cliff` | Next-day maturity concentration and declared replacement facility; horizon ladder, hard-gap calculation and 0%-retention comparison. |
 | G04 `margin-call` | `margin-call` | Hard demand increase versus funding availability; capacity/coverage bars, eligible-lane constraint and late/missing/mismatched timing companions. |
