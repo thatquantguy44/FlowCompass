@@ -1,10 +1,11 @@
 # Runbook production tasks
 
-**Status:** T00–T05 technical production is complete: four walkthroughs,
-independent calculations, 28 real captures, four figures and manifests. The user
+**Status:** T00–T06 technical production is complete: five walkthroughs,
+independent calculations, 37 real captures, five figures and manifests. The user
 explicitly requested G02/G03 production while Checkpoint A remained open.
 Independent domain/reader review and measured human rehearsals remain pending
-for the pilot and new pair. Later chapter tasks remain open.
+for all five chapters. The user subsequently requested T06 G04 with
+independent human review still open. Later chapter tasks remain open.
 This documentation slice adds no new model behavior, fixture packs, source
 selection or publication authority.
 
@@ -39,11 +40,11 @@ appropriate focused regressions, image inspection and the handoff workflow.
 - [ ] A second reader reproduces the pilot's positive and failure paths.
 - [x] Authoring-agent numerical and visual review confirms unit consistency and checked evidence; independent review remains pending.
 - [ ] A human timed rehearsal confirms the selected 5–10 minute presentation depth; current estimates are 7.31 and 8.58 minutes.
-- [ ] Record independent feedback and apply it to the pilot/template and authored chapters. The user explicitly authorized G02/G03 before closing this checkpoint; that authoring request does not imply acceptance.
+- [ ] Record independent feedback and apply it to the pilot/template and authored chapters. The user explicitly authorized G02/G03 and later G04 before closing this checkpoint; that authoring request does not imply acceptance.
 
 ## Gallery chapter tasks
 
-Each row is its own task. T04/T05 were explicitly requested by the user with
+Each row is its own task. T04/T05 and T06 were explicitly requested by the user with
 Checkpoint A still open; other rows retain that review dependency. Save chapter,
 calculation, exact case artifacts, manifest and assets under the catalogue slug;
 split a row into dependent arithmetic/capture tasks if it exceeds one session.
@@ -52,7 +53,7 @@ split a row into dependent arithmetic/capture tasks if it exceeds one session.
 | --- | --- | --- |
 | [x] T04 G02 Repo refinancing | Three books plus complete/missing/mismatched source evidence and declared retention what-if; reconcile replacement coverage. | [G02](repo-refinancing/README.md): 17 paths, nine real views, independent Decimal calculations and 41 checksums; human review pending. |
 | [x] T05 G03 Maturity cliff | Reconcile next-day repo and seven-day replacement ladder, selected horizon and zero-retention hard gap. | [G03](repo-maturity-cliff/README.md): 21 paths, nine real views, independent Decimal/date checks and 41 checksums; human review pending. |
-| [ ] T06 G04 Margin call | Reconcile hard-demand growth and eligibility; explain amount versus late/withheld timing. | Gallery and data-slices tests plus independent deadline arithmetic. |
+| [x] T06 G04 Margin call | Reconcile hard-demand growth and eligibility; explain amount versus late/withheld timing. | [G04](margin-call/README.md): nine paths/captures, independent Decimal/UTC reconstruction and 14 checks; two existing margin browser regressions passed. Human review pending. |
 | [ ] T07 G06 Payment triage | Explain hard-use preservation and tier-2 before tier-3 coverage; independently reconcile deadline gaps. | Gallery and timing checks; priority and deadline tables. |
 | [ ] T08 G07 Liquidity contingency | Reproduce declared source reduction, companion maturity gates and every shipped reverse-stress-grid cell. | Contingency helper tests and relevant data-slices cases; grid reconciliation. |
 | [ ] T09 G08 Counterparty outage | Reconcile removed capacity, per-use shortfall and attribution without inferring an actual event. | Outage helper tests and gallery/data-slices cases. |

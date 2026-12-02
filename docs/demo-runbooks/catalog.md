@@ -1,7 +1,7 @@
 # Runbook coverage catalogue
 
 **Inventory revision:** `12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d`.
-**Runbook status:** F00, G01, G02 and G03 are authored, numerically and visually
+**Runbook status:** F00, G01, G02, G03 and G04 are authored, numerically and visually
 checked by the authoring agent. Owner/domain review, second-reader reproduction
 and measured human rehearsals remain pending. Other destinations are proposed.
 
@@ -29,6 +29,15 @@ evidence/retention/horizon companions have exact requests, checked results,
 independent arithmetic and 18 real UI captures. See [verification](refinancing-verification.json).
 The two chapter manifests each validate 41 artifact/source checksums.
 
+## Margin-call baseline confirmation
+
+The owner requested T06 G04 with prior human review still open. The
+[baseline](margin-baseline.json) pins application revision
+`6086171bccf19c4806b1c736144538791d0dfcae`. Three shipped books and all six
+base/stress timing companions have fresh checked results, independent
+Decimal/UTC reconstruction and nine real UI captures. No model or contract
+changed. See [G04 verification](margin-call/evidence/verification.json).
+
 ## Foundations and workspace gallery
 
 [Gallery definitions](../../src/lib/sourcesUsesDemoPacks.ts) and the
@@ -44,7 +53,7 @@ Gallery numbers are fictional USD millions, with annual costs in USD millions/ye
 | [G01 `daily-funding`](daily-funding/README.md) | `daily-funding` | Implemented pilot: all three books, complete/partial/mismatched base and stress evidence, exact results, embedded screenshots and cost bridge. |
 | [G02 `repo-refinancing`](repo-refinancing/README.md) | `repo-refinancing` | Implemented: all three books; complete/missing/mismatched contexts, 0/50/100% retention and 1/7/30-day gates; independent cost/gap arithmetic and retained-capacity bridge. |
 | [G03 `repo-maturity-cliff`](repo-maturity-cliff/README.md) | `repo-maturity-cliff` | Implemented: all three books; next-day repo/seven-day facility ladder, complete/missing/mismatched contexts, retention and selected-facility horizon gates; hard-gap and replacement arithmetic. |
-| G04 `margin-call` | `margin-call` | Hard demand increase versus funding availability; capacity/coverage bars, eligible-lane constraint and late/missing/mismatched timing companions. |
+| [G04 `margin-call`](margin-call/README.md) | `margin-call` | Implemented: three books and six complete/missing/mismatched timing companions; exact checked results, nine real captures, independent amount/deadline arithmetic and coverage/timeline figure. Human review pending. |
 | G05 `funding-cost` | `funding-cost` | Rate shock, proposed allocation, comparable current plan, movement fee and withheld net savings; cost bridge and gross-lane-movement ledger. |
 | G06 `payment-day-triage` | `payment-day-triage` | Hard payroll/tax/margin versus tier-2 settlement and tier-3 supplier; priority waterfall and per-use deadline table. |
 | G07 `liquidity-contingency` | `liquidity-contingency` | Declared cash/source reduction, retention what-if and base-only reverse-stress grid; capacity-loss heatmap with explicit infeasible cells. |
