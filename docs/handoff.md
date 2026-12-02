@@ -8,7 +8,7 @@ checkpoint context and does not replace human review.
 ## Current state
 
 - **Project status:** User authorized T06 G04 margin-call authoring on demo-playbooks with prior human acceptance still open. The chapter is being packaged in bounded artifact groups; no application, model, contract or dependency behavior changed.
-- **Work performed:** docs(runbooks): illustrate the margin deadline deficit. Saved only this bounded artifact group: docs/demo-runbooks/margin-call/assets/stress-mismatched.png, docs/demo-runbooks/margin-call/assets/coverage-timeline.png, docs/demo-runbooks/margin-call/evidence/figures.json. Other uncommitted G04 artifacts remain authoring work until indexed in the completed chapter.
+- **Work performed:** docs(runbooks): complete the margin-call walkthrough and evidence manifest. Saved only this bounded artifact group: docs/demo-runbooks/margin-call/README.md, docs/demo-runbooks/margin-call/evidence/manifest.json, docs/demo-runbooks/margin-call/evidence/verification.json. Other uncommitted G04 artifacts remain authoring work until indexed in the completed chapter.
 - **Stopping point:** G04 packaging is in progress. The user requested this chapter; no earlier pilot or new chapter acceptance is inferred. Remaining groups will index the calculations, captures and chapter.
 - **Highest priority:** Review authored runbooks and rehearse walkthroughs
 - **Next pickup:** Finish G04 artifact packaging and collection navigation; retain pending independent domain/reader review and measured 5–10 minute human rehearsals. Next planned authoring after this chapter is T07 G06 payment triage.
@@ -19,7 +19,7 @@ checkpoint context and does not replace human review.
 Every runnable pack must retain fictional, versioned inputs, declared assumptions,
 pinned service outcomes, visible fail-closed cases and the funding-only boundary.
 
-1. **Review authored runbooks and rehearse walkthroughs** — Review F00/G01/G02/G03/G04/G04/G04/G04/G04/G04/G04, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T07 G06 payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
+1. **Review authored runbooks and rehearse walkthroughs** — Review F00/G01/G02/G03/G04/G04/G04/G04/G04/G04/G04/G04, reproduce positive and failure/withheld paths with a second reader, record domain feedback and measure 5–10 minute human rehearsals. Apply feedback to the chapters/template. The next planned authoring task is T07 G06 payment triage; independent model-validation review remains the next cross-project priority below this runbook review.
 2. **Review independent validation evidence and choose scale-test gates** — Review main's eight-case reference/comparison evidence, retain the separate economic-policy ledger and settle numerical comparison policy and workload/latency gates before scale qualification.
 3. **Review funding decision optimization and source conformance boundary** — Inspect the new timing-constrained allocation, independently reconciled entity ledgers and permission scenarios, shared-reservation frontier, input/output verification and signed-file conformance tests. A real source remains deferred by the user; no live trust or deployment is implied.
 4. **Review entity-ring-fence analytics against future integration needs** — The decision lab now includes entity ledgers, denied lanes, hard-gap withholding and an explicit permission what-if. Further source permissions or QuantMeridian integration require their own evidence.
@@ -31,6 +31,15 @@ pinned service outcomes, visible fail-closed cases and the funding-only boundary
 10. **Build Multi-currency-liquidity-visibility demo pack and analytics suite** — Compare separate fictional currency books; analyze per-currency coverage and rollups while asserting no FX conversion, netting, hedging, or cross-currency optimization.
 
 ## Checkpoints
+
+### 2026-12-02T11:55:27Z — docs(runbooks): complete the margin-call walkthrough and evidence manifest
+
+- **Project status:** User authorized T06 G04 margin-call authoring on demo-playbooks with prior human acceptance still open. The chapter is being packaged in bounded artifact groups; no application, model, contract or dependency behavior changed.
+- **Work performed:** docs(runbooks): complete the margin-call walkthrough and evidence manifest. Saved only this bounded artifact group: docs/demo-runbooks/margin-call/README.md, docs/demo-runbooks/margin-call/evidence/manifest.json, docs/demo-runbooks/margin-call/evidence/verification.json. Other uncommitted G04 artifacts remain authoring work until indexed in the completed chapter.
+- **Stopping point:** G04 packaging is in progress. The user requested this chapter; no earlier pilot or new chapter acceptance is inferred. Remaining groups will index the calculations, captures and chapter.
+- **Highest priority:** Review authored runbooks and rehearse walkthroughs
+- **Next pickup:** Finish G04 artifact packaging and collection navigation; retain pending independent domain/reader review and measured 5–10 minute human rehearsals. Next planned authoring after this chapter is T07 G06 payment triage.
+- **Verification:** Real-service G04 capture passed one test covering nine paths and nine screenshots; two existing margin Chromium regressions passed. TypeScript suite passed 530 tests with 11 optional database skips. All 35 documentation tests passed, including fourteen G04 checks. Independent Decimal/UTC reconstruction and 39 manifest checksums passed; all nine screenshots and the figure were opened and inspected. Original pilot/refinancing manifests retain 37/41 valid checksums. Links/anchors passed for 146 Markdown files and whitespace checks passed. Application/service/contract/package/lockfile diff against 6086171 is empty. Full Python service suite, build/typecheck, hosted CI, human timing/review, physical-device, screen-reader and QuantMeridian checks were not rerun. Staged checkpoint checks and active hooks run per commit; full history is checked after packaging.
 
 ### 2026-12-02T11:55:25Z — docs(runbooks): illustrate the margin deadline deficit
 
@@ -877,8 +886,12 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
 {
   "schema_version": "handoff-git/1",
   "mode": "git",
-  "prior_head": "0aec1e310ac44d0cd360c12b6e14b9d57f92886e",
+  "prior_head": "1c27717afe173b2f90aa50d513a779e0b74b17ae",
   "recent_commits": [
+    {
+      "sha": "1c27717afe173b2f90aa50d513a779e0b74b17ae",
+      "subject": "docs(runbooks): illustrate the margin deadline deficit"
+    },
     {
       "sha": "0aec1e310ac44d0cd360c12b6e14b9d57f92886e",
       "subject": "docs(runbooks): save inspected margin incomplete and stress timing views"
@@ -894,18 +907,14 @@ The owner's clarification replaces the prior unspecified model-candidate pickup 
     {
       "sha": "458843dfebce014b48c37fb3537f9b8939b4a1ec",
       "subject": "docs(runbooks): save checked margin base and stress books"
-    },
-    {
-      "sha": "f37e2754e826a2441d513f197e120b4bc30c5c4d",
-      "subject": "docs(runbooks): add independent margin-call arithmetic and evidence checks"
     }
   ],
   "changed_paths": [
-    "docs/demo-runbooks/margin-call/assets/coverage-timeline.png",
-    "docs/demo-runbooks/margin-call/assets/stress-mismatched.png",
-    "docs/demo-runbooks/margin-call/evidence/figures.json"
+    "docs/demo-runbooks/margin-call/README.md",
+    "docs/demo-runbooks/margin-call/evidence/manifest.json",
+    "docs/demo-runbooks/margin-call/evidence/verification.json"
   ],
-  "project_digest": "sha256:dd119f73176a7d6c40e5d4791ef677794776dcef9853fd1de031bbfb2fee4884",
-  "reviewed_digest": "fb1956a7bda6a3690f92f07fc86789613c4f13dbdb1ed4a7c3abd105ee747e94"
+  "project_digest": "sha256:1d04c8693d4b475e2fd26c2bf271d2bf4cdc68f629b7cc55f5309f101c3b310e",
+  "reviewed_digest": "0f811710d9e6fcb7a0fe070f7d01d7ba8aa8acf3c73d20d638032be26e618d67"
 }
 <!-- handoff:generated:end -->

@@ -1,0 +1,101 @@
+{
+  "schema_version": "sxu-runbook-verification/1",
+  "chapter": "G04",
+  "date": "2026-12-02T11:53:43.253783+00:00",
+  "application_revision": "6086171bccf19c4806b1c736144538791d0dfcae",
+  "status": "local technical checks pass; independent human review pending",
+  "checks": [
+    {
+      "command": "npx playwright test --config docs/demo-runbooks/playwright.margin.config.ts",
+      "environment_overrides": {
+        "PLAYWRIGHT_BROWSERS_PATH": "workspace-owned browser cache",
+        "RUNBOOK_CAPTURE_OUTPUT": ".data/demo-runbooks/margin-capture"
+      },
+      "outcome": "pass",
+      "tests": 1,
+      "case_paths": 9,
+      "real_screenshots": 9,
+      "mocked_results": false
+    },
+    {
+      "command": "python3 -m unittest discover -s docs/demo-runbooks -p test_*.py",
+      "outcome": "pass",
+      "tests": 35,
+      "margin_tests": 14,
+      "prior_chapter_tests": 21
+    },
+    {
+      "command": "npm test -- src/lib/sourcesUsesDemoPacks.test.ts src/lib/sourcesUsesDemoEvidence.test.ts src/lib/sourcesUsesIntraday.test.ts",
+      "outcome": "pass",
+      "passed": 530,
+      "optional_database_skips": 11,
+      "note": "Existing npm script includes src, so all source tests ran."
+    },
+    {
+      "command": "npm run test:e2e -- tests/e2e/sxu-data-slices.spec.ts --grep margin",
+      "outcome": "pass",
+      "passed": 2
+    },
+    {
+      "command": "python3 docs/demo-runbooks/margin_calculations.py --write",
+      "outcome": "pass",
+      "description": "Independent closed-form optimum and Decimal/UTC flow and deadline reconciliation, no production imports."
+    },
+    {
+      "command": "python3 docs/demo-runbooks/plot_margin.py",
+      "outcome": "pass",
+      "figures": 1,
+      "image_review": "All nine UI captures and the figure opened and visually inspected."
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_pilot.py",
+      "outcome": "pass",
+      "checksums_per_manifest": 37
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_refinancing.py",
+      "outcome": "pass",
+      "checksums_per_manifest": 41
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_margin.py",
+      "outcome": "pass",
+      "artifact_source_checksums": 39
+    },
+    {
+      "command": "npm run docs:check",
+      "outcome": "pass",
+      "markdown_files": 146
+    },
+    {
+      "command": "git diff --check",
+      "outcome": "pass"
+    },
+    {
+      "command": "Targeted private-path/credential-marker scan of new chapter and tooling text/data",
+      "outcome": "pass",
+      "files": 18
+    }
+  ],
+  "resolved_authoring_failures": [
+    "Initial npm setup used a non-writable default cache; repeated successfully with a workspace-compatible temporary cache.",
+    "One initial assertion compared floating-point cost to exact decimal equality; replaced with approximate equality while retaining unrounded artifacts and strict independent numeric checks."
+  ],
+  "pending": [
+    "Independent domain review",
+    "Second-reader positive/failure reproduction",
+    "Measured human 5\u201310 minute rehearsal"
+  ],
+  "unrun": [
+    "Hosted CI",
+    "Full Python service suite",
+    "Production build/typecheck",
+    "Physical device and screen reader UAT",
+    "QuantMeridian integration"
+  ],
+  "boundaries": [
+    "No application, model, contract, package or lockfile changes.",
+    "Fictional data and fixed historical clocks; origin remains unverified.",
+    "No deployment, source selection or review sign-off."
+  ]
+}
