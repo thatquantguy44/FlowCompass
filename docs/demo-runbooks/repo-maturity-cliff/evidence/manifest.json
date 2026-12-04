@@ -1,0 +1,544 @@
+{
+  "schema_version": "sxu-runbook-manifest/1",
+  "chapter": "repo-maturity-cliff",
+  "generated_at": "2026-12-02T10:23:01.040145+00:00",
+  "application_revision": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+  "capture_revision": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+  "capture_dirty_tree": true,
+  "model_version": "sxu-continuous-lp/1",
+  "contracts": [
+    "1.0.0",
+    "sxu-context/1",
+    "sxu-analysis/1",
+    "sxu-resilience/1"
+  ],
+  "fixture_versions": [
+    "sxu-demo-packs/1",
+    "sxu-demo-evidence/1"
+  ],
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year",
+    "rates": "annual basis points"
+  },
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "evidence_clocks": {
+    "effective_at": "2026-11-27T09:00:00.000Z",
+    "captured_at": "2026-11-27T09:00:00.000Z",
+    "expires_at": "2026-12-28T09:00:00.000Z"
+  },
+  "capture_started_at": "2026-12-02T10:11:50.028Z",
+  "capture_finished_at": "2026-12-02T10:12:02.188Z",
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.0"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.3"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pip",
+        "version": "25.2"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "quantmeridian-optimization-core",
+        "version": "0.1.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "sources-uses-api",
+        "version": "0.1.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.55.0"
+      }
+    ],
+    "node": "v24.16.0",
+    "browser": "149.0.7827.55",
+    "playwright": "1.56.1"
+  },
+  "plot_environment": {
+    "python": "3.13.9",
+    "matplotlib": "3.10.6"
+  },
+  "cases": [
+    "base",
+    "base:complete",
+    "base:missing",
+    "base:mismatched",
+    "base:retention-50",
+    "base:retention-100",
+    "base:horizon-7",
+    "base:horizon-30",
+    "base:facility-day-1",
+    "base:facility-day-7",
+    "stress",
+    "stress:complete",
+    "stress:missing",
+    "stress:mismatched",
+    "stress:retention-50",
+    "stress:retention-100",
+    "stress:horizon-7",
+    "stress:horizon-30",
+    "stress:facility-day-1",
+    "stress:facility-day-7",
+    "failure"
+  ],
+  "screenshots": [
+    {
+      "id": "01-inputs",
+      "path": "assets/01-inputs.png",
+      "state": "Stress capacity changes before solve",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T10:11:56.811Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByRole('region', { name: 'Actual demo input changes' })",
+      "sha256": "d39489f2fc580b8817a7ac9eb22fbd8465254835ae4a909fcb0b2d71bdd8eec2"
+    },
+    {
+      "id": "02-comparison",
+      "path": "assets/02-comparison.png",
+      "state": "Fresh verified base/stress comparison",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T10:11:57.744Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-comparison')",
+      "sha256": "d7c10a2df9ff5fce97a1b13cf8fab62304187a5fb99e60e41eef1a1fb59fab17"
+    },
+    {
+      "id": "03-failure",
+      "path": "assets/03-failure.png",
+      "state": "Gallery hard gap; no valid allocation",
+      "cases": [
+        "failure"
+      ],
+      "captured_at": "2026-12-02T10:11:58.686Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-variant-result')",
+      "sha256": "df42bef0068409419356c1113d62271647717c2de0783b9be9f48d8eca95bb24"
+    },
+    {
+      "id": "base-complete",
+      "path": "assets/base-complete.png",
+      "state": "complete maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "base:complete"
+      ],
+      "captured_at": "2026-12-02T10:11:59.220Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "6e9f566e1ee8cef35027052a6dfe97dd1d03b50550f629baf37402777a1c3fee"
+    },
+    {
+      "id": "base-missing",
+      "path": "assets/base-missing.png",
+      "state": "missing maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "base:missing"
+      ],
+      "captured_at": "2026-12-02T10:11:59.690Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "2e22eeee15b33bd2f4e315fe9d10abb5e29ab33ad4845f6696fb72a110ccc547"
+    },
+    {
+      "id": "base-mismatched",
+      "path": "assets/base-mismatched.png",
+      "state": "Wrong-book context rejected and prior report cleared",
+      "cases": [
+        "base:mismatched"
+      ],
+      "captured_at": "2026-12-02T10:11:59.810Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByRole('alert')",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    },
+    {
+      "id": "stress-complete",
+      "path": "assets/stress-complete.png",
+      "state": "complete maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "stress:complete"
+      ],
+      "captured_at": "2026-12-02T10:12:00.952Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "cfd8c00abaf6423d22d20f2f24029abed015a3a69d1f157f112c8af7f1f662a2"
+    },
+    {
+      "id": "stress-missing",
+      "path": "assets/stress-missing.png",
+      "state": "missing maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "stress:missing"
+      ],
+      "captured_at": "2026-12-02T10:12:01.956Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "6def93c313842b28f509121b13f7d031710aefb1eaf4b60f680f6c439d28cfdc"
+    },
+    {
+      "id": "stress-mismatched",
+      "path": "assets/stress-mismatched.png",
+      "state": "Wrong-book context rejected and prior report cleared",
+      "cases": [
+        "stress:mismatched"
+      ],
+      "captured_at": "2026-12-02T10:12:02.049Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByRole('alert')",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    }
+  ],
+  "input_result_map": {
+    "base": {
+      "input": "inputs/base.json",
+      "result": "evidence/results/base.json",
+      "companion_requests": "resilience_requests",
+      "companion_results": "resilience"
+    },
+    "stress": {
+      "input": "inputs/stress.json",
+      "result": "evidence/results/stress.json",
+      "companion_requests": "resilience_requests",
+      "companion_results": "resilience"
+    },
+    "failure": {
+      "input": "inputs/failure.json",
+      "result": "evidence/results/failure.json",
+      "companion_requests": "resilience_requests",
+      "companion_results": "resilience"
+    }
+  },
+  "timing": {
+    "main_path_words": 800,
+    "assumed_words_per_minute": 130,
+    "figure_navigation_minutes": 2,
+    "estimated_minutes": 8.15,
+    "human_rehearsal_measured": false
+  },
+  "review": {
+    "numerical": "pass: independent Decimal arithmetic and mutation regressions",
+    "visual": "pass: all nine chapter UI captures and its analytical figure opened and inspected by the authoring agent; independent visual review pending",
+    "domain_reviewer": null,
+    "second_reader": null,
+    "human_signoff": "pending"
+  },
+  "commands": [
+    "npx playwright test --config docs/demo-runbooks/playwright.refinancing.config.ts",
+    "python3 docs/demo-runbooks/refinancing_calculations.py --write",
+    "python3 -m unittest discover -s docs/demo-runbooks -p test_refinancing.py",
+    "python3 docs/demo-runbooks/plot_refinancing.py",
+    "python3 docs/demo-runbooks/verify_refinancing.py",
+    "npm run docs:check"
+  ],
+  "limitations": [
+    "Fictional SIM; maturity qualification remains INCOMPLETE.",
+    "No legal right, balance, source availability, execution or rollover forecast is established.",
+    "Human domain/reader/timing review remains pending.",
+    "Timing is a reading/navigation estimate, not a measured rehearsal.",
+    "Generic workspace USD labels inherit the declared gallery USD-million scale.",
+    "Two existing React Router warnings remain in each receipt.",
+    "Python has no lockfile; actual installed package versions are recorded.",
+    "Checksums establish artifact identity, not origin authentication; manifest excludes its own bytes."
+  ],
+  "files": [
+    {
+      "path": "../capture-refinancing.spec.ts",
+      "sha256": "92807c0fd1cac6d8a99e607023c6637b3c387f1ed40fa477a8001a8253630436"
+    },
+    {
+      "path": "../playwright.refinancing.config.ts",
+      "sha256": "3f209b0c9248e330246366e8c126abeef4eb7738bbb2ccd3764e770f9e03a2c9"
+    },
+    {
+      "path": "../plot_refinancing.py",
+      "sha256": "3e481919ef2748184a0a49c1b9e49ff32d04ce4e8f67ebe4bfc5ae916322a643"
+    },
+    {
+      "path": "../refinancing-baseline.json",
+      "sha256": "7b00732af8c7a96de3dab6a5c905d6a02828dc04fada674f5d90c6edddb1f145"
+    },
+    {
+      "path": "../refinancing_calculations.py",
+      "sha256": "bb6a046fd6519f7d079e9ed4be76fe45d21bccacd6c95ac9af71d47e081adea2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "17f5b0748a5fec12df5a8a6a9a7947b2aa5632e78d92f473aafd9886805fb292"
+    },
+    {
+      "path": "assets/01-inputs.png",
+      "sha256": "d39489f2fc580b8817a7ac9eb22fbd8465254835ae4a909fcb0b2d71bdd8eec2"
+    },
+    {
+      "path": "assets/02-comparison.png",
+      "sha256": "d7c10a2df9ff5fce97a1b13cf8fab62304187a5fb99e60e41eef1a1fb59fab17"
+    },
+    {
+      "path": "assets/03-failure.png",
+      "sha256": "df42bef0068409419356c1113d62271647717c2de0783b9be9f48d8eca95bb24"
+    },
+    {
+      "path": "assets/base-complete.png",
+      "sha256": "6e9f566e1ee8cef35027052a6dfe97dd1d03b50550f629baf37402777a1c3fee"
+    },
+    {
+      "path": "assets/base-mismatched.png",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    },
+    {
+      "path": "assets/base-missing.png",
+      "sha256": "2e22eeee15b33bd2f4e315fe9d10abb5e29ab33ad4845f6696fb72a110ccc547"
+    },
+    {
+      "path": "assets/replacement-bridge.png",
+      "sha256": "a21d0eca2963d93e7d94e227da5ab590b9ba5539e8176fc840648050e0e7117a"
+    },
+    {
+      "path": "assets/stress-complete.png",
+      "sha256": "cfd8c00abaf6423d22d20f2f24029abed015a3a69d1f157f112c8af7f1f662a2"
+    },
+    {
+      "path": "assets/stress-mismatched.png",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    },
+    {
+      "path": "assets/stress-missing.png",
+      "sha256": "6def93c313842b28f509121b13f7d031710aefb1eaf4b60f680f6c439d28cfdc"
+    },
+    {
+      "path": "evidence/capture.json",
+      "sha256": "42529d6c60032f74711c7007e1e3c0d9a8d201d94c3b3c8c7d10732135f4b0e7"
+    },
+    {
+      "path": "evidence/figures.json",
+      "sha256": "52522296f33b1cd9e12c90d1904ff7d4005aad0b7513414cd97f6f28d8903692"
+    },
+    {
+      "path": "evidence/results/base.json",
+      "sha256": "0dead02c7355fb45b6ec1b1623863d4c036687d1d1ed293be9d906947cf63bb9"
+    },
+    {
+      "path": "evidence/results/calculations.json",
+      "sha256": "c30c1a970732e4d742352a097a0735aa851fcea708d34701805bb500f17b3f03"
+    },
+    {
+      "path": "evidence/results/failure.json",
+      "sha256": "6a0284457047455ea6745932a7b77b01e93e7e7d13c4edf2311eb2e7a21e0472"
+    },
+    {
+      "path": "evidence/results/stress.json",
+      "sha256": "2be16cb07ebf57236a47af78f78e2c3c0e99b8dfdeeaa795369dde0a62c25cf7"
+    },
+    {
+      "path": "inputs/base.json",
+      "sha256": "d150333b919a47ad692bc5ac8f461a4362ec2e66489fb6d6895e11de8d550f6f"
+    },
+    {
+      "path": "inputs/failure.json",
+      "sha256": "6996f6be8b3f0ee49570aed9e53521fe5846e5e0434f3990c7ae16ea620edf27"
+    },
+    {
+      "path": "inputs/stress.json",
+      "sha256": "d423c1e6d1b7d4ae3f8d2298d76975df0680ec9ed9a46d0822d552cbeded67ea"
+    },
+    {
+      "path": "../test_refinancing.py",
+      "sha256": "81503301d2217c33bfd3333877a2d55d54ffce872be1dfc33dcc06bb2aa0e921"
+    },
+    {
+      "path": "../verify_pilot.py",
+      "sha256": "be0cf70524a02e34097cd8e5aececce67a7024a413555a6e1e3592a206234b87"
+    },
+    {
+      "path": "../verify_refinancing.py",
+      "sha256": "d1ffc20f0a42d1a275f18a67919c7b4300d0aca2e133ba202b7355a52de60abc"
+    },
+    {
+      "path": "../../../package-lock.json",
+      "sha256": "57ea704b68e806accb7823188f98a0157cf59f3070a780bcf65d45780e74c49b"
+    },
+    {
+      "path": "../../../package.json",
+      "sha256": "22e8c13ae797024c76c7e4d99054c948b862dd4f285e08157f041e09b6806b19"
+    },
+    {
+      "path": "../../../services/sources_uses_api/src/sources_uses_api/optimizer.py",
+      "sha256": "57f1b19514ea124b2c06bfccdc2c8b5b3978947ebbc13d9a525eec7243aaaee3"
+    },
+    {
+      "path": "../../../services/sources_uses_api/src/sources_uses_api/problem.py",
+      "sha256": "fced33f6c039003918dd03b409ee9fe4c0652f89e64aaabc4ba3cfb7e3cfbc74"
+    },
+    {
+      "path": "../../../services/sources_uses_api/src/sources_uses_api/resilience.py",
+      "sha256": "99f071f4342b5bac4ac67b072296ba832a551a975e089c2dc99cd97832745ac6"
+    },
+    {
+      "path": "../../../src/app/sources-uses/WorkspaceResilience.tsx",
+      "sha256": "09d150554058d2b2c052cbed2566a10def3fd55682d587fc17f1dfa8f2313c8c"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesAnalysis.ts",
+      "sha256": "b947e17bb9082d870d91f5d16a862f230425e5d4244151fc8b3fbebed09d09ca"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesContract.ts",
+      "sha256": "2c16eb035e854d52c7d61f42d805e3ee6c510ef3901212d8a9f029dfbfc01ba1"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoEvidence.ts",
+      "sha256": "b735b476009a5787cb3c9fff75e56d54486c4dd2d3200ac357f28301db749935"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoEvidenceExpectations.json",
+      "sha256": "8d3adb91f0457a0c4347da2a595092b9f8aa13713c1da1b7efeebc5468de641e"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoExpectations.json",
+      "sha256": "f5f5d5322450a2227b6bdb21269f2333c42e36e2f36109df5c32c8f46e7a0bdf"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoPacks.ts",
+      "sha256": "98d482dbf346775f06418b83efa183a38dbb97e191f1c2c0bc61f9dd8ac801cb"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesResilience.ts",
+      "sha256": "be3b828d4506f9693920eb51103ca9184ec6415f70476721327fae4fc70cf0c4"
+    }
+  ]
+}

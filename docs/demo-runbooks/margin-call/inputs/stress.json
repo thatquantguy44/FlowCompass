@@ -1,0 +1,434 @@
+{
+  "variant": "stress",
+  "configuration": {
+    "schemaVersion": 1,
+    "sources": [
+      {
+        "id": "CASH",
+        "label": "Fictional available cash",
+        "category": "Fictional funding",
+        "amount": 80,
+        "costBps": 15,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "haircutPct": 0,
+        "internality": "internal",
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "FACILITY",
+        "label": "Fictional committed facility",
+        "category": "Fictional funding",
+        "amount": 60,
+        "costBps": 100,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "haircutPct": 0,
+        "internality": "external",
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      }
+    ],
+    "uses": [
+      {
+        "id": "MARGIN",
+        "label": "Fictional margin call",
+        "category": "Fictional obligation",
+        "amount": 100,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "hard",
+        "shortfallPenaltyBps": 0,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "SETTLEMENT",
+        "label": "Fictional settlement",
+        "category": "Fictional obligation",
+        "amount": 40,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "hard",
+        "shortfallPenaltyBps": 0,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      }
+    ],
+    "compatibility": [
+      {
+        "sourceId": "CASH",
+        "useId": "MARGIN",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "CASH",
+        "useId": "SETTLEMENT",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "FACILITY",
+        "useId": "MARGIN",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      }
+    ],
+    "id": "runbook-margin-call-stress",
+    "name": "SIM · Margin-call coverage — Larger margin call",
+    "description": "sxu-demo-packs/1. Fictional USD millions. A static hard-obligation book with cash and a committed facility. No authenticated origin or funding action.",
+    "updatedAt": "2026-11-27T09:00:00.000Z"
+  },
+  "solve_request": {
+    "api_schema_version": "1.0.0",
+    "currency": "USD",
+    "configuration": {
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "id": "CASH",
+          "label": "Fictional available cash",
+          "category": "Fictional funding",
+          "amount": 80,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "cost_bps": 15,
+          "haircut_pct": 0,
+          "internality": "internal"
+        },
+        {
+          "id": "FACILITY",
+          "label": "Fictional committed facility",
+          "category": "Fictional funding",
+          "amount": 60,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "cost_bps": 100,
+          "haircut_pct": 0,
+          "internality": "external"
+        }
+      ],
+      "uses": [
+        {
+          "id": "MARGIN",
+          "label": "Fictional margin call",
+          "category": "Fictional obligation",
+          "amount": 100,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 0
+        },
+        {
+          "id": "SETTLEMENT",
+          "label": "Fictional settlement",
+          "category": "Fictional obligation",
+          "amount": 40,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 0
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "CASH",
+          "use_id": "MARGIN",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "SETTLEMENT",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "FACILITY",
+          "use_id": "MARGIN",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        }
+      ]
+    },
+    "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76"
+  },
+  "timings": {
+    "complete": {
+      "schema_version": "sxu-intraday/1",
+      "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76",
+      "request_hash": "9b243654619cb4e4e581e8c754359e692386b984d26d02ee44c1172987d6fafb",
+      "as_of": "2026-11-27T09:00:00.000Z",
+      "sources": [
+        {
+          "source_id": "CASH",
+          "instruction_at": "2026-11-27T09:00:00.000Z",
+          "available_at": "2026-11-27T09:30:00.000Z",
+          "cutoff_at": "2026-11-27T10:00:00.000Z",
+          "time_to_cash_minutes": 30,
+          "calendar": "OPEN",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        },
+        {
+          "source_id": "FACILITY",
+          "instruction_at": "2026-11-27T09:00:00.000Z",
+          "available_at": "2026-11-27T11:00:00.000Z",
+          "cutoff_at": "2026-11-27T10:00:00.000Z",
+          "time_to_cash_minutes": 120,
+          "calendar": "OPEN",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "MARGIN",
+          "deadline_at": "2026-11-27T10:30:00.000Z",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        },
+        {
+          "use_id": "SETTLEMENT",
+          "deadline_at": "2026-11-27T10:00:00.000Z",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        }
+      ]
+    },
+    "missing": {
+      "schema_version": "sxu-intraday/1",
+      "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76",
+      "request_hash": "9b243654619cb4e4e581e8c754359e692386b984d26d02ee44c1172987d6fafb",
+      "as_of": "2026-11-27T09:00:00.000Z",
+      "sources": [
+        {
+          "source_id": "CASH",
+          "instruction_at": "2026-11-27T09:00:00.000Z",
+          "available_at": "2026-11-27T09:30:00.000Z",
+          "cutoff_at": "2026-11-27T10:00:00.000Z",
+          "time_to_cash_minutes": 30,
+          "calendar": "OPEN",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        },
+        {
+          "source_id": "FACILITY",
+          "instruction_at": "2026-11-27T09:00:00.000Z",
+          "available_at": "2026-11-27T11:00:00.000Z",
+          "cutoff_at": "2026-11-27T10:00:00.000Z",
+          "time_to_cash_minutes": 120,
+          "calendar": "OPEN",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "MARGIN",
+          "deadline_at": null,
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        },
+        {
+          "use_id": "SETTLEMENT",
+          "deadline_at": "2026-11-27T10:00:00.000Z",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        }
+      ]
+    },
+    "mismatched": {
+      "schema_version": "sxu-intraday/1",
+      "configuration_hash": "7a6274045bf288981b8a6a29dc041e54a5405070062bcf684c7cf5a54b2f1b76",
+      "request_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "as_of": "2026-11-27T09:00:00.000Z",
+      "sources": [
+        {
+          "source_id": "CASH",
+          "instruction_at": "2026-11-27T09:00:00.000Z",
+          "available_at": "2026-11-27T09:30:00.000Z",
+          "cutoff_at": "2026-11-27T10:00:00.000Z",
+          "time_to_cash_minutes": 30,
+          "calendar": "OPEN",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        },
+        {
+          "source_id": "FACILITY",
+          "instruction_at": "2026-11-27T09:00:00.000Z",
+          "available_at": "2026-11-27T11:00:00.000Z",
+          "cutoff_at": "2026-11-27T10:00:00.000Z",
+          "time_to_cash_minutes": 120,
+          "calendar": "OPEN",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "MARGIN",
+          "deadline_at": "2026-11-27T10:30:00.000Z",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        },
+        {
+          "use_id": "SETTLEMENT",
+          "deadline_at": "2026-11-27T10:00:00.000Z",
+          "evidence": {
+            "origin": "Fictional SIM timing example",
+            "captured_at": "2026-11-27T08:00:00.000Z",
+            "expires_at": "2026-11-28T09:00:00.000Z",
+            "provenance": "sim",
+            "reconciliation": "RECONCILED"
+          }
+        }
+      ]
+    }
+  },
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year",
+    "rates": "annual basis points"
+  }
+}

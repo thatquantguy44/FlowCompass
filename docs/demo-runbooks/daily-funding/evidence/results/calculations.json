@@ -1,0 +1,121 @@
+{
+  "schema_version": "sxu-runbook-arithmetic/1",
+  "method": "Independent Decimal business reconciliation and closed-form cheapest feasible draw; no LP imports.",
+  "tolerance": "abs(a-b) <= max(1e-8, 1e-9*max(abs(a),abs(b))); source capacity also uses 1e-9 relative bound.",
+  "cases": [
+    {
+      "variant": "base",
+      "amount_unit": "USD millions",
+      "capacity": {
+        "CASH": 80.0,
+        "REPO": 80.0,
+        "REVOLVER": 50.0
+      },
+      "minimum_hard_gap": 0.0,
+      "coverage": 120.0,
+      "hard_coverage": 70,
+      "soft_coverage": 50.0,
+      "funding_cost_annual": 0.26,
+      "shortfall_penalty_annual": 0.0,
+      "source_draw": {
+        "CASH": 80.0,
+        "REPO": 40.00000000000001,
+        "REVOLVER": 0.0
+      },
+      "idle": 90.0,
+      "weighted_source_rate_bps": 21.666666666666668,
+      "internalization_rate": 0.6666666666666666,
+      "evidence": {
+        "complete": {
+          "counts": {
+            "SIM": 13
+          },
+          "analysis_hash": "71b936e7af620585daec333e967d1380045b42f4ec95c60258acd4ecd753f806",
+          "origin_authenticated": false,
+          "comparison": "NO_BASELINE"
+        },
+        "partial": {
+          "counts": {
+            "MISSING": 3,
+            "SIM": 10
+          },
+          "analysis_hash": "e46dc8dba0979d573327e5f48f9bd78368dddf21e48a668f88be0db65bc793ba",
+          "origin_authenticated": false,
+          "comparison": "NO_BASELINE"
+        },
+        "mismatched": {
+          "status": "rejected_before_request",
+          "allocation_claim": null
+        }
+      }
+    },
+    {
+      "variant": "stress",
+      "amount_unit": "USD millions",
+      "capacity": {
+        "CASH": 30.0,
+        "REPO": 60.0,
+        "REVOLVER": 50.0
+      },
+      "minimum_hard_gap": 0.0,
+      "coverage": 120.0,
+      "hard_coverage": 70,
+      "soft_coverage": 50.0,
+      "funding_cost_annual": 0.735,
+      "shortfall_penalty_annual": 0.0,
+      "source_draw": {
+        "CASH": 30.0,
+        "REPO": 50.0,
+        "REVOLVER": 40.0
+      },
+      "idle": 20.0,
+      "weighted_source_rate_bps": 61.25,
+      "internalization_rate": 0.25,
+      "evidence": {
+        "complete": {
+          "counts": {
+            "SIM": 13
+          },
+          "analysis_hash": "b27ce8eb8c29b93ba8bd128caaf86c765cc93e4ae2be32793ce3355770156b8e",
+          "origin_authenticated": false,
+          "comparison": "NO_BASELINE"
+        },
+        "partial": {
+          "counts": {
+            "MISSING": 3,
+            "SIM": 10
+          },
+          "analysis_hash": "e2f20bcf08d9b16cfc0cd32b9b5d6fc8b7f5e8cbb46228d34f0ad3a021e87ddf",
+          "origin_authenticated": false,
+          "comparison": "NO_BASELINE"
+        },
+        "mismatched": {
+          "status": "rejected_before_request",
+          "allocation_claim": null
+        }
+      }
+    },
+    {
+      "variant": "failure",
+      "amount_unit": "USD millions",
+      "capacity": {
+        "CASH": 20.0,
+        "REPO": 30.0,
+        "REVOLVER": 10.0
+      },
+      "minimum_hard_gap": 40.0,
+      "coverage": null,
+      "funding_cost_annual": null,
+      "source_draw": null,
+      "reason": "Only cash and revolver are eligible for hard margin; repo cannot close that gap."
+    }
+  ],
+  "annual_cost_increase": 0.475,
+  "cost_bridge": {
+    "base": 0.26,
+    "less_cash": -0.05,
+    "more_repo": 0.04499999999999996,
+    "more_revolver": 0.48,
+    "stress": 0.735
+  }
+}

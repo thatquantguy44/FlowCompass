@@ -1,0 +1,770 @@
+{
+  "variant": "stress",
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year"
+  },
+  "configuration": {
+    "schemaVersion": 1,
+    "sources": [
+      {
+        "id": "CASH",
+        "label": "Fictional cash",
+        "category": "Fictional funding",
+        "amount": 30,
+        "costBps": 10,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "haircutPct": 0,
+        "internality": "internal",
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "REPO",
+        "label": "Fictional secured repo",
+        "category": "Fictional funding",
+        "amount": 60,
+        "costBps": 45,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Government securities",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "haircutPct": 0,
+        "internality": "external",
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "REVOLVER",
+        "label": "Fictional committed revolver",
+        "category": "Fictional funding",
+        "amount": 50,
+        "costBps": 120,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 30,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "haircutPct": 0,
+        "internality": "external",
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      }
+    ],
+    "uses": [
+      {
+        "id": "MARGIN",
+        "label": "Fictional margin call",
+        "category": "Fictional obligation",
+        "amount": 70,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 1,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "hard",
+        "shortfallPenaltyBps": 0,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      },
+      {
+        "id": "BUFFER",
+        "label": "Fictional liquidity buffer",
+        "category": "Fictional obligation",
+        "amount": 50,
+        "bidBps": 0,
+        "currency": "USD",
+        "legalEntity": "Fictional Demo Co",
+        "assetClass": "Cash",
+        "tenorDays": 1,
+        "priorityTier": 2,
+        "minimum": null,
+        "maximum": null,
+        "lotSize": null,
+        "policy": "soft",
+        "shortfallPenaltyBps": 300,
+        "tags": [
+          "SIM"
+        ],
+        "provenance": "sim"
+      }
+    ],
+    "compatibility": [
+      {
+        "sourceId": "CASH",
+        "useId": "MARGIN",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "CASH",
+        "useId": "BUFFER",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "REPO",
+        "useId": "BUFFER",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "REVOLVER",
+        "useId": "MARGIN",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      },
+      {
+        "sourceId": "REVOLVER",
+        "useId": "BUFFER",
+        "status": "allowed",
+        "note": "Explicit fictional demo eligibility.",
+        "provenance": "sim"
+      }
+    ],
+    "id": "runbook-daily-stress",
+    "name": "SIM · Daily funding allocation — Cash and repo squeeze",
+    "description": "sxu-demo-packs/1. Fictional USD millions. A fictional USD-million book with cash, secured repo and a committed revolver. No authenticated origin or funding action.",
+    "updatedAt": "2026-11-27T09:00:00.000Z"
+  },
+  "solve_request": {
+    "api_schema_version": "1.0.0",
+    "currency": "USD",
+    "configuration": {
+      "schema_version": "1.0.0",
+      "sources": [
+        {
+          "id": "CASH",
+          "label": "Fictional cash",
+          "category": "Fictional funding",
+          "amount": 30,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "cost_bps": 10,
+          "haircut_pct": 0,
+          "internality": "internal"
+        },
+        {
+          "id": "REPO",
+          "label": "Fictional secured repo",
+          "category": "Fictional funding",
+          "amount": 60,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Government securities",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "cost_bps": 45,
+          "haircut_pct": 0,
+          "internality": "external"
+        },
+        {
+          "id": "REVOLVER",
+          "label": "Fictional committed revolver",
+          "category": "Fictional funding",
+          "amount": 50,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 30,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "cost_bps": 120,
+          "haircut_pct": 0,
+          "internality": "external"
+        }
+      ],
+      "uses": [
+        {
+          "id": "MARGIN",
+          "label": "Fictional margin call",
+          "category": "Fictional obligation",
+          "amount": 70,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 1,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "hard",
+          "shortfall_penalty_bps": 0
+        },
+        {
+          "id": "BUFFER",
+          "label": "Fictional liquidity buffer",
+          "category": "Fictional obligation",
+          "amount": 50,
+          "currency": "USD",
+          "legal_entity": "Fictional Demo Co",
+          "asset_class": "Cash",
+          "tenor_days": 1,
+          "priority_tier": 2,
+          "minimum": null,
+          "maximum": null,
+          "lot_size": null,
+          "tags": [
+            "SIM"
+          ],
+          "provenance": "sim",
+          "bid_bps": 0,
+          "policy": "soft",
+          "shortfall_penalty_bps": 300
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "CASH",
+          "use_id": "MARGIN",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "BUFFER",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "REPO",
+          "use_id": "BUFFER",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "MARGIN",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "BUFFER",
+          "status": "allowed",
+          "note": "Explicit fictional demo eligibility.",
+          "provenance": "sim"
+        }
+      ]
+    },
+    "configuration_hash": "6356d5869a55347639744ea083e7613c1cd490be6cee8ccb938a07e0b2f1b1e6"
+  },
+  "contexts": {
+    "complete": {
+      "schema_version": "sxu-context/1",
+      "configuration_hash": "6356d5869a55347639744ea083e7613c1cd490be6cee8ccb938a07e0b2f1b1e6",
+      "as_of": "2026-11-27T09:00:00.000Z",
+      "horizon_days": 1,
+      "sources": [
+        {
+          "source_id": "CASH",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "REPO",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "REVOLVER",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "MARGIN",
+          "obligation": {
+            "origin": "Fictional obligation desk claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "use_id": "BUFFER",
+          "obligation": {
+            "origin": "Fictional obligation desk claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "CASH",
+          "use_id": "MARGIN",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REPO",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "MARGIN",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        }
+      ],
+      "baseline": null
+    },
+    "partial": {
+      "schema_version": "sxu-context/1",
+      "configuration_hash": "6356d5869a55347639744ea083e7613c1cd490be6cee8ccb938a07e0b2f1b1e6",
+      "as_of": "2026-11-27T09:00:00.000Z",
+      "horizon_days": 1,
+      "sources": [
+        {
+          "source_id": "CASH",
+          "capacity": null,
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "REPO",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "REVOLVER",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "MARGIN",
+          "obligation": null
+        },
+        {
+          "use_id": "BUFFER",
+          "obligation": {
+            "origin": "Fictional obligation desk claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "CASH",
+          "use_id": "MARGIN",
+          "evidence": null
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REPO",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "MARGIN",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        }
+      ],
+      "baseline": null
+    },
+    "mismatched": {
+      "schema_version": "sxu-context/1",
+      "configuration_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "as_of": "2026-11-27T09:00:00.000Z",
+      "horizon_days": 1,
+      "sources": [
+        {
+          "source_id": "CASH",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "REPO",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        },
+        {
+          "source_id": "REVOLVER",
+          "capacity": {
+            "origin": "Fictional treasury capacity claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "rate": {
+            "origin": "Fictional treasury rate claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          },
+          "maturity_date": null,
+          "counterparty": null
+        }
+      ],
+      "uses": [
+        {
+          "use_id": "MARGIN",
+          "obligation": {
+            "origin": "Fictional obligation desk claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "use_id": "BUFFER",
+          "obligation": {
+            "origin": "Fictional obligation desk claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        }
+      ],
+      "compatibility": [
+        {
+          "source_id": "CASH",
+          "use_id": "MARGIN",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "CASH",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REPO",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "MARGIN",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        },
+        {
+          "source_id": "REVOLVER",
+          "use_id": "BUFFER",
+          "evidence": {
+            "origin": "Fictional eligibility policy claim",
+            "effective_at": "2026-11-27T08:30:00.000Z",
+            "captured_at": "2026-11-27T08:45:00.000Z",
+            "expires_at": "2026-11-27T12:00:00.000Z",
+            "reconciliation": "RECONCILED",
+            "provenance": "sim"
+          }
+        }
+      ],
+      "baseline": null
+    }
+  }
+}

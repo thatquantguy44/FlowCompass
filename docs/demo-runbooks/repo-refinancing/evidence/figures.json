@@ -1,0 +1,13 @@
+{
+  "environment": {
+    "python": "3.13.9",
+    "matplotlib": "3.10.6"
+  },
+  "generator_sha256": "3e481919ef2748184a0a49c1b9e49ff32d04ce4e8f67ebe4bfc5ae916322a643",
+  "data_sha256": "dd1ae047dcad27d8536861155a795ce4fa856b050e375ba7daab705a84f335bc",
+  "figure": {
+    "path": "assets/replacement-bridge.png",
+    "sha256": "bb06242e667eeeecd47fc33ba1abec95df5c3c1590a91e6fbc73b65b8814e796"
+  },
+  "interpretation": "Capacity bars; infeasible scenarios have no allocated draws or cost. Accessible values are tabulated in the chapter."
+}

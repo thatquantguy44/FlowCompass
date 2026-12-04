@@ -60,6 +60,18 @@ function objectText(root, spec) { return git(root, ["show", spec], { missingOK: 
 function stagedText(root, masterPath) { return objectText(root, `:${masterPath}`); }
 function commitText(root, sha, masterPath) { return objectText(root, `${sha}:${masterPath}`); }
 function commitBlob(root, sha, masterPath) { return one(root, "rev-parse", `${sha}:${masterPath}`); }
+function parentTexts(root, masterPath, parents) {
+  return parents.length > 1 ? parents.map(parent => commitText(root, parent, masterPath)).filter(text => text !== null) : [];
+}
+function indexParentTexts(root, masterPath) {
+  const filename = path.resolve(root, one(root, "rev-parse", "--git-path", "MERGE_HEAD"));
+  if (!existsSync(filename)) return [];
+  const merging = readFileSync(filename, "utf8").trim().split(/\s+/);
+  if (merging.some(sha => !/^[a-f0-9]{40,64}$/.test(sha) || !existsObject(root, sha))) {
+    throw new Error("Merge parent history is unavailable. Fetch the actual merge parents before retrying.");
+  }
+  return parentTexts(root, masterPath, [head(root), ...merging]);
+}
 function legacyHandoffMigration(root, masterPath, sha, parents, handoffText) {
   return matchesLegacyHandoffMigration({
     sha, parents, masterPath,
@@ -152,10 +164,10 @@ function matchingCompleteSnapshot(root, masterPath, currentText, target, cache, 
   return null;
 }
 function validateAt(root, masterPath, currentText, previousText, actualBase, target,
-  { allowTransport = true, cache = new Map(), visiting = new Set() } = {}) {
+  { allowTransport = true, cache = new Map(), visiting = new Set(), mergePreviousTexts = [] } = {}) {
   const expected = context(root, masterPath, currentText, actualBase, target);
   try {
-    return validateHandoff(currentText, { previousText, expectedContext: expected, requireNewEntry: true });
+    return validateHandoff(currentText, { previousText, expectedContext: expected, requireNewEntry: true, mergePreviousTexts });
   } catch (original) {
     if (!allowTransport) throw original;
     // A merge or squash may carry an already complete checkpoint snapshot from
@@ -171,7 +183,7 @@ function validateAt(root, masterPath, currentText, previousText, actualBase, tar
     const carried = context(root, masterPath, currentText, prior, target);
     try {
       return validateHandoff(currentText, { previousText, expectedContext: carried,
-        requireNewEntry: true, allowTransportEntries: true });
+        requireNewEntry: true, allowTransportEntries: true, allowHistoryInterleave: true });
     } catch { throw original; }
   }
 }
@@ -190,7 +202,7 @@ export function refreshGitContext(root, masterPath = "docs/handoff.md") {
   const generated = context(root, masterPath, index, previous, "index");
   const refreshed = replaceGenerated(working, generated);
   validateHandoff(refreshed, { previousText: previous ? commitText(root, previous, masterPath) : null,
-    expectedContext: generated, requireNewEntry: true });
+    expectedContext: generated, requireNewEntry: true, mergePreviousTexts: indexParentTexts(root, masterPath) });
   const temporary = `${filename}.handoff-${randomBytes(6).toString("hex")}.tmp`;
   try {
     writeFileSync(temporary, refreshed, { mode: statSync(filename).mode });
@@ -211,7 +223,7 @@ export function checkGitStaged(root, masterPath = "docs/handoff.md") {
   if (current === null) throw new Error(`Every nonempty project commit requires a staged ${masterPath} checkpoint. Stage it, refresh context, then restage it.`);
   const previousSha = head(root);
   const previous = previousSha ? commitText(root, previousSha, masterPath) : null;
-  validateAt(root, masterPath, current, previous, previousSha, "index");
+  validateAt(root, masterPath, current, previous, previousSha, "index", { mergePreviousTexts: indexParentTexts(root, masterPath) });
   return { mode: "git", staged_paths: paths, message: "Staged checkpoint is complete and current." };
 }
 
@@ -246,7 +258,8 @@ function validateCommit(root, masterPath, sha, cache, visiting) {
             project === projectDigestCommit(root, parent, masterPath)) {
           const source = validateCommit(root, masterPath, parent, cache, visiting);
           if (source.policy) {
-            validateHandoff(current, { previousText: previous, allowTransportEntries: true });
+            validateHandoff(current, { previousText: previous, allowTransportEntries: true,
+              mergePreviousTexts: parentTexts(root, masterPath, parents) });
             outcome.transport = true;
             break;
           }
@@ -254,7 +267,9 @@ function validateCommit(root, masterPath, sha, cache, visiting) {
       }
       if (!outcome.transport) {
         try {
-          validateAt(root, masterPath, current, previous, first, sha, { cache, visiting });
+          validateAt(root, masterPath, current, previous, first, sha, {
+            cache, visiting, mergePreviousTexts: parentTexts(root, masterPath, parents),
+          });
           outcome.checkpoint = true;
         } catch (error) {
           throw new Error(`${sha.slice(0, 12)} has an invalid checkpoint: ${error.message}`);
@@ -289,7 +304,9 @@ function preservesPublishedHandoff(root, masterPath, remoteSha, localSha) {
   if (local === null) throw new Error(`Update discards published ${masterPath} at ${remoteSha.slice(0, 12)}.`);
   // The core checks exact historical entries; a new head may prepend entries,
   // but cannot change or remove any already published entry.
-  validateHandoff(local, { previousText: remote, requireNewEntry: false, allowTransportEntries: true });
+  const descendant = git(root, ["merge-base", "--is-ancestor", remoteSha, localSha], { missingOK: true }) !== null;
+  validateHandoff(local, { previousText: remote, requireNewEntry: false,
+    allowTransportEntries: true, allowHistoryInterleave: descendant });
 }
 
 export function checkGitPrePush(root, masterPath = "docs/handoff.md", input = "") {

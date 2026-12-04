@@ -1,0 +1,506 @@
+{
+  "schema_version": "sxu-runbook-manifest/1",
+  "chapter_id": "G04",
+  "chapter": "margin-call",
+  "generated_at": "2026-12-02T11:55:17.370447+00:00",
+  "application_revision": "6086171bccf19c4806b1c736144538791d0dfcae",
+  "capture_revision": "6086171bccf19c4806b1c736144538791d0dfcae",
+  "capture_dirty_tree": true,
+  "model_version": "sxu-continuous-lp/1",
+  "contracts": [
+    "1.0.0",
+    "sxu-intraday/1"
+  ],
+  "fixture_versions": [
+    "sxu-demo-packs/1",
+    "sxu-demo-evidence/1"
+  ],
+  "unit": {
+    "currency": "USD",
+    "amount": "USD millions",
+    "annual_cost": "USD millions/year",
+    "rates": "annual basis points"
+  },
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "evidence_clocks": {
+    "captured": "2026-11-27T08:00:00.000Z",
+    "expires": "2026-11-28T09:00:00.000Z"
+  },
+  "captured_environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.0"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.3"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "quantmeridian-optimization-core",
+        "version": "0.1.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "sources-uses-api",
+        "version": "0.1.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.55.0"
+      }
+    ],
+    "node": "v24.22.3",
+    "browser": "141.0.7390.37",
+    "playwright": "1.56.1"
+  },
+  "plot_environment": {
+    "python": "3.12.14",
+    "matplotlib": "3.10.8"
+  },
+  "cases": [
+    "base",
+    "base:complete",
+    "base:missing",
+    "base:mismatched",
+    "stress",
+    "stress:complete",
+    "stress:missing",
+    "stress:mismatched",
+    "failure"
+  ],
+  "case_files": {
+    "base": {
+      "input": "inputs/base.json",
+      "result": "evidence/results/base.json"
+    },
+    "stress": {
+      "input": "inputs/stress.json",
+      "result": "evidence/results/stress.json"
+    },
+    "failure": {
+      "input": "inputs/failure.json",
+      "result": "evidence/results/failure.json"
+    }
+  },
+  "screenshots": [
+    {
+      "id": "01-inputs",
+      "path": "assets/01-inputs.png",
+      "state": "Margin grows 70 to 100; capacity unchanged",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T11:48:21.234Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByRole('region', { name: 'Actual demo input changes' })",
+      "sha256": "b1bbd36e34e7c04e6e356e4747121e088cec69026d8416c4edd534d9395db00d"
+    },
+    {
+      "id": "02-comparison",
+      "path": "assets/02-comparison.png",
+      "state": "Fresh verified amount comparison",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T11:48:23.365Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-comparison')",
+      "sha256": "33305e1d7ead07aa3f60dbd3bd7ba104b047c2459bbe48c75d83772b989c7af5"
+    },
+    {
+      "id": "03-failure",
+      "path": "assets/03-failure.png",
+      "state": "Hard gap 60; no allocation",
+      "cases": [
+        "failure"
+      ],
+      "captured_at": "2026-12-02T11:48:25.512Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-variant-result')",
+      "sha256": "9d146f8af2bbaff0791bf2ccb98818c2884919e5ff4fb9b1724a1a09a8d0aca6"
+    },
+    {
+      "id": "base-complete",
+      "path": "assets/base-complete.png",
+      "state": "Amount-feasible plan has late facility funding",
+      "cases": [
+        "base:complete"
+      ],
+      "captured_at": "2026-12-02T11:48:27.029Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "3eaeb7474f1192a0bb0c58618356ca86130390af94a35e662ea1ee40a03a8050"
+    },
+    {
+      "id": "base-missing",
+      "path": "assets/base-missing.png",
+      "state": "Missing margin deadline; timing withheld",
+      "cases": [
+        "base:missing"
+      ],
+      "captured_at": "2026-12-02T11:48:28.303Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "857cfc7704ac9635645846bd7ef501942255c6abb7934d942823042cfe45bb4d"
+    },
+    {
+      "id": "base-mismatched",
+      "path": "assets/base-mismatched.png",
+      "state": "Mismatched identity rejected; prior report cleared",
+      "cases": [
+        "base:mismatched"
+      ],
+      "captured_at": "2026-12-02T11:48:30.549Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByRole('alert')",
+      "sha256": "f3a0e4efb8670e17a0da40208c0ce6c7ab8119fdedb445962607f25fe3721bbb"
+    },
+    {
+      "id": "stress-complete",
+      "path": "assets/stress-complete.png",
+      "state": "Amount-feasible plan has late facility funding",
+      "cases": [
+        "stress:complete"
+      ],
+      "captured_at": "2026-12-02T11:48:32.338Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "53dc0d687354feaee7b596654a4776b3278e1ba328635c6da0b7146d243b3fd5"
+    },
+    {
+      "id": "stress-missing",
+      "path": "assets/stress-missing.png",
+      "state": "Missing margin deadline; timing withheld",
+      "cases": [
+        "stress:missing"
+      ],
+      "captured_at": "2026-12-02T11:48:34.599Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByTestId('sxu-intraday-report')",
+      "sha256": "bcdc9c07865d0a8e05d99fe5d29f89dfa4646108f2d6a53b083ed211a5e91841"
+    },
+    {
+      "id": "stress-mismatched",
+      "path": "assets/stress-mismatched.png",
+      "state": "Mismatched identity rejected; prior report cleared",
+      "cases": [
+        "stress:mismatched"
+      ],
+      "captured_at": "2026-12-02T11:48:35.968Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Intraday funding timeline' }).getByRole('alert')",
+      "sha256": "f3a0e4efb8670e17a0da40208c0ce6c7ab8119fdedb445962607f25fe3721bbb"
+    }
+  ],
+  "timing": {
+    "main_path_words": 814,
+    "assumed_words_per_minute": 130,
+    "figure_navigation_minutes": 2,
+    "estimated_minutes": 8.26,
+    "human_rehearsal_measured": false
+  },
+  "review": {
+    "authoring_agent_numerical": "pass: independent Decimal/UTC reconstruction and deliberate-fault tests",
+    "authoring_agent_visual": "pass: all nine screenshots and figure opened and inspected 2026-12-02",
+    "domain_reviewer": null,
+    "second_reader": null,
+    "human_signoff": "pending"
+  },
+  "commands_receipt": "evidence/verification.json",
+  "limitations": [
+    "Fictional SIM and origin unverified.",
+    "Static assessment of a verified amount allocation, no timing reoptimization.",
+    "Domain/second-reader/human timing review pending.",
+    "Manifests exclude their own bytes to avoid circular hashing.",
+    "Checksums bind artifacts; they do not authenticate a funding source.",
+    "No Python lockfile; exact captured service versions recorded.",
+    "Generic timing UI USD labels inherit gallery millions; no conversion."
+  ],
+  "files": [
+    {
+      "path": "../capture-margin.spec.ts",
+      "sha256": "e5fa9c45b96b297882ecad1e3679843244c74d375fa7d5af6b9add225a2022c6"
+    },
+    {
+      "path": "../margin-baseline.json",
+      "sha256": "e801f01b006eed5d1e40ea3c7c9e8375bb6dd37ab72a3dcd3e40cb44aedeff02"
+    },
+    {
+      "path": "README.md",
+      "sha256": "bd23ca468a95edf9c3b264ecf986779eba1723496a1a62147c357e370ad9189e"
+    },
+    {
+      "path": "assets/01-inputs.png",
+      "sha256": "b1bbd36e34e7c04e6e356e4747121e088cec69026d8416c4edd534d9395db00d"
+    },
+    {
+      "path": "assets/02-comparison.png",
+      "sha256": "33305e1d7ead07aa3f60dbd3bd7ba104b047c2459bbe48c75d83772b989c7af5"
+    },
+    {
+      "path": "assets/03-failure.png",
+      "sha256": "9d146f8af2bbaff0791bf2ccb98818c2884919e5ff4fb9b1724a1a09a8d0aca6"
+    },
+    {
+      "path": "assets/base-complete.png",
+      "sha256": "3eaeb7474f1192a0bb0c58618356ca86130390af94a35e662ea1ee40a03a8050"
+    },
+    {
+      "path": "assets/base-mismatched.png",
+      "sha256": "f3a0e4efb8670e17a0da40208c0ce6c7ab8119fdedb445962607f25fe3721bbb"
+    },
+    {
+      "path": "assets/base-missing.png",
+      "sha256": "857cfc7704ac9635645846bd7ef501942255c6abb7934d942823042cfe45bb4d"
+    },
+    {
+      "path": "assets/coverage-timeline.png",
+      "sha256": "6f48215ccc8c6c9b46b7412aa73b81dfcfed3c2707608cd8053295c67428d101"
+    },
+    {
+      "path": "assets/stress-complete.png",
+      "sha256": "53dc0d687354feaee7b596654a4776b3278e1ba328635c6da0b7146d243b3fd5"
+    },
+    {
+      "path": "assets/stress-mismatched.png",
+      "sha256": "f3a0e4efb8670e17a0da40208c0ce6c7ab8119fdedb445962607f25fe3721bbb"
+    },
+    {
+      "path": "assets/stress-missing.png",
+      "sha256": "bcdc9c07865d0a8e05d99fe5d29f89dfa4646108f2d6a53b083ed211a5e91841"
+    },
+    {
+      "path": "evidence/capture.json",
+      "sha256": "e9cb2498ce334cc90f7d65c6869c09e29956aee8c049f24d52fa5ff70ff09c7d"
+    },
+    {
+      "path": "evidence/figures.json",
+      "sha256": "4b2da5facf9fa289c6e282860beba4638ec8d1ab2c31bbc0f69a3ce0e5dd7896"
+    },
+    {
+      "path": "evidence/results/base.json",
+      "sha256": "2f7d0538a30932123595a457984873e24e33558fcdeb25f0998558702327f078"
+    },
+    {
+      "path": "evidence/results/calculations.json",
+      "sha256": "3bd51da80e4cd6179b47b33a76de9c69ef979039b91288f7cb7fd505bfec8793"
+    },
+    {
+      "path": "evidence/results/failure.json",
+      "sha256": "d5f3ab18021fe0d10288fd6ecd19f6a687d0f9bc7aaf86ea5ef6af772254f761"
+    },
+    {
+      "path": "evidence/results/stress.json",
+      "sha256": "416f613ff086177432288fefbf19b032223829b3e064938dc057310fc61ac240"
+    },
+    {
+      "path": "evidence/verification.json",
+      "sha256": "8cfb5ca7f4adc7b30c3a71ac225b7629b8b5a1138f9696a72d03d2537d4b23eb"
+    },
+    {
+      "path": "inputs/base.json",
+      "sha256": "0a90971524082c81a3eb90321cfdd7cb9564b16acc4f7e82d619b0f0f490357b"
+    },
+    {
+      "path": "inputs/failure.json",
+      "sha256": "39a02eae750fa81dee128942aef94cdef6506261fd5af9bdb9ffb90e2e66842e"
+    },
+    {
+      "path": "inputs/stress.json",
+      "sha256": "754158a02753a754ea4f0039a7ee92739e6eb34c70ce04073cbaed6ae3cec508"
+    },
+    {
+      "path": "../margin_calculations.py",
+      "sha256": "a0692453e69f66ca94b45a617e7fc8a3c38e755b22bd313aa6575b49dc2ea7ae"
+    },
+    {
+      "path": "../playwright.margin.config.ts",
+      "sha256": "8e478156daa7a56f41bf4ef17adf02b3197ed94903af258f3897d197f197e09b"
+    },
+    {
+      "path": "../plot_margin.py",
+      "sha256": "1ceed7697a54d5c1a4e445465e3e7d83e4e4c81f69a6e38086359491463201e7"
+    },
+    {
+      "path": "../test_margin.py",
+      "sha256": "c2c0628123256d3ea3810941ac31af33dcecbfaa98d557f320a137a4e51d75f3"
+    },
+    {
+      "path": "../verify_margin.py",
+      "sha256": "87e9674452c073561193f73f4bbde0e22d8f6baaa3aa65a45bbedfb49c2c30da"
+    },
+    {
+      "path": "../../../package-lock.json",
+      "sha256": "57ea704b68e806accb7823188f98a0157cf59f3070a780bcf65d45780e74c49b"
+    },
+    {
+      "path": "../../../package.json",
+      "sha256": "22e8c13ae797024c76c7e4d99054c948b862dd4f285e08157f041e09b6806b19"
+    },
+    {
+      "path": "../../../services/sources_uses_api/src/sources_uses_api/optimizer.py",
+      "sha256": "57f1b19514ea124b2c06bfccdc2c8b5b3978947ebbc13d9a525eec7243aaaee3"
+    },
+    {
+      "path": "../../../src/app/sources-uses/WorkspaceIntraday.tsx",
+      "sha256": "29657049eec7a4b09545fed1855f0d643a3c74f143a731b042defeda9d114429"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesContract.ts",
+      "sha256": "2c16eb035e854d52c7d61f42d805e3ee6c510ef3901212d8a9f029dfbfc01ba1"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoEvidence.ts",
+      "sha256": "b735b476009a5787cb3c9fff75e56d54486c4dd2d3200ac357f28301db749935"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoEvidenceExpectations.json",
+      "sha256": "8d3adb91f0457a0c4347da2a595092b9f8aa13713c1da1b7efeebc5468de641e"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoExpectations.json",
+      "sha256": "f5f5d5322450a2227b6bdb21269f2333c42e36e2f36109df5c32c8f46e7a0bdf"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesDemoPacks.ts",
+      "sha256": "98d482dbf346775f06418b83efa183a38dbb97e191f1c2c0bc61f9dd8ac801cb"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesIntraday.ts",
+      "sha256": "5338f83179c59f407f4a2163e19019eeeb4b077b27d01d7b87c04d10438c7649"
+    },
+    {
+      "path": "../../../src/lib/sourcesUsesSolver.ts",
+      "sha256": "24d09df28b68bf996cdd89ef00e522601752a1152f32c0caf8cc30aa10101f6d"
+    }
+  ]
+}

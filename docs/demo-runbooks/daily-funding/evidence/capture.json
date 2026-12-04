@@ -1,0 +1,323 @@
+{
+  "schema_version": "sxu-runbook-capture/1",
+  "started_at": "2026-12-02T09:21:42.297Z",
+  "finished_at": "2026-12-02T09:21:50.266Z",
+  "source_revision": "244d3143ccdd7bc1c12c63af63f4da2a6c920d4e",
+  "application_revision": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
+  "dirty_tree": true,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.0"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.3"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pip",
+        "version": "25.2"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "quantmeridian-optimization-core",
+        "version": "0.1.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "sources-uses-api",
+        "version": "0.1.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.55.0"
+      }
+    ],
+    "node": "v24.16.0",
+    "browser": "149.0.7827.55",
+    "playwright": "1.56.1"
+  },
+  "command": "npx playwright test --config docs/demo-runbooks/playwright.config.ts",
+  "backend": "scipy-highs",
+  "model_version": "sxu-continuous-lp/1",
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "cases": [
+    "base",
+    "stress",
+    "failure",
+    "base:complete",
+    "base:partial",
+    "base:mismatched",
+    "stress:complete",
+    "stress:partial",
+    "stress:mismatched"
+  ],
+  "checks": {
+    "shipped_source_hashes": "pass",
+    "pinned_requests": "pass",
+    "browser_independent_verifier": "pass",
+    "base_stress_failure_ui": "pass",
+    "base_stress_evidence_ui": "pass",
+    "stale_report_clearing": "pass"
+  },
+  "console_errors": [],
+  "console_warnings": [
+    "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+    "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath."
+  ],
+  "screenshots": [
+    {
+      "id": "01-inputs",
+      "path": "assets/01-inputs.png",
+      "state": "Stress selected; complete declared input-change table before solve",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T09:21:45.108Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByRole('region', { name: 'Actual demo input changes' })",
+      "sha256": "25a24c74b0a5a476946205f444b0d3d9827ce29592bd8ccd5552adbda9542e8c"
+    },
+    {
+      "id": "02-comparison",
+      "path": "assets/02-comparison.png",
+      "state": "Fresh verified base/stress comparison",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T09:21:46.056Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-comparison')",
+      "sha256": "114161b395376db6356827105d253d7457484d1263fbba29a0ace535f954bb81"
+    },
+    {
+      "id": "03-hard-gap",
+      "path": "assets/03-hard-gap.png",
+      "state": "Infeasible; no valid allocation",
+      "cases": [
+        "failure"
+      ],
+      "captured_at": "2026-12-02T09:21:47.008Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-variant-result')",
+      "sha256": "823f3a750897687f7bc2bc67a31c1d0faa4fa930a4e3cd54ff5c06ad6905abf4"
+    },
+    {
+      "id": "04-allocation",
+      "path": "assets/04-allocation.png",
+      "state": "Fresh base allocation; generic workspace USD labels retain the gallery's USD-million scale",
+      "cases": [
+        "base"
+      ],
+      "captured_at": "2026-12-02T09:21:48.061Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Workspace funding solver' }).getByTestId('sxu-workspace-result')",
+      "sha256": "6ff151974b561442a8f748a4d00a8d5aa4699f705021f03393afbf72e852bb47"
+    },
+    {
+      "id": "05-complete-evidence",
+      "path": "assets/05-complete-evidence.png",
+      "state": "complete context; SIM remains unqualified",
+      "cases": [
+        "base:complete"
+      ],
+      "captured_at": "2026-12-02T09:21:48.529Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Source evidence and current plan' }).getByTestId('sxu-evidence-report')",
+      "sha256": "6c782321a458e0988945e8ce33f4f8a94d817f3f28c77f151833bcc901a88abe"
+    },
+    {
+      "id": "06-partial-evidence",
+      "path": "assets/06-partial-evidence.png",
+      "state": "partial context; SIM remains unqualified",
+      "cases": [
+        "base:partial"
+      ],
+      "captured_at": "2026-12-02T09:21:48.987Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Source evidence and current plan' }).getByTestId('sxu-evidence-report')",
+      "sha256": "c0fbe32caf1527b8f242dd8076d9688bcee657eb2faefc9d048357098263674d"
+    },
+    {
+      "id": "07-mismatched",
+      "path": "assets/07-mismatched.png",
+      "state": "Wrong-book context rejected; previous report cleared",
+      "cases": [
+        "base:mismatched"
+      ],
+      "captured_at": "2026-12-02T09:21:49.088Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Source evidence and current plan' }).getByRole('alert')",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    },
+    {
+      "id": "08-stress-complete",
+      "path": "assets/08-stress-complete.png",
+      "state": "complete context; SIM remains unqualified",
+      "cases": [
+        "stress:complete"
+      ],
+      "captured_at": "2026-12-02T09:21:49.602Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Source evidence and current plan' }).getByTestId('sxu-evidence-report')",
+      "sha256": "2f7503b6f4ca36c86575a5f2fce84de5518ba58ea2ae43584a2ce4ae07c24fd1"
+    },
+    {
+      "id": "09-stress-partial",
+      "path": "assets/09-stress-partial.png",
+      "state": "partial context; SIM remains unqualified",
+      "cases": [
+        "stress:partial"
+      ],
+      "captured_at": "2026-12-02T09:21:50.063Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Source evidence and current plan' }).getByTestId('sxu-evidence-report')",
+      "sha256": "33ea020c61269bc0422dca654b8415fee96dd4ee37cef5fcecaee14879565f8a"
+    },
+    {
+      "id": "10-stress-mismatched",
+      "path": "assets/10-stress-mismatched.png",
+      "state": "Wrong-book context rejected; previous report cleared",
+      "cases": [
+        "stress:mismatched"
+      ],
+      "captured_at": "2026-12-02T09:21:50.172Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Source evidence and current plan' }).getByRole('alert')",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    }
+  ],
+  "limitations": [
+    "All records are fictional SIM inputs.",
+    "No real source, payment timing, balance, movement or savings is established.",
+    "Presentation timing and independent human review are recorded separately."
+  ]
+}

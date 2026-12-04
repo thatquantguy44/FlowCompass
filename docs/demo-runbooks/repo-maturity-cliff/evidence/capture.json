@@ -1,0 +1,317 @@
+{
+  "schema_version": "sxu-runbook-capture/1",
+  "started_at": "2026-12-02T10:11:50.028Z",
+  "finished_at": "2026-12-02T10:12:02.188Z",
+  "source_revision": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+  "application_revision": "5d8312c4228dd4d0d8d9f381cd3a10c0a8030a58",
+  "dirty_tree": true,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.0"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.3"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pip",
+        "version": "25.2"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "quantmeridian-optimization-core",
+        "version": "0.1.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "sources-uses-api",
+        "version": "0.1.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.55.0"
+      }
+    ],
+    "node": "v24.16.0",
+    "browser": "149.0.7827.55",
+    "playwright": "1.56.1"
+  },
+  "command": "npx playwright test --config docs/demo-runbooks/playwright.refinancing.config.ts",
+  "decision_as_of": "2026-11-27T09:00:00.000Z",
+  "model_version": "sxu-continuous-lp/1",
+  "cases": [
+    "base",
+    "base:complete",
+    "base:missing",
+    "base:mismatched",
+    "base:retention-50",
+    "base:retention-100",
+    "base:horizon-7",
+    "base:horizon-30",
+    "base:facility-day-1",
+    "base:facility-day-7",
+    "stress",
+    "stress:complete",
+    "stress:missing",
+    "stress:mismatched",
+    "stress:retention-50",
+    "stress:retention-100",
+    "stress:horizon-7",
+    "stress:horizon-30",
+    "stress:facility-day-1",
+    "stress:facility-day-7",
+    "failure"
+  ],
+  "screenshots": [
+    {
+      "id": "01-inputs",
+      "path": "assets/01-inputs.png",
+      "state": "Stress capacity changes before solve",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T10:11:56.811Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByRole('region', { name: 'Actual demo input changes' })",
+      "sha256": "d39489f2fc580b8817a7ac9eb22fbd8465254835ae4a909fcb0b2d71bdd8eec2"
+    },
+    {
+      "id": "02-comparison",
+      "path": "assets/02-comparison.png",
+      "state": "Fresh verified base/stress comparison",
+      "cases": [
+        "base",
+        "stress"
+      ],
+      "captured_at": "2026-12-02T10:11:57.744Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-comparison')",
+      "sha256": "d7c10a2df9ff5fce97a1b13cf8fab62304187a5fb99e60e41eef1a1fb59fab17"
+    },
+    {
+      "id": "03-failure",
+      "path": "assets/03-failure.png",
+      "state": "Gallery hard gap; no valid allocation",
+      "cases": [
+        "failure"
+      ],
+      "captured_at": "2026-12-02T10:11:58.686Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('dialog', { name: 'Fictional demo gallery' }).getByTestId('demo-variant-result')",
+      "sha256": "df42bef0068409419356c1113d62271647717c2de0783b9be9f48d8eca95bb24"
+    },
+    {
+      "id": "base-complete",
+      "path": "assets/base-complete.png",
+      "state": "complete maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "base:complete"
+      ],
+      "captured_at": "2026-12-02T10:11:59.220Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "6e9f566e1ee8cef35027052a6dfe97dd1d03b50550f629baf37402777a1c3fee"
+    },
+    {
+      "id": "base-missing",
+      "path": "assets/base-missing.png",
+      "state": "missing maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "base:missing"
+      ],
+      "captured_at": "2026-12-02T10:11:59.690Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "2e22eeee15b33bd2f4e315fe9d10abb5e29ab33ad4845f6696fb72a110ccc547"
+    },
+    {
+      "id": "base-mismatched",
+      "path": "assets/base-mismatched.png",
+      "state": "Wrong-book context rejected and prior report cleared",
+      "cases": [
+        "base:mismatched"
+      ],
+      "captured_at": "2026-12-02T10:11:59.810Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByRole('alert')",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    },
+    {
+      "id": "stress-complete",
+      "path": "assets/stress-complete.png",
+      "state": "complete maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "stress:complete"
+      ],
+      "captured_at": "2026-12-02T10:12:00.952Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "cfd8c00abaf6423d22d20f2f24029abed015a3a69d1f157f112c8af7f1f662a2"
+    },
+    {
+      "id": "stress-missing",
+      "path": "assets/stress-missing.png",
+      "state": "missing maturity context; explicit scenario only for complete evidence; SIM remains unqualified",
+      "cases": [
+        "stress:missing"
+      ],
+      "captured_at": "2026-12-02T10:12:01.956Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByTestId('sxu-resilience-report')",
+      "sha256": "6def93c313842b28f509121b13f7d031710aefb1eaf4b60f680f6c439d28cfdc"
+    },
+    {
+      "id": "stress-mismatched",
+      "path": "assets/stress-mismatched.png",
+      "state": "Wrong-book context rejected and prior report cleared",
+      "cases": [
+        "stress:mismatched"
+      ],
+      "captured_at": "2026-12-02T10:12:02.049Z",
+      "route": "/sources-uses#workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "locator": "getByRole('region', { name: 'Funding resilience and rollover' }).getByRole('alert')",
+      "sha256": "8d5d1e4d41cfb16555d9aef52ec67c7d7e8f47ad43ddbd960071ff04e517fe29"
+    }
+  ],
+  "console_errors": [],
+  "console_warnings": [
+    "⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.",
+    "⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath."
+  ],
+  "checks": {
+    "source_scope": "pass",
+    "pinned_books": "pass",
+    "browser_verifier": "pass",
+    "ui_cases": "pass",
+    "report_clearing": "pass"
+  },
+  "limitations": [
+    "Fictional SIM; maturity qualification remains INCOMPLETE.",
+    "No legal right, balance, source availability, execution or rollover forecast is established.",
+    "Human domain/reader/timing review remains pending."
+  ]
+}

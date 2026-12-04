@@ -1,0 +1,701 @@
+{
+  "variant": "base",
+  "solve": {
+    "api_schema_version": "1.0.0",
+    "model_version": "sxu-continuous-lp/1",
+    "request_hash": "d70d5b1f1282837d27cd24bf87b3f6d528dc4f6222626053b059570bfe733257",
+    "configuration_hash": "bdb534b939fd6dcbf9741c50acf5b4a230fbf66698b1e08c2e5efa6f51847c9e",
+    "currency": "USD",
+    "source_mode": "SIM",
+    "status": "optimal",
+    "verified": true,
+    "flows": [
+      {
+        "source_id": "CASH",
+        "use_id": "BUFFER",
+        "nominal": 9.999999999999996,
+        "coverage": 9.999999999999996
+      },
+      {
+        "source_id": "CASH",
+        "use_id": "MARGIN",
+        "nominal": 70,
+        "coverage": 70
+      },
+      {
+        "source_id": "REPO",
+        "use_id": "BUFFER",
+        "nominal": 40.00000000000001,
+        "coverage": 40.00000000000001
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "CASH",
+        "used": 80,
+        "idle": 0,
+        "capacity": 80,
+        "shadow_price": -0.0035
+      },
+      {
+        "source_id": "REPO",
+        "used": 40.00000000000001,
+        "idle": 39.99999999999999,
+        "capacity": 80,
+        "shadow_price": 0
+      },
+      {
+        "source_id": "REVOLVER",
+        "used": 0,
+        "idle": 50,
+        "capacity": 50,
+        "shadow_price": 0
+      }
+    ],
+    "uses": [
+      {
+        "use_id": "BUFFER",
+        "coverage": 50,
+        "shortfall": 0,
+        "demand": 50,
+        "marginal_cost": 0.0045
+      },
+      {
+        "use_id": "MARGIN",
+        "coverage": 70,
+        "shortfall": 0,
+        "demand": 70,
+        "marginal_cost": 0.0045
+      }
+    ],
+    "totals": {
+      "nominal": 120,
+      "coverage": 120,
+      "demand": 120,
+      "shortfall": 0,
+      "funding_cost_annual": 0.26,
+      "shortfall_penalty_annual": 0,
+      "objective_annual": 0.26,
+      "internalization_rate": 0.6666666666666666,
+      "unclassified_coverage": 0
+    },
+    "stages": [
+      {
+        "tier": 2,
+        "weighted_shortfall": 0
+      }
+    ],
+    "diagnostic": null,
+    "verification": {
+      "business_passed": true,
+      "lp_primal_passed": true,
+      "lp_dual_passed": true
+    },
+    "solver": {
+      "backend": "scipy-highs",
+      "formulation": "LP",
+      "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+      "runtime_seconds": 0.008459332995698787,
+      "version": "1.18.1"
+    }
+  },
+  "independently_checked_by_browser_verifier": true,
+  "analyses": {
+    "complete": {
+      "solve": {
+        "api_schema_version": "1.0.0",
+        "model_version": "sxu-continuous-lp/1",
+        "request_hash": "d70d5b1f1282837d27cd24bf87b3f6d528dc4f6222626053b059570bfe733257",
+        "configuration_hash": "bdb534b939fd6dcbf9741c50acf5b4a230fbf66698b1e08c2e5efa6f51847c9e",
+        "currency": "USD",
+        "source_mode": "SIM",
+        "status": "optimal",
+        "verified": true,
+        "flows": [
+          {
+            "source_id": "CASH",
+            "use_id": "BUFFER",
+            "nominal": 9.999999999999996,
+            "coverage": 9.999999999999996
+          },
+          {
+            "source_id": "CASH",
+            "use_id": "MARGIN",
+            "nominal": 70,
+            "coverage": 70
+          },
+          {
+            "source_id": "REPO",
+            "use_id": "BUFFER",
+            "nominal": 40.00000000000001,
+            "coverage": 40.00000000000001
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "CASH",
+            "used": 80,
+            "idle": 0,
+            "capacity": 80,
+            "shadow_price": -0.0035
+          },
+          {
+            "source_id": "REPO",
+            "used": 40.00000000000001,
+            "idle": 39.99999999999999,
+            "capacity": 80,
+            "shadow_price": 0
+          },
+          {
+            "source_id": "REVOLVER",
+            "used": 0,
+            "idle": 50,
+            "capacity": 50,
+            "shadow_price": 0
+          }
+        ],
+        "uses": [
+          {
+            "use_id": "BUFFER",
+            "coverage": 50,
+            "shortfall": 0,
+            "demand": 50,
+            "marginal_cost": 0.0045
+          },
+          {
+            "use_id": "MARGIN",
+            "coverage": 70,
+            "shortfall": 0,
+            "demand": 70,
+            "marginal_cost": 0.0045
+          }
+        ],
+        "totals": {
+          "nominal": 120,
+          "coverage": 120,
+          "demand": 120,
+          "shortfall": 0,
+          "funding_cost_annual": 0.26,
+          "shortfall_penalty_annual": 0,
+          "objective_annual": 0.26,
+          "internalization_rate": 0.6666666666666666,
+          "unclassified_coverage": 0
+        },
+        "stages": [
+          {
+            "tier": 2,
+            "weighted_shortfall": 0
+          }
+        ],
+        "diagnostic": null,
+        "verification": {
+          "business_passed": true,
+          "lp_primal_passed": true,
+          "lp_dual_passed": true
+        },
+        "solver": {
+          "backend": "scipy-highs",
+          "formulation": "LP",
+          "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+          "runtime_seconds": 0.0027898750122403726,
+          "version": "1.18.1"
+        }
+      },
+      "analysis": {
+        "analysis_hash": "71b936e7af620585daec333e967d1380045b42f4ec95c60258acd4ecd753f806",
+        "configuration_hash": "bdb534b939fd6dcbf9741c50acf5b4a230fbf66698b1e08c2e5efa6f51847c9e",
+        "request_hash": "d70d5b1f1282837d27cd24bf87b3f6d528dc4f6222626053b059570bfe733257",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "horizon_days": 1,
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+        "evidence": [
+          {
+            "kind": "source_capacity",
+            "source_id": "CASH",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury capacity claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_rate",
+            "source_id": "CASH",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury rate claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_capacity",
+            "source_id": "REPO",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury capacity claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_rate",
+            "source_id": "REPO",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury rate claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_capacity",
+            "source_id": "REVOLVER",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury capacity claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_rate",
+            "source_id": "REVOLVER",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury rate claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "use_obligation",
+            "source_id": null,
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional obligation desk claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "use_obligation",
+            "source_id": null,
+            "use_id": "MARGIN",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional obligation desk claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "CASH",
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "CASH",
+            "use_id": "MARGIN",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "REPO",
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "REVOLVER",
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "REVOLVER",
+            "use_id": "MARGIN",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "NO_BASELINE",
+          "reason": null,
+          "baseline_cost_annual": null,
+          "proposed_cost_annual": 0.26,
+          "modeled_savings_horizon": null,
+          "movement_nominal": null,
+          "movement_cost": null,
+          "net_savings_horizon": null,
+          "movements": []
+        }
+      }
+    },
+    "partial": {
+      "solve": {
+        "api_schema_version": "1.0.0",
+        "model_version": "sxu-continuous-lp/1",
+        "request_hash": "d70d5b1f1282837d27cd24bf87b3f6d528dc4f6222626053b059570bfe733257",
+        "configuration_hash": "bdb534b939fd6dcbf9741c50acf5b4a230fbf66698b1e08c2e5efa6f51847c9e",
+        "currency": "USD",
+        "source_mode": "SIM",
+        "status": "optimal",
+        "verified": true,
+        "flows": [
+          {
+            "source_id": "CASH",
+            "use_id": "BUFFER",
+            "nominal": 9.999999999999996,
+            "coverage": 9.999999999999996
+          },
+          {
+            "source_id": "CASH",
+            "use_id": "MARGIN",
+            "nominal": 70,
+            "coverage": 70
+          },
+          {
+            "source_id": "REPO",
+            "use_id": "BUFFER",
+            "nominal": 40.00000000000001,
+            "coverage": 40.00000000000001
+          }
+        ],
+        "sources": [
+          {
+            "source_id": "CASH",
+            "used": 80,
+            "idle": 0,
+            "capacity": 80,
+            "shadow_price": -0.0035
+          },
+          {
+            "source_id": "REPO",
+            "used": 40.00000000000001,
+            "idle": 39.99999999999999,
+            "capacity": 80,
+            "shadow_price": 0
+          },
+          {
+            "source_id": "REVOLVER",
+            "used": 0,
+            "idle": 50,
+            "capacity": 50,
+            "shadow_price": 0
+          }
+        ],
+        "uses": [
+          {
+            "use_id": "BUFFER",
+            "coverage": 50,
+            "shortfall": 0,
+            "demand": 50,
+            "marginal_cost": 0.0045
+          },
+          {
+            "use_id": "MARGIN",
+            "coverage": 70,
+            "shortfall": 0,
+            "demand": 70,
+            "marginal_cost": 0.0045
+          }
+        ],
+        "totals": {
+          "nominal": 120,
+          "coverage": 120,
+          "demand": 120,
+          "shortfall": 0,
+          "funding_cost_annual": 0.26,
+          "shortfall_penalty_annual": 0,
+          "objective_annual": 0.26,
+          "internalization_rate": 0.6666666666666666,
+          "unclassified_coverage": 0
+        },
+        "stages": [
+          {
+            "tier": 2,
+            "weighted_shortfall": 0
+          }
+        ],
+        "diagnostic": null,
+        "verification": {
+          "business_passed": true,
+          "lp_primal_passed": true,
+          "lp_dual_passed": true
+        },
+        "solver": {
+          "backend": "scipy-highs",
+          "formulation": "LP",
+          "dual_semantics": "FINAL_COST_STAGE_CONDITIONAL_ON_FIXED_TIERS",
+          "runtime_seconds": 0.002889999988838099,
+          "version": "1.18.1"
+        }
+      },
+      "analysis": {
+        "analysis_hash": "e46dc8dba0979d573327e5f48f9bd78368dddf21e48a668f88be0db65bc793ba",
+        "configuration_hash": "bdb534b939fd6dcbf9741c50acf5b4a230fbf66698b1e08c2e5efa6f51847c9e",
+        "request_hash": "d70d5b1f1282837d27cd24bf87b3f6d528dc4f6222626053b059570bfe733257",
+        "as_of": "2026-11-27T09:00:00.000Z",
+        "horizon_days": 1,
+        "origin_authenticated": false,
+        "contains_sim": true,
+        "evidence_summary": "INCOMPLETE_OR_CONFLICTING",
+        "evidence": [
+          {
+            "kind": "source_capacity",
+            "source_id": "CASH",
+            "use_id": null,
+            "status": "MISSING",
+            "evidence": null
+          },
+          {
+            "kind": "source_rate",
+            "source_id": "CASH",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury rate claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_capacity",
+            "source_id": "REPO",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury capacity claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_rate",
+            "source_id": "REPO",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury rate claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_capacity",
+            "source_id": "REVOLVER",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury capacity claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "source_rate",
+            "source_id": "REVOLVER",
+            "use_id": null,
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional treasury rate claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "use_obligation",
+            "source_id": null,
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional obligation desk claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "use_obligation",
+            "source_id": null,
+            "use_id": "MARGIN",
+            "status": "MISSING",
+            "evidence": null
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "CASH",
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "CASH",
+            "use_id": "MARGIN",
+            "status": "MISSING",
+            "evidence": null
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "REPO",
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "REVOLVER",
+            "use_id": "BUFFER",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          },
+          {
+            "kind": "compatibility",
+            "source_id": "REVOLVER",
+            "use_id": "MARGIN",
+            "status": "SIM",
+            "evidence": {
+              "origin": "Fictional eligibility policy claim",
+              "effective_at": "2026-11-27T08:30:00.000Z",
+              "captured_at": "2026-11-27T08:45:00.000Z",
+              "expires_at": "2026-11-27T12:00:00.000Z",
+              "reconciliation": "RECONCILED",
+              "provenance": "sim"
+            }
+          }
+        ],
+        "comparison": {
+          "status": "NO_BASELINE",
+          "reason": null,
+          "baseline_cost_annual": null,
+          "proposed_cost_annual": 0.26,
+          "modeled_savings_horizon": null,
+          "movement_nominal": null,
+          "movement_cost": null,
+          "net_savings_horizon": null,
+          "movements": []
+        }
+      }
+    },
+    "mismatched": {
+      "status": "rejected_before_request",
+      "message": "Evidence belongs to a different configuration.",
+      "analysis_result": null
+    }
+  }
+}

@@ -48,6 +48,46 @@ function rawCheckpointHistory(text) {
   return prefix.slice(match.index + match[0].length);
 }
 
+function checkpointBlocks(text) {
+  const history = rawCheckpointHistory(text);
+  const headings = [...history.matchAll(/^### [^\r\n]+/gm)];
+  return headings.map((match, index) => ({
+    heading: match[0], raw: history.slice(match.index, headings[index + 1]?.index ?? history.length),
+  }));
+}
+
+function preserveEntries(current, previous) {
+  const positions = new Map(current.map((entry, index) => [entry.heading, { ...entry, index }]));
+  if (positions.size !== current.length) fail("duplicate checkpoint heading.");
+  let priorIndex = -1;
+  for (const entry of previous) {
+    const found = positions.get(entry.heading);
+    if (!found || found.raw !== entry.raw || found.index <= priorIndex) {
+      fail("previous checkpoint entries and bytes must remain verbatim and in parent order.");
+    }
+    priorIndex = found.index;
+  }
+}
+
+function validateMergeHistory(text, parents, requireNewEntry) {
+  const current = checkpointBlocks(text), inherited = new Map();
+  for (const parent of parents) {
+    const entries = checkpointBlocks(parent);
+    preserveEntries(current, entries);
+    for (const entry of entries) {
+      if (inherited.has(entry.heading) && inherited.get(entry.heading) !== entry.raw) {
+        fail("merge parents disagree on historical checkpoint bytes.");
+      }
+      inherited.set(entry.heading, entry.raw);
+    }
+  }
+  const added = current.filter(entry => !inherited.has(entry.heading));
+  if ((requireNewEntry ? added.length !== 1 : added.length > 1) ||
+      (added.length && added[0] !== current[0])) {
+    fail("a merge must prepend exactly one new checkpoint beyond its actual parent histories.");
+  }
+}
+
 function sections(text) {
   const lines = text.replaceAll("\r\n", "\n").split("\n");
   const found = new Map();
@@ -133,7 +173,8 @@ function parseEntries(lines) {
   return entries;
 }
 
-export function validateHandoff(text, { previousText = null, expectedContext = null, requireNewEntry = false, allowTransportEntries = false } = {}) {
+export function validateHandoff(text, { previousText = null, expectedContext = null, requireNewEntry = false,
+  allowTransportEntries = false, allowHistoryInterleave = false, mergePreviousTexts = [] } = {}) {
   if (typeof text !== "string") fail("master handoff content is unavailable.");
   const generated = extractGenerated(text);
   if (!generated) fail("generated context is empty; run refresh-context and stage the result.");
@@ -152,18 +193,24 @@ export function validateHandoff(text, { previousText = null, expectedContext = n
       if (!/^None:\s*\S/.test(fields[name])) fail(`${name} must explain why there is no active pickup.`);
     }
   }
-  if (previousText !== null) {
+  if (mergePreviousTexts.length) {
+    validateMergeHistory(text, mergePreviousTexts, requireNewEntry);
+  } else if (previousText !== null) {
     const prior = parseEntries(sections(reviewedText(previousText)).get("Checkpoints"));
     const offset = entries.length - prior.length;
     if (offset < 0 || (!allowTransportEntries && offset > 1) ||
         (requireNewEntry && (offset < 1 || (!allowTransportEntries && offset !== 1)))) {
       fail(requireNewEntry ? "prepend exactly one new checkpoint entry for this change." : "checkpoint history was removed or more than one entry was inserted.");
     }
-    for (let i = 0; i < prior.length; i++) {
-      if (entries[i + offset].raw !== prior[i].raw) fail("previous checkpoint entries must remain verbatim; record corrections in a new entry.");
-    }
-    if (!rawCheckpointHistory(text).endsWith(rawCheckpointHistory(previousText))) {
-      fail("previous checkpoint bytes, including line endings, must remain verbatim; record corrections in a new entry.");
+    if (allowHistoryInterleave && allowTransportEntries) {
+      preserveEntries(checkpointBlocks(text), checkpointBlocks(previousText));
+    } else {
+      for (let i = 0; i < prior.length; i++) {
+        if (entries[i + offset].raw !== prior[i].raw) fail("previous checkpoint entries must remain verbatim; record corrections in a new entry.");
+      }
+      if (!rawCheckpointHistory(text).endsWith(rawCheckpointHistory(previousText))) {
+        fail("previous checkpoint bytes, including line endings, must remain verbatim; record corrections in a new entry.");
+      }
     }
   }
   if (expectedContext !== null && generated !== expectedContext.trim()) {

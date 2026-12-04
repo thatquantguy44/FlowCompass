@@ -1,0 +1,91 @@
+{
+  "schema_version": "sxu-runbook-verification/1",
+  "verified_at": "2026-12-02T09:31:10.086981+00:00",
+  "checked_from_revision": "18e15730e83e1b0554edb5d798e4204e1318f0a6",
+  "application_revision": "12dbcca01e0ddc09df4ef216fa462e8e2cfaeb3d",
+  "application_diff_empty": true,
+  "checks": [
+    {
+      "command": "npm test",
+      "outcome": "pass",
+      "passed": 530,
+      "skipped_optional_database": 11
+    },
+    {
+      "command": "npm run test:python",
+      "outcome": "pass",
+      "passed": 282,
+      "warnings": 1
+    },
+    {
+      "command": "PYTHONPATH=services/optimization_core/src:services/sources_uses_api/src npm run test:parity",
+      "outcome": "pass",
+      "scope": "Pinned fixture parity; adjacent QuantMeridian unavailable, dual runtime skipped."
+    },
+    {
+      "command": "npm run typecheck",
+      "outcome": "pass"
+    },
+    {
+      "command": "npx playwright test --config docs/demo-runbooks/playwright.config.ts",
+      "outcome": "pass",
+      "tests": 1,
+      "case_paths": 9,
+      "real_captures": 10
+    },
+    {
+      "command": "npx playwright test tests/e2e/sxu-demo-gallery.spec.ts tests/e2e/sxu-replay-followup.spec.ts --grep 'Daily funding allocation compares|daily (base|stress) dated|service failure removes|pinned gallery case'",
+      "outcome": "pass",
+      "tests": 5
+    },
+    {
+      "command": "python3 -m unittest discover -s docs/demo-runbooks -p test_pilot.py",
+      "outcome": "pass",
+      "tests": 9
+    },
+    {
+      "command": "python3 docs/demo-runbooks/verify_pilot.py",
+      "outcome": "pass",
+      "checksum_entries_per_chapter": 37
+    },
+    {
+      "command": "npm run docs:check",
+      "outcome": "pass",
+      "markdown_files": 139
+    },
+    {
+      "command": "git diff --check",
+      "outcome": "pass"
+    }
+  ],
+  "visual_inspection": {
+    "actor": "authoring agent",
+    "real_ui_captures_opened": 10,
+    "analytical_figures_opened": 2,
+    "outcome": "pass; complete input table and allocation-result framing corrected before final capture"
+  },
+  "review": {
+    "independent_domain": "pending",
+    "independent_second_reader": "pending",
+    "human_timed_rehearsal": "pending",
+    "presentation_minutes_estimated": {
+      "F00": 7.31,
+      "G01": 8.58
+    }
+  },
+  "environment_findings": [
+    "The initial restricted TypeScript run blocked two localhost tests; the allowed-loopback rerun passed.",
+    "Missing local Python dependencies were installed with the standard setup. macOS hidden editable-package path files caused import-only failures; ordinary installs of the same two local packages resolved them, then all 282 service tests passed.",
+    "The old Chromium 141 cache was incomplete. The final real capture and five existing browser tests used installed headless Chromium 149.0.7827.55.",
+    "Two existing React Router warnings and one upstream Starlette/httpx deprecation warning remain recorded.",
+    "Generic workspace USD labels retain the pinned gallery million scale; runbook units and captions state this explicitly."
+  ],
+  "unrun": [
+    "Hosted CI",
+    "QuantMeridian dual-runtime integration",
+    "Physical-device UAT",
+    "Screen-reader testing",
+    "Production or real-source validation"
+  ],
+  "scope": "Documentation, capture and independent arithmetic tooling only; no application, model, contract, fixture or manifest-promotion change."
+}

@@ -1,0 +1,17 @@
+{
+  "environment": {
+    "python": "3.13.9",
+    "matplotlib": "3.10.6"
+  },
+  "generator_sha256": "77dcedc2f1b98b1470ffac8cd43b6845927e06dba9d9130aa297056359ff69ed",
+  "figures": [
+    {
+      "path": "funding-model-foundations/assets/funding-network.png",
+      "sha256": "f2f896366f94e5ea31ce64f7b7f94e0cb8df7766c5e3c6878774f66445d4a76e"
+    },
+    {
+      "path": "daily-funding/assets/funding-cost-bridge.png",
+      "sha256": "2060d8ad30fd421815f2c70b05f22670af6c140672c5ce5a71454b4a7f792536"
+    }
+  ]
+}
